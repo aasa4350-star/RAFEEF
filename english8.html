@@ -68,7 +68,7 @@ window.STUDY_TAG  = "en8";
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
   .locked{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 18px;text-align:center;color:var(--muted)}
 </style>
-<script src="build-check.js?v=f6ee6a9a73" defer></script>
+<script src="build-check.js?v=396870f1b0" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -1005,6 +1005,41 @@ var ALLU  = EXP1.slice();
 var ALLU2 = EXP2.slice();
 
 /* نَسِم كلّ سؤالٍ باسم مولّده لنعرف من أيّ وحدةٍ جاء */
+/* ═══ وسمُ كلِّ مولّدٍ بمهارتِه ══════════════════════════════════════
+   قِيست رفيفُ في ٢٩ نوفمبرَ ٢٠٢٦: ٦٧ جلسةً و٦٤٤ سؤالًا في إنجليزيِّ
+   المنهج — و**صفرُ مهاراتٍ مقيسة**. وكانت هذه الصفحةُ وحدَها من بين
+   الأربع (english9 · math8 · math9) لا تحفظ skills، فكلُّ ما حلّته
+   ضاع رقمًا واحدًا بلا موضعِ ضعف: لا يُعرَف أهو الزمنُ أم حرفُ الجرِّ
+   أم ترتيبُ الظرف. فما لا يُسجَّل لا يُقاس، وما لا يُقاس لا تُبنى
+   عليه جرعة.
+
+   ولا يُطبَع اسمُ دالّةٍ في تقريرٍ يقرأه الأبُ — وهو عيبٌ وقع في
+   math9 فظهر «gConsecFamily» في التقرير. فلكلِّ مولّدٍ وسمٌ عربيّ،
+   ومن لم يكن له نزلنا إلى اسمِ درسِه. */
+var GEN_AR = {
+  u1Be:"فعل be في المضارع", u1BeNeg:"نفي be", u1Wh:"أدوات السؤال",
+  u1Prep:"حروف الجرّ المكانية", u1Func:"عبارات التحية والشكر والاعتذار", u1Dir:"إرشاد الطريق",
+  u2Prog:"المضارع المستمرّ", u2Ing:"إملاء ing-", u2Imper:"الأمر والنهي",
+  u2Appr:"الاستحسان وعدمه", u2Pair11:"الزوج المناسب", u2Short11:"الردّ القصير",
+  u2Wrong11:"اكتشاف الخطأ",
+  u3Job:"أسماء المهن", u3Pres:"المضارع البسيط", u3DoDoes:"أسئلة do / does",
+  u3Want:"want + to", u3Rel:"الضمائر الموصولة who / that / which",
+  u4FreqWord:"ظروف التكرار", u4FreqPos:"موضع ظرف التكرار", u4FreqExpr:"عبارات التكرار",
+  u4HowOften:"How often", u4KnowHow:"know how to", u4GerInf:"الفعل الثاني: ing أو to",
+  u5Count:"المعدود وغير المعدود", u5SomeAny:"some / any", u5Part:"وحدات الكمّ",
+  u5TooEnough:"too / enough", u5WouldLike:"would like",
+  u6PastBe:"was / were", u6PastReg:"الماضي المنتظم", u6PastIrr:"الماضي الشاذّ",
+  u6PastQ:"سؤال الماضي", u6Intens:"أدوات التوكيد",
+  u7There:"there was / there were", u7Ago:"ago", u7Indef:"الضمائر المبهمة",
+  u7BecSo:"because / so", u7SoNeither:"so / neither",
+  u8Advice:"إسداء النصيحة", u8Should:"should", u8When:"جملة when",
+  u8Pron:"الضمائر", u8Poss:"الملكية", u8Body:"أعضاء الجسم"
+};
+function __genAr(g, lessonLabel){
+  if(GEN_AR[g]) return GEN_AR[g];
+  var L = String(lessonLabel||"").replace(/^إنجليزي م٢ — /, "");
+  return L ? (L + " — غير مصنّف") : "غير محدّد";
+}
 function genN(gens, n){ var out=[], seen={}, t=0; while(out.length<n && t<n*20){ var f=gp(gens), q; try{ q=f(); }catch(e){ t++; continue; } t++; if(!q||seen[q[0]]) continue; seen[q[0]]=1; try{ q.__g=f.name||""; q.__gf=f; }catch(e){} out.push(q); } return out; }
 
 var app = document.getElementById("app");
@@ -1137,6 +1172,7 @@ if(!NAMES[who]){
     var pid = (sec._pid && sec._frag) ? sec._pid : newPid();
     sec._pid = pid; sec._frag = true;
     var answered={}, correct=0, total=items.length, saved=false, savedN=0;
+    var SKILLS={};                      /* مهارةٌ لكلِّ سؤالٍ أُجيب */
     var scoreEl = sec.querySelector("[data-score]");
     sec.querySelectorAll(".q").forEach(function(qEl){
       var i=+qEl.dataset.i, ans=items[i][2];
@@ -1144,9 +1180,14 @@ if(!NAMES[who]){
       function answer(__ok, __chosen){
         if(answered[i]) return; answered[i]=1;
         if(__ok) correct++;
+        try{
+          var __sk = __genAr((items[i] && items[i].__g) || "", c.label);
+          var __s = SKILLS[__sk] || (SKILLS[__sk]={c:0,t:0});
+          __s.t++; if(__ok) __s.c++;
+        }catch(e){}
         qEl.querySelector(".explain").classList.add("show");
         scoreEl.textContent = correct+" / "+total;
-        if(Object.keys(answered).length===total && savedN<total){ savedN=total; saved=true; sec._frag=false; saveScore(c.label, correct, total, pid); }
+        if(Object.keys(answered).length===total && savedN<total){ savedN=total; saved=true; sec._frag=false; saveScore(c.label, correct, total, pid, { skills:SKILLS }); }
       }
       if(qEl.dataset.typed){
         TYPED.wire(qEl, items[i][1][ans], "en", function(__ok){ answer(__ok, -1); });
@@ -1163,7 +1204,7 @@ if(!NAMES[who]){
         });
       });
     });
-    function savePartial(){ var n=Object.keys(answered).length; if(n<1||n<=savedN) return;   /* كان ثلاثةً: فدرسٌ أجاب فيه سؤالَين لا يظهر في التقرير أصلًا — بلاغُ الأب «حلّ ٣ دروس وما طلع إلا درسان» */ savedN=n; saved=true; saveScore(c.label, correct, n, pid); }
+    function savePartial(){ var n=Object.keys(answered).length; if(n<1||n<=savedN) return;   /* كان ثلاثةً: فدرسٌ أجاب فيه سؤالَين لا يظهر في التقرير أصلًا — بلاغُ الأب «حلّ ٣ دروس وما طلع إلا درسان» */ savedN=n; saved=true; saveScore(c.label, correct, n, pid, { skills:SKILLS }); }
     sec._leave=savePartial; sec._done=function(){ return saved; };
     sec.querySelector(".reset").addEventListener("click", function(){ savePartial(); render(id); });
     /* احفظ · ثبّت · جمل فوق أسئلةِ الوحدة — انظر study-en4.js */

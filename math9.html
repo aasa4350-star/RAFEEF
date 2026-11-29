@@ -89,7 +89,7 @@
   .fr .frn{padding:0 5px;border-bottom:1.7px solid currentColor}
   .fr .frd{padding:0 5px}
 </style>
-<script src="build-check.js?v=f6ee6a9a73" defer></script>
+<script src="build-check.js?v=396870f1b0" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -3671,6 +3671,11 @@ if(!NAMES[who]){
       return m;
     }
     var scoreEl = sec.querySelector("[data-score]");
+    /* اسمُ الدرسِ من تسميتِه المحفوظةِ، بلا بادئةِ المادّة */
+    function __lessonAr(cfg){
+      var L = String((cfg && cfg.label) || "").replace(/^رياضيات م٣ — /, "").trim();
+      return L ? (L + " — غير مصنّف") : "";
+    }
     sec.querySelectorAll(".q").forEach(function(qEl){
       var i=+qEl.dataset.i, ans=items[i][2];
       /* مسارُ الحساب واحدٌ للاختيار والكتابة، فلا يختلفان في التسجيل */
@@ -3679,7 +3684,11 @@ if(!NAMES[who]){
         var __now=Date.now(), __ms=__now-lastTs; lastTs=__now;
         if(__ms < RG_MS) fastN++;
         var __g = items[i].__g || "";
-        var __sk = GEN_AR[__g] || __g || "—";
+        /* ⚠️ ولا يُطبَع اسمُ دالّةٍ في تقريرٍ يقرأه الأبُ: كان البديلُ
+           هو __g نفسَه، فظهر «gConsecFamily» في تقريرِ حسن — وهو
+           العيبُ الذي حذّر منه تعليقُ english9.html صراحةً وبقي هنا.
+           فالبديلُ اسمُ الدرسِ، أخشنُ من الوسمِ لكنّه مفهوم. */
+        var __sk = GEN_AR[__g] || __lessonAr(c) || "غير محدّد";
         var __s = SKILLS[__sk] || (SKILLS[__sk]={c:0,t:0}); __s.t++; if(__ok) __s.c++;
         /* أيّ خيارٍ اختاره لا «أخطأ» فحسب: المشتّتات مصنوعةٌ لتُوافق
            خطأً بعينه (اقسمْ قبل أن تطرح، أو اعكسْ الإشارة)، فمعرفةُ

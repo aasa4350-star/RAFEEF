@@ -339,6 +339,7 @@ function run(){
   issues.push(...tahsiliMixPath());
   issues.push(...sfLenPath());
   issues.push(...writeGoalPath());
+  issues.push(...skillsRecordedPath());
   issues.push(...clickExclusion());
   issues.push(...paceCurriculum());
   issues.push(...ytPath());
@@ -2020,6 +2021,58 @@ function writeGoalPath(){
     if (!(c.minSent > 0)) E('المستوى ' + k + ' بلا حدٍّ أدنى لعددِ الجمل — فلا هدفَ يُعرَض');
     if (!(c.minWords > 0)) E('المستوى ' + k + ' بلا حدٍّ أدنى للكلمات');
   });
+  return out;
+}
+
+/* ——— كلُّ صفحةِ منهجٍ تسجّل مهاراتِها ———
+   قِيست رفيفُ في ٢٩ نوفمبرَ ٢٠٢٦: ٦٧ جلسةً و٦٤٤ سؤالًا في إنجليزيِّ
+   المنهج، و**صفرُ مهاراتٍ مقيسة** — كانت english8.html وحدَها من بين
+   الأربعِ لا تحفظ skills. فما حلّته ضاع رقمًا واحدًا بلا موضعِ ضعف،
+   ولا تُبنى جرعةٌ على ما لا يُقاس. وهو عطبٌ صامت: الصفحةُ تعمل
+   والدرجةُ تُحفَظ ولا يصيح شيء. */
+function skillsRecordedPath(){
+  const out = [];
+  const E = (f, m) => out.push({ sev:'خطأ', file:f, msg:m });
+  ['english8.html','english9.html','math8.html','math9.html'].forEach(f => {
+    const fp = path.join(ROOT, f);
+    if (!fs.existsSync(fp)) { E(f, 'صفحةُ منهجٍ غائبة'); return; }
+    const r = fs.readFileSync(fp, 'utf8');
+    if (!/skills\s*:/.test(r))
+      E(f, 'لا تحفظ skills — فجلساتُها أرقامٌ بلا موضعِ ضعف، ولا تُبنى عليها جرعة');
+    /* ولا يُطبَع اسمُ دالّةٍ في تقريرٍ يقرأه الأبُ — عطبٌ وقع في math9 من قبل */
+    if (/GEN_AR/.test(r) && !/__genAr|__genLessonAr|__bankAr|__lessonAr/.test(r))
+      E(f, 'وسمُ المهارةِ بلا بديلٍ عند غيابِه — فيظهر اسمُ الدالّةِ في التقرير');
+    /* ⚠️ ولا يكفي وجودُ البديل: لا بدّ ألّا يكون الاحتياطُ اسمَ المولّدِ نفسَه */
+    if (/GEN_AR\[[^\]]+\]\s*\|\|\s*__g\b/.test(r))
+      E(f, 'البديلُ عند غيابِ الوسمِ هو اسمُ الدالّة — وهو ما أظهر «gConsecFamily» في تقريرِ الأبِ من قبل');
+  });
+  /* وengish8 بعينها: الوسمُ موجودٌ ويُستعمَل في موضعِ الإجابة */
+  const fp = path.join(ROOT, 'english8.html');
+  if (fs.existsSync(fp)) {
+    const r = fs.readFileSync(fp, 'utf8');
+    /* ⚠️ والعدُّ من داخلِ الخريطةِ لا من أوائلِ السطور: الوسومُ مكتوبةٌ
+       عدّةً في السطر، فعَدُّ أوائلِ السطورِ أعطى ٢٥ من ٤٥ وصاح بلا عطب. */
+    const mp = /var GEN_AR = \{([\s\S]*?)\n\};/.exec(r);
+    const n = mp ? (mp[1].match(/u\d[A-Za-z0-9_]*\s*:/g) || []).length : 0;
+    const gens = (r.match(/function\s+u\d[A-Za-z0-9_]*\s*\(/g) || []).length;
+    /* ⚠️ والمطلوبُ وسمٌ لكلِّ مولّدٍ لا أغلبُها: نزعُ ثلاثةٍ من خمسةٍ
+       وأربعين مرَّ على عتبةِ التسعين بالمئة، وثلاثُ مهاراتٍ مجهولةٍ
+       تكفي لإخفاءِ موضعِ ضعف. */
+    if (gens && n < gens)
+      E('english8.html', 'وسومُ المهاراتِ ' + n + ' وفي الصفحةِ ' + gens + ' مولِّدًا — فما زاد يُسجَّل «غير مصنّف» ولا يُعرَف موضعُ الضعف');
+    /* ⚠️ والبديلُ يُفحَص بتعريفِه لا باسمِه: تغييرُ اسمِ الدالّةِ وحدَه
+       يُبقي النداءَ في الملفِّ فيمرُّ الفحصُ على اسمٍ لا وجودَ له. */
+    if (!/var SKILLS\s*=\s*\{\s*\}/.test(r))
+      E('english8.html', 'وعاءُ المهاراتِ ليس كائنًا فارغًا — فأوّلُ إجابةٍ ترمي والجلسةُ تُحفَظ بلا قياس');
+    if (!/function __genAr\(/.test(r))
+      E('english8.html', 'دالّةُ البديلِ غيرُ معرَّفة — فالمهارةُ بلا اسمٍ عند غيابِ الوسم');
+    if (!/SKILLS\[__sk\]/.test(r))
+      E('english8.html', 'المهارةُ لا تُحصى عند الإجابة — فالخانةُ تُحفَظ فارغة');
+    if (!/saveScore\(c\.label, correct, total, pid, \{ skills:SKILLS \}\)/.test(r))
+      E('english8.html', 'الجولةُ التامّةُ تُحفَظ بلا مهارات');
+    if (!/saveScore\(c\.label, correct, n, pid, \{ skills:SKILLS \}\)/.test(r))
+      E('english8.html', 'الجولةُ الجزئيّةُ تُحفَظ بلا مهارات — وهي أكثرُ ما يُحفَظ فعلًا');
+  }
   return out;
 }
 
