@@ -3048,13 +3048,34 @@ function render(el, ctx){
     var t=ta.value.replace(/\s+/g," ").trim();
     var w=t? t.split(/\s+/).filter(function(x){ return /[A-Za-z]/.test(x); }).length : 0;
     var s=splitSentences(t).length;
-    live.innerHTML=w+" كلمة · "+s+" جملة"+trI(w+" words · "+s+" sentences")+
+    /* ═══ الهدفُ يُرى وهي تكتب، لا بعد التسليم ══════════════════════
+       قِيست نصوصُ رفيفَ التسعةُ في ٢٩ نوفمبرَ ٢٠٢٦: سقطت في فحصِ
+       «عددِ الجمل» في سبعةٍ منها (٧٨٪) وفي «الجملةِ الافتتاحيّة» في
+       أربعة (٤٤٪)، بينما لم تسقط في أدواتِ الربطِ إلّا مرّةً واحدة.
+       أي أنّ عطبَها ليس في المعرفةِ بل في أنّها تقف قبل أن تُتِمَّ
+       الفقرة. وكان السطرُ الحيُّ يقول «٣ جملة» ولا يقول كم المطلوب،
+       وشريطُ التقدُّمِ على الكلماتِ وحدَها — فيمتلئ ونصفُ المطلوبِ
+       ناقص. فصار العدَّان بهدفَيهما، والشريطُ بأبطأِ الاثنَين. */
+    var wOk = (w >= cef.minWords), sOk = (s >= cef.minSent);
+    var tag = function(ok, cur, need, ar, en){
+      return '<span style="font-weight:700;color:'+(ok?'var(--good)':'var(--muted)')+'">'+
+        (ok?'✅ ':'') + cur + ' من ' + need + ' ' + ar + trI(cur+' / '+need+' '+en) + '</span>';
+    };
+    var first = splitSentences(t)[0] || "";
+    var firstShort = (w >= 8 && first && first.split(/\s+/).filter(function(x){ return /[A-Za-z]/.test(x); }).length < 4);
+    live.innerHTML = tag(wOk, w, cef.minWords, 'كلمة', 'words') + ' · ' +
+      tag(sOk, s, cef.minSent, 'جملة', 'sentences') +
+      (firstShort
+        ? '<div style="margin-top:6px;color:var(--muted);line-height:1.9">💡 جملتُك الأولى قصيرة — ابدئي بجملةٍ تُعرِّف بالموضوعِ في أربعِ كلماتٍ فأكثر.'+
+          trs("Start with a clear opening sentence of four words or more.")+'</div>'
+        : '') +
       (needsDots(ta.value)
         ? '<div style="margin-top:6px;border:1.5px solid var(--bad);background:var(--bad-bg);color:var(--bad);border-radius:10px;padding:7px 10px;font-weight:700">'+
           '✋ '+w+' كلمة وما فيها ولا نقطة — راجِعها قبل التقييم. بلا نقاطٍ تُحسَب كلُّها جملةً واحدة.'+
           trs("No full stops yet — without them this counts as one sentence.")+'</div>'
         : '');
-    bar.style.width=Math.min(100, Math.round(w/cef.minWords*100))+"%";
+    /* الشريطُ بأبطأِ الهدفَين: كلماتٌ كثيرةٌ في جملتَين لا تُتِمُّ الفقرة */
+    bar.style.width = Math.min(100, Math.round(100 * Math.min(w/cef.minWords, s/cef.minSent))) + "%";
     try{ localStorage.setItem(draftKey, ta.value); }catch(e){}
   }
   ta.addEventListener("input", refresh); refresh();

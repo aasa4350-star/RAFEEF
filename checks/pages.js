@@ -338,6 +338,7 @@ function run(){
   issues.push(...listenFloorPath());
   issues.push(...tahsiliMixPath());
   issues.push(...sfLenPath());
+  issues.push(...writeGoalPath());
   issues.push(...clickExclusion());
   issues.push(...paceCurriculum());
   issues.push(...ytPath());
@@ -1979,6 +1980,46 @@ function sfLenPath(){
   /* والترتيبُ: العدُّ يُقرأ من الأحدثِ للأقدم، والعتبةُ تكبر مع العدّ */
   if (!/order=created_at\.desc/.test(r))
     E('عدُّ النماذجِ لا يُقرأ بترتيبٍ معلوم — فالعتبةُ المتدرّجةُ تُطبَّق على ترتيبٍ عشوائيّ');
+  return out;
+}
+
+/* ——— هدفُ الفقرةِ يُرى وهي تُكتَب ———
+   قِيست نصوصُ الأبناءِ في ٢٩ نوفمبرَ ٢٠٢٦: «الترتيبُ والربط» أضعفُ
+   الأبوابِ عند الثلاثةِ جميعًا (رفيف ٢٫٧ · حسن ٣٫٤ · أسامة ٠٫٠ من ٥)،
+   وتفصيلُه أنّ رفيفَ تسقط في «عددِ الجمل» في ٧٨٪ من نصوصِها وفي
+   «الجملةِ الافتتاحيّة» في ٤٤٪، ولا تسقط في أدواتِ الربطِ إلّا ١١٪.
+   أي أنّ عطبَها في الإنتاجِ لا في المعرفة: تقف قبل أن تُتِمَّ الفقرة.
+   وكان السطرُ الحيُّ يعدُّ ولا يقول كم المطلوب، والشريطُ على الكلماتِ
+   وحدَها فيمتلئ ونصفُ الشرطِ ناقص. */
+function writeGoalPath(){
+  const out = [];
+  const F = 'writing-en.js', fp = path.join(ROOT, F);
+  const E = m => out.push({ sev:'خطأ', file:F, msg:m });
+  if (!fs.existsSync(fp)) { E('ملفُّ التعبيرِ غائب'); return out; }
+  const r = fs.readFileSync(fp, 'utf8');
+  /* ⚠️ ولا يكفي ورودُ cef.minSent في الجوار: يرد في حسابِ sOk وفي
+     الشريطِ أيضًا، فنزعُ الهدفِ من السطرِ المعروضِ وحدَه مرَّ. */
+  if (!/tag\(sOk, s, cef\.minSent/.test(r))
+    E('السطرُ الحيُّ لا يعرض عددَ الجملِ المطلوب — فتقف قبل أن تُتِمَّ الفقرةَ ولا تدري');
+  if (!/tag\(wOk, w, cef\.minWords/.test(r))
+    E('السطرُ الحيُّ لا يعرض عددَ الكلماتِ المطلوب');
+  if (!/Math\.min\(w\/cef\.minWords, s\/cef\.minSent\)/.test(r))
+    E('شريطُ التقدُّمِ على الكلماتِ وحدَها — فيمتلئ بجملةٍ واحدةٍ طويلةٍ وشرطُ الجملِ ناقص');
+  /* وكذلك: الاسمُ وحدَه لا يكفي — يُفحَص تعريفُه واستعمالُه ونصُّه */
+  if (!/var firstShort = /.test(r) || !/firstShort[\s\S]{0,120}جملتُك الأولى قصيرة/.test(r))
+    E('لا تنبيهَ على الجملةِ الافتتاحيّةِ القصيرة — وهي ثاني أكثرِ ما تسقط فيه');
+  /* ويُشغَّل المصحّحُ نفسُه: الهدفان من وصفِ المستوى لا من رقمٍ مكتوب */
+  const sb2 = { window:{}, console, Math, String, Number, Array, Object, JSON, RegExp };
+  vm.createContext(sb2);
+  try { vm.runInContext(r, sb2, { timeout: 8000 }); } catch(e){ E('لا يُشغَّل: ' + e.message); return out; }
+  const W = sb2.window.WritingEN;
+  if (!W || !W.CEFR) { E('WritingEN.CEFR غيرُ مُصدَّرة'); return out; }
+  ['A1','A2','B1'].forEach(k => {
+    const c = W.CEFR[k];
+    if (!c) { E('وصفُ المستوى ' + k + ' غائب'); return; }
+    if (!(c.minSent > 0)) E('المستوى ' + k + ' بلا حدٍّ أدنى لعددِ الجمل — فلا هدفَ يُعرَض');
+    if (!(c.minWords > 0)) E('المستوى ' + k + ' بلا حدٍّ أدنى للكلمات');
+  });
   return out;
 }
 
