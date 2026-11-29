@@ -83,7 +83,7 @@
 <!-- عزلُ العباراتِ الرياضيّةِ في نصٍّ عربيّ — نسخةٌ واحدةٌ للصفحتَين -->
 <script src="bidi-iso.js"></script>
 <script src="void-rows.js"></script>
-<script src="build-check.js?v=1ee9544ab4" defer></script>
+<script src="build-check.js?v=21c3a89ccf" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -1217,11 +1217,27 @@ var vdIntro =
   doseWorkedOf(VD_SETS)+'</div>';
 
 /* مولّداتُ المفرداتِ — خرجت من القدراتِ إلى تبويبِها */
-var WORDG = [
-  function(){var a=gp(VS);return ["<b>مرادف:</b> مرادف «"+a[0]+"»:",[a[1],a[2],a[3]],0,a[0]+" = "+a[1]+"."];},
-  function(){var a=gp(VO);return ["<b>ضدّ:</b> ضدّ «"+a[0]+"»:",[a[1],a[2],a[3]],0,"ضدّ "+a[0]+": "+a[1]+"."];},
-  function(){var a=gp(VM);return ["<b>معنى كلمة:</b> ما معنى «"+a[0]+"»؟",[a[1],a[2],a[3]],0,a[0]+" = "+a[1]+"."];}
-];
+/* ═══ صياغةُ سؤالِ المفردةِ في موضعٍ واحد ═══════════════════════════
+   «كلماتي 📌» يُعيد بناءَ السؤالِ الذي أخطأه من نصِّه المحفوظِ في
+   meta.wrong، فلا بدّ أن يخرج بالنصِّ نفسِه حرفًا بحرف — وإلّا لم
+   تتطابق البصمةُ ولا عاد السؤال. ولو كُتبت الصياغةُ في موضعَين
+   لتفرّقتا يومًا وانقطع الطابورُ صامتًا. فهي هنا وحدَها، وينادِيها
+   WORDG والطابورُ معًا. */
+var VWORD = {
+  "مرادف":     { bank:function(){ return VS; },
+                 q:function(a){ return ["<b>مرادف:</b> مرادف «"+a[0]+"»:",[a[1],a[2],a[3]],0,a[0]+" = "+a[1]+"."]; } },
+  "ضدّ":       { bank:function(){ return VO; },
+                 q:function(a){ return ["<b>ضدّ:</b> ضدّ «"+a[0]+"»:",[a[1],a[2],a[3]],0,"ضدّ "+a[0]+": "+a[1]+"."]; } },
+  "معنى كلمة": { bank:function(){ return VM; },
+                 q:function(a){ return ["<b>معنى كلمة:</b> ما معنى «"+a[0]+"»؟",[a[1],a[2],a[3]],0,a[0]+" = "+a[1]+"."]; } }
+};
+function vWordItem(kind, row){
+  var d = VWORD[kind]; if(!d || !row) return null;
+  return d.q(row);
+}
+var WORDG = Object.keys(VWORD).map(function(kind){
+  return function(){ return vWordItem(kind, gp(VWORD[kind].bank())); };
+});
 function genWords(n){
   var out=[], seen={}, t=0;
   while(out.length<n && t<n*12){ var q=gp(WORDG)(); t++; if(seen[q[0]])continue; seen[q[0]]=1; out.push(q); }
@@ -1644,6 +1660,9 @@ if(VDOSE) TABS.push(["vd","جرعة لفظي 💊"]);
 /* المفرداتُ تبويبٌ مستقلّ: مرادفٌ وضدٌّ ومعنًى — نافعةٌ للثروةِ اللغويّةِ
    وليست من أبوابِ الاختبار، فلا تُحسَب تدريبَ قدرات (١٤ نوفمبر ٢٠٢٦). */
 if(!NO_GAT) TABS.push(["vw","مفردات 📚"]);
+/* وكلماتُه المخطوءةُ تليها مباشرةً: الطابورُ من أخطائِه هو، فمن لا
+   خطأَ له يرى سطرًا يقول ذلك — والشرطُ بيانٌ لا اسمُ ابن. */
+if(!NO_GAT) TABS.push(["vq","كلماتي 📌"]);
 if(!VERBAL_ONLY){
   if(!YOUNG && !NO_GAT) TABS.push(["q","قدرات — كمي 🔢"]);
   /* جرعةُ حسنٍ الكمّيّة — بابُها من قياسِ أخطائِه هو لا من ترتيبِ البنك.
@@ -3561,6 +3580,169 @@ async function renderRemedial(){
   });
 }
 
+
+/* ═══════════════════════════════════════════════════════════════════
+   كلماتي 📌 — الكلماتُ التي أخطأها هو، تعود حتّى يُتقِنَها
+   ═══════════════════════════════════════════════════════════════════
+   طلبُ الأب (٣٠ نوفمبرَ ٢٠٢٦) بعد تقريرِ مفرداتِ حسن: «وصّلها».
+
+   والسببُ من القياسِ لا من الرأي: أبوابُه الثلاثةُ في عافيةٍ (مرادف
+   ٩١٪ · معنى ٨٤٪ · ضدّ ٧٧٪) فلا جرعةَ لها — حدُّ الجرعةِ دون ٦٥٪.
+   لكنّ أخطاءَه العشرةَ محفوظةٌ بنصِّها في meta.wrong، وكلُّها من
+   الطبقةِ الفصيحةِ الغريبةِ لا من كلامِ اليوم (مَفازة · ثَرثرة ·
+   مُواساة · حِلم · صحو · ضَرّ · فَساد · الدَّناءة · السجيّة · الإباء).
+   فما ينفعه ليس عشرةَ أسئلةٍ عشواءَ من بنكٍ فيه ٤٦٢ كلمةً، بل أن
+   تعود عليه كلماتُه هو.
+
+   وهي آليّةُ «قواعد مركّزة ✏️» نفسُها مطبَّقةً على المفردات:
+   ١) الطابورُ من meta.wrong — نصُّ السؤالِ محفوظٌ حرفًا بحرف،
+      فنستخرج منه الكلمةَ ونوعَ السؤالِ ونُعيد بناءَه بـvWordItem.
+   ٢) لا يخرج السؤالُ من الطابورِ حتّى يُجيبه صحيحًا، وإن أخطأه عاد
+      إلى آخرِ الطابورِ في الجولةِ نفسِها لا في جلسةٍ قد لا تأتي.
+   ٣) ما أتقنه يُحفَظ في الخادمِ (fixedKeys) وفي الجهازِ معًا، فلو
+      ذاكر في جهازٍ وجلس في آخرَ لم تُعَد عليه كلمةٌ أتمّها.
+
+   ⚠️ وليست لحسنٍ وحدَه: بناؤها من أخطاءِ صاحبِها هو، فمن لا خطأَ له
+   لا طابورَ له — والشرطُ بيانٌ لا اسم. */
+var VQ_LS = "rafeef_vq_" + who;
+function vqFixedLocal(){ try{ return JSON.parse(localStorage.getItem(VQ_LS) || "{}") || {}; }catch(e){ return {}; } }
+function vqMarkFixed(stem){
+  try{ var o = vqFixedLocal(); o[grHash(stem)] = 1; localStorage.setItem(VQ_LS, JSON.stringify(o)); }catch(e){}
+}
+/* نوعُ السؤالِ وكلمتُه من نصِّه المحفوظ. والنصُّ يُحفَظ بلا وسومٍ،
+   فالمطابقةُ على البادئةِ وما بين القوسَين. */
+function vqParse(stem){
+  var t = String(stem || "").replace(/<[^>]*>/g, "").trim();
+  var kinds = Object.keys(VWORD);
+  for(var i = 0; i < kinds.length; i++){
+    if(t.indexOf(kinds[i] + ":") !== 0) continue;
+    var m = /«([^»]+)»/.exec(t);
+    if(!m) return null;
+    return { kind:kinds[i], word:m[1] };
+  }
+  return null;
+}
+function vqItemOf(stem){
+  var p = vqParse(stem); if(!p) return null;
+  var bank = VWORD[p.kind].bank() || [];
+  for(var i = 0; i < bank.length; i++) if(bank[i][0] === p.word) return vWordItem(p.kind, bank[i]);
+  return null;   /* كلمةٌ خرجت من البنكِ: لا نصنع سؤالًا من نصٍّ بلا خيارات */
+}
+var VQ_LABEL = "كلماتي 📌";
+function vqSave(correct, total, fixedKeys, remain, pid){
+  try{
+    var body = { student:name, grade:GRADES[who]||"", en_correct:0,en_total:0,ma_correct:0,ma_total:0, wrong:[],
+      meta:{ kind:"activity", sect:"vocab", test:VQ_LABEL, correct:correct, total:total,
+             fixed:(fixedKeys||[]).length, remain:remain,
+             fixedKeys:(fixedKeys||[]).slice(0,40), pid:pid, at:new Date().toISOString() } };
+    if(window.AQ){ AQ.post(SUPA_URL+"/rest/v1/attempts", SUPA_KEY, body); return; }
+    fetch(SUPA_URL+"/rest/v1/attempts", { method:"POST", keepalive:true,
+      headers:{ "apikey":SUPA_KEY,"Authorization":"Bearer "+SUPA_KEY,"Content-Type":"application/json","Prefer":"return=minimal" },
+      body: JSON.stringify(body) });
+  }catch(e){}
+}
+function renderVocabQ(){
+  var sec = document.getElementById("vq");
+  if(!sec) return;
+  sec.innerHTML = '<div class="intro">⏳ نقرأ كلماتِك من الخادم…</div>';
+  fetch(SUPA_URL+"/rest/v1/attempts?select=meta,created_at&student=eq."+encodeURIComponent(name)+
+      "&order=created_at.desc&limit=400",
+    {headers:{apikey:SUPA_KEY, Authorization:"Bearer "+SUPA_KEY}})
+  .then(atJson).then(function(rows){ draw(Array.isArray(rows) ? rows : []); })
+  .catch(function(){ draw([]); });
+
+  function draw(rows){
+    var fixed = vqFixedLocal(), lost = 0;
+    rows.forEach(function(x){ ((x.meta || {}).fixedKeys || []).forEach(function(k){ fixed[k] = 1; }); });
+    try{ localStorage.setItem(VQ_LS, JSON.stringify(fixed)); }catch(e){}
+    /* المعادُ غلطُه أكثرَ من مرّةٍ يُقدَّم، ثمّ الأحدثُ خطأً */
+    var byStem = {}, order = [];
+    rows.forEach(function(x){
+      var m = x.meta || {};
+      (m.wrong || []).forEach(function(stem){
+        if(!vqParse(stem)) return;                 /* ليس سؤالَ مفردات */
+        if(fixed[grHash(stem)]) return;            /* أتقنها من قبل */
+        if(byStem[stem]){ byStem[stem].times++; return; }
+        var q = vqItemOf(stem);
+        if(!q){ lost++; return; }
+        byStem[stem] = { q:q, times:1, when:String(x.created_at||"").slice(0,10) };
+        order.push(stem);
+      });
+    });
+    var queue = order.map(function(k){ return byStem[k]; })
+                     .sort(function(a,b){ return b.times - a.times; });
+    var totalN = queue.length;
+    if(!totalN){
+      sec.innerHTML = '<div class="intro">📌 <b>كلماتي</b> — ما عندك كلماتٌ معلَّقة. '+
+        'كلُّ كلمةٍ أخطأتَها في <b>مفردات 📚</b> تنزل هنا وتعود عليك حتّى تُتقِنَها، ثمّ تخرج.'+
+        (lost ? ' <span style="color:var(--muted)">('+lost+' كلمةً قديمةً لم تعد في البنك، فلا تُعاد.)</span>' : '')+
+        '</div>';
+      return;
+    }
+    var pid = newPid(), done = 0, ok = 0, fixedKeys = [], savedN = 0;
+    sec.innerHTML =
+      '<div class="intro">📌 <b>كلماتي</b> — '+totalN+' كلمةً أخطأتَها، تعود عليك حتّى تُتقِنَها. '+
+      '<b>الكلمةُ لا تخرج من الطابورِ حتّى تُصيبَها</b>، وإن أخطأتَها رجعت آخرَ الطابورِ الآن لا في جلسةٍ بعيدة.'+
+      (lost ? ' <span style="color:var(--muted)">('+lost+' كلمةً لم تعد في البنك، فلا تُعاد.)</span>' : '')+
+      '</div>'+
+      '<div data-vqprog style="font-weight:800;margin:10px 0"></div>'+
+      '<div data-vqbox></div>';
+    var box = sec.querySelector("[data-vqbox]"), prog = sec.querySelector("[data-vqprog]");
+    function drawProg(){
+      prog.innerHTML = 'أتقنتَ <b>'+fixedKeys.length+'</b> من <b>'+totalN+'</b> · بقي '+queue.length;
+    }
+    function save(){
+      if(done <= savedN) return;
+      savedN = done; vqSave(ok, done, fixedKeys, queue.length, pid);
+    }
+    function step(){
+      drawProg();
+      if(!queue.length){
+        box.innerHTML = '<div class="q" style="text-align:center;line-height:2"><div style="font-size:2rem">🎉</div>'+
+          '<b>أتقنتَ كلماتِك كلَّها.</b><br>ارجع إلى <b>مفردات 📚</b> — وما تخطئه ينزل هنا من جديد.</div>';
+        save(); return;
+      }
+      /* ⚠️ والخياراتُ تُخلَط: البنكُ يضع الصوابَ أوّلًا دائمًا، فلو
+         عُرضت كما بُنيت لتعلَّم «الأوّلُ صحيحٌ» لا الكلمة. رأيتُه في
+         التجربةِ حين مرّت الجولةُ كلُّها بالنقرِ على الخيارِ الأوّل.
+         وطابورُ القواعدِ يخلطها من قبلُ — فهي القاعدةُ نفسُها. */
+      var cur = queue[0], q = shuffleQ(cur.q), ans = q[2];
+      box.innerHTML = '<div class="q"><div class="num">كلمة '+(fixedKeys.length+1)+' من '+totalN+
+        (cur.times > 1 ? ' · <span style="color:var(--bad)">أخطأتَها '+cur.times+' مرّات</span>' : '')+'</div>'+
+        '<div class="stem" dir="auto">'+q[0]+'</div><div class="opts">'+
+        q[1].map(function(o,j){ return '<button data-j="'+j+'">'+o+'</button>'; }).join('')+
+        '</div><div class="explain">'+q[3]+'</div><div data-vqnext style="margin-top:10px"></div></div>';
+      var qEl = box.querySelector(".q");
+      qEl.querySelectorAll(".opts button").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          if(qEl.dataset.done) return; qEl.dataset.done = 1;
+          qEl.querySelectorAll(".opts button").forEach(function(b2){ b2.disabled = true; });
+          var good = (+btn.dataset.j === ans);
+          if(good){ btn.classList.add("correct"); }
+          else { btn.classList.add("wrong"); qEl.querySelectorAll(".opts button")[ans].classList.add("correct"); }
+          qEl.querySelector(".explain").classList.add("show");
+          done++; if(good) ok++;
+          if(good){
+            queue.shift();
+            var sh = grHash(q[0]);
+            if(fixedKeys.indexOf(sh) < 0) fixedKeys.push(sh);
+            vqMarkFixed(q[0]);
+          }else{
+            queue.shift(); queue.push(cur);
+          }
+          drawProg(); save();
+          qEl.querySelector("[data-vqnext]").innerHTML =
+            '<button data-vqgo style="background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:11px;font-weight:800;cursor:pointer;font-family:inherit">'+
+            (good ? 'التالية ⟶' : 'اقرأ المعنى ثمّ التالية ⟶')+'</button>'+
+            (good ? '' : '<div style="margin-top:6px;color:#b45309;font-weight:700;font-size:.9rem">🔁 هذي الكلمةُ ترجع لك في آخرِ الطابور.</div>');
+          qEl.querySelector("[data-vqgo]").addEventListener("click", step);
+        });
+      });
+    }
+    step();
+  }
+}
+
 /* ═══════════════════════════════════════════════════════════════════
    قسمُ القواعدِ المركَّز ✏️ — يُبنى من أخطائه هو
    ═══════════════════════════════════════════════════════════════════
@@ -4048,6 +4230,7 @@ document.querySelectorAll(".tabs button").forEach(function(b){
     if(typeof pan._reopen === "function") pan._reopen(); // لو كان محفوظ جزئيًا، ابدأه من جديد
     if(b.dataset.tab==="rem"){ renderRemedial(); }
     if(b.dataset.tab==="gr"){ renderGrammar(); }
+    if(b.dataset.tab==="vq"){ renderVocabQ(); }
     if(b.dataset.tab==="w"){ renderWriting(); }
     if(b.dataset.tab==="full" && typeof renderFullMock==="function"){ renderFullMock(); }
     if(b.dataset.tab==="mwf" && typeof renderMwFull==="function"){ renderMwFull(); }

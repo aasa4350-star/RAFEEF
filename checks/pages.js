@@ -344,6 +344,7 @@ function run(){
   issues.push(...en4DosePath());
   issues.push(...stemDirPath());
   issues.push(...dosesPath());
+  issues.push(...vocabQueuePath());
   issues.push(...clickExclusion());
   issues.push(...paceCurriculum());
   issues.push(...ytPath());
@@ -6100,6 +6101,130 @@ function verbalBankPath(){
   }
   if (total && total < 600)
     E(F, 'بنكُ القسمِ اللفظيِّ ' + total + ' سؤالًا — والحدُّ ستّمئة');
+  return out;
+}
+
+/* ═══ «كلماتي 📌» — الطابورُ يُعيد الكلمةَ لا يصنع غيرَها ═══════════
+   طلبُ الأب (٣٠ نوفمبرَ ٢٠٢٦): «وصّلها» — أي صِلْ آليّةَ «قواعد مركّزة»
+   بالمفردات. وأخطرُ ما فيها أن يتباعد نصُّ السؤالِ المبنيِّ من البنكِ
+   عن نصِّه المحفوظِ في meta.wrong: حرفٌ واحدٌ يختلف فلا تتطابق البصمةُ،
+   فلا تعود الكلمةُ ولا تخرج من الطابورِ أبدًا — ولا يظهر ذلك في
+   الصفحة. فيُشغَّل هنا ذهابًا وإيابًا على البنكِ كلِّه. */
+function vocabQueuePath(){
+  const out = [], F = 'practice.html', p = path.join(ROOT, F);
+  const E = m => out.push({ sev:'خطأ', file:F, msg:m });
+  if (!fs.existsSync(p)) { E('الصفحةُ مفقودة'); return out; }
+  const src = fs.readFileSync(p, 'utf8');
+
+  /* ── الوصلُ بالصفحة ── */
+  if (!/TABS\.push\(\["vq"/.test(src)) E('تبويبُ «كلماتي» غيرُ مُدرَجٍ في TABS');
+  if (!/b\.dataset\.tab==="vq"\)\{ renderVocabQ\(\); \}/.test(src))
+    E('«كلماتي» لا تُرسَم عند فتحِ تبويبِها — فتبقى لوحةً فارغة');
+  /* ولا تُقصَر على ابنٍ بعينه: الطابورُ من أخطاءِ صاحبِه */
+  if (/TABS\.push\(\["vq"[^\n]*\n?[^\n]*who === "/.test(src))
+    E('«كلماتي» مقصورةٌ على ابنٍ باسمِه — وبناؤها من أخطاءِ صاحبِها، فالشرطُ بيانٌ لا اسم');
+
+  /* ── الطابورُ: لا تخرج الكلمةُ إلّا بإصابة ── */
+  const ri = src.indexOf('function renderVocabQ(');
+  if (ri < 0) { E('renderVocabQ غائبة'); return out; }
+  const body = src.slice(ri, ri + 7000);
+  if (!/queue\.shift\(\); queue\.push\(cur\);/.test(body))
+    E('الكلمةُ المخطوءةُ لا تعود آخرَ الطابور — فتُعرَض مرّةً وتُنسى كما في «علاجي»');
+  if (!/vqMarkFixed\(q\[0\]\)/.test(body))
+    E('الكلمةُ المُصابةُ لا تُسجَّل متقَنةً — فتُعاد عليه أبدًا');
+  if (!/fixedKeys\.indexOf\(sh\) < 0/.test(body))
+    E('مفاتيحُ الإتقانِ تُكرَّر في الصفِّ الواحد');
+  if (!/shuffleQ\(cur\.q\)/.test(body))
+    E('خياراتُ «كلماتي» لا تُخلَط — والبنكُ يضع الصوابَ أوّلًا، فيتعلّم «الأوّلُ صحيحٌ» لا الكلمة');
+  if (!/if\(fixed\[grHash\(stem\)\]\) return;/.test(body))
+    E('الطابورُ يُعيد كلمةً أتقنها — فلا ينتهي أبدًا');
+  if (!/fixedKeys \|\| \[\]\)\.forEach/.test(body))
+    E('الإتقانُ يُقرأ من الجهازِ وحدَه — فيضيع بتبديلِ جهازٍ أو مسحِ ذاكرة');
+  const vs = src.indexOf('function vqSave(');
+  if (vs < 0 || !/fixedKeys:\(fixedKeys\|\|\[\]\)/.test(src.slice(vs, vs + 900)))
+    E('«كلماتي» لا تحفظ مفاتيحَ الإتقانِ في الخادم');
+
+  /* ── وأهمُّها: ذهابٌ وإيابٌ على البنكِ كلِّه ── */
+  const sb = {}; vm.createContext(sb);
+  function take(name, kind){
+    const m = new RegExp('(?:var|function)\\s+' + name + '\\s*[=(]').exec(src);
+    if (!m) return false;
+    const O = kind === 'arr' ? '[' : (kind === 'obj' ? '{' : '{');
+    const C = kind === 'arr' ? ']' : '}';
+    let i = src.indexOf(O, m.index), d = 0, end = -1, q = null;
+    for (; i < src.length; i++){
+      const c = src[i];
+      if (q){ if (c === '\\') i++; else if (c === q) q = null; continue; }
+      if (c === '"' || c === "'"){ q = c; continue; }
+      if (c === O) d++; else if (c === C){ d--; if (!d){ end = i; break; } }
+    }
+    if (end < 0) return false;
+    const txt = src.slice(src.indexOf(O, m.index), end + 1);
+    try {
+      vm.runInContext(kind === 'fn' ? ('function ' + name + src.slice(m.index + m[0].length - 1, end + 1))
+                                    : ('var ' + name + ' = ' + txt + ';'), sb);
+      return true;
+    } catch(e){ return false; }
+  }
+  for (const a of ['VS','VO','VM'])
+    if (!take(a, 'arr')) { E('بنكُ المفرداتِ ' + a + ' لا يُنتزَع'); return out; }
+  if (!take('VWORD','obj')) { E('VWORD لا تُنتزَع — فصياغةُ السؤالِ ليست في موضعٍ واحد'); return out; }
+  for (const f of ['vWordItem','vqParse','vqItemOf','grHash'])
+    if (!take(f, 'fn')) { E('الدالّةُ ' + f + ' لا تُنتزَع'); return out; }
+
+  const KINDS = Object.keys(sb.VWORD || {});
+  if (KINDS.length !== 3) E('أنواعُ المفرداتِ ' + KINDS.length + ' لا ثلاثة (مرادف · ضدّ · معنى كلمة)');
+  let bad = 0, tot = 0, lost = [];
+  KINDS.forEach(k => {
+    let bank; try { bank = sb.VWORD[k].bank(); } catch(e){ return E('بنكُ «' + k + '» لا يُقرأ'); }
+    (bank || []).forEach(row => {
+      tot++;
+      let built; try { built = sb.vWordItem(k, row); } catch(e){ bad++; return; }
+      if (!built){ bad++; return; }
+      /* نصُّ السؤالِ يُحفَظ بلا وسومٍ في meta.wrong، فهكذا يعود */
+      const stored = String(built[0]).replace(/<[^>]*>/g, '');
+      const back = sb.vqItemOf(stored);
+      if (!back){ lost.push(k + ' / ' + row[0]); return; }
+      if (String(back[0]) !== String(built[0]) ||
+          String(back[1]) !== String(built[1]) ||
+          back[2] !== built[2] ||
+          String(back[3]) !== String(built[3])) bad++;
+    });
+  });
+  if (!tot) E('بنوكُ المفرداتِ فارغة');
+  if (lost.length)
+    E(lost.length + ' كلمةً من ' + tot + ' لا تُستخرَج من نصِّها المحفوظ (مثلًا «' + lost[0] +
+      '») — فلو أخطأها لم تعد إليه أبدًا');
+  if (bad)
+    E(bad + ' كلمةً من ' + tot + ' تُعاد بنصٍّ أو خياراتٍ غيرِ التي أخطأها — فالبصمةُ لا تتطابق ولا تخرج من الطابور');
+  /* ⚠️ والذهابُ والإيابُ وحدَه لا يكفي: طرفاه يبنيانِ بالصيغةِ نفسِها،
+     فلو غُيّرت الصيغةُ تغيّرا معًا ومرَّ الفحص. والخطرُ الحقيقيُّ أن
+     تتباعد الصيغةُ الجديدةُ عن **نصوصٍ محفوظةٍ في قاعدةِ البيانات من
+     قبل** — وتلك لا تتغيّر. فهذه نصوصٌ مأخوذةٌ من meta.wrong لحسنٍ
+     كما هي (١٥–٢٩ نوفمبرَ ٢٠٢٦)، وهي عقدٌ مع ما هو محفوظٌ فعلًا:
+     إن لم تعد تُستخرَج فالكلماتُ العالقةُ لا تعود إلى أحدٍ أبدًا. */
+  const STORED = [
+    'مرادف: مرادف «مَفازة»:', 'مرادف: مرادف «ثَرثرة»:', 'مرادف: مرادف «مُواساة»:',
+    'ضدّ: ضدّ «حلم»:', 'ضدّ: ضدّ «صحو»:', 'ضدّ: ضدّ «ضَرّ»:', 'ضدّ: ضدّ «فَساد»:',
+    'معنى كلمة: ما معنى «الدَّناءة»؟', 'معنى كلمة: ما معنى «السجيّة»؟', 'معنى كلمة: ما معنى «الإباء»؟'
+  ];
+  STORED.forEach(st => {
+    const q = sb.vqItemOf(st);
+    if (!q) return E('نصٌّ محفوظٌ في قاعدةِ البيانات لم يعد يُستخرَج: «' + st + '» — فالكلمةُ لا تعود إليه أبدًا');
+    const built = String(q[0]).replace(/<[^>]*>/g, '');
+    if (built !== st)
+      E('صياغةُ السؤالِ تباعدت عن المحفوظِ في قاعدةِ البيانات: المحفوظُ «' + st +
+        '» والمبنيُّ «' + built + '» — فالبصمةُ لا تتطابق ولا تخرج الكلمةُ من الطابور');
+    if (!(q[1] && q[1].length >= 3 && q[2] === 0))
+      E('السؤالُ المعادُ لـ«' + st + '» ناقصُ الخيارات');
+  });
+
+  /* وWORDG مبنيّةٌ من VWORD نفسِها لا مكتوبةٌ مرّةً ثانية */
+  if (!/var WORDG = Object\.keys\(VWORD\)/.test(src))
+    E('WORDG تكتب صياغةَ السؤالِ مرّةً ثانية — فتتفرّق عن التي يُعاد بها، وينقطع الطابورُ صامتًا');
+  /* ولا يُصنَع سؤالٌ من نصٍّ بلا خيارات */
+  if (!/return null;   \/\* كلمةٌ خرجت من البنك/.test(src))
+    E('vqItemOf تصنع سؤالًا لكلمةٍ خرجت من البنك — وهو سؤالٌ بلا خياراتٍ ولا شرح');
   return out;
 }
 
