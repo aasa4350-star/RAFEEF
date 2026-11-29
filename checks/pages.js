@@ -1765,6 +1765,26 @@ function listenFloorPath(){
     if (noAud) E('listen-long.js', noAud + ' حوارًا طويلًا بلا مقطعٍ صوتيّ — يظهر نصًّا فقط، وهو ليس اختبارَ استماع. شغّل: node tools/generate-long.js');
     if (noDur) E('audio/dur.json', noDur + ' حوارًا طويلًا بلا طولٍ معلوم — فلا حدَّ عليه');
     if (noQ) E('listen-long.js', noQ + ' سؤالًا من أسئلةِ الحواراتِ الطويلةِ بلا صوت — والكُتيِّب: السؤالُ يُسمَع ولا يُقرَأ');
+    /* ⚠️ والصوتان من جنسَين: قال الأبُ في ٢٩ نوفمبرَ ٢٠٢٦ عن عيّنةٍ
+       بصوتَين رجاليَّين: «مهب واضح مرة، لازم تركيز زيادة». وتمييزُ
+       المتحدّثَين عبءٌ ليس من الاختبار — المقيسُ الفهمُ لا فرزُ
+       الأصوات. فيُفحَص أنّ كلَّ حوارٍ برجلٍ وامرأة. */
+    const VG = { 'en-GB-RyanNeural':'m', 'en-GB-ThomasNeural':'m',
+                 'en-GB-SoniaNeural':'f', 'en-GB-LibbyNeural':'f' };
+    let sameSex = 0, unknown = 0;
+    L.forEach((it, i) => {
+      const v = it.v || [];
+      if (v.length !== 2){ E('listen-long.js', 'الحوارُ ' + (i+1) + ' ليس بصوتَين'); return; }
+      const g = v.map(x => VG[x]);
+      if (!g[0] || !g[1]) { unknown++; return; }
+      if (g[0] === g[1]) sameSex++;
+    });
+    if (unknown) E('listen-long.js', unknown + ' حوارًا بصوتٍ غيرِ معروفِ الجنس — فلا يُفحَص تمييزُ المتحدّثَين');
+    if (sameSex) E('listen-long.js', sameSex + ' حوارًا بصوتَين من جنسٍ واحد — يُثقِل تمييزَ المتحدّثِ وهو عبءٌ ليس من الاختبار');
+    /* والسكتةُ بين المتحدّثَين لا تعود قصيرة */
+    const gp = path.join(ROOT, 'tools', 'generate-long.js');
+    if (fs.existsSync(gp) && !/'-t','0\.7\d'/.test(fs.readFileSync(gp, 'utf8')))
+      E('tools/generate-long.js', 'السكتةُ بين المتحدّثَين دون سبعةِ أعشارِ الثانية — فيلتبس على السامعِ مَن يقول ماذا');
     if (L.length < 14)
       W('listen-long.js', 'الحواراتُ الطويلةُ ' + L.length + ' فقط، وتُسحَب واحدةً لكلِّ ورقة — فتنفد في ' + L.length + ' ورقةً ثمّ تتكرّر حفظًا لا فهمًا');
   }
