@@ -340,6 +340,7 @@ function run(){
   issues.push(...sfLenPath());
   issues.push(...writeGoalPath());
   issues.push(...skillsRecordedPath());
+  issues.push(...math5DosePath());
   issues.push(...clickExclusion());
   issues.push(...paceCurriculum());
   issues.push(...ytPath());
@@ -2073,6 +2074,51 @@ function skillsRecordedPath(){
     if (!/saveScore\(c\.label, correct, n, pid, \{ skills:SKILLS \}\)/.test(r))
       E('english8.html', 'الجولةُ الجزئيّةُ تُحفَظ بلا مهارات — وهي أكثرُ ما يُحفَظ فعلًا');
   }
+  return out;
+}
+
+/* ——— جرعةُ رياضياتِ أسامة ———
+   قِيست جلساتُه في ٢٩ نوفمبرَ ٢٠٢٦ (٢٧٦ جلسةً · ٥٤ مهارةً): ثلاثُ
+   مهاراتٍ دون النصفِ **ولا تتحرّك** — من عددٍ كسريٍّ إلى كسرٍ غيرِ
+   عاديّ (١٤٪) · ترتيب العمليّات (٣٣٪) · حلُّ معادلةٍ بالضربِ أو القسمة
+   (٤٤٪). ورابعةٌ تتعافى فخرجت. وهذا عطبٌ صامتٌ لو انكسر: الصفحةُ
+   تعمل والطفلُ يحلّ، إنّما يُدرَّب على غيرِ ما قِيس. */
+function math5DosePath(){
+  const out = [], F = 'math5.html', fp = path.join(ROOT, F);
+  const E = m => out.push({ sev:'خطأ', file:F, msg:m });
+  if (!fs.existsSync(fp)) { E('صفحةُ رياضياتِ الخامسِ غائبة'); return out; }
+  const r = fs.readFileSync(fp, 'utf8');
+  const WANT = ['gMixedToImproper','gOrderOps','gEqMulDiv'];
+  const m = /var DOSE_GENS\s*=\s*\[([^\]]*)\]/.exec(r);
+  if (!m) { E('DOSE_GENS غائبة — فلا جرعةَ أصلًا'); return out; }
+  const got = m[1].split(',').map(x => x.trim()).filter(Boolean);
+  const miss = WANT.filter(w => got.indexOf(w) < 0);
+  const extra = got.filter(g2 => WANT.indexOf(g2) < 0);
+  if (miss.length) E('الجرعةُ لا تدرّب ما قِيس: ناقصٌ ' + miss.join(' · '));
+  if (extra.length) E('الجرعةُ تدرّب ما لم يُقَس: زائدٌ ' + extra.join(' · '));
+  WANT.forEach(w => {
+    if (!new RegExp('function ' + w + '\\s*\\(').test(r)) E('المولّدُ ' + w + ' مذكورٌ وغيرُ معرَّف');
+    if (!new RegExp(w + '\\s*:').test(r.slice(r.indexOf('var DOSE_AR')))) E('العضوُ ' + w + ' بلا اسمٍ عربيّ');
+    if (!new RegExp(w + '\\s*:').test(r.slice(r.indexOf('var DOSE_YT')))) E('العضوُ ' + w + ' بلا رابطِ شرح');
+  });
+  /* ولأسامةَ وحدَه: قِيست على أخطائِه هو */
+  if (!/var DOSE_ON = \(who === "osama"\)/.test(r))
+    E('الجرعةُ ليست مقصورةً على أسامة — وهي من قياسِ أخطائِه هو، فلا تُعرَض لغيرِه بلا قياس');
+  /* وشرحٌ قبل سؤال: هو جرّبها وأخطأها، فتكرارُ التجربةِ وحدَها لا يُفيده */
+  if (!/function doseWorked\(/.test(r) || !/اقرأ أوّلًا/.test(r))
+    E('الجرعةُ تبدأ بالسؤالِ لا بالشرح — ومن أخطأ مرارًا لا يُصلِحه تكرارُ التجربةِ وحدَها');
+  /* وتتوقّف متى شُفيت */
+  if (!/function doseDone\(/.test(r) || !/sessions>=3/.test(r) || !/>=0\.8/.test(r))
+    E('الجرعةُ بلا حدِّ توقُّف — فتصير طعامًا دائمًا بعد أن شُفي');
+  if (!/meta->>test=eq/.test(r.slice(r.indexOf('function doseFetch'))))
+    E('العدُّ من الجهازِ لا من الخادم — فيضيع بتبديلِ جهازٍ أو مسحِ ذاكرة');
+  /* وتُذكَر حيث هو */
+  if (!/DOSE_STAT && DOSE_STAT\.sessions === 0/.test(r))
+    E('لا لافتةَ لمن لم يفتح الجرعةَ قطُّ — وجرعةُ حسنٍ مضت خمسةَ أيّامٍ بصفرِ جلسات');
+  if (!/<button type="button" data-goto-dose/.test(r))
+    E('اللافتةُ بلا زرٍّ يفتح الجرعة — فهي خبرٌ لا طريق');
+  if (!/closest\("\[data-goto-dose\]"\)/.test(r))
+    E('زرُّ الجرعةِ بلا معالِجٍ مفوَّض — فهو زرٌّ لا يفعل شيئًا');
   return out;
 }
 

@@ -60,7 +60,7 @@
   .fr .frn{padding:0 5px;border-bottom:1.7px solid currentColor}
   .fr .frd{padding:0 5px}
 </style>
-<script src="build-check.js?v=396870f1b0" defer></script>
+<script src="build-check.js?v=ce6459164d" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -985,6 +985,8 @@ var GEN_AR = {
   gFracCompare: "مقارنة كسرين",
   gFracRound: "تقريب الكسر إلى 0 أو ½ أو 1",
 };
+/* الجرعةُ لأسامةَ وحدَه: قِيست على أخطائِه هو، فلا تُعرَض لغيرِه بلا قياس */
+var DOSE_ON = (who === "osama");
 var app = document.getElementById("app");
 if(!NAMES[who]){
   app.innerHTML = '<div class="locked">افتح الرابط مع اسم الابن، مثل: ?who=saud</div>';
@@ -997,7 +999,8 @@ if(!NAMES[who]){
     '<div class="bar"><a href="quiz.html?who='+who+'">📝 اختبر نفسك</a></div>'+
     '<div class="unit">📘 مطابق لكتاب الرياضيات — الخامس الابتدائي</div>'+
     '<div class="tabs" role="tablist">'+
-      '<button data-tab="pv" aria-selected="true">1) القيمة المنزلية</button>'+
+      (DOSE_ON ? '<button data-tab="dose" aria-selected="true">جرعة مركّزة 💊</button>' : '')+
+      '<button data-tab="pv" aria-selected="'+(DOSE_ON?'false':'true')+'">1) القيمة المنزلية</button>'+
       '<button data-tab="f1" aria-selected="false">2) الكسور العشرية</button>'+
       '<button data-tab="f2" aria-selected="false">3) الجمع والطرح</button>'+
       '<button data-tab="f3" aria-selected="false">4) الضرب</button>'+
@@ -1007,8 +1010,9 @@ if(!NAMES[who]){
       '<button data-tab="all" aria-selected="false">اختبار شامل 📝</button>'+
       '<button data-tab="rem" aria-selected="false">علاجي 💪</button>'+
     '</div>'+
+    (DOSE_ON ? '<section class="panel active" id="dose"></section>' : '')+
     '<section class="panel" id="all"></section>'+
-    '<section class="panel active" id="pv"></section>'+
+    '<section class="panel'+(DOSE_ON?'':' active')+'" id="pv"></section>'+
     '<section class="panel" id="f1"></section>'+
     '<section class="panel" id="f2"></section>'+
     '<section class="panel" id="f3"></section>'+
@@ -1018,7 +1022,88 @@ if(!NAMES[who]){
     '<section class="panel" id="rem"></section>'+
     '<footer>الرياضيات · الصف الخامس الابتدائي · أرقام جديدة كل مرة — من إعداد المعلّم</footer>';
 
+  /* ═══ الجرعةُ المركَّزةُ لأسامة ═══════════════════════════════════
+     قِيست جلساتُه الموثوقةُ في رياضياتِ الخامسِ في ٢٩ نوفمبرَ ٢٠٢٦:
+     ٢٧٦ جلسةً و٥٤ مهارةً مقيسة. وأربعٌ منها عيّنتُها أربعٌ فأكثرُ
+     ونسبتُها دون ٦٠٪، وثلاثٌ من الأربعِ **لا تتحرّك**:
+
+       من عددٍ كسريٍّ إلى كسرٍ غيرِ عاديّ  ١٤٪ (١/٧) · وآخرُ ٤٥ يومًا ١٤٪
+       ترتيب العمليّات                     ٣٣٪ (٣/٩) · وآخرُ ٤٥ يومًا ٣٣٪
+       حلّ معادلة بالضرب أو القسمة          ٤٤٪ (٤/٩) · وآخرُ ٤٥ يومًا ٤٤٪
+
+     والرابعةُ (تسميةُ منزلةِ رقمٍ عشريّ ٥٠٪) تتعافى إلى ٦٧٪ فخرجت —
+     فالجرعةُ دواءٌ لا طعامٌ دائم، والقاعدةُ هي قاعدةُ جرعةِ حسنٍ نفسُها.
+
+     وإنجليزيُّه كلُّه يتعافى (٥٩–٨٦٪ في آخرِ ٤٥ يومًا) فلا جرعةَ له. */
+  var DOSE_GENS = [gMixedToImproper, gOrderOps, gEqMulDiv];
+  var DOSE_AR = { gMixedToImproper:"من عددٍ كسريٍّ إلى كسرٍ غيرِ عاديّ",
+                  gOrderOps:"ترتيب العمليّات",
+                  gEqMulDiv:"حلّ معادلة بالضرب أو القسمة" };
+  var DOSE_YT = { gMixedToImproper:"شرح تحويل العدد الكسري إلى كسر غير عادي خامس ابتدائي",
+                  gOrderOps:"شرح ترتيب العمليات خامس ابتدائي",
+                  gEqMulDiv:"شرح حل معادلات الضرب والقسمة خامس ابتدائي" };
+  var DOSE_LABEL = "رياضيات خ٥ — جرعة مركّزة 💊";
+  var DOSE_STAT = null;
+  /* العدُّ من الخادمِ لا من الجهازِ فلا يضيع بتبديلِ جهازٍ أو مسحِ ذاكرة */
+  function doseFetch(){
+    if(!DOSE_ON) return;
+    try{
+      fetch(SUPA_URL+"/rest/v1/attempts?select=meta&student=eq."+encodeURIComponent(name)+
+          "&meta->>test=eq."+encodeURIComponent(DOSE_LABEL)+"&order=created_at.desc&limit=200",
+        {headers:{apikey:SUPA_KEY, Authorization:"Bearer "+SUPA_KEY}})
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(j){
+        if(!Array.isArray(j)) return;
+        var g = {};
+        j.forEach(function(row){
+          var m = (row && row.meta) || {};
+          if(m.test !== DOSE_LABEL || m.trusted === false) return;
+          var k = m.pid || m.cid || Math.random();
+          if(!g[k] || (m.total||0) > (g[k].total||0)) g[k] = m;
+        });
+        var v = Object.keys(g).map(function(k){ return g[k]; }), c=0, t=0;
+        v.forEach(function(m){ c += (m.correct||0); t += (m.total||0); });
+        DOSE_STAT = { sessions:v.length, correct:c, total:t };
+        var el = document.querySelector("[data-dose-banner]");
+        if(el) el.innerHTML = doseBanner();
+      }).catch(function(){});
+    }catch(e){}
+  }
+  /* وتتوقّف متى شُفي: ٨٠٪ في ثلاثِ جلساتٍ وثلاثين سؤالًا */
+  function doseDone(s){ return !!(s && s.sessions>=3 && s.total>=30 && (s.correct/s.total)>=0.8); }
+  function doseBanner(){
+    var s = DOSE_STAT;
+    if(!s) return '<div class="intro" style="color:var(--muted)">⏳ نقرأ جلساتِك السابقةَ…</div>';
+    if(doseDone(s))
+      return '<div class="intro" style="border:1.5px solid var(--good)"><b>✅ تمّت الجرعة.</b> '+
+        s.correct+' من '+s.total+' في '+s.sessions+' جلسات. اترُكها الآن وارجع لفصولِك — '+
+        'وإن نزلتَ فيها رجّعناها.</div>';
+    return '<div class="intro"><b>💊 جرعتُك:</b> '+(s.sessions?('حللتَ '+s.sessions+' جلسةً · '+
+      s.correct+' من '+s.total):'ما بدأتَها بعد')+'. تنتهي متى بلغتَ ٨٠٪ في ثلاثِ جلساتٍ.</div>';
+  }
+  /* مثالٌ محلولٌ من كلِّ مهارة، مولَّدٌ من المولّدِ نفسِه فلا يختلف عن السؤال */
+  function doseWorked(){
+    var out = '';
+    DOSE_GENS.forEach(function(g){
+      var q = null;
+      for(var t=0; t<40 && !q; t++){ try{ q = g(); }catch(e){} }
+      if(!q) return;
+      out += '<div style="background:var(--bg);border-radius:12px;padding:11px 13px;margin-top:10px">'+
+        '<div style="font-weight:800;margin-bottom:6px">'+(DOSE_AR[g.name]||g.name)+'</div>'+
+        '<div style="margin-bottom:6px">'+q[0]+'</div>'+
+        '<div style="color:var(--good);font-weight:800;margin-bottom:6px">الجواب: '+q[1][q[2]]+'</div>'+
+        '<div style="line-height:2">'+q[3]+'</div>'+
+        '<div style="margin-top:8px"><a href="https://www.youtube.com/results?search_query='+
+          encodeURIComponent(DOSE_YT[g.name] || DOSE_AR[g.name] || g.name)+
+          '" target="_blank" rel="noopener" data-eduvid style="display:inline-block;text-decoration:none;'+
+          'background:#dc2626;color:#fff;padding:7px 12px;border-radius:10px;font-weight:800;font-size:.86rem">'+
+          '🎬 شرح هذي المهارة</a></div></div>';
+    });
+    return out;
+  }
+
   var CFG = {
+    dose:{gens:DOSE_GENS, n:10, intro:"<b>💊 الجرعة المركّزة</b> — ثلاثُ مهاراتٍ قِيست من أخطائك أنت، لا من ترتيبِ الكتاب.", label:DOSE_LABEL},
     all: {gens:ALL, n:15, intro:"اختبار شامل على الفصول السبعة — <b>أرقام جديدة كل مرة</b>.", label:"رياضيات — شامل"},
     pv:  {gens:PV,  n:10, intro:"<b>الفصل 1 — القيمة المنزلية:</b> منازل الأعداد الكاملة (آحاد… ملايين)، القيمة المنزلية، الصيغتان التحليلية والقياسية، المقارنة والترتيب، والتقريب.", label:"رياضيات ف1 — القيمة المنزلية"},
     f1:  {gens:F1,  n:10, intro:"<b>الفصل 2 — الكسور العشرية:</b> منازل الكسر العشري، القراءة، المقارنة والترتيب، وتحويل الكسر الاعتيادي إلى عشري.", label:"رياضيات ف1 — الكسور العشرية"},
@@ -1040,6 +1125,21 @@ if(!NAMES[who]){
        إلّا في قسم «علاجي». فنستعمل النصّ نفسه هنا بلا تكرار.
        ورابط بحثٍ لا معرّف فيديو: الفيديو يُحذف أو يصير خاصًّا فينكسر الزرّ
        صامتًا، والبحث لا ينكسر. */
+    /* ⚠️ ولا تُعرَض اللافتةُ إلّا لمن لم يفتحها قطُّ: جرعةُ حسنٍ بُنيت
+       أوّلَ تبويبٍ ومع ذلك مرَّ عليها خمسةَ أيّامٍ بصفرِ جلسات. فتُذكَر
+       حيث هو، وتختفي بأوّلِ جلسة. */
+    if(DOSE_ON && id !== "dose" && DOSE_STAT && DOSE_STAT.sessions === 0){
+      html += '<div class="intro" style="border:1.5px solid var(--bad)">'+
+        '💊 <b>جرعتك ما فتحتها.</b> فيها ثلاث مهارات نسبتك فيها أقل من النص '+
+        '(أضعفها «'+(DOSE_AR[DOSE_GENS[0].name]||'')+'»). ورقة منها أنفع لك اليوم.'+
+        '<div style="margin-top:8px"><button type="button" data-goto-dose style="background:var(--bad);color:#fff;'+
+        'border:0;border-radius:11px;padding:9px 14px;font-weight:800;font-family:inherit">افتح الجرعة 💊</button></div></div>';
+    }
+    if(id === "dose"){
+      html += '<div data-dose-banner>'+doseBanner()+'</div>';
+      html += '<div class="intro" style="border:1.5px solid var(--accent)">'+
+        '<b>📖 اقرأ أوّلًا — مثالٌ محلولٌ من كلِّ مهارة:</b>'+doseWorked()+'</div>';
+    }
     var topic=null; for(var ti=0;ti<REMTOPICS.length;ti++){ if(REMTOPICS[ti].id===id){ topic=REMTOPICS[ti]; break; } }
     if(topic){
       html += '<div class="intro" style="border:1.5px solid var(--accent)"><b>📚 اتعلّم أولًا:</b> شاهد شرح الدرس من قناة عين، ثم ابدأ الحل تحت.'+
@@ -1259,6 +1359,14 @@ if(!NAMES[who]){
     render(first);
   })();
 
+  /* الزرُّ داخلَ اللوحةِ لا يصله معالِجُ الأزرارِ العلويّة، فيُفوَّض */
+  document.addEventListener("click", function(ev){
+    var b = ev.target && ev.target.closest && ev.target.closest("[data-goto-dose]");
+    if(!b) return;
+    var tb = document.querySelector('.tabs [data-tab="dose"]');
+    if(tb) tb.click();
+  });
+  doseFetch();
   document.addEventListener("visibilitychange", function(){ if(document.hidden){ var cur=document.querySelector(".panel.active"); if(cur && typeof cur._leave==="function") cur._leave(); } });
 // ===== إنذاران للخروج من الصفحة: أول مرة تنبيه، ثاني مرة تنتهي الجلسة =====
 (function(){var ex=0,h=null;
