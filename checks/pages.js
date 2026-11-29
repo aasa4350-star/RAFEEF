@@ -1769,7 +1769,43 @@ function listenFloorPath(){
       W('listen-long.js', 'الحواراتُ الطويلةُ ' + L.length + ' فقط، وتُسحَب واحدةً لكلِّ ورقة — فتنفد في ' + L.length + ' ورقةً ثمّ تتكرّر حفظًا لا فهمًا');
   }
 
-  /* ٣) والصفحةُ تطبّق الحدَّ فعلًا */
+  /* ٣) والأعوانُ خارجَ الشرطِ تُنزَع عمّن اقترب موعدُه ═══════════════
+     الكُتيِّب: «You will hear each dialogue one time only» و«you will
+     NOT see the printed dialogue OR the questions». فإعادةُ السماعِ
+     وعرضُ السؤالِ مكتوبًا عونان ليسا في الاختبار — يبقيان لمن موعدُه
+     بعيدٌ ويُنزَعان عمّن قرُب، وقد قِيس أنّ فهدًا استعملهما في ثلاثٍ
+     من آخرِ خمسِ أوراق. */
+  {
+    const F = 'step-months.js', fp = path.join(ROOT, F);
+    if (!fs.existsSync(fp)) E(F, 'جدولُ المواعيدِ غائب — فلا يُعرَف من اقترب موعدُه ولا تُنزَع عنه الأعوان');
+    else {
+      const sb2 = { window:{} };
+      vm.createContext(sb2);
+      try { vm.runInContext(fs.readFileSync(fp, 'utf8'), sb2, { timeout: 4000 }); }
+      catch(e){ E(F, 'لا يُشغَّل: ' + e.message); }
+      const on = sb2.window.stepAidsOn;
+      if (typeof on !== 'function') E(F, 'stepAidsOn غيرُ مُصدَّرة — فالقاعدةُ مكتوبةٌ ولا تُنادَى');
+      else {
+        if (on('fahad')) E(F, 'أعوانُ الاستماعِ باقيةٌ لفهدٍ وموعدُه بعد شهر — وهو يتمرّن على عكّازٍ لن يجده في القاعة');
+        if (!on('osama') || !on('saud') || !on('rafeef'))
+          E(F, 'الأعوانُ منزوعةٌ عمّن لا موعدَ له — وهي عونٌ تعليميٌّ حقيقيٌّ لمن دونَ الثانويّة');
+      }
+    }
+    const rr = fs.existsSync(path.join(ROOT, 'reading.html'))
+      ? fs.readFileSync(path.join(ROOT, 'reading.html'), 'utf8') : '';
+    if (rr) {
+      if (!/stepAidsOn\(who\)/.test(rr))
+        E('reading.html', 'لا تسأل عن قربِ الموعد — فالأعوانُ تبقى للجميعِ ولو كان الاختبارُ بعد أسبوع');
+      if (!/AIDS \? '<button class="say small" data-qshow/.test(rr))
+        E('reading.html', 'زرُّ «اعرضه مكتوبًا» غيرُ مشروطٍ بالأعوان — والكُتيِّب: لا يرى السؤالَ مكتوبًا');
+      if (!/!AIDS && plays >= 1 && playedOK/.test(rr))
+        E('reading.html', 'الإعادةُ غيرُ ممنوعةٍ عمّن قرُب موعدُه — والكُتيِّب: مرّةً واحدةً فقط');
+      if (!/playedOK = true/.test(rr) || !/playedOK = \(listenSay/.test(rr))
+        E('reading.html', 'المنعُ غيرُ مشروطٍ بأنّ الصوتَ سُمع فعلًا — فمن لم يصلْه شيءٌ يبقى بلا مخرج');
+    }
+  }
+
+  /* ٤) والصفحةُ تطبّق الحدَّ فعلًا */
   const rP = path.join(ROOT, 'reading.html');
   if (fs.existsSync(rP)) {
     const r = fs.readFileSync(rP, 'utf8');
@@ -11236,7 +11272,12 @@ function stepFullPath(){
          نحوِ ثمانيةِ أيّامٍ، فأربعُ درجاتٍ لمن بقي له شهرٌ تعني أنّه
          يبلغ الطولَ الكاملَ في الأسبوعِ الأخيرِ فيجلس الاختبارَ وقد
          جلسه مرّةً واحدة. فالأفقُ مكتوبٌ في STEP_MONTHS، ومنه الحدّ. */
-      const mMon = /var STEP_MONTHS = \{([^}]*)\};/.exec(src);
+      /* ⚠️ الجدولُ انتقل إلى step-months.js — نسخةٌ واحدةٌ تقرؤها صفحةُ
+         التدرّبِ وصفحةُ الاستماعِ معًا، فلا تتفرّقان كما تفرّقت قاعدةُ
+         الإيقاعِ من قبل. فيُقرأ من هناك لا من نصِّ الصفحة. */
+      const monSrc = fs.existsSync(path.join(ROOT, 'step-months.js'))
+        ? fs.readFileSync(path.join(ROOT, 'step-months.js'), 'utf8') : '';
+      const mMon = /var MONTHS = \{([^}]*)\};/.exec(monSrc);
       const mo = mMon ? +((new RegExp(w + ':\\s*(\\d+)').exec(mMon[1]) || [,0])[1]) : 0;
       if (!mMon) E('STEP_MONTHS غائبة — فعددُ درجاتِ التدرُّجِ رأيٌ بلا سند');
       else if (!mo) E('لا أفقَ مكتوبًا لـ' + w + ' في STEP_MONTHS');

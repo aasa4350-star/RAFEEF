@@ -20,6 +20,7 @@
 <script src="listen-bank.js?v=20261005"></script>
 <!-- حواراتُ المسموعِ الطويلةُ: بنكٌ مستقلٌّ عن القصير — حارسُ القصيرِ
      يُلزِم سؤالَين وستّين كلمةً وهو صوابٌ فيه، والطويلُ ٧–٩ أسئلةٍ. -->
+<script src="step-months.js?v=20261129"></script>
 <script src="listen-long.js?v=20261124"></script>
 <script src="vocab-en4.js"></script>
 <script src="quran-who.js"></script>
@@ -117,7 +118,7 @@
   .hint{color:var(--muted);font-size:.85rem;margin:2px 4px 0}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
 </style>
-<script src="build-check.js?v=7c2ec3cf75" defer></script>
+<script src="build-check.js?v=ec299f5071" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -4531,7 +4532,7 @@ if(!META[who] || !DATA[who]){
           azureTTS(text, false, "-10%", null, 0.9);
         });
         listenSrcNote(note, "file");
-        return;
+        return true;          /* ⚠️ ويُعرَف أنّ الصوتَ سُمع فعلًا: عليه يُبنى منعُ الإعادة */
       }catch(e){}
     }
     /* لا مقطعَ في الفهرسِ أصلًا — وهو ما يحدث على نسخةٍ قديمةٍ محفوظةٍ في الجهاز */
@@ -4674,6 +4675,13 @@ if(!META[who] || !DATA[who]){
        فيبقى العونُ ويبقى الرقمُ صادقًا — وهو عينُ ما يفعله حارسُ النقرِ
        في الأبوابِ الأخرى: لا يمنع الطفلَ، وإنّما لا يُحسَب له.
        ومثلُها «اعرضه مكتوبًا» في السؤال. */
+    /* ⚠️ الأعوانُ خارجَ الشرطِ تُنزَع عمّن اقترب موعدُه — انظر
+       step-months.js. والكُتيِّبُ: «one time only» و«you will NOT see
+       the printed dialogue OR the questions». وكانت تبقى موسومةً
+       بأنّها خارجَ الشرطِ فتُحوِّل الجلسةَ تدريبًا، فقِيس: فهدٌ
+       استعملها في ثلاثٍ من آخرِ خمسِ أوراق. فالوسمُ وحدَه لا يكفي
+       لمن بقي له شهر: يُجرّب الشرطَ نفسَه لا عكّازًا لن يجده. */
+    var AIDS = (window.stepAidsOn ? stepAidsOn(who) : true);
     var heardKeys = [], qReadN = 0, replayN = 0, needQSec = 0;
     /* ═══ البابُ الماديّ: لا يُسمَع الصوتُ في أقلَّ من طولِه ═══════════
        جلسةُ فهدٍ في ٢٥ نوفمبرَ ٢٠٢٦ سُجّلت ٨/١٢ في أربعٍ وخمسين ثانية،
@@ -4743,7 +4751,10 @@ if(!META[who] || !DATA[who]){
       e.t++; if(ok) e.c++;
     }
     var html = '<div class="block-title" style="font-size:.98rem"><span class="dot"></span> 🎧 فهم المسموع</div>'+
-      '<p class="hint">🎧 <b>خُمس درجة ستيب.</b> اضغط «اسمع» — ما فيه نصّ مكتوب، مثل الاختبار. و<b>تسمعه مرّة واحدة</b>: هذا شرط الاختبار نفسه. وبعدها يجيك <b>سؤال واحد في كل مرّة</b>، و<b>السؤال نفسه مسموع ما هو مكتوب</b> — تشوف الخيارات بس. وفيه زرّ يعيد لك السماع وزرّ يعرض السؤال مكتوبًا، لكنهما <b>خارج شروط الاختبار</b>: من استعملهما صارت جلسته تدريبًا ما تُحسب في نسبته. والنصّ والسؤال يظهران بعد ما تجاوب، تقارن فيهما.</p>'+
+      '<p class="hint">🎧 <b>خُمس درجة ستيب.</b> اضغط «اسمع» — ما فيه نصّ مكتوب، مثل الاختبار. و<b>تسمعه مرّة واحدة</b>: هذا شرط الاختبار نفسه. وبعدها يجيك <b>سؤال واحد في كل مرّة</b>، و<b>السؤال نفسه مسموع ما هو مكتوب</b> — تشوف الخيارات بس. '+
+      (AIDS ? 'وفيه زرّ يعيد لك السماع وزرّ يعرض السؤال مكتوبًا، لكنهما <b>خارج شروط الاختبار</b>: من استعملهما صارت جلسته تدريبًا ما تُحسب في نسبته. '
+            : '<b>وما فيه إعادة ولا عرض مكتوب</b> — اختبارك قريب، فتتمرّن على الشرط نفسه. ')+
+      'والنصّ والسؤال يظهران بعد ما تجاوب، تقارن فيهما.</p>'+
       '<p data-train class="hint" style="display:none;border:1.5px solid var(--warn);border-radius:12px;padding:9px 11px;font-weight:700;color:var(--warn)"></p>'+
       /* ولا يُكرَّر عليه في صمت: إن بدأت الدورةُ الثالثةُ قيل له */
       (lCycle >= 2
@@ -4818,7 +4829,7 @@ if(!META[who] || !DATA[who]){
             '<div class="num">سؤال '+(qi+1)+' من '+it.q.length+'</div>'+
             '<div class="row" style="margin:7px 0 4px;gap:8px;flex-wrap:wrap">'+
               '<button class="say small" data-qsay>🔊 اسمع السؤال</button>'+
-              '<button class="say small" data-qshow style="background:transparent;border:1.5px solid var(--line);color:var(--muted)">👁️ ما سمعت؟ اعرضه مكتوبًا</button>'+
+              (AIDS ? '<button class="say small" data-qshow style="background:transparent;border:1.5px solid var(--line);color:var(--muted)">👁️ ما سمعت؟ اعرضه مكتوبًا</button>' : '')+
             '</div>'+
             '<div data-qtext class="stem" dir="ltr" style="display:none;text-align:left;font-weight:700;margin-top:4px">'+q[0]+'</div>'+
             '<div class="opts" style="display:flex;flex-direction:column;gap:7px;margin-top:9px">'+
@@ -4833,7 +4844,8 @@ if(!META[who] || !DATA[who]){
             listenQSay(it.q[qi][0], srcN);
           });
           /* ولا يُحبَس عن سؤالٍ لعطبٍ في الصوت: يُعرَض مكتوبًا ويُعَدّ */
-          qEl.querySelector("[data-qshow]").addEventListener("click", function(){
+          var qshowBtn = qEl.querySelector("[data-qshow]");
+          if(qshowBtn) qshowBtn.addEventListener("click", function(){
             qEl.querySelector("[data-qtext]").style.display = "block";
             this.style.display = "none";
             qReadN++; markTraining();
@@ -4869,7 +4881,15 @@ if(!META[who] || !DATA[who]){
           });
         });
       }
+      var playedOK = false;
       playBtn.addEventListener("click", function(){
+        /* ⚠️ ولا يُعطَّل الزرُّ: طفلٌ لم يصلْه الصوتُ يبقى بلا مخرج —
+           وهو ما حرسناه من قبل. فالمنعُ مشروطٌ بأنّ المقطعَ سُمع فعلًا،
+           ومن لم يصلْه شيءٌ يبقى له الضغطُ مهما قرُب موعدُه. */
+        if(!AIDS && plays >= 1 && playedOK){
+          cnt.textContent = "سمعته مرّة — وهذي هي شروط الاختبار، ما فيه إعادة. جاوب من اللي سمعت.";
+          return;
+        }
         plays++;
         if(plays > 1){ replayN++; markTraining(); }
         /* ويُسجَّل النصُّ عند أوّلِ تشغيلٍ لا عند الإجابة: من سمع ثمّ
@@ -4880,7 +4900,8 @@ if(!META[who] || !DATA[who]){
         cnt.textContent = plays === 1
           ? "سمعته مرّة — وهذا شرط الاختبار. جاوب من اللي سمعت."
           : ("سمعته "+plays+" مرّات — فهذي الجلسة تدريب، ما تُحسب في نسبتك.");
-        playBtn.textContent = "🔁 اسمع ثانيةً — خارج شروط الاختبار";
+        playBtn.textContent = AIDS ? "🔁 اسمع ثانيةً — خارج شروط الاختبار"
+                                   : "🔁 ما وصلك الصوت؟ اضغط";
         openQs();
         /* ═══ المقطعُ المحفوظُ أوّلًا ══════════════════════════════════
            كان يُطلَب من أزور في كلِّ تشغيل، فينتظر الطفلُ في كلِّ بندٍ
@@ -4895,8 +4916,9 @@ if(!META[who] || !DATA[who]){
              والقصيرُ يتناوب صوتَين بموضعِ البطاقةِ وعددِ مرّاتِ السماع. */
           if(it.v){
             if(!listenLongSay(it.t, box.querySelector("[data-src]"))) throw new Error("no-clip");
+            playedOK = true;
           } else {
-            listenSay(it.t, box.querySelector("[data-src]"), li + plays - 1);
+            playedOK = (listenSay(it.t, box.querySelector("[data-src]"), li + plays - 1) === true);
           }
         }
         catch(e){

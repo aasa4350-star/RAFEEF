@@ -77,12 +77,13 @@
 <script src="seen-cap.js"></script>
 <!-- حارسُ التأنّي: نسخةُ القاعدةِ الوحيدة. كانت مكتوبةً هنا مرّتَين
      (في الحفظِ وفي لوحةِ التنبيه) وهناك مرّةً، فتفرّقت وظهر العيب. -->
+<script src="step-months.js?v=20261129"></script>
 <script src="pace.js"></script>
 <!-- صفوفٌ أُبطِلت بطلبٍ صريح: المفتاحُ لا يحذف، فالإبطالُ هنا -->
 <!-- عزلُ العباراتِ الرياضيّةِ في نصٍّ عربيّ — نسخةٌ واحدةٌ للصفحتَين -->
 <script src="bidi-iso.js"></script>
 <script src="void-rows.js"></script>
-<script src="build-check.js?v=7c2ec3cf75" defer></script>
+<script src="build-check.js?v=ec299f5071" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -2449,7 +2450,8 @@ var SF_SEC_PER_Q = 108;                 /* ١٨٠ دقيقةً ÷ ١٠٠ سؤا�
    معلوم. ومنه يُشتَقُّ عددُ الدرجاتِ المسموحُ به، فلا يبقى اختيارُ
    التدرُّجِ رأيًا بلا سند: درجةٌ لكلِّ شهرٍ وزيادةُ اثنتَين، وبحدٍّ
    أقصى أربع. فمتى تأجّل اختبارٌ أو تقدّم غُيِّر الرقمُ هنا وحدَه. */
-var STEP_MONTHS = { fahad: 1, hasan: 4 };
+/* ⚠️ الجدولُ انتقل إلى step-months.js — نسخةٌ واحدةٌ تقرؤها هذه
+   الصفحةُ وصفحةُ الاستماعِ معًا، فلا تتفرّقان. */
 function sfMaxSteps(w){ return Math.max(2, Math.min(4, (STEP_MONTHS[w] || 4) + 2)); }
 var SF_STEPS_BY_CHILD = { fahad: [48, 64, 80], hasan: [40, 56, 72, 80] };
 var SF_STEPS = SF_STEPS_BY_CHILD[who] || [40, 56, 72, 80];
