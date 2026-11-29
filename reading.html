@@ -118,7 +118,7 @@
   .hint{color:var(--muted);font-size:.85rem;margin:2px 4px 0}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
 </style>
-<script src="build-check.js?v=7d62673a2f" defer></script>
+<script src="build-check.js?v=80b1c17f4f" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -4701,10 +4701,18 @@ if(!META[who] || !DATA[who]){
       }
       return best || clipSecs(t);
     }
+    /* ⚠️ وكان الحدُّ يعدُّ صوتَ الأسئلةِ كاملًا، فأسقط جلسةَ فهدٍ في
+       ٢٩ نوفمبرَ ٢٠٢٦: ١٥١ ثانيةً مقابل ١٦٢. وتفصيلُها أنّ الحوارات
+       ١٢١ والأسئلةَ ٤١ — فهو سمع الحوارَ كاملًا ثمّ أجاب عن كلِّ
+       سؤالٍ قبل أن ينتهيَ نطقُه، وذلك ليس غشًّا: من عرف السؤالَ أجاب.
+       فالحوارُ وحدَه هو الذي لا يُختصَر — وهو المقيسُ أصلًا — ويُضاف
+       نصفُ صوتِ الأسئلةِ قدرًا أدنى لمعرفةِ ما سُئل عنه. وجلسةُ
+       الأربعِ والخمسينَ ثانيةً تسقط بهذا الحدِّ أيضًا (حوارُها ١١٠). */
     function needSecs(){
-      var s2 = 0;
-      items.forEach(function(it){ s2 += textSecs(it.t); });
-      return Math.round(s2 + needQSec);
+      var dlg = 0;
+      items.forEach(function(it){ dlg += textSecs(it.t); });
+      return { dlg:Math.round(dlg), q:Math.round(needQSec),
+               floor:Math.round(dlg + 0.5 * needQSec) };
     }
     /* ═══ ويُرصَد أيُّ مهارةٍ تخذله، لا الدرجةُ وحدَها ═══════════════
        تشخيصُ أسامة (٢٩ أكتوبر ٢٠٢٦): فهمُ المسموعِ ٥٩٪، ولا جلسةَ
@@ -4788,12 +4796,13 @@ if(!META[who] || !DATA[who]){
       if(answered < 2 || answered <= savedN) return;
       savedN = answered;
       var aw = awaySince(aw0);
-      var durS = Math.round((Date.now()-t0)/1000), needS = needSecs();
+      var durS = Math.round((Date.now()-t0)/1000), N = needSecs(), needS = N.floor;
       /* والحدُّ لا يُطبَّق إلّا إذا عُرِف: جدولٌ لم يصل = صفرٌ = لا باب */
-      var underAudio = (needS > 0 && durS < needS);
+      var underAudio = (N.dlg > 0 && durS < needS);
       if(underAudio) markTraining("fast");
       saveScore("فهم المسموع 🎧", correct, answered,
         { dur:durS, away:aw.away, exits:aw.exits, needSec:needS, underAudio:underAudio,
+          needDlg:N.dlg, needQ:N.q,
           trusted:(aw.exits===0 && replayN===0 && qReadN===0 && !underAudio),
           why:(underAudio ? "underAudio" : (replayN ? "replay" : (qReadN ? "qread" : undefined))),
           examCond:(replayN===0 && qReadN===0), replays:replayN,

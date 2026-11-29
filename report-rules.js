@@ -372,6 +372,32 @@
       { from: /^\s*\u0627\u0633\u062A\u0645\u0627\u0639\s+\u0639\u0631\u0628\u064A/,
         to: "\u0625\u0645\u0644\u0627\u0621 \u0639\u0631\u0628\u064A \u270D\uFE0F" }
     ],
+    /* ═══ جلسةُ استماعٍ أُسقِطت بحدٍّ صوتيٍّ ثمّ صُحِّح الحدُّ ══════════
+       بُني في ٢٨ نوفمبرَ ٢٠٢٦ حدٌّ ماديٌّ: لا تُحسَب جلسةٌ أقصرُ من صوتِها.
+       وكان يعدُّ صوتَ الأسئلةِ كاملًا، فأسقط جلسةَ فهدٍ في ٢٩ نوفمبر —
+       ١٥١ ثانيةً مقابل ١٦٢ — وتفصيلُها: الحواراتُ ١٢١ والأسئلةُ ٤١، أي
+       أنّه سمع الحوارَ كلَّه وأجاب قبل أن ينتهيَ نطقُ السؤال، وذلك ليس
+       غشًّا. فصار الحدُّ: الحوارُ كاملًا ونصفُ صوتِ الأسئلة.
+
+       والمفتاحُ المنشورُ لا يُعدّل صفًّا (RLS تمنع UPDATE)، فلو بقي
+       الحكمُ في وسمِ trusted وحدَه لظلّت تلك الجلسةُ ساقطةً أبدًا.
+       فالحكمُ يُستنبَط من الأرقامِ المحفوظةِ نفسِها — كما في فقرةِ
+       التعبيرِ الملصوقةِ أعلاه — فيسري على ما مضى وعلى ما يأتي:
+       • صفٌّ يحمل needDlg/needQ: يُعاد الحسابُ بالقاعدةِ الصحيحة.
+       • صفٌّ قديمٌ يحمل needSec وحدَه: نسبةُ الحوارِ من الورقةِ نحوُ
+         ثلاثةِ أرباعٍ، فالحدُّ الصحيحُ ≈ ٠٫٨٧٥ من المحفوظ.
+       وما عدا هذا السببَ يبقى الوسمُ حاكمًا كما هو. */
+    rowTrusted: function(row){
+      var m = (row && row.meta) || {};
+      if (m.trusted !== false) return true;
+      if (m.why !== "underAudio") return false;        /* إعادةٌ أو قراءةٌ أو خروج: يبقى ساقطًا */
+      var dur = +m.dur || 0;
+      if (m.needDlg != null)
+        return dur >= (+m.needDlg || 0) + 0.5 * (+m.needQ || 0);
+      if (m.needSec) return dur >= 0.875 * (+m.needSec);
+      return false;
+    },
+
     liveName: function(test){
       var t = String(test == null ? "" : test);
       for(var i = 0; i < this.RENAMED.length; i++)
@@ -445,7 +471,7 @@
       });
       return order.map(function(k){
         var all = by[k];
-        var kept = all.filter(function(p){ return !p.meta || p.meta.trusted !== false; });
+        var kept = all.filter(function(p){ return !p.meta || self.rowTrusted(p); });
         var base = kept.length ? kept : all;
         var sum = 0;
         base.forEach(function(p){

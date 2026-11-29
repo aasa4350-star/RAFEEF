@@ -1790,6 +1790,40 @@ function listenFloorPath(){
       W('listen-long.js', 'الحواراتُ الطويلةُ ' + L.length + ' فقط، وتُسحَب واحدةً لكلِّ ورقة — فتنفد في ' + L.length + ' ورقةً ثمّ تتكرّر حفظًا لا فهمًا');
   }
 
+  /* ٢ب) والحكمُ يُستنبَط من الأرقامِ لا من الوسمِ وحدَه ═══════════════
+     المفتاحُ لا يُعدّل صفًّا، فحدٌّ أُصلِح بعد حفظِ الصفِّ يبقى ظالمًا له
+     أبدًا ما لم يُعَد الحسابُ من المحفوظ. */
+  {
+    const F = 'report-rules.js', fp = path.join(ROOT, F);
+    if (!fs.existsSync(fp)) E(F, 'قواعدُ التقريرِ غائبة');
+    else {
+      const sb3 = { window:{}, console };
+      vm.createContext(sb3);
+      try { vm.runInContext(fs.readFileSync(fp, 'utf8'), sb3, { timeout: 6000 }); } catch(e){}
+      const R = Object.keys(sb3.window).map(k => sb3.window[k]).find(x => x && x.rowTrusted);
+      if (!R) E(F, 'rowTrusted غيرُ موجودة — فالجلسةُ التي أسقطها حدٌّ خاطئٌ تبقى ساقطةً أبدًا');
+      else {
+        const T = r => R.rowTrusted({ meta:r });
+        if (!T({ trusted:false, why:'underAudio', dur:151, needSec:161 }))
+          E(F, 'جلسةٌ سُمِع حوارُها كلُّه وأُجيب فيها مبكّرًا ما زالت ساقطة');
+        if (T({ trusted:false, why:'underAudio', dur:54, needSec:152 }))
+          E(F, 'جلسةٌ زمنُها ثلثُ صوتِها صارت تُحسَب — فالحدُّ انفتح على مصراعَيه');
+        /* ⚠️ وصفُّ الإعادةِ يحمل الحدَّ الصوتيَّ أيضًا (يُحفَظان معًا)،
+           فلو خلا منه مرّت طفرةُ «الردُّ يشمل كلَّ سبب» بلا إمساك. */
+        if (T({ trusted:false, why:'replay', dur:900, needSec:160, needDlg:120, needQ:40 }))
+          E(F, 'إعادةُ السماعِ صارت تُحسَب — والردُّ مقصورٌ على سببِ الحدِّ الصوتيّ');
+        if (T({ trusted:false, why:'qread', dur:900, needSec:160 }))
+          E(F, 'قراءةُ السؤالِ مكتوبًا صارت تُحسَب — وهي خروجٌ عن الشرطِ لا حدٌّ صوتيّ');
+        if (!T({ trusted:true, dur:500 })) E(F, 'جلسةٌ سليمةٌ تسقط');
+        if (!T({ trusted:false, why:'underAudio', dur:151, needDlg:121, needQ:41 }))
+          E(F, 'الحقلان الجديدان (needDlg/needQ) لا يُعاد بهما الحساب');
+      }
+      const rsrc = fs.existsSync(fp) ? fs.readFileSync(fp, 'utf8') : '';
+      if (!/self\.rowTrusted\(p\)/.test(rsrc))
+        E(F, 'rowTrusted معرَّفةٌ ولا تُستعمَل في تصفيةِ المتوسّط — فهي حرفٌ لا عمل');
+    }
+  }
+
   /* ٣) والأعوانُ خارجَ الشرطِ تُنزَع عمّن اقترب موعدُه ═══════════════
      الكُتيِّب: «You will hear each dialogue one time only» و«you will
      NOT see the printed dialogue OR the questions». فإعادةُ السماعِ
@@ -1842,6 +1876,14 @@ function listenFloorPath(){
       E('reading.html', 'الحدُّ لا يُجمَع من مقاطعِ الورقةِ نفسِها — فهو رقمٌ لا يصف ورقةً بعينها');
     if (!/needQSec\s*\+=\s*clipSecs\("Q\|"/.test(r))
       E('reading.html', 'أزمنةُ الأسئلةِ المنطوقةِ خارجَ الحدّ — والكُتيِّبُ: السؤالُ يُسمَع، فزمنُه من الورقة');
+    /* ⚠️ والحوارُ يُحسَب كاملًا والسؤالُ نصفَه: عدُّ السؤالِ كاملًا أسقط
+       جلسةً سُمِع حوارُها كلُّه وأُجيب فيها مبكّرًا، وذلك ليس غشًّا. */
+    if (!/dlg \+ 0\.5 \* needQSec/.test(r))
+      E('reading.html', 'الحدُّ يعدُّ صوتَ الأسئلةِ كاملًا — فيُسقِط من سمع الحوارَ وأجاب قبل نهايةِ نطقِ السؤال');
+    if (!/underAudio\s*=\s*\(N\.dlg > 0/.test(r))
+      E('reading.html', 'الحدُّ يُطبَّق ولو لم يُعرَف زمنُ الحوار — فيسقط على جهازٍ لم يصلْه الجدول');
+    if (!/needDlg:N\.dlg/.test(r) || !/needQ:N\.q/.test(r))
+      E('reading.html', 'الصفُّ لا يفصل زمنَ الحوارِ عن زمنِ الأسئلة — فلا تُراجَع القاعدةُ لاحقًا');
     if (!/trusted:\([^)]*!underAudio/.test(r))
       E('reading.html', 'الحدُّ محسوبٌ ولا يدخل في الثقة — فهو حرفٌ لا عمل');
     if (!/needSec:\s*needS/.test(r) || !/underAudio:\s*underAudio/.test(r))
