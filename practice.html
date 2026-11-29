@@ -83,7 +83,7 @@
 <!-- عزلُ العباراتِ الرياضيّةِ في نصٍّ عربيّ — نسخةٌ واحدةٌ للصفحتَين -->
 <script src="bidi-iso.js"></script>
 <script src="void-rows.js"></script>
-<script src="build-check.js?v=80b1c17f4f" defer></script>
+<script src="build-check.js?v=8628b6930c" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -2495,6 +2495,26 @@ function stepFullMix(n){
 /* عدُّ النماذجِ التامّةِ من الخادم — والتامَّةُ وحدَها تُصعِّد الدرجة.
    ولا تُحسَب جلسةُ النقر. */
 var SF_STAT = null;
+/* ⚠️ طولُ الورقةِ كان يُقرأ وقتَ الفتحِ أيًّا كان حالُ الخادم، فإن لم
+   يصل العدُّ بُنيت بأقصرِ درجة. وكتبتُ في تعليلِها «وهي الصوابُ عند
+   الشكّ» — وليست صوابًا: في ٢٩ نوفمبرَ ٢٠٢٦ خرجت ورقةٌ من ثمانيةٍ
+   وأربعين لمن ورقتُه ثمانون، فصار الرقمُ لا يُقارَن بما قبلَه.
+   فالآن: يُنتظَر العدُّ، وإن تعذّر الخادمُ فآخرُ درجةٍ معلومةٍ من
+   الجهاز، وأقصرُ درجةٍ آخرَ ما يُلجَأ إليه — ويُقال له أيُّها كان. */
+var SF_DONE_KEY = "sf_done_" + who;
+var SF_WAITING = false, SF_FROM = "", SF_FAILED = false;
+function sfDoneLocal(){
+  try{ var v = parseInt(localStorage.getItem(SF_DONE_KEY), 10); return (v >= 0) ? v : null; }
+  catch(e){ return null; }
+}
+function sfGiveUp(){
+  /* ⚠️ ويُرفَع العلمُ ولو سقط الخادمُ قبل أن يفتح التبويبَ — وإلّا
+     انتظر المنتظرُ المهلةَ كاملةً على خادمٍ يُعرَف أنّه سقط. */
+  SF_FAILED = true;
+  if(!SF_WAITING) return;
+  SF_WAITING = false;
+  if(window.renderStepFull) renderStepFull(true);
+}
 function sfFetch(){
   try{
     fetch(SUPA_URL+"/rest/v1/attempts?select=meta,created_at&student=eq."+encodeURIComponent(name)+
@@ -2520,23 +2540,40 @@ function sfFetch(){
         if(lastPct === null){ lastPct = p; lastN = t; }
       });
       SF_STAT = { done:done, best:best, lastPct:lastPct, lastN:lastN, n:Object.keys(g).length };
+      /* وتُحفَظ في الجهازِ ليُبنى بها لو تعذّر الخادمُ مرّةً أخرى */
+      try{ localStorage.setItem(SF_DONE_KEY, String(done)); }catch(e){}
       var el = document.querySelector("[data-sf-banner]");
       if(el) el.innerHTML = sfBanner();
-    }).catch(function(){});
+      if(SF_WAITING){ SF_WAITING = false; if(window.renderStepFull) renderStepFull(true); }
+    }).catch(function(){ sfGiveUp(); });
   }catch(e){}
 }
 function sfBanner(){
   var s = SF_STAT;
-  if(!s) return '<div style="color:var(--muted)">⏳ نقرأ نماذجَك السابقةَ من الخادم…</div>';
+  if(!s){
+    /* ⚠️ وإذا سقط الخادمُ فُتِحت الورقةُ بأقصرِ درجةٍ — فيُقال له ذلك
+       صراحةً ولا يُترَك يظنُّ الرقمَ رقمَه. */
+    if(SF_FAILED)
+      return '<div style="background:var(--bg);border:1px solid var(--line);border-radius:12px;'+
+        'padding:11px 13px;line-height:1.95"><b>⚠️ تعذّر الخادم</b> — فلم نقدر أن نقرأ نماذجَك '+
+        'السابقة، وهذه <b>أقصرُ درجةٍ ('+SF_LEN_CUR+' سؤالًا)</b> وقد تكون ورقتُك أطول. '+
+        'نتيجتُها لا تُقارَن بنماذجِك الأطول — جرّب بعد قليلٍ والشبكةُ أفضل.</div>';
+    return '<div style="color:var(--muted)">⏳ نقرأ نماذجَك السابقةَ من الخادم…</div>';
+  }
   var n = sfLen(s.done), full = SF_STEPS[SF_STEPS.length-1];
   var head = (n >= full)
     ? '<b>⏱️ الطولُ الكاملُ: '+n+' سؤالًا</b> — هذا طولُ ورقتِك في الاختبار (ومعه المسموعُ عشرون في صفحةِ الاستماع، فالمجموعُ مئةٌ).'
     : '<b>⏱️ الورقةُ اليومَ '+n+' سؤالًا</b> — ونطوّلها بعد كلِّ نموذجٍ تُكمِله حتى تبلغ '+full+'، وهو طولُها في الاختبار.';
+  var src = (SF_FROM === "local")
+    ? '<div style="color:var(--muted);font-size:.9rem;margin-top:5px">⚠️ تعذّر الخادمُ، فالطولُ من آخرِ مرّةٍ محفوظةٍ في جهازِك.</div>'
+    : (SF_FROM === "floor"
+       ? '<div style="color:var(--muted);font-size:.9rem;margin-top:5px">⚠️ تعذّر الخادمُ ولا سجلَّ في جهازِك، فهذه أقصرُ درجةٍ — وقد تكون ورقتُك أطول.</div>'
+       : '');
   var hist = s.done
     ? 'أكملتَ <b>'+s.done+'</b> نموذجًا'+(s.lastPct!=null ? ' · آخرُ نتيجةٍ '+s.lastPct+'٪ على '+s.lastN+' سؤالًا' : '')+'.'
     : 'لم تُكمِل نموذجًا بعدُ — وهذا أوّلُ قياسٍ لجَلَدِك على ورقةٍ طويلة.';
   return '<div style="background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 13px;line-height:1.95">'+
-    head+'<br>'+hist+'</div>';
+    head+'<br>'+hist+src+'</div>';
 }
 function sfIntro(){
   var n = SF_LEN_CUR, c = sfCounts(n), mins = Math.round(n * SF_SEC_PER_Q / 60);
@@ -2706,9 +2743,22 @@ if(typeof STEP_WEIGHTED !== "undefined" && STEP_WEIGHTED){
   sfFetch();
   (function(){
     var built = false;
-    window.renderStepFull = function(){
-      if(built) return; built = true;
-      SF_LEN_CUR = sfLen(SF_STAT ? SF_STAT.done : 0);
+    window.renderStepFull = function(forced){
+      if(built) return;
+      /* ما لم يصل العدُّ بعدُ: نُمهِل الخادمَ ولا نبني ورقةً خاطئةَ الطول */
+      if(!forced && !SF_STAT && !SF_FAILED){
+        SF_WAITING = true;
+        var w = document.getElementById("sf");
+        if(w) w.innerHTML = '<div style="background:var(--bg);border:1px solid var(--line);'+
+          'border-radius:12px;padding:14px;line-height:2">⏳ <b>نقرأ نماذجَك السابقةَ من الخادم</b> '+
+          '— يُبنى النموذجُ بطولِه الصحيحِ بعد لحظة.</div>';
+        setTimeout(sfGiveUp, 6000);        /* ولا يُترَك منتظرًا أبدًا */
+        return;
+      }
+      built = true;
+      var d = SF_STAT ? SF_STAT.done : sfDoneLocal();
+      SF_FROM = SF_STAT ? "server" : (d != null ? "local" : "floor");
+      SF_LEN_CUR = sfLen(d == null ? 0 : d);
       SF_SECS_CUR = SF_LEN_CUR * SF_SEC_PER_Q;
       renderSet("sf", stepFullMix(SF_LEN_CUR), sfIntro, null, SF_LABEL);
     };
