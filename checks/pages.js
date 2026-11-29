@@ -336,6 +336,7 @@ function run(){
   issues.push(...bidiIsoPath());
   issues.push(...rtlOrderPath());
   issues.push(...listenFloorPath());
+  issues.push(...tahsiliMixPath());
   issues.push(...clickExclusion());
   issues.push(...paceCurriculum());
   issues.push(...ytPath());
@@ -1848,6 +1849,62 @@ function listenFloorPath(){
     if (!/if\(underAudio\) markTraining\("fast"\)/.test(r))
       E('reading.html', 'لا يُقال للطفلِ إنّ جلستَه لم تُحسَب لأنّها أقصرُ من الصوت — فيُفاجأ');
   }
+  return out;
+}
+
+/* ——— مزيجُ النموذجِ الكاملِ للتحصيليّ ———
+   كان الوزنُ عشوائيًّا محضًا، فتنزل المادّةُ إلى سؤالٍ واحدٍ من ستّين
+   وتصعد إلى ثمانيةٍ وثلاثين. وورقةُ فهدٍ في ٢٩ نوفمبرَ ٢٠٢٦: أحياءُ
+   عشرون وفيزياءُ ستّة — فالدرجةُ لا تقيس جهوزيّتَه، وتتحرّك بين جلسةٍ
+   وأخرى بتغيُّرِ المزيجِ لا بتغيُّرِه هو. */
+function tahsiliMixPath(){
+  const out = [];
+  const F = 'practice.html', fp = path.join(ROOT, F);
+  const E = (f, m) => out.push({ sev:'خطأ', file:f, msg:m });
+  if (!fs.existsSync(fp)) { E(F, 'صفحةُ التدرّبِ غائبة'); return out; }
+  const src = fs.readFileSync(fp, 'utf8');
+  const body = EXTRACT.literalAfter(src, /function tahsiliMix\(n\)\s*/, '{', '}');
+  if (!body) { E(F, 'tahsiliMix لا تُنتزَع'); return out; }
+  /* تُشغَّل الدالّةُ نفسُها: نُبدِل مولِّداتِ الموادّ بوسومٍ تُعَدّ */
+  const box = { Math, console, window:{},
+    ri:(a,b)=>a+Math.floor(Math.random()*(b-a+1)),
+    shuffle:a=>a, freshPick:()=>[], TSUBJ:{},
+    mathGen:n=>Array.from({length:n},()=>['م']),
+    physGen:n=>Array.from({length:n},()=>['ف']),
+    chemGen:n=>Array.from({length:n},()=>['ك']),
+    bioGen: n=>Array.from({length:n},()=>['ح']) };
+  box.window = { TAHSILI_PHYS:1, TAHSILI_CHEM:1, TAHSILI_BIO:1 };
+  vm.createContext(box);
+  let mix = null;
+  try { vm.runInContext('var window=this.window; function tahsiliMix(n)' + body + '\n; f = tahsiliMix;', box); mix = box.f; }
+  catch(e){ E(F, 'tahsiliMix لا تُشغَّل: ' + e.message); return out; }
+  const N = (/var FULL_N = (\d+)/.exec(src) || [,60])[1] * 1;
+  const S = ['م','ف','ك','ح'];
+  let lo = 1e9, hi = 0, off = 0, rounds = 400, sizeBad = 0;
+  for (let r = 0; r < rounds; r++){
+    let qs = null;
+    try { qs = mix(N); } catch(e){ E(F, 'رمت عند البناء: ' + e.message); return out; }
+    if (!qs || qs.length !== N) { sizeBad++; continue; }
+    const c = {};
+    qs.forEach(q => { c[q[0]] = (c[q[0]] || 0) + 1; });
+    let bad = false;
+    S.forEach(k => {
+      const v = c[k] || 0;
+      if (v < lo) lo = v;
+      if (v > hi) hi = v;
+      /* ⚠️ والنطاقُ ضيّقٌ عمدًا (١٩٪–٣١٪): نطاقُ ١٥–٣٥ أفلتت منه طفرةُ
+         رفعِ السقفِ لأنّ تجاوزَه نادرٌ إحصائيًّا فلا يظهر في أربعِ مئةِ
+         ورقة. والمبنيُّ على ٢٠٪ أساسًا و١٠٪ موزَّعةً لا يخرج عن ٢٠–٣٠. */
+      if (v / N < 0.19 || v / N > 0.31) bad = true;
+    });
+    if (bad) off++;
+  }
+  if (sizeBad) E(F, sizeBad + ' ورقةً من ' + rounds + ' ليست ' + N + ' سؤالًا');
+  if (off)
+    E(F, Math.round(100*off/rounds) + '٪ من الأوراقِ فيها مادّةٌ خارجَ ١٩٪–٣١٪ (المدى ' + lo + '–' + hi +
+        ' من ' + N + ') — فالدرجةُ تتحرّك بتغيُّرِ المزيجِ لا بتغيُّرِ الطالب');
+  if (hi === lo)
+    E(F, 'نصيبُ الموادِّ ثابتٌ تمامًا (' + lo + ') — ونسبُ التحصيليِّ تختلف باختلافِ النموذجِ بعضَ الشيء');
   return out;
 }
 
