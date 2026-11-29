@@ -335,6 +335,7 @@ function run(){
   issues.push(...bookletSpecPath());
   issues.push(...bidiIsoPath());
   issues.push(...rtlOrderPath());
+  issues.push(...listenFloorPath());
   issues.push(...clickExclusion());
   issues.push(...paceCurriculum());
   issues.push(...ytPath());
@@ -1725,6 +1726,75 @@ function rtlOrderPath(){
   return out;
 }
 
+/* ——— البابُ الماديُّ لفهمِ المسموع ———
+   لا يُسمَع مقطعٌ في أقلَّ من طولِه. وجلسةُ ٢٥ نوفمبرَ سُجّلت ٨/١٢ في
+   ٥٤ ثانيةً وصوتُ ورقتِها ١٥٢ — ودخلت نسبتَه، لأنّ فحصَ الثقةِ كان
+   يسأل عن الخروجِ والإعادةِ وقراءةِ السؤالِ ولا يسأل عن الزمن. */
+function listenFloorPath(){
+  const out = [];
+  const E = (f, m) => out.push({ sev:'خطأ', file:f, msg:m });
+  const W = (f, m) => out.push({ sev:'تنبيه', file:f, msg:m });
+  const dP = path.join(ROOT, 'audio', 'dur.json');
+  const mP = path.join(ROOT, 'audio', 'manifest.json');
+  if (!fs.existsSync(dP)){ E('audio/dur.json', 'جدولُ أطوالِ المقاطعِ غائب — فلا حدَّ زمنيًّا ماديًّا، وتُحسَب جلسةٌ لم يُسمَع صوتُها. شغّل: node tools/gen-audio-dur.js'); return out; }
+  let D = {}, M = {};
+  try { D = JSON.parse(fs.readFileSync(dP, 'utf8')); M = JSON.parse(fs.readFileSync(mP, 'utf8')); }
+  catch(e){ E('audio/dur.json', 'لا يُقرأ: ' + e.message); return out; }
+
+  /* ١) كلُّ مقطعِ استماعٍ في الفهرسِ له طولٌ معلوم */
+  const need = new Set();
+  Object.keys(M.listen || {}).forEach(k => { if (typeof M.listen[k] === 'string') need.add(M.listen[k]); });
+  const gone = [...need].filter(r => !(+D[r] > 0));
+  if (gone.length)
+    E('audio/dur.json', gone.length + ' مقطعَ استماعٍ بلا طولٍ معلوم (مثل ' + gone[0] + ') — فالحدُّ يسقط عنها وتمرُّ الجلسةُ السريعة. شغّل: node tools/gen-audio-dur.js');
+
+  /* ٢) والحواراتُ الطويلةُ وأسئلتُها لها صوتٌ وطول — وإلّا فلا حدَّ لها أصلًا */
+  const lP = path.join(ROOT, 'listen-long.js');
+  if (fs.existsSync(lP)) {
+    const sb = { window:{}, console };
+    vm.createContext(sb);
+    try { vm.runInContext(fs.readFileSync(lP, 'utf8'), sb, { timeout: 6000 }); } catch(e){}
+    const L = sb.window.LISTEN_LONG || [];
+    if (!L.length) E('listen-long.js', 'بنكُ الحواراتِ الطويلةِ فارغ — والكُتيِّبُ يصف حوارًا طويلًا بتسعةِ أسئلة');
+    let noAud = 0, noDur = 0, noQ = 0;
+    L.forEach(it => {
+      const f = M.listen && M.listen['LD|' + it.t];
+      if (!f) noAud++; else if (!(+D[f] > 0)) noDur++;
+      (it.q || []).forEach(q => { if (!(M.listen && M.listen['Q|' + q[0]])) noQ++; });
+    });
+    if (noAud) E('listen-long.js', noAud + ' حوارًا طويلًا بلا مقطعٍ صوتيّ — يظهر نصًّا فقط، وهو ليس اختبارَ استماع. شغّل: node tools/generate-long.js');
+    if (noDur) E('audio/dur.json', noDur + ' حوارًا طويلًا بلا طولٍ معلوم — فلا حدَّ عليه');
+    if (noQ) E('listen-long.js', noQ + ' سؤالًا من أسئلةِ الحواراتِ الطويلةِ بلا صوت — والكُتيِّب: السؤالُ يُسمَع ولا يُقرَأ');
+    if (L.length < 14)
+      W('listen-long.js', 'الحواراتُ الطويلةُ ' + L.length + ' فقط، وتُسحَب واحدةً لكلِّ ورقة — فتنفد في ' + L.length + ' ورقةً ثمّ تتكرّر حفظًا لا فهمًا');
+  }
+
+  /* ٣) والصفحةُ تطبّق الحدَّ فعلًا */
+  const rP = path.join(ROOT, 'reading.html');
+  if (fs.existsSync(rP)) {
+    const r = fs.readFileSync(rP, 'utf8');
+    if (!/audio\/dur\.json/.test(r))
+      E('reading.html', 'لا تحمّل جدولَ الأطوال — فلا حدَّ زمنيًّا ماديًّا على فهمِ المسموع');
+    if (!/needSec/.test(r) || !/underAudio/.test(r))
+      E('reading.html', 'لا تحسب الحدَّ الزمنيَّ للورقة — فتُحسَب جلسةٌ أُنهيت قبل أن يُسمَع صوتُها');
+    /* ⚠️ ولا يكفي وجودُ الاسم: طفرةٌ جعلته false دائمًا مرّت. فيُفحَص
+       أنّ الزمنَ يُقارَن بالحدِّ فعلًا، وأنّ الحدَّ يُجمَع من المقاطع. */
+    if (!/underAudio\s*=\s*\([^)]*durS\s*<\s*needS/.test(r))
+      E('reading.html', 'الحدُّ لا يُقارَن بزمنِ الجلسة — اسمٌ بلا حكم');
+    if (!/function needSecs\(\)/.test(r) || !/textSecs\(it\.t\)/.test(r))
+      E('reading.html', 'الحدُّ لا يُجمَع من مقاطعِ الورقةِ نفسِها — فهو رقمٌ لا يصف ورقةً بعينها');
+    if (!/needQSec\s*\+=\s*clipSecs\("Q\|"/.test(r))
+      E('reading.html', 'أزمنةُ الأسئلةِ المنطوقةِ خارجَ الحدّ — والكُتيِّبُ: السؤالُ يُسمَع، فزمنُه من الورقة');
+    if (!/trusted:\([^)]*!underAudio/.test(r))
+      E('reading.html', 'الحدُّ محسوبٌ ولا يدخل في الثقة — فهو حرفٌ لا عمل');
+    if (!/needSec:\s*needS/.test(r) || !/underAudio:\s*underAudio/.test(r))
+      E('reading.html', 'الصفُّ لا يحمل الحدَّ ولا حكمَه — فلا يُراجَع لاحقًا أكانت الجلسةُ ممكنةً');
+    if (!/if\(underAudio\) markTraining\("fast"\)/.test(r))
+      E('reading.html', 'لا يُقال للطفلِ إنّ جلستَه لم تُحسَب لأنّها أقصرُ من الصوت — فيُفاجأ');
+  }
+  return out;
+}
+
 function bookletSpecPath(){
   const out = [];
   const E = (file, m) => out.push({ sev:'خطأ', file:file, msg:m });
@@ -2618,7 +2688,7 @@ function listenPath(){
     E(f, 'السماعُ الثاني لا يُوسَم خروجًا عن شرطِ الاختبار — والكُتيِّبُ: سماعٌ مرّةً واحدة، فنسبةٌ مبنيّةٌ على مرّتَين نسبةٌ منفوخة');
   /* ⚠️ ولا يكفي وجودُ «data-train» في الملفِّ: نداءُ querySelector يحمله
      أيضًا، فحذفُ اللافتةِ نفسِها يمرُّ. فيُفحَص الموضعان. */
-  if (!/function markTraining\(\)/.test(src))
+  if (!/function markTraining\(/.test(src))
     E(f, 'لا يُقال للطفلِ في وجهِه إنّ جلستَه صارت تدريبًا — فيُفاجأ بأنّها لم تُحسَب');
   if (!/<p data-train /.test(src))
     E(f, 'لافتةُ «هذي الجلسة تدريب» غيرُ موجودةٍ في القسم — فالوسمُ في الصفِّ ولا يراه الطفل');
@@ -9741,7 +9811,9 @@ function listenBankPath(){
       RL('الصفُّ لا يحمل أكانت الجلسةُ على شرطِ الاختبارِ ولا عددَ مرّاتِ الإعادة — فلا يُقاس الفرقُ بينهما');
     if (!/clipKeys:\s*heardKeys/.test(call))
       RL('نداءُ الحفظِ لا يحمل clipKeys');
-    if (!/var aw = awaySince\(aw0\);/.test(rs.slice(Math.max(0, k - 200), k)))
+    if (!/needSec:/.test(call) || !/underAudio:/.test(call))
+      RL('الصفُّ لا يحمل الحدَّ الزمنيَّ للصوتِ ولا حكمَه — فلا يُعرَف لاحقًا أكانت الجلسةُ ممكنةً أصلًا');
+    if (!/var aw = awaySince\(aw0\);/.test(rs.slice(Math.max(0, k - 500), k)))
       RL('awaySince لا تُحسَب قبل حفظِ فهمِ المسموع');
   })();
   /* ⚠️ وكان الفحصُ يُلزِم تجاورَ السطرَين حرفًا بحرف، فأُدرِج بينهما

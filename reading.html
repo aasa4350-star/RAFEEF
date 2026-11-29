@@ -117,7 +117,7 @@
   .hint{color:var(--muted);font-size:.85rem;margin:2px 4px 0}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
 </style>
-<script src="build-check.js?v=1a4f7d545d" defer></script>
+<script src="build-check.js?v=7c2ec3cf75" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -2488,11 +2488,22 @@ function voicesFor(isAr){
   return speechSynthesis.getVoices().filter(function(x){return re.test(x.lang);});
 }
 var AUDIO_VER = "s14";  /* AUDIO_SIG: eb8dc5f7 */
-var MANIFEST = null, MANI_DONE = false, CUR_AUDIO = null;
-var MANI_P = fetch("audio/manifest.json?v=" + AUDIO_VER)
-  .then(function(r){ return r.ok ? r.json() : null; })
-  .then(function(m){ MANIFEST = m; MANI_DONE = true; })
+var MANIFEST = null, MANI_DONE = false, CUR_AUDIO = null, AUDUR = null;
+var MANI_P = Promise.all([
+    fetch("audio/manifest.json?v=" + AUDIO_VER).then(function(r){ return r.ok ? r.json() : null; }),
+    /* ⚠️ جدولُ أطوالِ المقاطع — انظر tools/gen-audio-dur.js. وفشلُه لا
+       يُعطّل الصوتَ: يبقى null فلا يُحسَب حدٌّ ولا تُلغى جلسة. */
+    fetch("audio/dur.json?v=" + AUDIO_VER).then(function(r){ return r.ok ? r.json() : null; })
+                                          .catch(function(){ return null; })
+  ])
+  .then(function(a){ MANIFEST = a[0]; AUDUR = a[1]; MANI_DONE = true; })
   .catch(function(){ MANI_DONE = true; });
+/* كم ثانيةً يستغرق مقطعُ هذا المفتاح؟ صفرٌ إذا لم يُعرَف. */
+function clipSecs(key){
+  if(!MANIFEST || !MANIFEST.listen || !AUDUR) return 0;
+  var f = MANIFEST.listen[key];
+  return (f && AUDUR[f]) ? +AUDUR[f] : 0;
+}
 function speak(text, rate, lang, onEnd){
   // ننتظر تحميل قائمة الصوت البشري قبل أي رجوع للصوت الآلي
   if(!MANI_DONE){ MANI_P.then(function(){ speak(text, rate, lang, onEnd); }); return; }
@@ -4632,12 +4643,15 @@ if(!META[who] || !DATA[who]){
     var correct = 0, answered = 0, savedN = 0, t0 = Date.now(), aw0 = awaySnap();
     /* ويُقال له في وجهِه لا في الصفِّ وحدَه: من خرج عن الشرطِ رأى سطرًا
        ظاهرًا أنّ جلستَه تدريبٌ — فلا يُفاجأ بأنّها لم تُحسَب. */
-    function markTraining(){
+    function markTraining(why){
       var el = document.querySelector("[data-train]");
       if(el && el.style.display === "none"){
         el.style.display = "block";
-        el.innerHTML = '🏋️ <b>هذي الجلسة تدريب</b> — خرجت عن شرط الاختبار (سماعٌ مرّة واحدة، '+
-          'والسؤال مسموع). تنفعك ولا تُحسب في نسبتك، وجلستك الجاية على الشرط تُحسب.';
+        el.innerHTML = (why === "fast")
+          ? '🏋️ <b>هذي الجلسة تدريب</b> — خلّصتها في وقتٍ أقصرَ من الصوتِ نفسِه، '+
+            'يعني ما انسمع كامل. تنفعك ولا تُحسب في نسبتك.'
+          : '🏋️ <b>هذي الجلسة تدريب</b> — خرجت عن شرط الاختبار (سماعٌ مرّة واحدة، '+
+            'والسؤال مسموع). تنفعك ولا تُحسب في نسبتك، وجلستك الجاية على الشرط تُحسب.';
       }
     }
     wireExitWarn(sec);
@@ -4660,7 +4674,30 @@ if(!META[who] || !DATA[who]){
        فيبقى العونُ ويبقى الرقمُ صادقًا — وهو عينُ ما يفعله حارسُ النقرِ
        في الأبوابِ الأخرى: لا يمنع الطفلَ، وإنّما لا يُحسَب له.
        ومثلُها «اعرضه مكتوبًا» في السؤال. */
-    var heardKeys = [], qReadN = 0, replayN = 0;
+    var heardKeys = [], qReadN = 0, replayN = 0, needQSec = 0;
+    /* ═══ البابُ الماديّ: لا يُسمَع الصوتُ في أقلَّ من طولِه ═══════════
+       جلسةُ فهدٍ في ٢٥ نوفمبرَ ٢٠٢٦ سُجّلت ٨/١٢ في أربعٍ وخمسين ثانية،
+       وصوتُ ورقتِها مئةٌ واثنتان وخمسون — فحُسِبت وهي غيرُ ممكنة.
+       وفحصُ الثقةِ كان يسأل: أخرج؟ أأعاد؟ أقرأ السؤال؟ ولم يسأل: أمرَّ
+       من الزمنِ ما يكفي لسماعِه؟
+       وهذا الحدُّ وحدَه ماديٌّ لا مقدَّر: القطعةُ المقروءةُ تُمسَح
+       بالعينِ في نصفِ ما قدّرتُ — وقد سقط لي بابٌ زمنيٌّ على القراءةِ
+       أربعَ مرّاتٍ لهذا — أمّا المقطعُ فطولُه طولُه. */
+    function textSecs(t){
+      if(!MANIFEST || !MANIFEST.listen || !AUDUR) return 0;
+      if(MANIFEST.listen["LD|" + t]) return clipSecs("LD|" + t);
+      var V = (window.MICRO_VOICES || ["en-GB-RyanNeural","en-GB-SoniaNeural"]), best = 0;
+      for(var i = 0; i < V.length; i++){
+        var d = clipSecs(V[i] + "|" + t);        /* الأقصرُ من الصوتَين: حدٌّ لا تقدير */
+        if(d && (!best || d < best)) best = d;
+      }
+      return best || clipSecs(t);
+    }
+    function needSecs(){
+      var s2 = 0;
+      items.forEach(function(it){ s2 += textSecs(it.t); });
+      return Math.round(s2 + needQSec);
+    }
     /* ═══ ويُرصَد أيُّ مهارةٍ تخذله، لا الدرجةُ وحدَها ═══════════════
        تشخيصُ أسامة (٢٩ أكتوبر ٢٠٢٦): فهمُ المسموعِ ٥٩٪، ولا جلسةَ
        واحدةً من أربعٍ تحمل تفصيلًا — فالقسمُ يقول «ضعيف» ولا يقول في
@@ -4740,10 +4777,14 @@ if(!META[who] || !DATA[who]){
       if(answered < 2 || answered <= savedN) return;
       savedN = answered;
       var aw = awaySince(aw0);
+      var durS = Math.round((Date.now()-t0)/1000), needS = needSecs();
+      /* والحدُّ لا يُطبَّق إلّا إذا عُرِف: جدولٌ لم يصل = صفرٌ = لا باب */
+      var underAudio = (needS > 0 && durS < needS);
+      if(underAudio) markTraining("fast");
       saveScore("فهم المسموع 🎧", correct, answered,
-        { dur:Math.round((Date.now()-t0)/1000), away:aw.away, exits:aw.exits,
-          trusted:(aw.exits===0 && replayN===0 && qReadN===0),
-          why:(replayN ? "replay" : (qReadN ? "qread" : undefined)),
+        { dur:durS, away:aw.away, exits:aw.exits, needSec:needS, underAudio:underAudio,
+          trusted:(aw.exits===0 && replayN===0 && qReadN===0 && !underAudio),
+          why:(underAudio ? "underAudio" : (replayN ? "replay" : (qReadN ? "qread" : undefined))),
           examCond:(replayN===0 && qReadN===0), replays:replayN,
           clips:items.length, qRead:qReadN,
           clipKeys:heardKeys.slice(0,12), pid:attId, lang:"en",
@@ -4812,6 +4853,7 @@ if(!META[who] || !DATA[who]){
               ex.style.display = "block";
               ex.innerHTML = (good ? '✅ ' : '❌ ') + it.q[qi][2];
               answered++; if(good) correct++;
+              needQSec += clipSecs("Q|" + it.q[qi][0]);   /* وسؤالُه منطوقٌ له طولُه أيضًا */
               try{ markL(it.q[qi][0], good); }catch(e){}
               scoreEl.textContent = correct + " / " + total;
               /* والسؤالُ التالي يُكشَف الآن لا قبلَ الآن */
