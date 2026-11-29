@@ -343,6 +343,7 @@ function run(){
   issues.push(...math5DosePath());
   issues.push(...en4DosePath());
   issues.push(...stemDirPath());
+  issues.push(...dosesPath());
   issues.push(...clickExclusion());
   issues.push(...paceCurriculum());
   issues.push(...ytPath());
@@ -6102,6 +6103,103 @@ function verbalBankPath(){
   return out;
 }
 
+/* ═══ حدُّ توقُّفِ الجرعاتِ الثلاثِ وجرعةُ حسنٍ اللفظيّة ═══════════════
+   في الصفحةِ ثلاثُ جرعات: قواعدُ فهدٍ (gd) وكمّيُّ حسنٍ (qd) ولفظيُّه
+   (vd). وأوّلُ جرعةٍ كمّيّةٍ بُنيت بلا حدِّ توقُّفٍ أصلًا، فبلغ فيها ٩٢٪
+   وبقيت معروضةً — والجرعةُ دواءٌ لا طعامٌ دائم. فيُفحَص هنا أنّ
+   القاعدةَ واحدةٌ يناديها الثلاثةُ، لا ثلاثَ نسخٍ تتفرّق. */
+function dosesPath(){
+  const out = [], F = 'practice.html', p = path.join(ROOT, F);
+  const E = m => out.push({ sev:'خطأ', file:F, msg:m });
+  if (!fs.existsSync(p)) { E('الصفحةُ مفقودة'); return out; }
+  const src = fs.readFileSync(p, 'utf8');
+
+  /* ١) العدُّ من الخادمِ دالّةٌ واحدةٌ، ولا تُحسَب جلسةٌ غيرُ محتسبة */
+  if (!/function doseCount\(/.test(src))
+    E('لا عدَّ مشتركٌ للجرعات — فلكلِّ واحدةٍ نسخةٌ تتفرّق عن أختِها');
+  const dc = src.indexOf('function doseCount(');
+  if (dc > 0){
+    const body = src.slice(dc, dc + 1500);
+    if (!/meta->>test=eq/.test(body)) E('عدُّ الجرعاتِ من الجهازِ لا من الخادم');
+    if (!/m\.trusted === false/.test(body)) E('عدُّ الجرعاتِ يضمّ جلسةً غيرَ محتسبة — فيُقال له «تمّت» وهو لم يحلّ');
+    if (!/\(\+m\.total \|\| 0\) > \(\+g\[k\]\.total \|\| 0\)/.test(body))
+      E('عدُّ الجرعاتِ يحسب الحفظَ التدريجيَّ جلساتٍ — فتُعَدُّ الجلسةُ مرّتَين');
+  }
+  /* ٢) وحدُّ التوقُّفِ واحدٌ: الجرعتانِ الجديدتانِ تناديانِ gdDone نفسَها */
+  const bo = /function doseBannerOf\(([\s\S]{0,2600}?)\n\}/.exec(src);
+  if (!bo) E('doseBannerOf غائبة — فلافتةُ «تمّت» ليست قاعدةً واحدة');
+  else if (!/gdDone\(/.test(bo[1]))
+    E('لافتةُ الجرعاتِ لا تنادي حدَّ التوقُّفِ المشترك — فقاعدةٌ في نسختَين تتفرّق');
+  ['qdBanner','vdBanner'].forEach(n => {
+    const i = src.indexOf('function ' + n + '(');
+    if (i < 0) return E(n + ' غائبة — فالجرعةُ بلا لافتةِ تقدّم');
+    if (!/doseBannerOf\(/.test(src.slice(i, i + 700)))
+      E(n + ' تكتب لافتتَها بنفسِها — فحدُّ التوقُّفِ يتفرّق عن أختِه');
+  });
+  /* ٣) ولكلِّ جرعةٍ اسمٌ تُعَدُّ به، والكمّيّةُ باسمٍ جديدٍ بعد المعايرة:
+     لو بقيت على اسمِها لحُسبت جلساتُ الأبوابِ القديمةِ فقيل «تمّت»
+     في أوّلِ يومٍ وهو لم يرَ المقارنةَ بعد. */
+  const ql = /var QD_LABEL\s*=\s*"([^"]+)"/.exec(src);
+  if (!ql) E('اسمُ الجرعةِ الكمّيّةِ غيرُ معرَّف');
+  else if (ql[1] === 'قدرات كمي — جرعة')
+    E('الجرعةُ المعايَرةُ تُعَدُّ باسمِ الجرعةِ القديمةِ — فتُحسَب لها جلساتُ أبوابٍ غيرِ أبوابِها ويُقال «تمّت» قبل أن يبدأ');
+  if (!/var VD_LABEL\s*=\s*"/.test(src)) E('اسمُ الجرعةِ اللفظيّةِ غيرُ معرَّف');
+  if (!/renderSet\("qd", doseQuant\(12\), qdIntro/.test(src))
+    E('الجرعةُ الكمّيّةُ لا تُرسَم بشرحِها (qdIntro)');
+  if (!/\[data-qdose-banner\]/.test(src) || !/data-qdose-banner>/.test(src))
+    E('لافتةُ الجرعةِ الكمّيّةِ لا تُحدَّث حين يصل العدّ');
+  if (!/\[data-vdose-banner\]/.test(src) || !/data-vdose-banner>/.test(src))
+    E('لافتةُ الجرعةِ اللفظيّةِ لا تُحدَّث حين يصل العدّ');
+  /* ٤) وتُذكَر حيث هو: لافتةٌ في القسمِ الذي يفتحه، بزرٍّ مفوَّض */
+  /* ⚠️ ولا يكفي ورودُ الاسم: يرد في مُنادي doseNudge أيضًا، فنزعُ
+     الوسمِ من اللوحةِ وحدَه كان يمرّ. فيُفحَص الموضعان: الوسمُ المرسومُ
+     في القسمِ الذي يفتحه، والمِحدَّدُ الذي يملؤه. */
+  ['qdose','vdose'].forEach(n => {
+    if (!new RegExp('<div data-' + n + '-nudge></div>').test(src))
+      E('لا موضعَ للافتةِ «ما فتحتَها» في القسمِ الذي يفتحه (' + n + ') — وجرعتا حسنٍ وأسامةَ مضت عليهما أيّامٌ بصفرِ جلسات');
+    if (!new RegExp('"\\[data-' + n + '-nudge\\]"').test(src))
+      E('لافتةُ «ما فتحتَها» (' + n + ') لا تُملأ حين يصل العدّ');
+  });
+  if (!/stat\.sessions !== 0/.test(src))
+    E('لافتةُ «ما فتحتَها» تُعرَض لمن فتحها — فتصير لومًا لا تذكيرًا');
+  if (!/<button type="button" data-goto-dose="/.test(src))
+    E('لافتةُ الجرعةِ بلا زرٍّ يفتحها — فهي خبرٌ لا طريق');
+  if (!/closest\("\[data-goto-dose\]"\)/.test(src))
+    E('زرُّ الجرعةِ بلا معالِجٍ مفوَّض — فهو زرٌّ لا يفعل شيئًا');
+
+  /* ٥) الجرعةُ اللفظيّةُ: بابانِ مقيسانِ، ولحسنٍ وحدَه، وتُشغَّل لا تُقرَأ */
+  if (!/var VDOSE = \(who === "hasan"/.test(src))
+    E('الجرعةُ اللفظيّةُ غيرُ مقصورةٍ على من قِيس');
+  if (!/TABS\.push\(\["vd"/.test(src)) E('تبويبُ الجرعةِ اللفظيّةِ غيرُ مُدرَج');
+  if (!/renderSet\("vd", vdoseItems\(10\), vdIntro/.test(src))
+    E('الجرعةُ اللفظيّةُ لا تُرسَم من vdoseItems بشرحِها');
+  const vs = /var VD_SETS = \[([\s\S]*?)\];/.exec(src);
+  if (!vs) E('أبوابُ الجرعةِ اللفظيّةِ غيرُ معرَّفة');
+  else {
+    const WANT = ['qAna','qCtx'];   /* التناظرُ ٦٨٪ في آخرِ شهرٍ · الخطأُ السياقيُّ ٧١٪ */
+    const got = WANT.filter(w => new RegExp('\\b' + w + '\\b').test(vs[1]));
+    if (got.length !== WANT.length)
+      E('الجرعةُ اللفظيّةُ لا تدرّب ما قِيس: ناقصٌ ' + WANT.filter(w => got.indexOf(w) < 0).join(' · '));
+    /* ولا تُحشَر فيها أبوابٌ في عافية: الاستيعابُ ٩٢٪ وإكمالُ الجملِ ٨٥٪ */
+    ['qPass','qSent'].forEach(n2 => {
+      if (new RegExp('\\b' + n2 + '\\b').test(vs[1]))
+        E('الجرعةُ اللفظيّةُ تدرّب بابًا في عافيةٍ (' + n2 + ') — فيُهدَر وقتُه في غيرِ ضعفِه');
+    });
+    /* وأبوابُ المفرداتِ ليست من الاختبارِ أصلًا */
+    if (/WORDG|genWords/.test(vs[1]))
+      E('الجرعةُ اللفظيّةُ فيها مفرداتٌ — وهي ليست من أقسامِ اختبارِ القدرات');
+  }
+  /* ٦) وشرحٌ قبل سؤال، ومن المولّدِ نفسِه */
+  if (!/function doseWorkedOf\(/.test(src))
+    E('لا أمثلةَ محلولةً للجرعةِ اللفظيّة — والجرعةُ تعليمٌ قبل أن تكون تدريبًا');
+  if (!/doseWorkedOf\(VD_SETS\)/.test(src))
+    E('الأمثلةُ المحلولةُ لا تُبنى من أبوابِ الجرعةِ نفسِها');
+  const vi = src.indexOf('var vdIntro');
+  if (vi > 0 && !/التناظرُ اللفظيّ[\s\S]{0,600}الخطأُ السياقيّ/.test(src.slice(vi, vi + 2200)))
+    E('شرحُ الجرعةِ اللفظيّةِ لا يذكر البابَين — فهي تكرارُ أسئلةٍ لا تعليم');
+  return out;
+}
+
 /* ═══ الجرعةُ الكمّيّة ═══════════════════════════════════════════════
    طلبُ الأب (٢٢ أكتوبر ٢٠٢٦): «جرعة للنقاط الكمية الأربع».
 
@@ -6130,8 +6228,13 @@ function quantDosePath(){
      الجدولِ من الشرح. */
   if (!/\+\s*doseQExHtml\(\)\s*\+/.test(src))
     E('جدولُ «لا تقل / قل» غيرُ مُدرَجٍ في شرحِ الجرعة — فهي تكرارُ أسئلةٍ لا تعليم');
-  if (!/QUANT_AR\.indexOf\(name\)/.test(src))
-    E('مولّداتُ الجرعةِ تُطلَب بأرقامٍ لا بأسماء — فترتيبُ QUANT إن تغيّر صارت تدرّب غيرَ ما قِيس');
+  /* ⚠️ وتُطلَب بالاسمِ لا بالرقمِ — وفي البنوكِ الأربعةِ لا في واحدٍ:
+     كان الشرطُ «QUANT_AR.indexOf(name)» فلمّا صارت الأبوابُ في بنوكٍ
+     أخرى لم يعد يصدُق. والمقصودُ باقٍ: اسمٌ يُبحَث عنه، لا رقمٌ ثابت. */
+  if (!/\.ar \|\| \[\]\)\.indexOf\(name\)/.test(src) && !/QUANT_AR\.indexOf\(name\)/.test(src))
+    E('مولّداتُ الجرعةِ تُطلَب بأرقامٍ لا بأسماء — فترتيبُ البنكِ إن تغيّر صارت تدرّب غيرَ ما قِيس');
+  if (!/function doseBanks\(/.test(src))
+    E('الجرعةُ تبحث في بنكٍ واحدٍ — وثقوبُه في المقارنةِ والرسمِ والمركّبةِ وهي في gat-quant.js');
 
   /* ── المولّداتُ تُشغَّل ── */
   const sb = {}; vm.createContext(sb);
@@ -6164,18 +6267,42 @@ function quantDosePath(){
   if (!Array.isArray(QUANT) || QUANT.length !== AR.length)
     E('QUANT وQUANT_AR مختلفتا الطول (' + QUANT.length + ' و' + AR.length + ') — فاسمُ المهارةِ يزلّ عن مولّدِها');
 
-  /* كلُّ مهارةٍ في الأبواب موجودةٌ فعلًا */
+  /* ═══ وبنوكُ gat-quant.js معها ═════════════════════════════════════
+     أبوابُ الجرعةِ الأولى كانت كلُّها من QUANT وحدَه، وثقوبُ ٣٠ نوفمبرَ
+     في المقارنةِ والرسمِ والمركّبة — وهي في ملفٍّ آخر. فلو بقي الحارسُ
+     يبحث في QUANT_AR وحدَها لصاح على أبوابٍ صحيحةٍ ظنًّا أنّها لا وجودَ
+     لها. ومستوى حسنٍ اثنان، فمركّباتُ الثالثِ خارجَ بنكِه. */
+  const HLV = (/var GAT_LV_BY\s*=\s*\{[^}]*hasan\s*:\s*(\d)/.exec(src) || [,'2'])[1] * 1;
+  const gq = { window:{} }; vm.createContext(gq);
+  try { vm.runInContext(fs.readFileSync(path.join(ROOT, 'gat-quant.js'), 'utf8'), gq); }
+  catch(e){ E('gat-quant.js لا يُقوَّم: ' + String(e.message).slice(0,60)); return out; }
+  const G = gq.window.GAT_QUANT || {};
+  const MUL_AR = (G.MULTI_AR || []).filter((_, i) => ((G.MULTI_LV || [])[i] || 2) <= HLV);
+  const MUL_G  = (G.MULTI || []).filter((_, i) => ((G.MULTI_LV || [])[i] || 2) <= HLV);
+  const BANKS = [ {g:QUANT, ar:AR}, {g:G.CMP||[], ar:G.CMP_AR||[]},
+                  {g:G.CHART||[], ar:G.CHART_AR||[]}, {g:MUL_G, ar:MUL_AR} ];
+  const findGen = n => {
+    for (const b2 of BANKS){ const k = b2.ar.indexOf(n); if (k >= 0 && typeof b2.g[k] === 'function') return b2.g[k]; }
+    return null;
+  };
+
+  /* كلُّ مهارةٍ في الأبواب موجودةٌ فعلًا — في أيِّ بنكٍ كانت */
   const inDose = {};
   SETS.forEach(s => s[1].forEach(n => {
     inDose[n] = 1;
-    if (AR.indexOf(n) < 0) E('بابُ «' + s[0] + '» يشير إلى مهارةٍ لا وجودَ لها: «' + n + '»');
+    if (!findGen(n)) E('بابُ «' + s[0] + '» يشير إلى مهارةٍ لا مولّدَ لها في البنوكِ الأربعة: «' + n + '»');
   }));
   if (SETS.length < 4) E('أبوابُ الجرعةِ ' + SETS.length + ' — وطلبُ الأب أربعُ نقاط');
 
   /* ── وdoseQuant تُشغَّل لا تُقرَأ ──
      قراءةُ DOSE_Q_SETS وحدَها لا تكفي: الدالّةُ قد تقصّها (slice) فتعالج
      بابًا واحدًا والجدولُ أربعة، ولا يظهر ذلك في نصِّ البيانات. */
-  if (!take('doseIdx','fn') || !take('genQuant','fn') || !take('doseQuant','fn'))
+  /* وبنوكُ gat-quant تُوضَع في الصندوقِ بأسمائِها كما في الصفحة، وإلّا
+     لم تجد doseBanks إلّا QUANT فظُنَّ التوزيعُ سليمًا وهو ناقص. */
+  sb.CMPG = BANKS[1].g; sb.CMPG_AR = BANKS[1].ar;
+  sb.CHARTG = BANKS[2].g; sb.CHARTG_AR = BANKS[2].ar;
+  sb.MULG = BANKS[3].g; sb.MULG_AR = BANKS[3].ar;
+  if (!take('doseBanks','fn') || !take('doseFind','fn') || !take('genQuant','fn') || !take('doseQuant','fn'))
     E('doseQuant لا تُنتزَع — فتوزيعُها لا يُفحَص');
   else {
     const seen = {}, name2door = {};
@@ -6214,22 +6341,27 @@ function quantDosePath(){
   (EX || []).forEach(e => {
     const [skill, qtext, wrong, right] = e;
     if (e.length !== 5) return E('مثالٌ ناقصُ الحقول: «' + skill + '»');
-    const k = AR.indexOf(skill);
-    if (k < 0) return E('مثالٌ لمهارةٍ لا وجودَ لها: «' + skill + '»');
+    const gen = findGen(skill);
+    if (!gen) return E('مثالٌ لمهارةٍ لا مولّدَ لها: «' + skill + '»');
     let hit = null;
     for (let i = 0; i < 40000 && !hit; i++){
-      let q; try { q = QUANT[k](); } catch(err){ return E('مولّدُ «' + skill + '» يرمي: ' + String(err.message).slice(0,50)); }
+      let q; try { q = gen(); } catch(err){ return E('مولّدُ «' + skill + '» يرمي: ' + String(err.message).slice(0,50)); }
       if (q && q[0] === qtext) hit = q;
     }
     if (!hit)
       return E('مثالُ «' + skill + '» لا يخرج من مولّدِه أبدًا — يُعلَّم حالةً لن يراها: «' + String(qtext).slice(0,56) + '»');
-    const got = Number(hit[1][hit[2]]);
-    if (got !== Number(right))
+    /* ⚠️ وجوابُ المقارنةِ نصٌّ لا رقمٌ («القيمتان متساويتان»)، وNumber
+       عليه NaN — وNaN لا يساوي نفسَه، فكان كلُّ مثالٍ نصّيٍّ يُرمى خطأً.
+       فالمقابلةُ بالنصِّ متى لم يكن الطرفانِ عددَين. */
+    const same = (a3, b3) => (isFinite(Number(a3)) && isFinite(Number(b3)))
+      ? Number(a3) === Number(b3) : String(a3).trim() === String(b3).trim();
+    const got = hit[1][hit[2]];
+    if (!same(got, right))
       E('مثالُ «' + skill + '»: الصوابُ المكتوبُ ' + right + ' والمولّدُ يقول ' + got);
-    if (hit[1].map(Number).indexOf(Number(wrong)) < 0)
+    if (!hit[1].some(o => same(o, wrong)))
       E('مثالُ «' + skill + '»: الخطأُ المحذَّرُ منه (' + wrong + ') ليس من خياراتِ السؤال (' +
         hit[1].join('، ') + ') — فالتحذيرُ من خطأٍ لا يقع');
-    if (Number(wrong) === Number(right))
+    if (same(wrong, right))
       E('مثالُ «' + skill + '»: الخطأُ والصوابُ واحد');
   });
   return out;
