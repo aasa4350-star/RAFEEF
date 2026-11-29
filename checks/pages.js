@@ -341,6 +341,7 @@ function run(){
   issues.push(...writeGoalPath());
   issues.push(...skillsRecordedPath());
   issues.push(...math5DosePath());
+  issues.push(...en4DosePath());
   issues.push(...clickExclusion());
   issues.push(...paceCurriculum());
   issues.push(...ytPath());
@@ -2119,6 +2120,203 @@ function math5DosePath(){
     E('اللافتةُ بلا زرٍّ يفتح الجرعة — فهي خبرٌ لا طريق');
   if (!/closest\("\[data-goto-dose\]"\)/.test(r))
     E('زرُّ الجرعةِ بلا معالِجٍ مفوَّض — فهو زرٌّ لا يفعل شيئًا');
+  return out;
+}
+
+/* ═══ جرعةُ سعودٍ الإنجليزيّة — حارسُها يُشغِّلها لا يقرؤها ═══════════
+   بُنيت في ٢٩ نوفمبرَ ٢٠٢٦ على قياسِ ٣٤٧ جلسةً و٢٠٩٨ سؤالًا في بنكِ
+   المنهج. والحارسُ هنا يستخرج doseItems وDOSE_SETS وdoseKeys وdoseDone
+   من الصفحةِ نفسِها ويُجري عليها أوراقًا حقيقيّةً — لا يقابل نصًّا
+   بنصّ: الدرسُ الذي تكرّر عندنا أنّ فحصَ النصِّ يمرّ عليه التحويرُ
+   بتغييرِ الصياغةِ وحدَها. */
+function en4DosePath(){
+  const out = [], F = 'english.html', fp = path.join(ROOT, F);
+  const E = m => out.push({ sev:'خطأ', file:F, msg:m });
+  if (!fs.existsSync(fp)) { E('صفحةُ إنجليزيِّ الرابعِ غائبة'); return out; }
+  const src = fs.readFileSync(fp, 'utf8');
+
+  /* الأبوابُ الخمسةُ ومولّداتُها — هي المقيسةُ بعينِها، لا تزيد ولا تنقص.
+     وgWhose داخلةٌ للمقابلةِ لا لضعفِها (٥٦٪)، وهو مكتوبٌ في الصفحة. */
+  const WANT = ['gToolAr','gTool','gPoss','gWhose','gVerb3Ar','gVerb3','gVerb4',
+                'gPastNeg','gIrr','gConj'];
+
+  /* ١) تُحمَّل الصفحةُ باسمِ صاحبِ الجرعةِ ثمّ تُقرأ أدواتُها */
+  const c = makeCtx();
+  c.location.search = '?who=saud';
+  [...src.matchAll(/<script[^>]*\bsrc="([^"]+)"/g)].forEach(m => {
+    const p = path.join(ROOT, m[1]);
+    if (fs.existsSync(p)) { try { vm.runInContext(fs.readFileSync(p, 'utf8'), c, { timeout:8000 }); } catch(e){} }
+  });
+  [...src.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].forEach(m => {
+    try { vm.runInContext(m[1], c, { timeout:15000 }); } catch(e){}
+  });
+  const get = n => { try { return vm.runInContext(n, c); } catch(e){ return undefined; } };
+  const SETS = get('DOSE_SETS'), pick = get('doseItems'), AR = get('GEN_AR'),
+        done = get('doseDone'), keys = get('doseKeys');
+
+  if (!Array.isArray(SETS) || !SETS.length) { E('DOSE_SETS غائبةٌ أو لا تُشغَّل — فلا جرعةَ أصلًا'); return out; }
+  if (typeof pick !== 'function') { E('doseItems غائبةٌ — فالجرعةُ بلا ورقة'); return out; }
+
+  /* ٢) الأبوابُ تدرّب ما قِيس ولا تزيد عليه */
+  const flat = [];
+  SETS.forEach(s => (Array.isArray(s[1]) ? s[1] : []).forEach(g => { if (typeof g === 'function') flat.push(g.name); }));
+  const miss = WANT.filter(w => flat.indexOf(w) < 0);
+  const extra = flat.filter(g => WANT.indexOf(g) < 0);
+  if (miss.length) E('الجرعةُ لا تدرّب ما قِيس: ناقصٌ ' + miss.join(' · '));
+  if (extra.length) E('الجرعةُ تدرّب ما لم يُقَس: زائدٌ ' + extra.join(' · ') + ' — فيُهدَر وقتُه في غيرِ ضعفِه');
+  /* وكلُّ بابٍ له عنوانٌ يُقرأ: اللافتةُ تسمّي الأوّلَ للطفل */
+  SETS.forEach((s, i) => {
+    if (!s[0] || String(s[0]).trim().length < 4) E('البابُ رقم ' + (i+1) + ' بلا عنوانٍ مقروء');
+  });
+
+  /* ٣) الصيغةُ العربيّةُ هي علاجُ البابَين الراكدَين: «ما معنى: المكنسة؟»
+     ⇐ broom. فإن عادت إلى التعريفِ الإنجليزيِّ عاد المجهولان في سؤالٍ
+     واحدٍ وعاد ٣٥٪ بعد ١٢٢ سؤالًا. ويُفحَص أنّ صيغةَ الامتحانِ باقيةٌ
+     أيضًا — فالجرعةُ تمهّد للامتحانِ لا تستبدله. */
+  [['gToolAr', true], ['gVerb3Ar', true], ['gTool', false], ['gVerb3', false]].forEach(p => {
+    const g = get(p[0]);
+    if (typeof g !== 'function') { E('المولّدُ ' + p[0] + ' غيرُ معرَّف'); return; }
+    let q = null; for (let t = 0; t < 40 && !q; t++) { try { q = g(); } catch(e){} }
+    if (!q) { E('المولّدُ ' + p[0] + ' لا يُخرج سؤالًا'); return; }
+    const arabicStem = /[؀-ۿ]/.test(String(q[0]).replace(/<[^>]*>/g, ''));
+    const latinStem = /[A-Za-z]/.test(String(q[0]).replace(/<[^>]*>/g, ''));
+    if (p[1] && (!arabicStem || latinStem))
+      E('الصيغةُ العربيّةُ في ' + p[0] + ' ليست عربيّةً — وهي علاجُ البابِ الراكد: من لا يقرأ التعريفَ الإنجليزيَّ لا يبلغ الكلمةَ به');
+    if (!p[1] && !latinStem)
+      E('صيغةُ الامتحانِ في ' + p[0] + ' لم تعد بالتعريفِ الإنجليزيّ — والجرعةُ تمهّد للامتحانِ لا تستبدله');
+    if (!/[A-Za-z]/.test(String(q[1][q[2]]).replace(/<[^>]*>/g, '')))
+      E('جوابُ ' + p[0] + ' ليس كلمةً إنجليزيّةً');
+  });
+
+  /* ٤) ورقةٌ حقيقيّةٌ تُجرى ستّين مرّة: العددُ، ولا تكرار، ووسمٌ عربيٌّ
+     لكلِّ سؤال، والأبوابُ كلُّها تُطرَق. */
+  const N = 60, WANT_N = 12;
+  const byGen = {}, byDoor = {};
+  const doorOf = {};
+  SETS.forEach(s => (s[1] || []).forEach(g => { if (typeof g === 'function') doorOf[g.name] = s[0]; }));
+  let noAr = new Set(), dup = 0, badLen = 0, total = 0;
+  for (let r = 0; r < N; r++) {
+    let it = null; try { it = pick(WANT_N); } catch(e){}
+    if (!Array.isArray(it)) { E('doseItems رمت أو لم تردّ مصفوفة'); return out; }
+    if (it.length !== WANT_N) badLen++;
+    const seen = {};
+    it.forEach(q => {
+      total++;
+      const g = q && q.__g;
+      if (!g || !(AR && AR[g])) noAr.add(String(g || '(بلا وسم)'));
+      byGen[g] = (byGen[g] || 0) + 1;
+      byDoor[doorOf[g] || '(خارج الأبواب)'] = (byDoor[doorOf[g] || '(خارج الأبواب)'] || 0) + 1;
+      if (seen[q[0]]) dup++; seen[q[0]] = 1;
+    });
+  }
+  if (badLen) E('ورقةُ الجرعةِ لا تبلغ ' + WANT_N + ' سؤالًا في ' + badLen + ' من ' + N + ' محاولة');
+  if (dup) E('في ورقةِ الجرعةِ سؤالٌ مكرَّرٌ (' + dup + ' مرّةً في ' + N + ' ورقة)');
+  /* ⚠️ ولا يُطبَع اسمُ دالّةٍ في تقريرٍ يقرأه الأب — وهو عيبٌ وقع من قبلُ
+     في math9.html فظهر «gConsecFamily» في تقريرِ حسن. */
+  if (noAr.size) E('مولّدٌ في الجرعةِ بلا وسمٍ عربيٍّ في GEN_AR: ' + [...noAr].join(' · ') + ' — فيظهر اسمُ الدالّةِ في التقرير');
+  if (byDoor['(خارج الأبواب)']) E('في الورقةِ أسئلةٌ من خارجِ أبوابِ الجرعة');
+  /* وكلُّ بابٍ يُطرَق: جرعةٌ تملؤها مهارةٌ واحدةٌ لا تعالج خمسًا.
+     والحدُّ الأدنى ١٢٪ — والتوزيعُ السويُّ ١٧٪ إلى ٢٥٪ (١٢ على ٥). */
+  SETS.forEach(s => {
+    const n = byDoor[s[0]] || 0, pc = Math.round(100 * n / total);
+    if (pc < 12) E('البابُ «' + s[0] + '» ' + pc + '٪ من الورقةِ فقط — فالجرعةُ تميل إلى بابٍ وتترك الباقي');
+  });
+  WANT.forEach(w => { if (!byGen[w]) E('المولّدُ ' + w + ' لم يخرج في ' + (N * WANT_N) + ' سؤالًا — فهو في القائمةِ ولا يُدرَّب'); });
+
+  /* ٥) المعجمُ مولَّدٌ من القوائمِ لا منسوخٌ نصًّا: لو نُسخ تخلّف متى
+     زِيدت كلمة — وقد زِيدت TOOLS من ثلاثٍ إلى خمسَ عشرةَ وCONJ من
+     خمسٍ إلى أربعَ عشرةَ من قبلُ، فالخطرُ مُجرَّبٌ لا متوهَّم. */
+  if (typeof keys !== 'function') E('doseKeys غائبةٌ — فالجرعةُ ورقةٌ بلا شرح');
+  else {
+    let html = ''; try { html = String(keys()); } catch(e){ E('doseKeys لا تُشغَّل: ' + String(e.message).slice(0,60)); }
+    [['TOOLS', 1], ['VERB3', 1], ['VERB4', 1], ['IRR', 1], ['POSS', 1]].forEach(p => {
+      const pool = get(p[0]);
+      if (!Array.isArray(pool) || !pool.length) { E('القائمةُ ' + p[0] + ' غائبة'); return; }
+      const lost = pool.filter(x => html.indexOf(String(x[0])) < 0);
+      if (lost.length)
+        E('المعجمُ لا يعرض ' + lost.length + ' من ' + pool.length + ' في ' + p[0] +
+          ' (' + lost.slice(0,3).map(x => x[0]).join(' · ') + ') — فهو منسوخٌ لا مولَّدٌ من القائمة');
+    });
+    const CONJ = get('CONJ');
+    if (Array.isArray(CONJ)) {
+      const ans = [...new Set(CONJ.map(x => x[1]))];
+      const lost = ans.filter(a => html.indexOf('>' + a + '<') < 0);
+      if (lost.length) E('مفاتيحُ أدواتِ الربطِ ينقصها: ' + lost.join(' · '));
+    }
+    /* ⚠️ والمصفوفةُ لا تُدرَج في النصِّ مصفوفةً: toString يصلها بفاصلةٍ
+       لاتينيّةٍ لاصقةٍ بالكلمةِ فتُقرأ «‏and,» كأنّ الفاصلةَ منها. رُئي
+       في الصورةِ قبل النشر. */
+    if (/<\/span>,/.test(html))
+      E('بنودُ المعجمِ تصلها فاصلةٌ لاتينيّةٌ لاصقة — مصفوفةٌ أُدرجت في النصِّ مصفوفةً فوصلها toString');
+  }
+
+  /* ٦) وحدُّ التوقّفِ يُشغَّل لا يُقرَأ — فالجرعةُ دواءٌ لا طعامٌ دائم */
+  if (typeof done !== 'function') E('doseDone غائبةٌ — فالجرعةُ لا تتوقّف');
+  else {
+    [['بلا جلسات',                    { sessions:0, correct:0,  total:0   }, false],
+     ['جلستان بتسعين بالمئة',         { sessions:2, correct:18, total:20  }, false],
+     ['ثلاثُ جلساتٍ بستّين',           { sessions:3, correct:18, total:30  }, false],
+     ['ثلاثُ جلساتٍ بتسعٍ وسبعين',     { sessions:3, correct:79, total:100 }, false],
+     ['ثلاثُ جلساتٍ وأسئلةٌ قليلة',    { sessions:3, correct:18, total:20  }, false],
+     ['جلسةٌ واحدةٌ بتسعين ومئةِ سؤال', { sessions:1, correct:90, total:100 }, false],
+     ['ثلاثُ جلساتٍ بثمانين',          { sessions:3, correct:24, total:30  }, true ],
+     ['أربعُ جلساتٍ بتسعين',           { sessions:4, correct:36, total:40  }, true ]
+    ].forEach(cs => {
+      let got = null; try { got = done(cs[1]); } catch(e){}
+      if (got !== cs[2]) E('حدُّ توقّفِ الجرعةِ خطأٌ في «' + cs[0] + '»: ردَّ ' + String(got) + ' والصوابُ ' + String(cs[2]));
+    });
+  }
+
+  /* ٧) وهي لمن قِيست عليه وحدَه، وتُنزَع من CFG لغيرِه */
+  if (!/var DOSE_ON = \(who === "saud"\)/.test(src))
+    E('الجرعةُ غيرُ مقصورةٍ على من قِيست أخطاؤه — فتُعرَض لغيرِه بلا قياس');
+  if (!/if\(!DOSE_ON\) delete CFG\.dose;/.test(src))
+    E('بندُ الجرعةِ يبقى في CFG لغيرِ صاحبِها — فيظهر تبويبٌ بلا لوحة');
+  /* ⚠️ والجرعةُ ليست وحدةً: مولّداتُها مُعارةٌ من الوحدات، فلو حُسِبت
+     بابًا في topicOfGen قُيّدت نتيجةُ الشاملِ لها ونجت الوحدةُ من الحكم. */
+  if (!/id==="dose"\)\s*return;/.test(src))
+    E('«علاجي» يحسب الجرعةَ وحدةً — فنتيجةُ الشاملِ تُقيَّد لها وتنجو الوحدةُ من الحكم');
+  /* ⚠️ ومسحُ CFG مكتوبٌ مرّتَين — في ‎__bankAr وفي ‎__genLessonAr — فلا
+     يكفي أن يُستثنى في إحداهما: الوسمُ ينزل إلى اسمِ الجرعةِ من الأخرى
+     فيُقرأ في التقرير «جرعة مركّزة» بدل «‏2) Chores». فيُعَدّ الاستثناءُ
+     لا يُلتمَس. (ودرسُ pace.js: قاعدةٌ في نسختَين تتفرّق فيمرّ العطبُ
+     في إحداهما صامتًا.) */
+  const scans = (src.match(/for\(var i=0;i<ks\.length;i\+\+\)/g) || []).length;
+  const guarded = (src.match(/ks\[i\]==="dose"\) continue;/g) || []).length;
+  if (scans && guarded < scans)
+    E('مسحُ CFG يستثني الجرعةَ في ' + guarded + ' من ' + scans + ' موضعًا — فوسمُ المهارةِ ينزل إلى اسمِ الجرعةِ بدلَ اسمِ الوحدة');
+
+  /* ٨) وتُذكَر حيث هو: جرعةُ حسنٍ وأسامةَ بُنيتا أوّلَ تبويبٍ ومضت
+     أيّامٌ بصفرِ جلسات. فاللافتةُ في الوحدةِ التي يفتحها، لا فيها. */
+  if (!/DOSE_STAT && DOSE_STAT\.sessions === 0/.test(src))
+    E('لا لافتةَ لمن لم يفتح الجرعةَ قطُّ');
+  if (!/id !== "dose"/.test(src))
+    E('اللافتةُ تُعرَض داخلَ الجرعةِ نفسِها — وهو موضعٌ لا يحتاجها');
+  if (!/<button type="button" data-goto-dose/.test(src))
+    E('اللافتةُ بلا زرٍّ يفتح الجرعة — فهي خبرٌ لا طريق');
+  if (!/closest\("\[data-goto-dose\]"\)/.test(src))
+    E('زرُّ الجرعةِ بلا معالِجٍ مفوَّض — فهو زرٌّ لا يفعل شيئًا');
+
+  /* ٩) والعدُّ من الخادمِ لا من الجهاز، ولا تُعَدُّ جلسةٌ غيرُ محتسبة */
+  const dfi = src.indexOf('function doseFetch');
+  if (dfi < 0 || !/meta->>test=eq/.test(src.slice(dfi, dfi + 1400)))
+    E('عدُّ الجرعةِ من الجهازِ لا من الخادم — فيضيع بتبديلِ جهازٍ أو مسحِ ذاكرة');
+  if (!/if\(m\.trusted === false\) return;/.test(src))
+    E('عدُّ الجرعةِ يضمّ جلسةً غيرَ محتسبة — فيُقال له «تمّت» وهو لم يحلّ');
+  if (!/\[data-dose-banner\]/.test(src) || !/data-dose-banner>/.test(src))
+    E('لافتةُ الجرعةِ لا تُحدَّث بعد وصولِ العدِّ من الخادم');
+
+  /* ١٠) والشرحُ قبل السؤال — وموضعُ النداءِ هو المقياسُ لا وجودُ الدالّة:
+     كان شرطٌ مثلُه يصدُق على تعريفِ الدالّةِ نفسِه فمرَّ حذفُ العرض. */
+  if (!/if\(id === "dose"\)\{[\s\S]{0,900}?doseKeys\(\)/.test(src))
+    E('المفاتيحُ والمعجمُ لا يُعرَضان فوقَ الورقة — والجرعةُ تعليمٌ قبل أن تكون اختبارًا');
+  if (!/if\(id === "dose"\)\{[\s\S]{0,900}?doseWorked\(\)/.test(src))
+    E('الأمثلةُ المحلولةُ لا تُعرَض فوقَ الورقة');
+
+  /* ١١) والجزيرةُ اللاتينيّةُ معزولةٌ حيثما وقعت: كان العزلُ مقصورًا على
+     ‎.stem و‎.explain، فظهر معجمُ الجرعةِ في ‎.intro مبعثرًا. */
+  if (!/^\s*\.en\{[^}]*unicode-bidi:isolate/m.test(src))
+    E('‎.en بلا عزلٍ عامّ — فنصوصُ ‎.intro تعرض الإنجليزيَّ مبعثرًا داخلَ العربيّ');
   return out;
 }
 

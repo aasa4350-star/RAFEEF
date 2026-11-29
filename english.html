@@ -53,6 +53,12 @@
   .q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 17px;margin-bottom:13px;box-shadow:var(--shadow)}
   .q .num{font-size:.8rem;color:var(--accent);font-weight:800}
   .stem{font-weight:700;margin:5px 0 9px;font-size:1.06rem}
+  /* ⚠️ الجزيرةُ اللاتينيّةُ في نصٍّ عربيٍّ تُعزَل وإلّا انقلبت — وكان
+     العزلُ مقصورًا على ‎.stem و‎.explain و‎.prow، فنصوصُ ‎.intro تعرض
+     «didn't play لا didn't played» مبعثرةً، وفيها كلمةُ الوحدةِ نفسُها.
+     فصار العزلُ على ‎.en حيثما وقعت، والقواعدُ الثلاثُ تحتها تخصيصٌ
+     زائدٌ أُبقي كما هو. (الدرسُ نفسُه في bidi-iso.js منذ ٢٧ نوفمبر.) */
+  .en{direction:ltr;unicode-bidi:isolate}
   .stem .en{direction:ltr;unicode-bidi:isolate}
   .opts{display:grid;gap:8px}
   .opts button{border:1.5px solid var(--line);background:transparent;color:var(--ink);padding:12px 14px;border-radius:12px;font-size:1.05rem;cursor:pointer;font-family:inherit;direction:ltr;text-align:left}
@@ -73,7 +79,7 @@
   .prow .en{direction:ltr;unicode-bidi:isolate;font-weight:700}
   .prow .pfb{font-weight:700;font-size:.9rem}
 </style>
-<script src="build-check.js?v=ce6459164d" defer></script>
+<script src="build-check.js?v=6ccd4765d3" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -404,6 +410,12 @@ var TOOLS = [["broom","المكنسة","you sweep the floor with it"],["bucket",
 function gChoreV(){ var p=gp(CHORE); var o=opt(p[0], dist(CHORE,p,0)); return ["Complete: "+en("___ "+p[1]), o[0], o[1], en(p[0]+" "+p[1])+"."]; }
 function gChoreO(){ var p=gp(CHORE); var o=opt(p[1], dist(CHORE,p,1)); return ["Complete: "+en(p[0]+" ___"), o[0], o[1], en(p[0]+" "+p[1])+"."]; }
 function gTool(){ var p=gp(TOOLS); var o=opt(p[0], dist(TOOLS,p,0)); return ["Which word means: <b>"+p[2]+"</b>?", o[0].map(en), o[1], en(p[0])+" — "+p[2]+"."]; }
+/* ⚠️ والمجهولان لا يُسألان في سؤالٍ واحد: «‪you sweep the floor with it‬» ⇐
+   broom تعريفٌ إنجليزيٌّ يُسأل عن كلمةٍ إنجليزيّةٍ، فمن لا يقرأ التعريفَ
+   لا يبلغ الكلمة. وقِيس أثرُه: ٣٥٪ بعد ١٢٢ سؤالًا بلا حركة. فصيغةُ
+   المعنى بالعربيِّ تُسبقها — وهي قائمةٌ في الصفحةِ أصلًا في gWAdjAr
+   وgNatureAr، فليست ابتكارًا هنا بل تعميمُ ما ثبت. */
+function gToolAr(){ var p=gp(TOOLS); var o=opt(p[0], dist(TOOLS,p,0)); return ["ما معنى: <b>"+p[1]+"</b>؟", o[0].map(en), o[1], en(p[0])+" — "+p[1]+"."]; }
 function gProg(){ var items=[["I ___ reading now.","am"],["She ___ cooking dinner.","is"],["They ___ playing football.","are"],["What ___ you doing?","are"],["He ___ sleeping.","is"]]; var p=gp(items); var o=opt(p[1], ["am","is","are"].filter(function(x){return x!==p[1];})); return ["Complete (Present Continuous): "+en(p[0]), o[0], o[1], "الصحيح: "+en(p[1])+" (be + verb-ing)."]; }
 function gCan(){ var items=["___ you help me, please?","___ I take out the trash for you?","___ you open the window, please?"]; var p=gp(items); var o=opt("Can", ["Am","Did"]); return ["Complete (request / offer): "+en(p), o[0], o[1], en("Can")+" تُستخدم للطلب والعرض بأدب."]; }
 
@@ -411,6 +423,8 @@ function gCan(){ var items=["___ you help me, please?","___ I take out the trash
 var VERB3 = [["call","يتّصل/ينادي","to speak to someone on the phone"],["carry","يحمل","to hold something and take it with you"],["climb","يتسلّق","to go up something high"],["cry","يبكي","to have tears in your eyes"],["laugh","يضحك","to make a happy sound"],["shout","يصرخ","to speak very loudly"],["invite","يدعو","to ask someone to come"],["plant","يزرع","to put a seed in the ground"],["water","يسقي","to give a plant a drink"],["wait","ينتظر","to stay until something happens"],["prefer","يفضّل","to like one thing more than another"],["score","يسجّل هدفًا","to get a goal or a point"]];
 var REG = [["play","played"],["walk","walked"],["jump","jumped"],["wait","waited"],["plant","planted"],["call","called"],["climb","climbed"],["laugh","laughed"],["shout","shouted"],["water","watered"],["open","opened"],["clean","cleaned"]];
 function gVerb3(){ var p=gp(VERB3); var o=opt(p[0], dist(VERB3,p,0)); return ["Which word means: <b>"+p[2]+"</b>?", o[0].map(en), o[1], en(p[0])+" — "+p[2]+"."]; }
+/* والعلّةُ هي علّةُ gTool نفسُها: ٤٠٪ بعد ٣٠ سؤالًا */
+function gVerb3Ar(){ var p=gp(VERB3); var o=opt(p[0], dist(VERB3,p,0)); return ["ما معنى: <b>"+p[1]+"</b>؟", o[0].map(en), o[1], en(p[0])+" — "+p[1]+"."]; }
 function gPastReg(){ var p=gp(REG); var o=opt(p[1], [p[0], p[0]+"ing"]); return ["Simple Past of "+en("«"+p[0]+"»")+"?", o[0], o[1], en(p[0]+" → "+p[1])+" (نضيف ed)."]; }
 function gPastNeg(){ var items=[["She ___ (not/play) yesterday.","didn't play","doesn't play"],["He ___ (not/laugh).","didn't laugh","don't laugh"],["They ___ (not/win).","didn't win","aren't win"]]; var p=gp(items); var o=opt(p[1], [p[2],"not play"]); return ["Complete — negative (Simple Past): "+en(p[0]), o[0], o[1], "النفي في الماضي: "+en("didn't + verb")+"."]; }
 function gPastQ(){ var items=[["Did you win the game? — Yes, I ___.","did","didn't"],["Did she laugh? — No, she ___.","didn't","did"],["Did they play? — Yes, they ___.","did","didn't"]]; var p=gp(items); var o=opt(p[1], [p[2],"do"]); return ["Complete the short answer: "+en(p[0]), o[0], o[1], "الإجابة القصيرة: "+en(p[1])+"."]; }
@@ -593,9 +607,11 @@ var GEN_AR = {
   gChoreV: "مفردات: أفعال أعمال المنزل",
   gChoreO: "مفردات: مفعول أعمال المنزل",
   gTool: "مفردات: أدوات التنظيف",
+  gToolAr: "مفردات: أدوات التنظيف — المعنى بالعربيّ",
   gProg: "قواعد: المضارع المستمرّ",
   gCan: "قواعد: can للطلب والعرض",
   gVerb3: "مفردات: أفعال القصص",
+  gVerb3Ar: "مفردات: أفعال القصص — المعنى بالعربيّ",
   gPastReg: "قواعد: الماضي المنتظم (‑ed)",
   gPastNeg: "قواعد: نفي الماضي (didn't)",
   gPastQ: "قواعد: سؤال الماضي والجواب القصير",
@@ -617,6 +633,8 @@ var GEN_AR = {
   gGoing: "قواعد: be going to للمستقبل",
   gToBeW: "قواعد: الفعل to be",
 };
+/* الجرعةُ لسعودٍ وحدَه: قِيست على أخطائِه هو، فلا تُعرَض لغيرِه بلا قياس */
+var DOSE_ON = (who === "saud");
 var app = document.getElementById("app");
 if(!NAMES[who]){
   app.innerHTML = '<div class="locked">افتح الرابط مع اسم الابن، مثل: ?who=saud</div>';
@@ -626,7 +644,8 @@ if(!NAMES[who]){
     '<div class="bar"><a href="quiz.html?who='+who+'">📝 اختبر نفسك</a><a href="reading.html?who='+who+'">🔊 القراءة والاستماع</a></div>'+
     '<div class="unit">'+(TERM2 ? '📘 مطابق لكتاب الإنجليزي — 8 وحدات كاملة (Part 1 + Part 2)' : '📘 مطابق لكتاب الإنجليزي — الفصل الدراسي الأول: الترحيب + الوحدات 1–4')+'</div>'+
     '<div class="tabs" role="tablist">'+
-      '<button data-tab="w" aria-selected="true">W) Welcome</button>'+
+      (DOSE_ON ? '<button data-tab="dose" aria-selected="true">جرعة مركّزة 💊</button>' : '')+
+      '<button data-tab="w" aria-selected="'+(DOSE_ON?'false':'true')+'">W) Welcome</button>'+
       '<button data-tab="u1" aria-selected="false">1) Family</button>'+
       '<button data-tab="u2" aria-selected="false">2) Chores</button>'+
       '<button data-tab="u3" aria-selected="false">3) Stories</button>'+
@@ -638,8 +657,9 @@ if(!NAMES[who]){
       '<button data-tab="all" aria-selected="false">اختبار شامل 📝</button>'+
       '<button data-tab="rem" aria-selected="false">علاجي 💪</button>'+
     '</div>'+
+    (DOSE_ON ? '<section class="panel active" id="dose"></section>' : '')+
     '<section class="panel" id="all"></section>'+
-    '<section class="panel active" id="w"></section>'+
+    '<section class="panel'+(DOSE_ON?'':' active')+'" id="w"></section>'+
     '<section class="panel" id="u1"></section>'+
     '<section class="panel" id="u2"></section>'+
     '<section class="panel" id="u3"></section>'+
@@ -651,7 +671,189 @@ if(!NAMES[who]){
     '<section class="panel" id="rem"></section>'+
     '<footer>English · Grade 4 · Part 1 (Welcome + Units 1–4) · مطابق للكتاب — من إعداد المعلّم</footer>';
 
+  /* ═══ جرعةُ سعودٍ الإنجليزيّةُ المركَّزة ═══════════════════════════
+     طلبُ الأب (٢٩ نوفمبرَ ٢٠٢٦): «حط لسعود جرعة مركزة انجليزي».
+
+     وقِيست جلساتُه في بنكِ المنهجِ كلُّها في اليومِ نفسِه: ٣٤٧ جلسةً
+     و٢٠٩٨ سؤالًا و٢١ مهارةً مقيسة. والقاعدةُ هي قاعدةُ جرعتَي حسنٍ
+     وأسامةَ نفسُها — عيّنةٌ أربعٌ فأكثرُ ونسبةٌ دون النصف، ثمّ يخرج
+     ما تعافى:
+
+       أدوات التنظيف        ٣٥٪ (٤٣/١٢٢) — وفي آخرِ ٤٥ يومًا ٢١٪ (٣/١٤)
+       أدوات الربط          ٩٪  (١/١١)
+       ضمائر الملكيّة       ٢٦٪ (١٣/٥٠)
+       الماضي الشاذّ        ٣٦٪ (٤/١١)
+       أفعال ما بعد المدرسة ٣٦٪ (٨/٢٢)
+       نفي الماضي (didn't)  ٣٨٪ (٦/١٦)  — وفي آخرِ ٤٥ يومًا ٤٠٪
+       أفعال القصص          ٤٠٪ (١٢/٣٠) — وفي آخرِ ٤٥ يومًا ٤٣٪
+
+     وخرج ما تعافى فلم يُحشَر فيها: مفعولُ أعمالِ المنزلِ ٤٨٪ ⇐ ٩٦٪ في
+     الأخير، وأفعالُها ٥٧٪ ⇐ ٩٣٪، والماضي المنتظمُ ٧٠٪ ⇐ ٨٣٪، وسؤالُ
+     الماضي ٧٣٪ ⇐ ٧٩٪ — فالجرعةُ دواءٌ لا طعامٌ دائم.
+
+     وواحدٌ أُدخل للمقابلةِ لا لضعفِه، ونسبتُه مكتوبةٌ صريحةً حتّى لا
+     يُظنَّ ضعفًا مقيسًا دون النصف: gWhose ٥٦٪ (٣٢/٥٧) — وهو الصيغةُ
+     المطبَّقةُ للقاعدةِ نفسِها (It's her bag = It's hers)، فالقاعدةُ
+     تُحكَم بها لا بالتصريفِ المجرَّد.
+
+     ⚠️ وأمرٌ دلّ عليه القياسُ ولم يكن في الطلب: بابا «أدوات التنظيف»
+     و«أفعال القصص» لم يكن لهما إلّا صيغةٌ واحدةٌ — تعريفٌ إنجليزيٌّ
+     يُسأل عن كلمةٍ إنجليزيّة. فزِيدت صيغةُ المعنى بالعربيِّ (gToolAr
+     وgVerb3Ar) وتُقدَّم عليها، والقائمتان تُعرَضان معجمًا فوقَ الورقة:
+     من لا يعرف الكلمةَ لا يستنبطها بالتكرار. */
+  /* ⚠️ والترتيبُ هنا ليس زينةً: اثنا عشرَ سؤالًا على خمسةِ أبوابٍ =
+     بابان يأخذان ثلاثةً وثلاثةٌ تأخذ اثنَين، والزيادةُ تنزل على
+     الأوّلَين دائمًا (out.length % sets.length). فرُتِّبت بثقلِ الحاجةِ
+     — النسبةُ في العيّنة، لا النسبةُ وحدَها: «أدوات التنظيف» ٣٥٪ في
+     ١٢٢ سؤالًا أثقلُ من «أدوات الربط» ٩٪ في أحدَ عشر. */
+  var DOSE_SETS = [
+    ["🧹 أدوات التنظيف",               [gToolAr, gTool]],          /* ٣٥٪ · ١٢٢ سؤالًا */
+    ["👜 ضمائر الملكيّة",              [gPoss, gWhose]],           /* ٢٦٪ · ٥٠ سؤالًا */
+    ["📖 أفعال القصص وما بعد المدرسة", [gVerb3Ar, gVerb3, gVerb4]], /* ٣٦–٤٠٪ · ٥٢ سؤالًا */
+    ["⏮️ الماضي: النفي والشاذّ",       [gPastNeg, gIrr]],          /* ٣٦–٣٨٪ · ٢٧ سؤالًا */
+    ["🔗 أدوات الربط",                 [gConj]]                    /* ٩٪ · ١١ سؤالًا */
+  ];
+  var DOSE_AR = {
+    gToolAr:"أدوات التنظيف — المعنى بالعربيّ", gTool:"أدوات التنظيف — بالتعريف الإنجليزيّ",
+    gVerb3Ar:"أفعال القصص — المعنى بالعربيّ",  gVerb3:"أفعال القصص — بالتعريف الإنجليزيّ",
+    gVerb4:"أنشطة ما بعد المدرسة",             gPastNeg:"نفي الماضي (didn't)",
+    gIrr:"الماضي الشاذّ",                      gPoss:"ضمائر الملكيّة (mine / yours)",
+    gWhose:"الملكيّة في جملة (It's hers)",     gConj:"أدوات الربط"
+  };
+  /* ونصُّ البحثِ يسمّي الوحدةَ بعنوانِها ثمّ الصفَّ — وهي القاعدةُ التي
+     صُحِّحت في REMTOPICS، فالقاعدةُ المجرّدةُ تردُّ دروسَ أعمارٍ أخرى. */
+  var DOSE_YT = {
+    gToolAr:"Unit 2 Chores cleaning tools انجليزي رابع ابتدائي",
+    gTool:"Unit 2 Chores cleaning tools انجليزي رابع ابتدائي",
+    gVerb3Ar:"Unit 3 Stories verbs انجليزي رابع ابتدائي",
+    gVerb3:"Unit 3 Stories verbs انجليزي رابع ابتدائي",
+    gVerb4:"Unit 4 After-School Fun activities انجليزي رابع ابتدائي",
+    gPastNeg:"Unit 3 Stories past negative didn't انجليزي رابع ابتدائي",
+    gIrr:"Unit 4 irregular past verbs went saw انجليزي رابع ابتدائي",
+    gPoss:"Unit 1 possessive pronouns mine yours hers انجليزي رابع ابتدائي",
+    gWhose:"Unit 1 Family whose possessive pronouns انجليزي رابع ابتدائي",
+    gConj:"Unit 4 linking words and but because so انجليزي رابع ابتدائي"
+  };
+  var DOSE_LABEL = "إنجليزي خ٤ — جرعة مركّزة 💊";
+  var DOSE_STAT = null;
+  /* العدُّ من الخادمِ لا من الجهازِ فلا يضيع بتبديلِ جهازٍ أو مسحِ ذاكرة */
+  function doseFetch(){
+    if(!DOSE_ON) return;
+    try{
+      fetch(SUPA_URL+"/rest/v1/attempts?select=meta&student=eq."+encodeURIComponent(name)+
+          "&meta->>test=eq."+encodeURIComponent(DOSE_LABEL)+"&order=created_at.desc&limit=200",
+        {headers:{apikey:SUPA_KEY, Authorization:"Bearer "+SUPA_KEY}})
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(j){
+        if(!Array.isArray(j)) return;
+        var g = {};
+        j.forEach(function(row){
+          var m = (row && row.meta) || {};
+          if(m.test !== DOSE_LABEL) return;
+          if(m.trusted === false) return;
+          var k = m.pid || m.cid || Math.random();
+          if(!g[k] || (m.total||0) > (g[k].total||0)) g[k] = m;
+        });
+        var v = Object.keys(g).map(function(k){ return g[k]; }), c=0, t=0;
+        v.forEach(function(m){ c += (m.correct||0); t += (m.total||0); });
+        DOSE_STAT = { sessions:v.length, correct:c, total:t };
+        var el = document.querySelector("[data-dose-banner]");
+        if(el) el.innerHTML = doseBanner();
+      }).catch(function(){});
+    }catch(e){}
+  }
+  /* وتتوقّف متى شُفي: ٨٠٪ في ثلاثِ جلساتٍ وثلاثين سؤالًا */
+  function doseDone(s){ return !!(s && s.sessions>=3 && s.total>=30 && (s.correct/s.total)>=0.8); }
+  function doseBanner(){
+    var s = DOSE_STAT;
+    if(!s) return '<div class="intro" style="color:var(--muted)">⏳ نقرأ جلساتِك السابقةَ…</div>';
+    if(doseDone(s))
+      return '<div class="intro" style="border:1.5px solid var(--good)"><b>✅ تمّت الجرعة.</b> '+
+        s.correct+' من '+s.total+' في '+s.sessions+' جلسات. اترُكها الآن وارجع لوحداتِك — '+
+        'وإن نزلتَ فيها رجّعناها.</div>';
+    return '<div class="intro"><b>💊 جرعتُك:</b> '+(s.sessions?('حللتَ '+s.sessions+' جلسةً · '+
+      s.correct+' من '+s.total):'ما بدأتَها بعد')+'. تنتهي متى بلغتَ ٨٠٪ في ثلاثِ جلساتٍ.</div>';
+  }
+  /* ═══ معجمٌ ومفاتيحُ قواعدَ — مولَّدةٌ من القوائمِ نفسِها ═══════════
+     لو نُسِخت نصًّا لتخلّفت عن البنكِ متى زِيدت كلمةٌ أو أداة — وقد
+     زِيدت TOOLS من ثلاثٍ إلى خمسَ عشرةَ وCONJ من خمسٍ إلى أربعَ عشرةَ
+     من قبلُ. فالمعجمُ يُقرأ من القائمةِ فلا يكذب أبدًا. */
+  function doseGloss(pool, title){
+    return '<div style="margin-top:9px"><b>'+title+'</b>'+
+      '<div style="line-height:2.15;margin-top:3px">'+pool.map(function(p){
+        return '<span class="en">'+p[0]+'</span> = '+p[1]; }).join(' · ')+'</div></div>';
+  }
+  function doseKeys(){
+    /* ⚠️ ولا يُكسَر الزوجُ على سطرَين: «she ·» في آخرِ سطرٍ و«‏→ hers» في
+       أوّلِ الذي يليه قاعدةٌ لا تُقرأ. فالزوجُ جزيرةٌ واحدةٌ لا تُقطَع. */
+    var pair = 'class="en" style="white-space:nowrap"';
+    var irr = IRR.map(function(p){ return '<span '+pair+'>'+p[0]+' → '+p[1]+'</span>'; }).join(' · ');
+    var poss = POSS.map(function(p){ return '<span '+pair+'>'+p[0]+' → '+p[1]+'</span>'; }).join(' · ');
+    /* ⚠️ والقائمةُ تُوصَل بفاصلٍ صريح: كانت تُدرَج في النصِّ مصفوفةً
+       فيُستدعى toString فتتوالى بفاصلةٍ لاتينيّةٍ لاصقةٍ بالكلمة —
+       «‏and,» كأنّ الفاصلةَ منها. رأيتُها في الصورةِ فعُدِّلت.
+       والنقطةُ في آخرِ الشرحِ تُنزَع لأنّ البنودَ تتوالى بفاصلٍ لا بوقف،
+       وكلُّ بندٍ جزيرةٌ معزولةٌ فلا يختلط أوّلُه بآخرِ ما قبلَه. */
+    var seen = {}, conj = [];
+    CONJ.forEach(function(p){
+      if(seen[p[1]]) return; seen[p[1]]=1;
+      conj.push('<span style="unicode-bidi:isolate"><span class="en">'+p[1]+'</span> '+
+        String(p[4]).replace(/^«[^»]*»\s*=\s*/,"").replace(/\s*\.\s*$/,"")+'</span>');
+    });
+    return '<div style="line-height:2.15">'+
+      '<b>⏮️ الماضي</b> — النفيُ <span class="en">didn\'t</span> ثمّ الفعلُ مجرَّدًا: '+
+      '<span class="en">didn\'t play</span> لا <span class="en">didn\'t played</span> '+
+      'ولا <span class="en">doesn\'t play</span> (فـ<span class="en">doesn\'t</span> للحاضرِ لا للماضي). '+
+      'والشاذُّ لا يأخذ <span class="en">ed</span>: '+irr+'.<br>'+
+      '<b>👜 الملكيّة</b> — '+poss+'.<br>'+
+      '<b>🔗 أدوات الربط</b> — '+conj.join(' · ')+'.'+
+    '</div>'+
+      doseGloss(TOOLS, '🧹 أدوات التنظيف')+
+      doseGloss(VERB3, '📖 أفعال القصص')+
+      doseGloss(VERB4, '🎲 أنشطة ما بعد المدرسة');
+  }
+  /* ومثالٌ محلولٌ من كلِّ بابٍ، مولَّدٌ من المولّدِ نفسِه فلا يختلف عن السؤال */
+  function doseWorked(){
+    var out = '';
+    DOSE_SETS.forEach(function(s){
+      var g = s[1][0], q = null;
+      if(typeof g !== "function") return;
+      for(var t=0; t<40 && !q; t++){ try{ q = g(); }catch(e){} }
+      if(!q) return;
+      out += '<div style="background:var(--bg);border-radius:12px;padding:11px 13px;margin-top:10px">'+
+        '<div style="font-weight:800;margin-bottom:6px">'+s[0]+' — '+(DOSE_AR[g.name]||g.name)+'</div>'+
+        '<div style="margin-bottom:6px">'+q[0]+'</div>'+
+        '<div style="color:var(--good);font-weight:800;margin-bottom:6px">الجواب: '+q[1][q[2]]+'</div>'+
+        '<div style="line-height:2">'+q[3]+'</div>'+
+        '<div style="margin-top:8px"><a href="https://www.youtube.com/results?search_query='+
+          encodeURIComponent(DOSE_YT[g.name] || DOSE_AR[g.name] || g.name)+
+          '" target="_blank" rel="noopener" data-eduvid style="display:inline-block;text-decoration:none;'+
+          'background:#dc2626;color:#fff;padding:7px 12px;border-radius:10px;font-weight:800;font-size:.86rem">'+
+          '🎬 شرح هذا الباب</a></div></div>';
+    });
+    return out;
+  }
+  /* تُوزَّع بالتساوي على الأبواب: جرعةٌ تملؤها مهارةٌ واحدةٌ لا تعالج خمسًا.
+     وهي قاعدةُ doseQuant في practice.html نفسُها. */
+  function doseItems(n){
+    var out=[], seen={}, t=0;
+    var sets=DOSE_SETS.map(function(s){
+      return s[1].filter(function(g){ return typeof g === "function"; });
+    }).filter(function(a){ return a.length; });
+    if(!sets.length) return genN(ALL, n);
+    while(out.length < n && t < n*30){
+      var set=sets[out.length % sets.length];
+      var f=set[Math.floor(Math.random()*set.length)], q=null;
+      t++; try{ q=f(); }catch(e){ continue; }
+      if(!q || seen[q[0]]) continue; seen[q[0]]=1;
+      try{ q.__g=f.name||""; q.__gf=f; }catch(e){}
+      out.push(q);
+    }
+    return out;
+  }
+
   var CFG = {
+    dose:{gens:[], pick:doseItems, n:12, intro:"<b>💊 الجرعة المركّزة</b> — خمسةُ أبوابٍ قِيست من أخطائك أنت، لا من ترتيبِ الكتاب. ١٢ سؤالًا — <b>أسئلة جديدة كل مرة</b>.", label:DOSE_LABEL},
     all: {gens:ALL, n:15, intro:"اختبار شامل على الوحدات 1–4: مفردات وقواعد — <b>أسئلة جديدة كل مرة</b>.", label:"إنجليزي — شامل"},
     w:   {gens:UW,  n:10, intro:"<b>Welcome!</b> — صفاتُ الوحدة (<span class=en>afraid / brilliant / terrible</span>)، كلماتُ الصورة، الأعدادُ الترتيبيّة <span class=en>1st–20th</span>، والمراجعة: المقارنةُ والتفضيل، ظروفُ التكرار، والفعلُ <span class=en>to be</span> في الماضي.", label:"إنجليزي و0 — Welcome"},
     u1:  {gens:U1,  n:10, intro:"<b>Unit 1 — Family Events:</b> مفردات العائلة والصفات، ظروف التكرار (always/never)، الضمائر الملكية (whose).", label:"إنجليزي و1 — Family"},
@@ -664,12 +866,34 @@ if(!NAMES[who]){
     u8:  {gens:U8,  n:10, intro:"<b>Unit 8 — Weather:</b> الطقس، المستقبل (be going to)، الفعل to be (is/was).", label:"إنجليزي و8 — Weather"}
   };
   if(!TERM2){ ["u5","u6","u7","u8"].forEach(function(k){ delete CFG[k]; }); }
+  /* وبندُ الجرعةِ يُنزَع لغيرِ صاحبِها، وإلّا بقي في CFG فحسبه
+     topicOfGen وحدةً من الوحداتِ فأفسد «علاجي» */
+  if(!DOSE_ON) delete CFG.dose;
 
   function render(id){
     var c = CFG[id], sec = document.getElementById(id);
-    var items = genN(c.gens, c.n);
+    var items = (typeof c.pick === "function") ? c.pick(c.n) : genN(c.gens, c.n);
     // 📚 اتعلّم أولًا: فيديو شرح الوحدة (من عين) قبل الأسئلة — مستثنى من كشف الخروج
     var html = '';
+    /* ⚠️ ولا تُعرَض لافتةُ الجرعةِ إلّا لمن لم يفتحها قطُّ: جرعةُ حسنٍ
+       بُنيت أوّلَ تبويبٍ ومع ذلك مرَّ عليها خمسةُ أيّامٍ بصفرِ جلسات،
+       وجرعةُ أسامةَ مثلُها. فتُذكَر حيث هو، وتختفي بأوّلِ جلسة. */
+    if(DOSE_ON && id !== "dose" && DOSE_STAT && DOSE_STAT.sessions === 0){
+      html += '<div class="intro" style="border:1.5px solid var(--bad)">'+
+        '💊 <b>جرعتك ما فتحتها.</b> فيها خمسة أبواب نسبتك فيها أقل من النص '+
+        '(أضعفها «'+DOSE_SETS[0][0]+'»). ورقة منها أنفع لك اليوم.'+
+        '<div style="margin-top:8px"><button type="button" data-goto-dose style="background:var(--bad);color:#fff;'+
+        'border:0;border-radius:11px;padding:9px 14px;font-weight:800;font-family:inherit">افتح الجرعة 💊</button></div></div>';
+    }
+    /* والجرعةُ تعليمٌ قبل أن تكون اختبارًا: هو جرّب هذي الأسئلةَ وأخطأها،
+       فلا يُفيده تكرارُ التجربةِ وحدَها. فالمعجمُ والقواعدُ فوقَ الورقة. */
+    if(id === "dose"){
+      html += '<div data-dose-banner>'+doseBanner()+'</div>';
+      html += '<div class="intro" style="border:1.5px solid var(--accent)">'+
+        '<b>📖 اقرأ أوّلًا — المفاتيحُ والمعجم:</b>'+doseKeys()+'</div>';
+      html += '<div class="intro" style="border:1.5px solid var(--accent)">'+
+        '<b>✍️ مثالٌ محلولٌ من كلِّ باب:</b>'+doseWorked()+'</div>';
+    }
     var topic=null; for(var ti=0;ti<REMTOPICS.length;ti++){ if(REMTOPICS[ti].id===id){ topic=REMTOPICS[ti]; break; } }
     if(topic){
       html += '<div class="intro" style="border:1.5px solid var(--accent)"><b>📚 اتعلّم أولًا:</b> شاهد شرح الوحدة من قناة عين، ثم ابدأ الحل تحت.'+
@@ -724,7 +948,7 @@ if(!NAMES[who]){
         if(typeof CFG==="undefined" || !CFG) return null;
         var ks=Object.keys(CFG);
         for(var i=0;i<ks.length;i++){
-          if(/^all/.test(ks[i])) continue;          /* الشاملُ يخلط الدروس */
+          if(/^all/.test(ks[i]) || ks[i]==="dose") continue;   /* الشاملُ يخلط الدروس، والجرعةُ تُعير مولّداتِها */
           var c=CFG[ks[i]];
           if(c && Array.isArray(c.gens) && c.gens.some(function(g){ return g && g.__bank===key; }))
             return c.label || c.tab || null;
@@ -738,7 +962,7 @@ if(!NAMES[who]){
         if(typeof CFG==="undefined" || !CFG) return null;
         var ks=Object.keys(CFG);
         for(var i=0;i<ks.length;i++){
-          if(/^all/.test(ks[i])) continue;
+          if(/^all/.test(ks[i]) || ks[i]==="dose") continue;
           var c=CFG[ks[i]];
           if(c && Array.isArray(c.gens) && c.gens.some(function(g){ return g && g.name===gname; }))
             return c.label || c.tab || null;
@@ -864,7 +1088,9 @@ if(!NAMES[who]){
     if(!window.__g2t){
       var m={}, pairs=[];
       Object.keys(CFG).forEach(function(id){
-        if(ALL_IDS.indexOf(id)>-1 || id==="rem") return;
+        /* والجرعةُ ليست وحدةً: مولّداتُها مُعارةٌ من الوحداتِ، فلو حُسِبت
+           بابًا قُيّدت نتيجةُ الشاملِ لها ونجت الوحدةُ من الحكم */
+        if(ALL_IDS.indexOf(id)>-1 || id==="rem" || id==="dose") return;
         (CFG[id].gens||[]).forEach(function(g){ if(!g) return; if(g.name) m[g.name]=id; pairs.push([g,id]); });
       });
       window.__g2t=m; window.__g2tp=pairs;
@@ -920,6 +1146,14 @@ if(!NAMES[who]){
       else if(!pan.innerHTML || (pan._done && pan._done())) render(id);
     });
   });
+  /* الزرُّ داخلَ اللوحةِ لا يصله معالِجُ الأزرارِ العلويّة، فيُفوَّض */
+  document.addEventListener("click", function(ev){
+    var b = ev.target && ev.target.closest && ev.target.closest("[data-goto-dose]");
+    if(!b) return;
+    var tb = document.querySelector('.tabs [data-tab="dose"]');
+    if(tb) tb.click();
+  });
+  doseFetch();
   document.addEventListener("visibilitychange", function(){ if(document.hidden){ var cur=document.querySelector(".panel.active"); if(cur && typeof cur._leave==="function") cur._leave(); } });
 // ===== إنذاران للخروج من الصفحة: أول مرة تنبيه، ثاني مرة تنتهي الجلسة =====
 (function(){var ex=0,h=null;
