@@ -342,6 +342,7 @@ function run(){
   issues.push(...skillsRecordedPath());
   issues.push(...math5DosePath());
   issues.push(...en4DosePath());
+  issues.push(...stemDirPath());
   issues.push(...clickExclusion());
   issues.push(...paceCurriculum());
   issues.push(...ytPath());
@@ -2120,6 +2121,73 @@ function math5DosePath(){
     E('اللافتةُ بلا زرٍّ يفتح الجرعة — فهي خبرٌ لا طريق');
   if (!/closest\("\[data-goto-dose\]"\)/.test(r))
     E('زرُّ الجرعةِ بلا معالِجٍ مفوَّض — فهو زرٌّ لا يفعل شيئًا');
+  return out;
+}
+
+/* ═══ اتّجاهُ جذعِ السؤالِ في صفحاتِ الإنجليزيِّ كلِّها ═══════════════
+   الجذعُ كان يرث rtl من الصفحةِ وهو جملةٌ إنجليزيّةٌ كاملة، فتخرج
+   علاماتُ الترقيمِ — وهي محايدةٌ تتبع الفقرةَ لا الكلمة — إلى اليسارِ
+   أو إلى وسطِ الجملةِ إذا انكسر السطر:
+     المكتوب   Simple Past of «laugh»?
+     والمعروض  ‏?«laugh» Simple Past of
+
+   وقِيس في متصفّحٍ بموضعِ الحرفِ نفسِه لا بقراءةِ النصّ — فآخرُ حرفٍ
+   في جملةٍ إنجليزيّةٍ يجب أن يكون أقصى يمينِ سطرِه:
+     english.html  ٦٧ جذعًا · مقلوبةٌ ٠ بعد الإصلاح (وكانت كلُّها)
+     english8.html ٥٣ جذعًا · كانت ٥١ مقلوبةً
+     english9.html ٢٤ جذعًا · كانت ٥ مقلوبة
+     english5.html سليمةٌ أصلًا — stemLtr يلفُّ غيرَ العربيِّ في bdi
+     quiz.html     سليمةٌ أصلًا — صنفُ ‎.stem.ltr
+     reading.html  سليمةٌ أصلًا — تحسب dir لكلِّ قطعةٍ على حدة
+
+   ⚠️ ولم يُعَمَّ على الشرحِ إلّا حيث قِيس أنّه يَصلُح أكثرَ ممّا يُفسِد:
+   شروحُ هذه الصفحاتِ فيها جملٌ عربيّةٌ تبدأ بجزيرةٍ إنجليزيّةٍ
+   («‏"cars" معدود ← many.») وauto يقلبها. فأُخذ في english.html
+   (٢٠ تَصلُح / ٦ تَسوء) وenglish5 (٢٩/١٠) وenglish8 (١٠/٢)، وتُرك في
+   english9 (١/١ لا مكسبَ فيه) وquiz (auto فيها من قبلُ أصلًا). */
+function stemDirPath(){
+  const out = [];
+  const E = (f, m) => out.push({ sev:'خطأ', file:f, msg:m });
+  /* ⚠️ ولا يكفي أن يُلتمَس البديلُ في الملفِّ كلِّه: «‏stemLtr» ترد في
+     موضعِ النداءِ أيضًا، و«‏direction:» ترد في قطعةِ القراءة، فنزعُ
+     الحارسِ من الجذعِ وحدَه كان يمرّ. فيُصنَّف كلُّ وسمِ جذعٍ على حدة:
+     إمّا أن يحمل اتّجاهَه في وسمِه، أو يُغلَّف محتواه بما يحمله.
+     [الملفّ، كم جذعًا يُسمَح أن يبقى بلا اتّجاهٍ ولماذا، أيُشترط الشرح] */
+  const PAGES = [
+    ['english.html',  0, '', true ],
+    ['english5.html', 0, '', true ],
+    ['english8.html', 0, '', true ],
+    ['english9.html', 0, '', false],
+    /* جذعان في quiz.html عربيّان أصلًا: بابُ «أسئلة اللغة العربية»
+       ولوحةُ النتيجة — فالعربيُّ من اليمينِ صوابٌ لا عطب. */
+    ['quiz.html',     2, 'بابُ العربيِّ ولوحةُ النتيجة', false],
+    ['reading.html',  0, '', false]
+  ];
+  PAGES.forEach(([f, allow, why, needExp]) => {
+    const p = path.join(ROOT, f);
+    if (!fs.existsSync(p)) { E(f, 'الصفحةُ غائبة'); return; }
+    const src = fs.readFileSync(p, 'utf8');
+    const bare = [];
+    /* ⚠️ والصنفُ قد يسبقه وسمٌ آخر («‏<div data-qtext class="stem" …»)،
+       فنمطٌ يشترط «‏<div class="stem» أوّلَ شيءٍ يعمى عن جذعٍ كاملٍ في
+       reading.html — رأيتُه في العدِّ فوُسِّع. */
+    const re = /<div\b[^>]*\bclass="stem([^"]*)"([^>]*)>([\s\S]{0,24})/g;
+    let m, n = 0;
+    while ((m = re.exec(src))) {
+      n++;
+      const tag = m[1] + ' ' + m[2], after = m[3];
+      const handled = /dir="(auto|ltr|rtl)"/.test(tag) || /\bltr\b/.test(tag) ||
+                      /direction:/.test(tag) || /^'\s*\+\s*stemLtr\(/.test(after);
+      if (!handled) bare.push(String(after).replace(/\s+/g, ' ').slice(0, 24));
+    }
+    if (!n) { E(f, 'لا جذعَ في الصفحة — تغيّر بناؤها فالحارسُ لا يراها'); return; }
+    if (bare.length > allow)
+      E(f, 'جذعٌ يرث اتّجاهَ الصفحةِ لا اتّجاهَ لغتِه (' + bare.length + ' من ' + n +
+           (allow ? '، والمسموحُ ' + allow + ' — ' + why : '') +
+           ') — فترقيمُ الجملةِ الإنجليزيّةِ يخرج إلى اليسارِ أو إلى وسطِها: ' + bare[0]);
+    if (needExp && !/<div class="explain" dir="auto"/.test(src))
+      E(f, 'شرحُ السؤالِ يرث اتّجاهَ الصفحةِ لا اتّجاهَ لغتِه — وقِيس أنّ الوسمَ هنا يَصلُح أكثرَ ممّا يُفسِد');
+  });
   return out;
 }
 

@@ -68,7 +68,7 @@ window.STUDY_TAG  = "en8";
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
   .locked{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 18px;text-align:center;color:var(--muted)}
 </style>
-<script src="build-check.js?v=db8335cb68" defer></script>
+<script src="build-check.js?v=870504377b" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -1149,14 +1149,28 @@ if(!NAMES[who]){
     /* سؤالان في الجولة يُكتب جوابُهما بدل الاختيار — انظر typed.js */
     var typedPick = (window.TYPED ? TYPED.pick(items, 2, "en", function(q){ return q[1][q[2]]; }) : {});
     items.forEach(function(q,i){
-      html += '<div class="q" data-i="'+i+'"'+(typedPick[i]?' data-typed="1"':'')+'><div class="num">سؤال '+(i+1)+'</div><div class="stem">'+q[0]+'</div>';
+      /* ═══ الجذعُ يأخذ اتّجاهَ لغتِه هو لا اتّجاهَ الصفحة ═══════════════
+         كان يرث rtl وهو جملةٌ إنجليزيّةٌ كاملة، فتخرج علاماتُ الترقيمِ —
+         وهي محايدةٌ تتبع الفقرة — إلى اليسار.
+         وقِيس على الشاشةِ بموضعِ الحرفِ نفسِه لا بقراءةِ النصّ: ٥١ جذعًا
+         من ٥٣ آخرُ حرفٍ فيها ليس أقصى يمينِ سطرِه، أي مقلوبة.
+         وdir="auto" يأخذ الاتّجاهَ من أوّلِ حرفٍ قويٍّ في النصِّ نفسِه،
+         فالجذعُ الإنجليزيُّ من اليسارِ ويستوي مع خياراتِه، والعربيُّ
+         يبقى من اليمين. ⚠️ ولم يُعَمَّ على الشرح: شروحُ هذه الصفحاتِ
+         جملٌ عربيّةٌ تبدأ بجزيرةٍ إنجليزيّة («‏"cars" معدود ← many.»)،
+         وauto يقلبها إلى اليسارِ فيُفسِد ما كان سليمًا. */
+      html += '<div class="q" data-i="'+i+'"'+(typedPick[i]?' data-typed="1"':'')+'><div class="num">سؤال '+(i+1)+'</div><div class="stem" dir="auto">'+q[0]+'</div>';
       if(typedPick[i]){ html += TYPED.inputHtml("en"); }
       else {
         html += '<div class="opts">';
         q[1].forEach(function(o,j){ html += '<button data-j="'+j+'">'+o+'</button>'; });
         html += '</div>';
       }
-      html += '<div class="explain">'+q[3]+'</div></div>';
+      /* والشرحُ مثلُه، وقِيس قبل أن يُلمَس: ٣٦ شرحًا — ٢٤ تبدأ بالعربيِّ
+         فلا تتغيّر، وخمسةٌ إنجليزيٌّ خالص، وخمسةٌ زوجُ معنًى، واثنان
+         جملتان عربيّتان تبدآن بجزيرةٍ إنجليزيّةٍ فـauto يقلبهما.
+         فالحسابُ ١٠ تُصلَح مقابلَ اثنتَين تَسوءان — فأُخذ. */
+      html += '<div class="explain" dir="auto">'+q[3]+'</div></div>';
     });
     html += '<div class="scorebar"><span data-score dir="ltr">0 / '+items.length+'</span></div>'+
       '<button class="reset">أسئلة جديدة 🔄</button>';

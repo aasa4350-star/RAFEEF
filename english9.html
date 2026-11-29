@@ -65,7 +65,7 @@
   .ftab th{background:var(--bg);color:var(--muted);font-size:.78rem;letter-spacing:.4px}
   .locked{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 18px;text-align:center;color:var(--muted)}
 </style>
-<script src="build-check.js?v=db8335cb68" defer></script>
+<script src="build-check.js?v=870504377b" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -4323,7 +4323,14 @@ if(!NAMES[who]){
     /* سؤالان في الجولة يُكتب جوابُهما بدل الاختيار — انظر typed.js */
     var typedPick = (window.TYPED ? TYPED.pick(items, 2, "en", function(q){ return q[1][q[2]]; }) : {});
     items.forEach(function(q,i){
-      html += '<div class="q" data-i="'+i+'"'+(typedPick[i]?' data-typed="1"':'')+'><div class="num">سؤال '+(i+1)+'</div><div class="stem">'+q[0]+'</div>';
+      /* ═══ الجذعُ يأخذ اتّجاهَ لغتِه هو لا اتّجاهَ الصفحة ═══════════════
+         قِيس على الشاشةِ بموضعِ الحرفِ نفسِه: خمسةُ جذوعٍ من أربعةٍ
+         وعشرين آخرُ حرفٍ فيها ليس أقصى يمينِ سطرِه — وكلُّها من نمطٍ
+         واحد: «Complete the question:» ثمّ سطرٌ إنجليزيٌّ، فتخرج
+         النقطتان إلى اليسار. وdir="auto" يأخذ الاتّجاهَ من أوّلِ حرفٍ
+         قويٍّ في النصِّ نفسِه. ⚠️ ولم يُعَمَّ على الشرح: شروحُ هذه
+         الصفحةِ جملٌ عربيّةٌ تبدأ بجزيرةٍ إنجليزيّةٍ وauto يقلبها. */
+      html += '<div class="q" data-i="'+i+'"'+(typedPick[i]?' data-typed="1"':'')+'><div class="num">سؤال '+(i+1)+'</div><div class="stem" dir="auto">'+q[0]+'</div>';
       if(typedPick[i]){ html += TYPED.inputHtml("en"); }
       else {
         html += '<div class="opts">';

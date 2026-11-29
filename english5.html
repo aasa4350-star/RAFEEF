@@ -82,7 +82,7 @@ window.STUDY_TAG  = "en5";
   .prow .en{direction:ltr;unicode-bidi:isolate;font-weight:700}
   .prow .pfb{font-weight:700;font-size:.9rem}
 </style>
-<script src="build-check.js?v=db8335cb68" defer></script>
+<script src="build-check.js?v=870504377b" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -614,7 +614,12 @@ if(!NAMES[who]){
         q[1].forEach(function(o,j){ html += '<button data-j="'+j+'">'+o+'</button>'; });
         html += '</div>';
       }
-      html += '<div class="explain">'+q[3]+'</div></div>';
+      /* والشرحُ مثلُه، وقِيس قبل أن يُلمَس: ٥٤ شرحًا — ١٥ تبدأ بالعربيِّ
+         فلا تتغيّر، و٢٧ إنجليزيٌّ خالصٌ كانت نقطتُه تخرج إلى اليسار،
+         واثنان زوجُ معنًى، وعشرةٌ جملٌ عربيّةٌ تبدأ بجزيرةٍ إنجليزيّةٍ
+         فـauto يقلبها. فالحسابُ ٢٩ تُصلَح مقابلَ ١٠ تَسوء — فأُخذ.
+         (وفي english9 كانت واحدةً بواحدةٍ فلم يُؤخذ هناك.) */
+      html += '<div class="explain" dir="auto">'+q[3]+'</div></div>';
     });
     html += '<div class="scorebar"><span data-score dir="ltr">0 / '+items.length+'</span></div>'+
       '<button class="reset">أسئلة جديدة 🔄</button>';
