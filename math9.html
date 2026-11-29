@@ -89,7 +89,7 @@
   .fr .frn{padding:0 5px;border-bottom:1.7px solid currentColor}
   .fr .frd{padding:0 5px}
 </style>
-<script src="build-check.js?v=8866548edc" defer></script>
+<script src="build-check.js?v=f6ee6a9a73" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -3359,23 +3359,49 @@ if(!NAMES[who]){
      دواءٌ لا طعامٌ دائم. والعدُّ من الخادمِ لا من الجهازِ فلا يضيع.
 
      وهي لحسنٍ وحدَه: قِيست على أخطائِه هو، فلا تُعرَض لغيرِه بلا قياس. */
-  var DOSE5 = [gNthTermEq, gDistTimeGraph, g31PlotPoint, gConsecFamily, gPerimeterEqual];
+  /* ═══ أُعيدت المعايرةُ في ٢٩ نوفمبرَ ٢٠٢٦ ══════════════════════════
+     قِيست جلساتُه الموثوقةُ كلُّها في رياضياتِ م٣ (٢٨٤ جلسةً، ١٢٤
+     مهارةً مقيسة)، فخرجت ثلاثٌ من الخمسِ القديمةِ لأنّها تعافت:
+
+       عائلةُ الأعدادِ المتتالية   ٦١٪ ⇐ وفي آخرِ ٤٥ يومًا ٧٤٪
+       محيطا شكلَين متساويان      ٥٨٪ ⇐ وفي آخرِ ٤٥ يومًا ٨٦٪
+       نقطةٌ أخرى بالتعويض        ٧٥٪ (ولم تكن دون النصفِ أصلًا)
+
+     وبقيت اثنتان، ودخلت أربعٌ هي أضعفُ ما عنده اليوم — وكلُّها في
+     القيمةِ المطلقةِ وخطِّ الأعداد، وهي بابٌ واحدٌ لا أربعة:
+
+       متباينتان بـ(أو)              ٢٥٪ (١/٤)   · ولا تتحسّن
+       من خطِّ الأعدادِ إلى المعادلة ٣٣٪ (٦/١٨)  · وآخرُ ٤٥ يومًا ٤٠٪
+       أيُّ خطوطِ الأعدادِ يمثّل الحلّ ٣٨٪ (٩/٢٤) · وآخرُ ٤٥ يومًا ٥٦٪
+       |تعبير| > ك ⇐ (أو)            ٥٠٪ (٢/٤)   · ولا تتحسّن
+
+     والباقيتان من القديمةِ لم تتعافيا:
+       تمثيلُ المسافةِ مع الزمن  ٣٣٪ ⇐ وفي آخرِ ٤٥ يومًا **صفر** (٠/٦)
+       معادلةُ الحدِّ النونيّ     ٣٨٪ ⇐ ولا جديدَ فيها منذ ٤٩ يومًا
+
+     والقاعدةُ التي عليها الاختيارُ هي قاعدةُ جرعةِ الإنجليزيِّ نفسُها:
+     عيّنةٌ أربعٌ فأكثرُ ونسبةٌ دون النصف، ثمّ يُنظَر إلى آخرِ ٤٥ يومًا
+     فما تعافى يخرج — فالجرعةُ دواءٌ لا طعامٌ دائم. */
+  var DOSE5 = [gAbsFromNumLine, gAbsNumLinePick, g44TwoSided, g44ReadCompound,
+               gDistTimeGraph, gNthTermEq];
   var DOSE_ON = (who === "hasan");
   var DOSE_LABEL = "رياضيات م٣ — جرعة مركّزة 💊";
-  var DOSE_AR = { gNthTermEq:"معادلةُ الحدِّ النونيِّ للمتتابعة",
+  var DOSE_AR = { gAbsFromNumLine:"من خطِّ الأعدادِ إلى معادلةِ القيمةِ المطلقة",
+                  gAbsNumLinePick:"أيُّ خطِّ أعدادٍ يمثّل حلَّ معادلةِ القيمةِ المطلقة",
+                  g44TwoSided:"متباينتان مربوطتان بـ«أو» أو بـ«و»",
+                  g44ReadCompound:"القيمةُ المطلقةُ في متباينة: متى «و» ومتى «أو»",
                   gDistTimeGraph:"تمثيلُ المسافةِ مع الزمنِ وترجمتُه كلامًا",
-                  g31PlotPoint:"تعيينُ نقطةٍ على المستوى الإحداثيّ",
-                  gConsecFamily:"عائلةُ الأعدادِ المتتالية",
-                  gPerimeterEqual:"محيطا شكلَين متساويان" };
+                  gNthTermEq:"معادلةُ الحدِّ النونيِّ للمتتابعة" };
   /* ═══ ولكلِّ مهارةٍ رابطُ شرحِها هي ═══════════════════════════════════
      حارسُ الموقعِ يطلب رابطَ شرحٍ لكلِّ تبويب، وبحقّ. لكنّ الجرعةَ خمسُ
      مهاراتٍ من فصولٍ مختلفةٍ لا درسٌ واحد، فرابطٌ واحدٌ لها يكون رابطًا
      لا يخصُّ أربعًا منها. فلها خمسةُ روابطَ، كلٌّ بنصِّ بحثِ مهارتِه. */
-  var DOSE_YT = { gNthTermEq:"شرح معادلة الحد النوني للمتتابعة الحسابية ثالث متوسط",
+  var DOSE_YT = { gAbsFromNumLine:"شرح كتابة معادلة القيمة المطلقة من خط الأعداد",
+                  gAbsNumLinePick:"شرح تمثيل حل معادلة القيمة المطلقة على خط الأعداد",
+                  g44TwoSided:"شرح المتباينات المركبة و أو ثالث متوسط",
+                  g44ReadCompound:"شرح متباينات القيمة المطلقة أكبر من وأصغر من",
                   gDistTimeGraph:"شرح قراءة التمثيل البياني للمسافة والزمن",
-                  g31PlotPoint:"شرح تعيين النقاط على المستوى الإحداثي",
-                  gConsecFamily:"شرح مسائل الأعداد الصحيحة المتتالية والزوجية والفردية",
-                  gPerimeterEqual:"شرح مسائل تساوي محيطي شكلين معادلة" };
+                  gNthTermEq:"شرح معادلة الحد النوني للمتتابعة الحسابية ثالث متوسط" };
 
   /* مثالٌ محلولٌ من كلِّ صيغة: السؤالُ وجوابُه وخطواتُه. ويُولَّد من
      المولّدِ نفسِه، فلو تغيّر المولّدُ تغيّر المثالُ معه. */
@@ -3509,7 +3535,7 @@ if(!NAMES[who]){
      فلا يبقى تبويبٌ معلَّقٌ بلا فصل. */
   if(DOSE_ON){
     CHAPS = Object.assign({ dose:{ name:"💊 الجرعة", ids:["dose"],
-      unit:'💊 <b>الجرعة المركّزة</b> — خمسُ مهاراتٍ قِيست من أخطائك أنت: شرحٌ ثمّ تدريب' } }, CHAPS);
+      unit:'💊 <b>الجرعة المركّزة</b> — ستُّ مهاراتٍ قِيست من أخطائك أنت: شرحٌ ثمّ تدريب' } }, CHAPS);
   } else {
     delete CFG.dose;
   }
@@ -3563,7 +3589,21 @@ if(!NAMES[who]){
       html += '<div class="intro" style="border:1.5px solid var(--accent)"><b>📚 اتعلّم أولًا:</b> شاهد شرح الدرس من قناة عين، ثم ابدأ الحل تحت.'+
         '<div style="margin-top:8px"><a href="https://www.youtube.com/results?search_query='+encodeURIComponent('عين دروس '+(topic.yt||topic.name))+'" target="_blank" rel="noopener" data-eduvid style="display:inline-block;text-decoration:none;background:#dc2626;color:#fff;padding:9px 14px;border-radius:11px;font-weight:800">🎬 شاهد شرح الدرس</a></div></div>';
     }
-    /* الجرعةُ: العدُّ ثمّ خمسةُ أمثلةٍ محلولةٍ، ثمّ تعليمةُ الورقة */
+    /* ═══ ولافتةٌ في الأبوابِ التي يفتحها فعلًا ══════════════════════
+       بُنيت الجرعةُ في ٢٤ نوفمبرَ ٢٠٢٦ وهي أوّلُ فصلٍ في الشريطِ وأوّلُ
+       ما يُفتَح — ومع ذلك **صفرُ جلساتٍ** حتّى ٢٩ نوفمبر. وفي ٢٩
+       نوفمبرَ فتح الصفحةَ ومشى إلى «شامل» ثلاثَ أوراقٍ في ثلاثِ دقائقَ
+       ومرَّ عليها. فالبابُ الأوّلُ ليس كافيًا: تُذكَر حيث هو، لا حيث
+       أردنا أن يكون. ولا تُعرَض إلّا إن لم يفتحها قطُّ، فلا تصير
+       لافتةً دائمةً تُهمَل كما تُهمَل كلُّ لافتةٍ دائمة. */
+    if(DOSE_ON && id !== "dose" && DOSE_STAT && DOSE_STAT.sessions === 0){
+      html += '<div class="intro" style="border:1.5px solid var(--bad);background:var(--bad-bg)">'+
+        '💊 <b>جرعتُك ما فُتِحت بعد.</b> فيها '+DOSE5.length+' مهاراتٍ نسبتُك فيها دون النصف '+
+        '(أضعفُها «'+(DOSE_AR[DOSE5[0].name]||'')+'»). ورقةٌ واحدةٌ منها أنفعُ لك اليومَ من ورقةٍ شاملةٍ ثالثة.'+
+        '<div style="margin-top:8px"><button type="button" data-goto-dose style="background:var(--bad);color:#fff;'+
+        'border:0;border-radius:11px;padding:9px 14px;font-weight:800">افتح الجرعة 💊</button></div></div>';
+    }
+    /* الجرعةُ: العدُّ ثمّ أمثلةٌ محلولةٌ، ثمّ تعليمةُ الورقة */
     if(id === "dose"){
       html += '<div data-dose-banner>'+doseBanner()+'</div>';
       html += '<div class="intro" style="border:1.5px solid var(--accent)">'+
@@ -3801,6 +3841,16 @@ if(!NAMES[who]){
       });
     });
   }
+  /* ⚠️ ومعالِجُ شريطِ الفصولِ مربوطٌ بأزرارِ الشريطِ وحدَها، فزرُّ
+     «افتح الجرعة» داخلَ اللوحةِ لا يصل إليه. فيُفوَّض من المستند. */
+  document.addEventListener("click", function(ev){
+    var b = ev.target && ev.target.closest && ev.target.closest("[data-goto-dose]");
+    if(!b || !DOSE_ON || curCh === "dose") return;
+    leaveCur(); curCh = "dose"; curId = CHAPS.dose.ids[0];
+    drawChap(); drawTabs(); showPanel(curId);
+    var w = document.getElementById("p_"+curId);
+    if(w && w.scrollIntoView) w.scrollIntoView({ behavior:"smooth", block:"start" });
+  });
   function chapOf(id){
     var found = null;
     Object.keys(CHAPS).forEach(function(c){ if(CHAPS[c].ids.indexOf(id) >= 0) found = c; });
