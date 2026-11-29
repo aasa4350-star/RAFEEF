@@ -79,7 +79,7 @@
   .prow .en{direction:ltr;unicode-bidi:isolate;font-weight:700}
   .prow .pfb{font-weight:700;font-size:.9rem}
 </style>
-<script src="build-check.js?v=6ccd4765d3" defer></script>
+<script src="build-check.js?v=db8335cb68" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -822,9 +822,9 @@ if(!NAMES[who]){
       if(!q) return;
       out += '<div style="background:var(--bg);border-radius:12px;padding:11px 13px;margin-top:10px">'+
         '<div style="font-weight:800;margin-bottom:6px">'+s[0]+' — '+(DOSE_AR[g.name]||g.name)+'</div>'+
-        '<div style="margin-bottom:6px">'+q[0]+'</div>'+
+        '<div dir="auto" style="margin-bottom:6px">'+q[0]+'</div>'+
         '<div style="color:var(--good);font-weight:800;margin-bottom:6px">الجواب: '+q[1][q[2]]+'</div>'+
-        '<div style="line-height:2">'+q[3]+'</div>'+
+        '<div dir="auto" style="line-height:2">'+q[3]+'</div>'+
         '<div style="margin-top:8px"><a href="https://www.youtube.com/results?search_query='+
           encodeURIComponent(DOSE_YT[g.name] || DOSE_AR[g.name] || g.name)+
           '" target="_blank" rel="noopener" data-eduvid style="display:inline-block;text-decoration:none;'+
@@ -903,14 +903,30 @@ if(!NAMES[who]){
     /* سؤالان في الجولة يُكتب جوابُهما بدل الاختيار — انظر typed.js */
     var typedPick = (window.TYPED ? TYPED.pick(items, 2, "en", function(q){ return q[1][q[2]]; }) : {});
     items.forEach(function(q,i){
-      html += '<div class="q" data-i="'+i+'"'+(typedPick[i]?' data-typed="1"':'')+'><div class="num">Q'+(i+1)+'</div><div class="stem">'+q[0]+'</div>';
+      /* ═══ الجذعُ يأخذ اتّجاهَ لغتِه هو ═══════════════════════════════
+         بلاغي إلى الأبِ (٢٩ نوفمبرَ ٢٠٢٦) بعد صورةٍ من الصفحة: الجذعُ
+         كان يرث اتّجاهَ الصفحةِ (rtl) وهو جملةٌ إنجليزيّةٌ كاملة، فتخرج
+         علاماتُ الترقيمِ — وهي محايدةٌ تتبع الفقرة — إلى اليسار:
+           المكتوب   Simple Past of «laugh»?
+           والمعروض  ‏?«laugh» Simple Past of
+         بل أسوأُ منه إذا انكسر السطر: «Which word means: to ask someone
+         to ?come» — علامةُ الاستفهامِ في وسطِ الجملة.
+
+         وقِيس مداه: ٣٣ مولّدًا من ٣٥ جذعُها يبدأ بحرفٍ لاتينيّ، أي
+         أنّ العطبَ في كلِّ سؤالٍ تقريبًا لا في طائفةٍ منها.
+
+         وdir="auto" يأخذ الاتّجاهَ من أوّلِ حرفٍ قويٍّ في النصِّ نفسِه:
+         فالجذعُ الإنجليزيُّ من اليسار — ويستوي مع خياراتِه فهي ltr
+         أصلًا — و«ما معنى: الصابون؟» يبقى من اليمين. والشرحُ مثلُه:
+         فيه العطبُ نفسُه («‏.(ed نضيف) laugh → laughed»). */
+      html += '<div class="q" data-i="'+i+'"'+(typedPick[i]?' data-typed="1"':'')+'><div class="num">Q'+(i+1)+'</div><div class="stem" dir="auto">'+q[0]+'</div>';
       if(typedPick[i]){ html += TYPED.inputHtml("en"); }
       else {
         html += '<div class="opts">';
         q[1].forEach(function(o,j){ html += '<button data-j="'+j+'">'+o+'</button>'; });
         html += '</div>';
       }
-      html += '<div class="explain">'+q[3]+'</div></div>';
+      html += '<div class="explain" dir="auto">'+q[3]+'</div></div>';
     });
     html += '<div class="scorebar"><span data-score dir="ltr">0 / '+items.length+'</span></div>'+
       '<button class="reset">أسئلة جديدة 🔄</button>';

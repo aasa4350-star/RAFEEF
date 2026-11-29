@@ -2317,6 +2317,33 @@ function en4DosePath(){
      ‎.stem و‎.explain، فظهر معجمُ الجرعةِ في ‎.intro مبعثرًا. */
   if (!/^\s*\.en\{[^}]*unicode-bidi:isolate/m.test(src))
     E('‎.en بلا عزلٍ عامّ — فنصوصُ ‎.intro تعرض الإنجليزيَّ مبعثرًا داخلَ العربيّ');
+  /* ⚠️ والجذعُ يأخذ اتّجاهَ لغتِه هو لا اتّجاهَ الصفحة: بدونه خرجت علامةُ
+     الاستفهامِ إلى اليسار («‏?«laugh» Simple Past of») بل إلى وسطِ
+     الجملةِ إذا انكسر السطر. و٣٣ مولّدًا من ٣٥ جذعُها لاتينيُّ البداية،
+     فالعطبُ في كلِّ سؤالٍ لا في طائفةٍ منها. */
+  if (!/<div class="stem" dir="auto">/.test(src))
+    E('جذعُ السؤالِ يرث اتّجاهَ الصفحةِ لا اتّجاهَ لغتِه — فترقيمُ الجملةِ الإنجليزيّةِ يخرج إلى اليسار أو إلى وسطِها');
+  if (!/<div class="explain" dir="auto">/.test(src))
+    E('شرحُ السؤالِ يرث اتّجاهَ الصفحةِ لا اتّجاهَ لغتِه — وفيه العطبُ نفسُه');
+
+  /* ١٢) وdir="auto" يأخذ أوّلَ حرفٍ قويّ، فجذعٌ بلا حرفٍ قويٍّ أصلًا
+     يسقط إلى اليسارِ بلا قرار. يُفحَص بتشغيلِ المولّداتِ كلِّها. */
+  const STRONG_RTL = /[֐-ࣿיִ-﷿ﹰ-﻿]/, STRONG_LTR = /[A-Za-zÀ-ʯ]/;
+  if (AR) {
+    const mute = [];
+    Object.keys(AR).forEach(n => {
+      const g = get(n);
+      if (typeof g !== 'function') return;
+      for (let t = 0; t < 8; t++) {
+        let q = null; try { q = g(); } catch(e){ continue; }
+        if (!q) continue;
+        const txt = String(q[0]).replace(/<[^>]*>/g, '');
+        if (!STRONG_RTL.test(txt) && !STRONG_LTR.test(txt)) { mute.push(AR[n]); break; }
+      }
+    });
+    if (mute.length)
+      E('جذعٌ بلا حرفٍ قويٍّ يحدّد اتّجاهَه: ' + mute.slice(0,3).join(' · ') + ' — فيسقط إلى اليسارِ بلا قرار');
+  }
   return out;
 }
 
