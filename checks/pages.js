@@ -345,6 +345,7 @@ function run(){
   issues.push(...stemDirPath());
   issues.push(...dosesPath());
   issues.push(...vocabQueuePath());
+  issues.push(...antonymSidePath());
   issues.push(...clickExclusion());
   issues.push(...paceCurriculum());
   issues.push(...ytPath());
@@ -6101,6 +6102,84 @@ function verbalBankPath(){
   }
   if (total && total < 600)
     E(F, 'بنكُ القسمِ اللفظيِّ ' + total + ' سؤالًا — والحدُّ ستّمئة');
+  return out;
+}
+
+/* ═══ بنكُ الأضداد: المشتّتُ في جانبِ الجذعِ لا في جانبِ الجواب ══════
+   بلاغُ الأب (٣٠ نوفمبرَ ٢٠٢٦): «شد مشتتات ضر وفساد». وقِرئ عُرفُ
+   البنكِ من مئةٍ وستّةٍ وخمسين مدخلًا فوُجد مطّردًا: المشتّتانِ
+   مرادفانِ **للجذع** لا للجواب — «قويّ ⇐ ضعيف · متين / صلب»، فالمصيدةُ
+   أن يُعطيَ مرادفًا وقد سُئل عن ضدّ. وخالفه مدخلانِ فشُدّا:
+     ضَرّ ⇐ نفع   كان: خير / صلاح    — وخيرٌ ضدٌّ مقبولٌ للضرِّ أيضًا
+     فَساد ⇐ صلاح كان: إصلاح / استقامة — وكلاهما من جانبِ الجواب
+
+   والقاعدةُ المُحكَمةُ تُفحَص آليًّا: في زوجَين متقابلَين [أ ⇐ ب] و
+   [ب ⇐ أ]، **لا يجوز أن يتشاركا مشتّتًا** — لأنّ الكلمةَ الواحدةَ لا
+   تكون مرادفةً لضدَّين معًا، فإن وردت في الصفَّين فهي في أحدِهما على
+   الجانبِ الخطأ قطعًا. ولا يلزم أن يُعرَف أيُّهما آليًّا: وجودُ
+   الاشتراكِ وحدَه دليلُ عطبٍ في أحدِهما.
+
+   وأربعةُ أزواجٍ باقيةٌ تنتظر إذنَ الأبِ (تبديلُ كلماتٍ حكمٌ لغويٌّ
+   لا قياس)، فهي تنبيهاتٌ بأسمائِها لا أخطاء — وما خرج عنها خطأ.
+
+   ⚠️ ومدى القاعدةِ محدودٌ وأقوله صريحًا: لا تُبصِر العطبَ إلّا في
+   الأزواجِ المتقابلةِ — أربعين زوجًا من مئةٍ وستّةٍ وخمسين مدخلًا.
+   فمدخلٌ جوابُه ليس له صفٌّ بجذعِه (كـ«قويّ ⇐ ضعيف»، و«ضعيف» ليس
+   جذعًا عندنا) لا يراه هذا الحارسُ ولو كان مشتّتُه في الجانبِ الخطأ.
+   وحكمُ المعنى لا يُؤتَمن عليه برنامج، فهذا ما يُقاس منه لا كلُّه. */
+function antonymSidePath(){
+  const out = [], F = 'practice.html', p = path.join(ROOT, F);
+  const E = m => out.push({ sev:'خطأ', file:F, msg:m });
+  const W = m => out.push({ sev:'تنبيه', file:F, msg:m });
+  if (!fs.existsSync(p)) { E('الصفحةُ مفقودة'); return out; }
+  const src = fs.readFileSync(p, 'utf8');
+  const sb = {}; vm.createContext(sb);
+  const m = /var VO\s*=\s*\[/.exec(src);
+  if (!m) { E('بنكُ الأضدادِ VO غائب'); return out; }
+  let i = src.indexOf('[', m.index), d = 0, end = -1, q = null;
+  for (; i < src.length; i++){
+    const c = src[i];
+    if (q){ if (c === '\\') i++; else if (c === q) q = null; continue; }
+    if (c === '"' || c === "'"){ q = c; continue; }
+    if (c === '[') d++; else if (c === ']'){ d--; if (!d){ end = i; break; } }
+  }
+  if (end < 0) { E('بنكُ الأضدادِ لا يُقرأ'); return out; }
+  try { vm.runInContext('var VO = ' + src.slice(src.indexOf('[', m.index), end + 1) + ';', sb); }
+  catch(e){ E('بنكُ الأضدادِ لا يُقوَّم: ' + String(e.message).slice(0,50)); return out; }
+  const VO = sb.VO || [];
+  if (VO.length < 100) E('بنكُ الأضدادِ ' + VO.length + ' مدخلًا — أقلُّ ممّا كان');
+  /* التشكيلُ وأل التعريفِ لا يُغيّرانِ الكلمة */
+  const norm = x => String(x).replace(/[\u064B-\u0652\u0640]/g, '').replace(/^(ال)/, '').trim();
+
+  /* ١) عيوبٌ بنيويّةٌ لا تحتاج حكمًا لغويًّا */
+  VO.forEach(r => {
+    if (!Array.isArray(r) || r.length < 3) return E('مدخلٌ ناقصٌ في بنكِ الأضداد: ' + JSON.stringify(r));
+    const o = r.slice(1).map(norm);
+    if (new Set(o).size !== o.length) E('خيارٌ مكرَّرٌ في: ' + JSON.stringify(r));
+    if (o.slice(1).indexOf(norm(r[0])) >= 0) E('مشتّتٌ هو الجذعُ نفسُه في: ' + JSON.stringify(r));
+    if (norm(r[1]) === norm(r[0])) E('الجوابُ هو الجذعُ نفسُه في: ' + JSON.stringify(r));
+  });
+
+  /* ٢) الزوجُ المتقابلُ لا يتشارك مشتّتًا */
+  const PEND = { 'ذُلّ|عِزّ':'كرامة', 'رِفعة|ضَعة':'سموّ', 'ذِكر|نِسيان':'حفظ', 'جَدْب|خِصب':'نماء' };
+  const byStem = new Map();
+  VO.forEach(r => byStem.set(norm(r[0]), r));
+  const seen = new Set();
+  VO.forEach(r => {
+    const mir = byStem.get(norm(r[1]));
+    if (!mir || norm(mir[1]) !== norm(r[0])) return;
+    const key = [r[0], mir[0]].sort().join('|');
+    if (seen.has(key)) return;
+    const shared = r.slice(2).filter(x => mir.slice(2).some(y => norm(y) === norm(x)));
+    if (!shared.length) return;
+    seen.add(key);
+    const msg = 'زوجٌ متقابلٌ يتشارك مشتّتًا: [' + r[0] + ' ⇐ ' + r[1] + '] و[' + mir[0] + ' ⇐ ' + mir[1] +
+                '] كلاهما فيه «' + shared.join(' / ') + '» — والكلمةُ لا تكون مرادفةً لضدَّين معًا، فهي في أحدِهما على الجانبِ الخطأ';
+    if (PEND[key] && norm(PEND[key]) === norm(shared[0])) W(msg + ' (منتظِرٌ إذنَ الأب)');
+    else E(msg);
+  });
+  /* وما سُجِّل منتظِرًا ثمّ شُدَّ يُنزَع من القائمة، وإلّا بقيت تُجيز عطبًا عاد */
+  Object.keys(PEND).forEach(k => { if (!seen.has(k)) W('زوجٌ في قائمةِ الانتظارِ لم يعد يتشارك مشتّتًا: ' + k + ' — انزعه من PEND'); });
   return out;
 }
 
