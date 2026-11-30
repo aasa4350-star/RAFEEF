@@ -105,6 +105,34 @@ async function run(){
     issues.push({ sev:'معلومة', msg:'الجدول تجاوز ' + PAGE + ' صفًّا (' + rows.length +
       ') — أيّ صفحةٍ لا تُرقّم الطلبات تفقد الأقدم' });
 
+  /* ١ب) قرارٌ مؤجَّلٌ بشرطٍ مكتوب: رفعُ مستوى قدراتِ حسن.
+     عرضتُه على الأبِ في ٣٠ نوفمبرَ ٢٠٢٦ فقال: «خلّها تستقرّ جرعته
+     الجديدة». فالشرطُ هو حدُّ إقفالِ الجرعةِ نفسُه (٣ جلسات · ٣٠
+     سؤالًا · ٨٠٪)، ويُقرأ من القاعدةِ لا من ذاكرتي — فمتى استوفاه
+     ظهر التنبيهُ هنا من نفسِه، ولا يبقى القرارُ معلّقًا بأن أتذكّره.
+     ويُقرأ اسمُ الجرعةِ ومستوى حسنٍ من الصفحةِ لا يُكتبانِ هنا، فإن
+     غُيّرا تبعهما الفحصُ ولم يصر يترقّب اسمًا لا وجودَ له. */
+  try {
+    const ph = fs.readFileSync(path.join(ROOT, 'practice.html'), 'utf8');
+    const lv = /hasan\s*:\s*(\d)/.exec(/var GAT_LV_BY[^;]*;/.exec(ph) || [''])[1];
+    const lbl = (/var QD_LABEL\s*=\s*"([^"]+)"/.exec(ph) || [])[1];
+    if (lbl && lv === '2'){
+      const by = {};
+      rows.forEach(r => {
+        const m = r.meta || {};
+        if (r.student !== 'حسن' || m.test !== lbl || m.trusted === false) return;
+        const k = m.pid || m.cid || r.created_at;
+        if (!by[k] || (+m.total || 0) > (+by[k].total || 0)) by[k] = m;
+      });
+      const v = Object.values(by);
+      const t = v.reduce((a2, m) => a2 + (+m.total || 0), 0);
+      const c = v.reduce((a2, m) => a2 + (+m.correct || 0), 0);
+      if (v.length >= 3 && t >= 30 && c / t >= 0.8)
+        issues.push({ sev:'تنبيه', msg:'جرعةُ حسنٍ الكمّيّةُ استقرّت (' + c + '/' + t + ' في ' +
+          v.length + ' جلسات) — وهو شرطُ الأبِ لرفعِ مستوى قدراتِه إلى الثالث: غيّرْ hasan في GAT_LV_BY' });
+    }
+  } catch(e){}
+
   /* ٢) صفوفٌ يتيمة */
   const orphan = {};
   rows.forEach(r => { if (!KIDS.includes(r.student)) orphan[r.student || '(فارغ)'] = (orphan[r.student || '(فارغ)'] || 0) + 1; });
