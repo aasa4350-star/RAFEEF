@@ -2082,7 +2082,7 @@ function wRunOn3(){
   return [tr("الجملة التالية <b>متلاحقة</b> (run-on):","This sentence is a run-on. Which correction is right?")+en(p[0]),
     o[0].map(en),o[1],
     "الصحيح: "+en(p[1])+"<br>جملتان كاملتان لا تُجمَعان بفاصلةٍ وحدَها (comma splice) ولا بلا رابطٍ أصلًا. الحلّ: <b>فاصلة + أداة ربط</b> ("+en("and / but / so")+") أو نقطةٌ تفصل بينهما.",
-    "w3o:"+p[0].slice(0,18)];
+    "w3s:"+p[0].slice(0,18)];
 }
 
 /* ترتيب فقرة أكاديميّة */
@@ -2109,12 +2109,38 @@ var GENS = {
   3: [wWordOrder3,wUnderlined3,wOffTopic3,wRegister,wFragment,wConnector3,wGrammar3,wOrderPara3,wRunOn3]
 };
 
+/* ═══ اسمُ المهارةِ لكلِّ مولّدِ تدريب ═══════════════════════════════
+   بلاغُ الأب (١ ديسمبر ٢٠٢٦) بصورةِ بطاقةِ فهد: «الكتابيّ ٥٨/١١٨ =
+   ٤٩٪». وقِيست صفوفُه فإذا الجلساتُ عشرون ولا شيءَ فيها إلّا الدرجةُ
+   والمستوى — لا مهاراتٌ ولا نصُّ ما أخطأ. فمئةٌ وثمانيةَ عشرَ سؤالًا
+   مضت ولا يُعرَف أيُّ بابٍ يسقط فيه، والتحليلُ الكتابيُّ عُشرُ درجةِ
+   ستيبَ وامتحانُه بعد شهر. وهي العلّةُ نفسُها التي أُصلحت في
+   english8.html من قبل: درجةٌ بلا تفصيلٍ تُعمي العلاجيَّ عن موضعِ الخلل. */
+var DRILL_AR = {
+  wOrder:"ترتيب كلمات الجملة", wCapital:"الحرف الكبير في أوّل الجملة",
+  wCapitalI:"الضمير I كبيرًا", wConnect:"أداة الربط البسيطة",
+  wTopicSentence:"الجملة الرئيسة للفقرة", wOffTopic:"الجملة الخارجة عن الموضوع",
+  wOrderPara:"ترتيب جمل الفقرة", wRunOn:"الجملة المتّصلة بلا فاصل",
+  wConnector2:"أداة الربط في الفقرة",
+  wWordOrder3:"ترتيب جملة كاملة", wUnderlined3:"تمييز المسطَّر الخاطئ",
+  wOffTopic3:"الجملة الخارجة عن الموضوع", wRegister:"مستوى اللغة (رسميّ/عاميّ)",
+  wFragment:"شبه الجملة الناقصة", wConnector3:"أداة الربط المنطقيّة",
+  wGrammar3:"خطأ نحويّ في جملة", wOrderPara3:"ترتيب فقرة أكاديميّة",
+  wRunOn3:"الجملة المتّصلة بلا فاصل", wThesis:"جملة الأطروحة", wWordy:"الإيجاز وحذف الحشو"
+};
+function drillAr(q){
+  var g = (q && q.__g) || "";
+  return DRILL_AR[g] || "غير محدّد";
+}
 function genN(gens,n){
   var out=[], seen={}, t=0;
   while(out.length<n && t<n*40){
     t++;
-    var q; try{ q=gp(gens)(); }catch(e){ continue; }
+    var f=gp(gens), q; try{ q=f(); }catch(e){ continue; }
     if(!q) continue;
+    /* ولا يُطبَع اسمُ دالّةٍ في تقريرٍ يقرأه الأبُ: الوسمُ هنا، والاسمُ
+       العربيُّ يُشتقّ منه في drillAr — وهو عيبٌ وقع في math9.html من قبل. */
+    try{ q.__g = f.name || ""; }catch(e){}
     var k=q[4]||q[0];
     if(seen[k]||seen[q[0]]) continue;
     seen[k]=1; seen[q[0]]=1; out.push(q);
@@ -2996,6 +3022,19 @@ function render(el, ctx){
     });
     box.innerHTML=h;
     var correct=0, answered={}, total=list.length, saved=false;
+    /* تفصيلُ المهاراتِ ونصُّ ما أخطأ — فالدرجةُ وحدَها لا تدلّ على بابٍ
+       يُعالَج، ونصُّ السؤالِ المخطوءِ هو ما يُبنى منه الطابورُ لاحقًا
+       كما في «قواعد مركّزة» و«كلماتي». */
+    var SKILLS={}, WRONG=[];
+    function tally(q, ok){
+      var sk = drillAr(q);
+      var e = SKILLS[sk] || (SKILLS[sk] = {c:0,t:0});
+      e.t++; if(ok) e.c++;
+      if(!ok && WRONG.length < 40){
+        var stem = String(q[0]).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+        if(stem) WRONG.push(sk + ": " + stem.slice(0, 120));
+      }
+    }
     /* نفس علّة الفقرة: التدريب لا يُحفظ إلّا باكتمال الستّة كلّها. من أجاب
        أربعة ثمّ خرج لا يُسجَّل له شيء. نحفظ الجزئيّ عند المغادرة بثلاثة فأكثر
        (نفس عتبة reading.html) موسومًا partial. */
@@ -3004,7 +3043,8 @@ function render(el, ctx){
       var n=Object.keys(answered).length;
       if(n<3) return;
       saved=true;
-      ctx.save({ kind:"writing-drill", correct:correct, total:n, level:level, partial:true });
+      ctx.save({ kind:"writing-drill", correct:correct, total:n, level:level, partial:true,
+                 skills:SKILLS, wrong:WRONG });
     }
     if(_drillLeaveHooked) document.removeEventListener("visibilitychange", _drillLeaveHooked.v),
                           window.removeEventListener("pagehide", _drillLeaveHooked.p);
@@ -3019,13 +3059,16 @@ function render(el, ctx){
         btn.addEventListener("click", function(){
           if(answered[i]) return; answered[i]=1;
           qEl.querySelectorAll(".wopts button").forEach(function(b){ b.disabled=true; });
-          if(+btn.getAttribute("data-j")===ans){ btn.classList.add("correct"); correct++; }
+          var __ok = (+btn.getAttribute("data-j")===ans);
+          if(__ok){ btn.classList.add("correct"); correct++; }
           else{ btn.classList.add("wrong"); qEl.querySelectorAll(".wopts button")[ans].classList.add("correct"); }
+          tally(list[i], __ok);
           qEl.querySelector(".wexp").classList.add("show");
           sc.textContent=correct+" / "+total;
           if(Object.keys(answered).length===total && !saved){
             saved=true;
-            ctx.save({ kind:"writing-drill", correct:correct, total:total, level:level });
+            ctx.save({ kind:"writing-drill", correct:correct, total:total, level:level,
+                       skills:SKILLS, wrong:WRONG });
           }
         });
       });
@@ -3346,6 +3389,7 @@ function render(el, ctx){
 /* grammarIssues مكشوفةٌ للفحصِ الآليّ: قواعدُها تُجرَّب على جملٍ
    صحيحةٍ وخاطئةٍ معًا، والإنذارُ الكاذبُ أسوأُ من السكوت. */
 window.WritingEN = { render:render, _howto:HOWTO, grade:gradeWriting, CEFR:CEFR, PROMPTS:PROMPTS, _gens:GENS, _genN:genN,
+  _drillAr:drillAr, _DRILL_AR:DRILL_AR,
                      grammar:grammarIssues, _rules:GRAMMAR, sims:sentSims, PAD_SIM:PAD_SIM,
                      reuse:reuseRatio, REUSE_MAX:REUSE_MAX,
                      order:cycleOrder, hash:_h32,

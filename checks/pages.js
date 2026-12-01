@@ -346,6 +346,7 @@ function run(){
   issues.push(...dosesPath());
   issues.push(...vocabQueuePath());
   issues.push(...antonymSidePath());
+  issues.push(...writingDrillPath());
   issues.push(...clickExclusion());
   issues.push(...paceCurriculum());
   issues.push(...ytPath());
@@ -6102,6 +6103,79 @@ function verbalBankPath(){
   }
   if (total && total < 600)
     E(F, 'بنكُ القسمِ اللفظيِّ ' + total + ' سؤالًا — والحدُّ ستّمئة');
+  return out;
+}
+
+/* ═══ تدريبُ التحليلِ الكتابيِّ: درجةٌ بلا تفصيلٍ تُعمي عن موضعِ الخلل ══
+   بلاغُ الأب (١ ديسمبر ٢٠٢٦) ببطاقةِ فهد: «الكتابيّ ٥٨/١١٨ = ٤٩٪».
+   وقِيست صفوفُه فإذا عشرون جلسةً ليس في واحدةٍ منها إلّا الدرجةُ
+   والمستوى: لا مهارةٌ ولا نصُّ سؤالٍ أخطأه. فمئةٌ وثمانيةَ عشرَ سؤالًا
+   لا يُعرَف أيُّ بابٍ سقط فيه — والتحليلُ عُشرُ درجةِ ستيب. */
+function writingDrillPath(){
+  const out = [], F = 'writing-en.js', p = path.join(ROOT, F);
+  const E = m => out.push({ sev:'خطأ', file:F, msg:m });
+  if (!fs.existsSync(p)) { E('وحدةُ التعبيرِ غائبة'); return out; }
+  const src = fs.readFileSync(p, 'utf8');
+
+  const box = { window:{}, document:{ createElement:()=>({ style:{}, classList:{add(){},remove(){},toggle(){}}, appendChild(){}, addEventListener(){}, querySelector:()=>null, querySelectorAll:()=>[] }), addEventListener(){}, removeEventListener(){} },
+                localStorage:{ getItem:()=>null, setItem(){}, removeItem(){} }, console, setTimeout:()=>0, clearTimeout(){} };
+  box.window.document = box.document; box.window.addEventListener = ()=>{};
+  vm.createContext(box);
+  try { vm.runInContext(src, box); } catch(e){ E('لا تُقوَّم: ' + String(e.message).slice(0,60)); return out; }
+  const W = box.window.WritingEN;
+  if (!W || !W._gens) { E('WritingEN._gens غيرُ مُصدَّرٍ فلا تُفحَص المولّدات'); return out; }
+  const AR = W._DRILL_AR, drillAr = W._drillAr;
+  if (!AR || typeof drillAr !== 'function') { E('جدولُ أسماءِ المهاراتِ غيرُ مُصدَّر'); return out; }
+
+  /* ١) كلُّ مولّدٍ في الجدولِ له اسمٌ عربيّ — ولا يُطبَع اسمُ دالّةٍ في تقرير */
+  const all = [];
+  Object.keys(W._gens).forEach(lv => (W._gens[lv] || []).forEach(g => { if (all.indexOf(g) < 0) all.push(g); }));
+  if (all.length < 9) E('مولّداتُ التدريبِ ' + all.length + ' — أقلُّ ممّا كان');
+  all.forEach(g => {
+    if (!g.name) return E('مولّدٌ بلا اسمٍ فلا يُوسَم');
+    if (!AR[g.name]) E('مولّدُ التدريبِ «' + g.name + '» بلا اسمٍ عربيٍّ في DRILL_AR — فيظهر اسمُ الدالّةِ في التقرير أو «غير محدّد»');
+  });
+
+  /* ٢) الوسمُ يُشغَّل: كلُّ سؤالٍ يخرج من genN يحمل مولّدَه، واسمُه عربيّ */
+  if (typeof W._genN !== 'function') E('genN غيرُ مُصدَّرة');
+  else Object.keys(W._gens).forEach(lv => {
+    let items = [];
+    try { items = W._genN(W._gens[lv], 12) || []; } catch(e){ return E('genN ترمي في المستوى ' + lv + ': ' + String(e.message).slice(0,40)); }
+    if (!items.length) return E('المستوى ' + lv + ' لا يُخرج أسئلة');
+    const bad = items.filter(q => !q.__g || !AR[q.__g]);
+    if (bad.length) E('المستوى ' + lv + ': ' + bad.length + ' سؤالًا من ' + items.length + ' بلا وسمِ مولّدٍ معروف');
+    const mute = items.filter(q => drillAr(q) === 'غير محدّد');
+    if (mute.length) E('المستوى ' + lv + ': ' + mute.length + ' سؤالًا اسمُ مهارتِه «غير محدّد»');
+  });
+
+  /* ٣) ⚠️ ومفتاحُ منعِ التكرارِ لا يُشارَك بين مولّدَين: كان wWordOrder3
+     وwRunOn3 كلاهما «w3o:»، فسؤالُ أحدِهما قد يمنع سؤالَ الآخرِ من
+     الخروجِ بلا أثرٍ ظاهر. */
+  const pre = {};
+  all.forEach(g => {
+    for (let i = 0; i < 60; i++){
+      let q; try { q = g(); } catch(e){ continue; }
+      if (!q || !q[4]) continue;
+      const k = String(q[4]).split(':')[0];
+      (pre[k] || (pre[k] = new Set())).add(g.name);
+    }
+  });
+  Object.keys(pre).forEach(k => {
+    if (pre[k].size > 1) E('مفتاحُ «' + k + ':» يتشاركه ' + [...pre[k]].join(' و') + ' — فمنعُ التكرارِ يُسقِط سؤالَ أحدِهما بسببِ الآخر');
+  });
+
+  /* ٤) والحفظُ يحمل التفصيلَ في المسارَين: الكاملِ والجزئيّ */
+  const saves = [...src.matchAll(/ctx\.save\(\{ kind:"writing-drill"[\s\S]{0,220}?\}\)/g)].map(m => m[0]);
+  if (saves.length < 2) E('مسارا حفظِ التدريبِ ' + saves.length + ' لا اثنان (الكاملُ والجزئيّ)');
+  saves.forEach(t => {
+    if (!/skills:SKILLS/.test(t)) E('حفظُ التدريبِ بلا تفصيلِ مهارات — فمئةُ سؤالٍ تمرّ ولا يُعرَف موضعُ الخلل');
+    if (!/wrong:WRONG/.test(t)) E('حفظُ التدريبِ بلا نصِّ ما أخطأ — فلا يُبنى منه طابورُ إعادةٍ كما في «كلماتي»');
+  });
+  if (!/tally\(list\[i\], __ok\);/.test(src))
+    E('الإجابةُ لا تُحصى في المهارات — فالجدولُ يبقى فارغًا وإن وُجد');
+  const ti = src.indexOf('function tally(');
+  if (ti < 0 || !/WRONG\.push/.test(src.slice(ti, ti + 700)))
+    E('الخطأُ لا يُحفَظ نصُّه');
   return out;
 }
 
