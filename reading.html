@@ -11,6 +11,8 @@
 <script src="gate.js"></script>
 <script src="mic-help.js?v=20260906-2"></script>
 <script src="attempts-queue.js"></script>
+<script src="void-rows.js"></script>
+<script src="report-rules.js"></script>
 <script src="vocab-plus.js"></script>
 <script src="step-reading.js"></script>
 <!-- قصصُ فهدٍ التاريخيّةُ والعلميّة — تُدمَج في STEP_READING (ملاحظةُ فهد ٢ نوفمبر ٢٠٢٦) -->
@@ -21,7 +23,7 @@
 <!-- حواراتُ المسموعِ الطويلةُ: بنكٌ مستقلٌّ عن القصير — حارسُ القصيرِ
      يُلزِم سؤالَين وستّين كلمةً وهو صوابٌ فيه، والطويلُ ٧–٩ أسئلةٍ. -->
 <script src="step-months.js?v=20261129"></script>
-<script src="listen-long.js?v=20261124"></script>
+<script src="listen-long.js?v=20261201"></script>
 <script src="vocab-en4.js"></script>
 <script src="quran-who.js"></script>
 <script src="tajweed.js"></script>
@@ -118,7 +120,7 @@
   .hint{color:var(--muted);font-size:.85rem;margin:2px 4px 0}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
 </style>
-<script src="build-check.js?v=bcc70ba44d" defer></script>
+<script src="build-check.js?v=6b256e9c9d" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -968,6 +970,14 @@ const app = document.getElementById("app");
 // خلط عشوائي
 function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
 // حفظ نتيجة التمرين في التقرير (Supabase) لتظهر في لوحة المتابعة
+/* ═══ كلُّ قراءةٍ من جدولِ المحاولاتِ تمرُّ بمصفاةِ المبطَل ══════════
+   صفٌّ أُبطِل بطلبٍ صريحٍ (void-rows.js) لا يُقرأ في بابٍ — كما في
+   practice.html بحرفِه، فلا يختلف ما يراه الأبُ عمّا يراه الولد. */
+function atJson(r){
+  return Promise.resolve(r && r.json ? r.json() : r).then(function(j){
+    return (window.VoidRows ? VoidRows.strip(j) : j);
+  }, function(){ return []; });
+}
 var SUPA_URL = APP_CONFIG.supaUrl;
 var SUPA_KEY = APP_CONFIG.supaKey;
 /* معرّف المحاولة — انظر شرحه في math8.html: الحفظ الجزئيّ لا يُقفل
@@ -2488,7 +2498,7 @@ function voicesFor(isAr){
   var re = isAr ? /^ar/i : /^en/i;
   return speechSynthesis.getVoices().filter(function(x){return re.test(x.lang);});
 }
-var AUDIO_VER = "s19";  /* AUDIO_SIG: f51743d1 */
+var AUDIO_VER = "s20";  /* AUDIO_SIG: c40effcb */
 var MANIFEST = null, MANI_DONE = false, CUR_AUDIO = null, AUDUR = null;
 var MANI_P = Promise.all([
     fetch("audio/manifest.json?v=" + AUDIO_VER).then(function(r){ return r.ok ? r.json() : null; }),
@@ -2752,6 +2762,11 @@ if(!META[who] || !DATA[who]){
   document.title = "قراءة واستماع — " + S.name;
   /* EN_ONLY — من لا عربيَّ له: يُحذَف المبدّل ولا يُترك زرٌّ لقسمٍ مفقود */
   var EN_ONLY = !(DATA[who] && DATA[who].ar);
+  /* ⚠️ قرارُ جرعةِ المسموعِ يُتَّخذ هنا لا عند دالّةِ العرض: شريطُ التبويبات
+     يُبنى في السطرِ التالي، فلو كُتب عند الدالّةِ (بعدَه بألفَي سطر) لكان
+     undefined حين يُقرأ فلا يظهر التبويبُ أصلًا — رأيتُها في التجربةِ
+     قبل النشرِ لا بعدَه. */
+  var LDOSE = (who === "fahad");
   app.innerHTML =
     '<header class="top"><p class="eyebrow">'+S.grade+' · استماع وكتابة</p><h1>'+S.emoji+' قراءة '+S.name+'</h1></header>'+
     /* quiz.html إنجليزيٌّ ورياضيّاتُ منهجٍ مدرسيّ ولا يعرف فهد، فيحفظ
@@ -2773,12 +2788,15 @@ if(!META[who] || !DATA[who]){
       '<button data-tab="read" aria-selected="false">قراءة وفهم 📖</button>'+
       '<button data-tab="vocab" aria-selected="false">كلمات ✍️</button>'+
       '<button data-tab="listen" aria-selected="false">فهم المسموع 🎧</button>'+
+      /* والجرعةُ تلي بابَها مباشرةً: ما جاء بعد التبويبِ الخامسِ لا يُفتَح */
+      (LDOSE ? '<button data-tab="lisdose" aria-selected="false">جرعة مسموع 💊</button>' : '')+
       (QSURAH[who] ? '<button data-tab="tilawa" aria-selected="false">تلاوة 📖</button>' : '')+
     '</div>'+
     '<section class="panel active" id="dict"></section>'+
     '<section class="panel" id="read"></section>'+
     '<section class="panel" id="vocab"></section>'+
     '<section class="panel" id="listen"></section>'+
+    (LDOSE ? '<section class="panel" id="lisdose"></section>' : '')+
     (QSURAH[who] ? '<section class="panel" id="tilawa"></section>' : '')+
     '<footer>استمع، اكتب، وافهم · صفحة تعليمية</footer>';
 
@@ -4604,8 +4622,156 @@ if(!META[who] || !DATA[who]){
       return i > 0 ? ('<b>'+l.slice(0,i+1)+'</b>'+l.slice(i+1)) : l;
     }).join("<br>");
   }
-  function renderListen(){
-    var sec = document.getElementById("listen");
+  /* ═══ جرعةُ فهمِ المسموع — بابان قِيسا، ومسارٌ واحدٌ لا مساران ══════
+     طلبُ الأب (١ ديسمبر ٢٠٢٦) بعد تقريرِ فهد. وقِيست مهاراتُه السبعَ
+     عشرةَ فكان أدناها بابَين:
+       الطلبُ أو المقصود  ٥٤٪ (١٣/٢٤) — وفي البنكِ ٢٥ سؤالًا مختلفًا،
+                                        فالقياسُ عليه موثوق.
+       الحالُ أو المشكلة  ٥٤٪ (٧/١٣)  — ⚠️ وفي البنكِ أربعةُ أسئلةٍ لا
+                                        غير، فالثلاثةَ عشرَ إعاداتٌ
+                                        عليها. فنسبتُه هنا ظنٌّ لا قياس.
+     ولذلك لم تُبنَ الجرعةُ على البنكِ كما كان: تسعةٌ وعشرون سؤالًا في
+     البابَين من أربعِ مئةٍ وثلاثةٍ وستّين، وأربعةٌ منها في الباب الأضعف
+     — وجرعةٌ من هذا تُحفِّظ الأجوبةَ ولا تُعلِّم. فزِيد أحدَ عشرَ سؤالًا
+     على الحواراتِ الطويلةِ التي كانت بلا سؤالٍ من البابَين، فصار
+     المجموعُ أربعين (الحالُ ١٠ · الطلبُ ٣٠).
+
+     والمسارُ واحد: الجرعةُ وضعٌ من أوضاعِ renderListen لا نسخةٌ منها —
+     فالتوقيتُ والغيابُ وبابُ الصوتِ والحفظُ كلُّها بعينِها، ولا تتفرّق
+     قاعدةٌ في نسختَين. */
+  /* وتُرفَع listenSkill إلى هذا النطاقِ لا تبقى داخلَ renderListen:
+     ldPick تحتاجُها لتنتقيَ أسئلةَ البابَين قبلَ أن تُستدعى الدالّةُ،
+     ولو بقيت داخلَها لرُفع ReferenceError وظهر التبويبُ فارغًا —
+     وقد رُفع في التجربةِ فعلًا قبلَ النشر. وLSK يبقى في داخلِها
+     لأنّه صفُّ جلسةٍ واحدةٍ لا تصنيفٌ عامّ. */
+  function listenSkill(qt){
+    var q = String(qt || "");
+    if(/how (much|many)|what time|how long|how old|price|cost/i.test(q)) return "رقمٌ أو وقت";
+    if(/^where|which (room|place|floor|building)/i.test(q)) return "مكان";
+    if(/^when|what day|which day/i.test(q)) return "يومٌ أو موعد";
+    if(/^who|whose/i.test(q)) return "شخص";
+    if(/^why|reason/i.test(q)) return "السبب";
+    if(/main idea|mainly about|best title|what is the (talk|announcement|conversation) about|main point/i.test(q)) return "الفكرةُ العامّة";
+    /* ⚠️ والبنكُ وُسِّع (٢٠ نوفمبر ٢٠٢٦) من ستّين نصًّا إلى مئةٍ
+       وخمسين، فوقع مئةٌ وثلاثةٌ وعشرون سؤالًا من ثلاثِ مئةٍ — واحدٌ
+       وأربعون في المئة — في «تفصيلٌ آخر»، أي أنّ التشخيصَ يقول
+       «ضعيفٌ في المسموع» ولا يقول في أيِّ شيء. فأُضيفت أصنافٌ
+       حقيقيّةٌ لا حَشوٌ: الشرطُ ونتيجتُه، والمزيّةُ أو العيب، ورأيُ
+       المتكلّمِ وما انتهى إليه، والمتاحُ أو المشمول، والنتيجةُ أو ما
+       حدث، والنصيحة، والكيفيّةُ أو الإجراء. فنزل المجهولُ إلى اثنَي
+       عشرَ في المئةِ وصار أكبرُ صنفٍ أربعةَ عشرَ لا ستّةً وعشرين. */
+    if(/what happens (if|when)|what would have happened|can the .* be/i.test(q)) return "الشرطُ ونتيجتُه";
+    if(/advantage|disadvantage|benefit|drawback|what is wrong|problem with|what is the problem|what went wrong|what is worse|unwilling/i.test(q)) return "المزيّةُ أو العيب";
+    if(/how does .* feel|how did .* feel|what.*weather/i.test(q)) return "الحالُ أو المشكلة";
+    if(/\b(admit|conclude|conclusion|reveal|surpris|dislike|prefer|blame|praise|suspect|speaker'?s (view|point|answer))|what (does|did) .* (think|find|learn|realise|realize|notice|discover|decide|say about)|says? about|does .* say\b/i.test(q)) return "رأيُ المتكلّمِ أو ما انتهى إليه";
+    if(/\b(advise[sd]?|advice|recommend)/i.test(q)) return "النصيحة";
+    if(/what (is|are|will be) (available|offered|included|provided|required|wanted|needed|discussed)|include[sd]?\b|what may|which .* may|what will (stay|not be)/i.test(q)) return "المتاحُ أو المشمول";
+    if(/what (happened|was the result|will happen|happens to|happens after)|what (has|did) .* chang|what else has changed|what is happening/i.test(q)) return "النتيجةُ أو ما حدث";
+    if(/(want|ask|order|need|suggest|request)s?\b/i.test(q)) return "الطلبُ أو المقصود";
+    if(/should|must|have to|do next|what will .* do/i.test(q)) return "المطلوبُ عمله";
+    if(/^how\b/i.test(q)) return "الكيفيّةُ أو الإجراء";
+    return "تفصيلٌ آخر";
+  }
+  var LD_SKILLS = ["الحالُ أو المشكلة", "الطلبُ أو المقصود"];
+  var LD_LABEL = "فهم المسموع — جرعة 💊";
+  var LD_N = 8;                 /* أسئلةُ الورقةِ الواحدةِ من البابَين */
+  /* ═══ وللجرعةِ بابُ خروجٍ: دواءٌ لا طعامٌ دائم ══════════════════
+     القاعدةُ هي قاعدةُ الجرعاتِ كلِّها في الموقع: ثلاثُ جلساتٍ،
+     وثلاثون سؤالًا، وثمانون في المئة. ولا تُحسَب فيها جلسةٌ غيرُ
+     محتسبةٍ (trusted === false) — وهذا موضعُ العلّةِ عند فهدٍ بعينِه:
+     المقيسُ أنّ تسعًا من جلساتِه خرجت «غيرَ محتسبة» لأنّه أجاب قبل أن
+     ينتهيَ المقطع، لا لأنّه أبطأُ ولا لأنّه حافظٌ للأجوبة (المقيسُ:
+     ٧٣٪ في السريعِ و٧٣٪ في البطيء، و٣٨ مقطعًا من ٤١ سُمعت مرّةً
+     واحدةً). فإن قُبلت الجلسةُ الناقصةُ في الإغلاقِ أُغلقت الجرعةُ
+     على ما لم يُسمَع، وبقيت العلّةُ وزال الدواء. ولذلك تُعَدّ له
+     الجلساتُ الناقصةُ ويُقال له عددُها في وجهِه. */
+  var LD_NEED_SES = 3, LD_NEED_Q = 30, LD_NEED_PCT = 0.8;
+  var LD_STAT = null;
+  function ldDone(s){
+    return !!(s && s.sessions >= LD_NEED_SES && s.total >= LD_NEED_Q &&
+              (s.correct / s.total) >= LD_NEED_PCT);
+  }
+  function ldFetch(){
+    try{
+      var nm = (META[who] && META[who].name) || who;
+      fetch(SUPA_URL+"/rest/v1/attempts?select=meta,created_at&student=eq."+encodeURIComponent(nm)+
+            "&meta->>test=eq."+encodeURIComponent(LD_LABEL)+"&order=created_at.desc&limit=200",
+        { headers:{ "apikey":SUPA_KEY, "Authorization":"Bearer "+SUPA_KEY } })
+      .then(atJson)
+      .then(function(rows){
+        if(!Array.isArray(rows)) return;
+        var g = {}, cut = 0;
+        rows.forEach(function(x){
+          var m = x.meta || {};
+          if(m.test !== LD_LABEL) return;
+          /* ⚠️ والحكمُ بالقاعدةِ المصحَّحةِ لا بالوَسمِ الخام: الوَسمُ
+             كُتب يومَ كان الحدُّ يعدُّ صوتَ الأسئلةِ كاملًا، والمفتاحُ
+             المنشورُ لا يُعدّل صفًّا (RLS تمنع UPDATE)، فجلسةُ فهدٍ في
+             ٢٩ نوفمبر (١٥١ ثانيةً · الحوارُ ١٢١ والأسئلةُ ٤١) محتسبةٌ
+             في تقريرِ الأبِ وكانت ساقطةً هنا. ولا يصحُّ أن يختلف ما
+             يراه الأبُ عمّا يراه الولدُ في الرقمِ نفسِه. */
+          var ok = (window.RR && RR.rowTrusted) ? RR.rowTrusted(x) : (m.trusted !== false);
+          if(!ok){ cut++; return; }                  /* ناقصةُ السماعِ لا تُغلِق */
+          var k = m.pid || m.cid || x.created_at;
+          if(!g[k] || (+m.total || 0) > (+g[k].total || 0)) g[k] = m;
+        });
+        var ks = Object.keys(g), c = 0, t = 0;
+        ks.forEach(function(k){ c += (+g[k].correct || 0); t += (+g[k].total || 0); });
+        LD_STAT = { sessions:ks.length, correct:c, total:t, cut:cut };
+        var el = document.querySelector("[data-ldose-banner]");
+        if(el) el.innerHTML = ldBanner();
+      }).catch(function(){});
+    }catch(e){}
+  }
+  function ldBanner(){
+    var s = LD_STAT;
+    if(!s) return '<div style="color:var(--muted)">⏳ نحسب تقدّمك من الخادم…</div>';
+    var cutMsg = s.cut ? ' و<b>'+s.cut+'</b> جلسةً ما حُسبت لأنّك جاوبتَ قبل أن ينتهيَ المقطع — '+
+                         'والسماعُ الكاملُ هو الدواءُ نفسُه.' : '';
+    if(ldDone(s)){
+      return '<div style="background:#064e3b;color:#d1fae5;border-radius:12px;padding:11px 13px;line-height:1.95">'+
+        '<b>✅ تمّت الجرعة</b> — '+s.correct+' من '+s.total+' في '+s.sessions+' جلسات. '+
+        'البابان خرجا من دائرةِ الضعف، فارجع إلى <b>فهم المسموع 🎧</b> كاملًا. '+
+        'وهذا التبويبُ يبقى مفتوحًا إن أردتَ تثبيتًا.'+cutMsg+'</div>';
+    }
+    var pct = s.total ? Math.round(100*s.correct/s.total) : 0;
+    var need = [];
+    /* والعددُ يُطابق معدودَه: «3 جلسة» ليست عربيّةً، والطفلُ يقرأها */
+    if(s.sessions < LD_NEED_SES){
+      var ns = LD_NEED_SES - s.sessions;
+      need.push(ns === 1 ? 'جلسةً واحدة' : ns === 2 ? 'جلستَين'
+              : ({3:'ثلاثَ',4:'أربعَ',5:'خمسَ'}[ns] || ns) + ' جلسات');
+    }
+    if(s.total < LD_NEED_Q) need.push((LD_NEED_Q - s.total)+' سؤالًا');
+    if(s.total >= LD_NEED_Q && pct < 100*LD_NEED_PCT) need.push('رفعَ النسبةِ إلى ٨٠٪');
+    return '<div style="background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 13px;line-height:1.95">'+
+      '<b>💊 جرعةُ المسموع</b> — بابان وقفا عندك: <b>'+LD_SKILLS.join('</b> و<b>')+'</b>. '+
+      'فلا يجيك في هذه الورقةِ غيرُهما.<br>'+
+      'تقدّمك: <b>'+pct+'٪</b> ('+s.correct+' من '+s.total+' في '+s.sessions+' جلسة) · الهدف ٨٠٪ في ثلاثِ جلسات'+
+      (need.length ? ' — باقي '+need.join(' و')+'.' : '.')+cutMsg+'</div>';
+  }
+  function ldPick(){
+    /* المقاطعُ التي فيها سؤالٌ من البابَين، ولا تُؤخَذ منها إلّا أسئلتُهما */
+    function trim(it){
+      var q = (it.q || []).filter(function(x){ return LD_SKILLS.indexOf(listenSkill(x[0])) >= 0; });
+      return q.length ? { t:it.t, q:q, v:it.v } : null;
+    }
+    var pool = [];
+    (window.LISTEN_BANK || []).forEach(function(it,i){ var o = trim(it); if(o){ o.__k = "s"+i; pool.push(o); } });
+    (window.LISTEN_LONG || []).forEach(function(it,i){ var o = trim(it); if(o){ o.__k = "l"+i; pool.push(o); } });
+    if(!pool.length) return [];
+    var order = pickFresh(pool.map(function(o){ return o.__k; }), "listen_dose_en", pool.length);
+    var byK = {}; pool.forEach(function(o){ byK[o.__k] = o; });
+    var out = [], n = 0;
+    for(var i = 0; i < order.length && n < LD_N; i++){
+      var o = byK[order[i]]; if(!o) continue;
+      out.push(o); n += o.q.length;
+    }
+    return out;
+  }
+  function renderListen(mode){
+    var dose = (mode === "dose");
+    var sec = document.getElementById(dose ? "lisdose" : "listen");
     if(!sec) return;
     var B = window.LISTEN_BANK || [];
     if(curLang !== "en"){
@@ -4620,15 +4786,22 @@ if(!META[who] || !DATA[who]){
        وكانت الورقةُ أربعةَ نصوصٍ قصيرةٍ = ثمانيةَ أسئلةٍ، فلم يَرَ
        الطويلَ قطُّ — وهو الذي تُمتحَن فيه المتابعةُ والذاكرةُ معًا.
        فصارت: قصيران (٤ أسئلة) + طويلٌ (٧ إلى ٩) ≈ ١٢ سؤالًا. */
-    var items = pickFresh(B.map(function(_,i){ return String(i); }), "listen_en", 2)
+    var items, lCycle = 0, lgCycle = 0;
+    if(dose){
+      items = ldPick();
+      lCycle = pickFresh.cycle || 0;
+      if(!items.length){ sec.innerHTML = '<p class="hint">💊 لا أسئلةَ في بابَي الجرعةِ الآن.</p>'; return; }
+    } else {
+    items = pickFresh(B.map(function(_,i){ return String(i); }), "listen_en", 2)
                   .map(function(i){ return B[+i]; });
-    var lCycle = pickFresh.cycle || 0;   /* ٠ = أوّلُ مرور · ٢ فأكثر = تجاوزَ الحدّ */
-    var LB = window.LISTEN_LONG || [], lgCycle = 0;
+    lCycle = pickFresh.cycle || 0;   /* ٠ = أوّلُ مرور · ٢ فأكثر = تجاوزَ الحدّ */
+    var LB = window.LISTEN_LONG || [];
     if(LB.length){
       var lg = pickFresh(LB.map(function(_,i){ return String(i); }), "listen_long_en", 1)
                  .map(function(i){ return LB[+i]; });
       lgCycle = pickFresh.cycle || 0;
       items = items.concat(lg);          /* الطويلُ آخرًا: يبدأ بالأسهل */
+    }
     }
     var attId = (window.newAttId ? newAttId() : (Date.now().toString(36)+Math.random().toString(36).slice(2,7)));
     var total = items.reduce(function(s,x){ return s+x.q.length; }, 0);
@@ -4726,39 +4899,15 @@ if(!META[who] || !DATA[who]){
        رقمٌ أو وقتٌ أو مكانٌ أو موعدٌ أو شخص. فهذا تصنيفُه هو، وبه تتوزّع
        الأربعون على تسعةِ أصنافٍ ولا يبقى خارجَها إلّا سؤالٌ واحد. */
     var LSK = {};
-    function listenSkill(qt){
-      var q = String(qt || "");
-      if(/how (much|many)|what time|how long|how old|price|cost/i.test(q)) return "رقمٌ أو وقت";
-      if(/^where|which (room|place|floor|building)/i.test(q)) return "مكان";
-      if(/^when|what day|which day/i.test(q)) return "يومٌ أو موعد";
-      if(/^who|whose/i.test(q)) return "شخص";
-      if(/^why|reason/i.test(q)) return "السبب";
-      if(/main idea|mainly about|best title|what is the (talk|announcement|conversation) about|main point/i.test(q)) return "الفكرةُ العامّة";
-      /* ⚠️ والبنكُ وُسِّع (٢٠ نوفمبر ٢٠٢٦) من ستّين نصًّا إلى مئةٍ
-         وخمسين، فوقع مئةٌ وثلاثةٌ وعشرون سؤالًا من ثلاثِ مئةٍ — واحدٌ
-         وأربعون في المئة — في «تفصيلٌ آخر»، أي أنّ التشخيصَ يقول
-         «ضعيفٌ في المسموع» ولا يقول في أيِّ شيء. فأُضيفت أصنافٌ
-         حقيقيّةٌ لا حَشوٌ: الشرطُ ونتيجتُه، والمزيّةُ أو العيب، ورأيُ
-         المتكلّمِ وما انتهى إليه، والمتاحُ أو المشمول، والنتيجةُ أو ما
-         حدث، والنصيحة، والكيفيّةُ أو الإجراء. فنزل المجهولُ إلى اثنَي
-         عشرَ في المئةِ وصار أكبرُ صنفٍ أربعةَ عشرَ لا ستّةً وعشرين. */
-      if(/what happens (if|when)|what would have happened|can the .* be/i.test(q)) return "الشرطُ ونتيجتُه";
-      if(/advantage|disadvantage|benefit|drawback|what is wrong|problem with|what is the problem|what went wrong|what is worse|unwilling/i.test(q)) return "المزيّةُ أو العيب";
-      if(/how does .* feel|how did .* feel|what.*weather/i.test(q)) return "الحالُ أو المشكلة";
-      if(/\b(admit|conclude|conclusion|reveal|surpris|dislike|prefer|blame|praise|suspect|speaker'?s (view|point|answer))|what (does|did) .* (think|find|learn|realise|realize|notice|discover|decide|say about)|says? about|does .* say\b/i.test(q)) return "رأيُ المتكلّمِ أو ما انتهى إليه";
-      if(/\b(advise[sd]?|advice|recommend)/i.test(q)) return "النصيحة";
-      if(/what (is|are|will be) (available|offered|included|provided|required|wanted|needed|discussed)|include[sd]?\b|what may|which .* may|what will (stay|not be)/i.test(q)) return "المتاحُ أو المشمول";
-      if(/what (happened|was the result|will happen|happens to|happens after)|what (has|did) .* chang|what else has changed|what is happening/i.test(q)) return "النتيجةُ أو ما حدث";
-      if(/(want|ask|order|need|suggest|request)s?\b/i.test(q)) return "الطلبُ أو المقصود";
-      if(/should|must|have to|do next|what will .* do/i.test(q)) return "المطلوبُ عمله";
-      if(/^how\b/i.test(q)) return "الكيفيّةُ أو الإجراء";
-      return "تفصيلٌ آخر";
-    }
     function markL(qt, ok){
       var g = listenSkill(qt), e = LSK[g] || (LSK[g] = { c:0, t:0 });
       e.t++; if(ok) e.c++;
     }
-    var html = '<div class="block-title" style="font-size:.98rem"><span class="dot"></span> 🎧 فهم المسموع</div>'+
+    var html = '<div class="block-title" style="font-size:.98rem"><span class="dot"></span> '+
+      (dose ? '💊 جرعة المسموع' : '🎧 فهم المسموع')+'</div>'+
+      /* ولافتةُ الجرعةِ في رأسِ لوحِها: فيها تقدّمُه وبابُ خروجِها،
+         وفيها عددُ جلساتِه الناقصةِ باسمِه لا في صفٍّ مخبوء. */
+      (dose ? '<div data-ldose-banner>'+ldBanner()+'</div>' : '')+
       '<p class="hint">🎧 <b>خُمس درجة ستيب.</b> اضغط «اسمع» — ما فيه نصّ مكتوب، مثل الاختبار. و<b>تسمعه مرّة واحدة</b>: هذا شرط الاختبار نفسه. وبعدها يجيك <b>سؤال واحد في كل مرّة</b>، و<b>السؤال نفسه مسموع ما هو مكتوب</b> — تشوف الخيارات بس. '+
       (AIDS ? 'وفيه زرّ يعيد لك السماع وزرّ يعرض السؤال مكتوبًا، لكنهما <b>خارج شروط الاختبار</b>: من استعملهما صارت جلسته تدريبًا ما تُحسب في نسبته. '
             : '<b>وما فيه إعادة ولا عرض مكتوب</b> — اختبارك قريب، فتتمرّن على الشرط نفسه. ')+
@@ -4791,6 +4940,10 @@ if(!META[who] || !DATA[who]){
     });
     html += '<div class="scorebar" style="text-align:center;font-weight:800;margin-top:6px"><span data-lscore dir="ltr">0 / '+total+'</span></div>';
     sec.innerHTML = html;
+    /* ⚠️ والجلبُ بعدَ البناءِ لا قبلَه: اللافتةُ تُستبدَل بالمحدِّد
+       [data-ldose-banner]، فلو جُلب قبلَ innerHTML لم يجد المحدِّدُ شيئًا
+       أو لمحاه البناءُ بعدَه — فتبقى «نحسب تقدّمك» أبدًا. */
+    if(dose) ldFetch();
     var scoreEl = sec.querySelector("[data-lscore]");
     function save(){
       if(answered < 2 || answered <= savedN) return;
@@ -4800,7 +4953,7 @@ if(!META[who] || !DATA[who]){
       /* والحدُّ لا يُطبَّق إلّا إذا عُرِف: جدولٌ لم يصل = صفرٌ = لا باب */
       var underAudio = (N.dlg > 0 && durS < needS);
       if(underAudio) markTraining("fast");
-      saveScore("فهم المسموع 🎧", correct, answered,
+      saveScore(dose ? LD_LABEL : "فهم المسموع 🎧", correct, answered,
         { dur:durS, away:aw.away, exits:aw.exits, needSec:needS, underAudio:underAudio,
           needDlg:N.dlg, needQ:N.q,
           trusted:(aw.exits===0 && replayN===0 && qReadN===0 && !underAudio),
@@ -5906,7 +6059,7 @@ if(!META[who] || !DATA[who]){
     try{ wireMicTest(sec.querySelector("[data-q-wrap]")); }catch(e){}
   }
 
-  function renderAll(){ renderDict(); renderRead(); renderVocab(); renderListen(); if(QSURAH[who]) renderTilawa(); syncVocabTab(); populateVoices(); updateVoiceBars(); }
+  function renderAll(){ renderDict(); renderRead(); renderVocab(); renderListen(); if(LDOSE) renderListen("dose"); if(QSURAH[who]) renderTilawa(); syncVocabTab(); populateVoices(); updateVoiceBars(); }
   renderAll();
 
   /* ═══ تبديلُ اللغةِ كان يمحو إجاباتِه بلا حفظ ═══════════════════════

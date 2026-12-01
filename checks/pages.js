@@ -383,6 +383,7 @@ function run(){
   issues.push(...kangBoostPath());
   issues.push(...en5VocabPath());
   issues.push(...listenSkillPath());
+  issues.push(...listenDosePath());
   issues.push(...quranTilawaPath());
   issues.push(...tajweedPath());
   issues.push(...quizExplainPath());
@@ -3327,8 +3328,11 @@ function listenPath(){
     E(f, 'النصُّ المسموعُ ظاهرٌ من البداية — يصير القسمُ قراءةً لا استماعًا');
   if (!/if\(opened\) return; opened = true;/.test(src) || !/data-qs[\s\S]{0,200}display:none/.test(src))
     E(f, 'الأسئلةُ مفتوحةٌ قبل الاستماع — يُخمّن بلا سماع');
-  if (!/saveScore\("فهم المسموع 🎧"/.test(src))
-    E(f, 'نتيجةُ الاستماعِ لا تُحفَظ — فلا تظهر في التقرير');
+  /* ⚠️ والنداءُ صار مشروطًا باسمِ الورقةِ (الجرعةُ وضعٌ من أوضاعِ
+     renderListen)، فالحرفيَّةُ القديمةُ تصرخ بالباطل. والمحروسُ أن
+     يُحفَظ الاسمُ الأصليُّ في غيرِ الجرعةِ لا أن يُكتَب بحرفٍ واحد. */
+  if (!/saveScore\(dose \? LD_LABEL : "فهم المسموع 🎧"/.test(src))
+    E(f, 'نتيجةُ الاستماعِ لا تُحفَظ باسمِها — فلا تظهر في التقرير');
   /* البنكُ نفسُه: أربعةُ خياراتٍ لكلّ سؤال، والصحيحُ أوّلًا، ولكلٍّ شرح */
   let L = [];
   try { const ctx = { window:{} }; vm.createContext(ctx);
@@ -7609,6 +7613,160 @@ function en5VocabPath(){
    فهذا الحارسُ يشترط الأمرَين: أن يُرصَد، وأن تتوزّع أسئلةُ البنكِ على
    أصنافٍ لا على صنفٍ واحد.
    ══════════════════════════════════════════════════════════════════ */
+/* ═══ جرعةُ فهمِ المسموع: بابان واقفان لا ورقةٌ ثانيةٌ تعيش وحدها ═════
+   سؤالُ الأب (٣٠ نوفمبر ٢٠٢٦): «شيك على فهم المسموع عند فهد كيف» ثمّ
+   اختارَ «٢»: جرعةً على البابَين الواقفَين. والمقيسُ قبلَها: ٥٤٪ في
+   سبعةٍ وثلاثين سؤالًا بينهما.
+
+   وهذا الحارسُ يحرس ثلاثةَ أشياءَ وقع فيها الخطأُ فعلًا قبلَ النشر:
+   أوّلًا: قرارُ الجرعةِ (LDOSE) يُتَّخذ قبلَ بناءِ شريطِ التبويبات، لا
+   عند دالّةِ العرضِ بعدَه بألفَي سطر — وقع فكان undefined فلم يظهر
+   التبويبُ أصلًا.
+   ثانيًا: listenSkill في النطاقِ الذي تراه ldPick — كانت داخلَ
+   renderListen فرُفع ReferenceError وظهر التبويبُ فارغًا.
+   وثالثًا: الورقةُ لا تُؤخَذ إلّا من البابَين. وهذا يُشغَّل لا يُوصَف:
+   تُنتزَع دالّتا الصفحةِ نفسِها وتُجرَّان على البنكَين. */
+function listenDosePath(){
+  const out = [];
+  const F = 'reading.html', p = path.join(ROOT, F);
+  if (!fs.existsSync(p)) return [{ sev:'خطأ', file:F, msg:'الصفحةُ مفقودة' }];
+  const src = fs.readFileSync(p, 'utf8');
+  const E = m => out.push({ sev:'خطأ', file:F, msg:m });
+
+  /* ═══ (١) ترتيبُ الإعلان: قبلَ شريطِ التبويباتِ لا بعدَه ═══ */
+  const iD = src.indexOf('var LDOSE =');
+  const iT = src.indexOf('data-tab="lisdose"');
+  const iP = src.indexOf('id="lisdose"');
+  if (iD < 0) { E('قرارُ جرعةِ المسموعِ (LDOSE) غيرُ معلَن'); return out; }
+  if (iT < 0) E('تبويبُ جرعةِ المسموعِ غيرُ موجود');
+  if (iP < 0) E('لوحُ جرعةِ المسموعِ غيرُ موجود');
+  if (iT > 0 && iD > iT)
+    E('LDOSE يُعلَن بعد بناءِ شريطِ التبويباتِ — فيُقرأ undefined ولا يظهر التبويبُ أصلًا');
+  if (!/\(LDOSE \? '<button data-tab="lisdose"/.test(src))
+    E('تبويبُ الجرعةِ غيرُ مشروطٍ بـLDOSE — فيراه من ليست له جرعة');
+  if (!/\(LDOSE \? '<section class="panel" id="lisdose"/.test(src))
+    E('لوحُ الجرعةِ غيرُ مشروطٍ بـLDOSE');
+  if (!/if\(LDOSE\) renderListen\("dose"\)/.test(src))
+    E('الجرعةُ لا تُعرَض في renderAll — فالتبويبُ يُفتَح على فراغ');
+
+  /* ═══ (٢) ورقةٌ واحدةٌ لا نسختان: الجرعةُ وضعٌ من أوضاعِ العارض ═══ */
+  const nR = (src.match(/function renderListen\(/g) || []).length;
+  if (nR !== 1)
+    E('دالّاتُ عرضِ المسموعِ ' + nR + ' — والجرعةُ وضعٌ من أوضاعِ الواحدةِ لئلّا تتفرّقَ قاعدةُ التوقيتِ والغيابِ في نسختَين');
+  if (!/saveScore\(dose \? LD_LABEL : "فهم المسموع 🎧"/.test(src))
+    E('ورقةُ الجرعةِ تُحفَظ باسمِ القسمِ نفسِه — فتُخلَط نسبةُ البابَين بنسبةِ المسموعِ كلِّه');
+
+  /* ═══ (٣) الورقةُ من البابَين فعلًا — تُشغَّل لا تُوصَف ═══ */
+  const mS = /\n  function listenSkill\(qt\)\{([\s\S]*?)\n  \}/.exec(src);
+  if (!mS) { E('listenSkill ليست في نطاقِ ldPick — فتُرفَع ReferenceError وتُفتَح الجرعةُ فارغةً'); return out; }
+  const mP = /\n  function ldPick\(\)\{([\s\S]*?)\n  \}/.exec(src);
+  if (!mP) { E('ldPick لا تُنتزَع'); return out; }
+  const mK = /var LD_SKILLS = (\[[^\]]*\]);/.exec(src);
+  const mN = /var LD_N = (\d+);/.exec(src);
+  if (!mK || !mN) { E('بابا الجرعةِ أو عددُ أسئلتِها غيرُ معلَنَين'); return out; }
+
+  let B = null, L = null;
+  try { const sb = { window:{} }; sb.globalThis = sb; vm.createContext(sb);
+    vm.runInContext(fs.readFileSync(path.join(ROOT,'listen-bank.js'),'utf8'), sb);
+    vm.runInContext(fs.readFileSync(path.join(ROOT,'listen-long.js'),'utf8'), sb);
+    B = sb.window.LISTEN_BANK; L = sb.window.LISTEN_LONG; } catch(e){}
+  if (!Array.isArray(B) || !Array.isArray(L)) { E('بنكا الاستماعِ لا يُقرآن'); return out; }
+
+  let pick = null, err = '';
+  try {
+    const sb = { window:{ LISTEN_BANK:B, LISTEN_LONG:L } };
+    sb.globalThis = sb; vm.createContext(sb);
+    vm.runInContext('function pickFresh(pool){ pickFresh.cycle = 0; return pool.slice(); }\n' +
+                    'var LD_SKILLS = ' + mK[1] + '; var LD_N = ' + mN[1] + ';\n' +
+                    'function listenSkill(qt){' + mS[1] + '\n}\n' +
+                    'function ldPick(){' + mP[1] + '\n}\n' +
+                    'out = ldPick();', sb);
+    pick = sb.out;
+  } catch(e){ err = String(e.message).slice(0,80); }
+  if (!Array.isArray(pick)) { E('ldPick لا تُشغَّل: ' + err); return out; }
+
+  const doors = JSON.parse(mK[1].replace(/'/g,'"'));
+  let qn = 0, bad = 0;
+  const seen = {};
+  try { const sb2 = {}; vm.createContext(sb2);
+    vm.runInContext('f = function(qt){' + mS[1] + '\n};', sb2);
+    pick.forEach(c => (c.q||[]).forEach(q => {
+      qn++; const k = sb2.f(q[0]);
+      if (doors.indexOf(k) < 0) bad++; else seen[k] = (seen[k]||0) + 1;
+    }));
+  } catch(e){ E('تصنيفُ أسئلةِ الورقةِ لا يُشغَّل'); return out; }
+  if (!qn) E('ورقةُ الجرعةِ تخرج فارغةً — فالتبويبُ يُفتَح على لا شيء');
+  if (bad) E(bad + ' سؤالًا في ورقةِ الجرعةِ من خارجِ البابَين — فالدواءُ يُسقى لغيرِ العلّة');
+  if (qn && qn < +mN[1])
+    E('ورقةُ الجرعةِ ' + qn + ' سؤالًا والمطلوبُ ' + mN[1] + ' — فالورقةُ أقصرُ من قَدْرِها');
+  /* ⚠️ وحدٌّ أعلى أيضًا: لو سقط تجميعُ العدَدِ في الحلقةِ لَخرج البنكُ
+     كلُّه ورقةً واحدةً — أربعين سؤالًا في جلسةٍ، وهي جرعةٌ لا بنك. */
+  if (qn > +mN[1] + 8)
+    E('ورقةُ الجرعةِ ' + qn + ' سؤالًا والمطلوبُ نحوَ ' + mN[1] + ' — جرعةٌ صارت بنكًا في جلسةٍ واحدة');
+
+  /* ═══ (٤) بابُ الخروج: دواءٌ لا طعامٌ دائم ═══
+     وقاعدةُ الإغلاقِ واحدةٌ في الموقعِ كلِّه (ثلاثٌ · ثلاثون · ٨٠٪)،
+     فلا تتفرّق في جرعةٍ. وتُشغَّل الدالّةُ لا تُوصَف. */
+  const mD = /function ldDone\(s\)\{([\s\S]*?)\n  \}/.exec(src);
+  if (!mD) E('جرعةُ المسموعِ بلا بابِ خروج — فتبقى دواءً دائمًا بعد أن يُبرأ البابان');
+  else {
+    const mC = /var LD_NEED_SES = (\d+), LD_NEED_Q = (\d+), LD_NEED_PCT = ([\d.]+);/.exec(src);
+    if (!mC) E('حدودُ إغلاقِ جرعةِ المسموعِ غيرُ معلَنة');
+    else {
+      if (+mC[1] !== 3 || +mC[2] !== 30 || +mC[3] !== 0.8)
+        E('حدودُ إغلاقِ جرعةِ المسموعِ (' + mC[1] + '·' + mC[2] + '·' + mC[3] +
+          ') تخالف قاعدةَ الموقعِ ٣·٣٠·٠٫٨ — فتختلف الجرعاتُ في بابِ خروجِها');
+      let f = null;
+      try { const sb = {}; vm.createContext(sb);
+        vm.runInContext('var LD_NEED_SES = ' + mC[1] + ', LD_NEED_Q = ' + mC[2] +
+                        ', LD_NEED_PCT = ' + mC[3] + ';\nf = function(s){' + mD[1] + '\n};', sb);
+        f = sb.f; } catch(e){}
+      if (!f) E('بابُ خروجِ جرعةِ المسموعِ لا يُشغَّل');
+      else {
+        const T = [
+          [{ sessions:3, correct:27, total:30 }, true,  'ثلاثُ جلساتٍ وثلاثون سؤالًا و٩٠٪'],
+          [{ sessions:2, correct:27, total:30 }, false, 'جلستان فقط'],
+          [{ sessions:3, correct:20, total:24 }, false, 'أسئلةٌ أقلُّ من ثلاثين'],
+          [{ sessions:5, correct:20, total:40 }, false, 'خمسون في المئة'],
+          [null, false, 'لا إحصاءَ بعد']
+        ];
+        T.forEach(function(t){
+          if (!!f(t[0]) !== t[1])
+            E('بابُ خروجِ جرعةِ المسموعِ يُخطئ في «' + t[2] + '»');
+        });
+      }
+    }
+    /* والجلسةُ الناقصةُ لا تُغلِق: هي علّةُ فهدٍ بعينِها (أجاب قبل أن
+       ينتهيَ المقطع)، فلو حُسبت أُغلقت الجرعةُ على ما لم يُسمَع. */
+    if (!/if\(!ok\)\{ cut\+\+; return; \}/.test(src))
+      E('جرعةُ المسموعِ تحسب الجلسةَ غيرَ المحتسبةِ في إغلاقِها — فتُغلَق على مقاطعَ لم تُسمَع كاملةً، وهي العلّةُ نفسُها');
+    /* والحكمُ من report-rules.js نفسِها: وَسمٌ خامٌّ يُسقِط جلسةً
+       يحتسبها تقريرُ الأب، فيختلف ما يراه عمّا يراه الولد. */
+    if (!/RR\.rowTrusted\(x\)/.test(src))
+      E('إغلاقُ جرعةِ المسموعِ يحكم بوَسمِ trusted الخامِّ لا بقاعدةِ التقريرِ المصحَّحة — فجلسةٌ يحتسبها الأبُ تسقط عند الولد');
+    if (!/<script src="report-rules\.js"><\/script>/.test(src))
+      E('قاعدةُ التقريرِ غيرُ محمَّلةٍ في الصفحة — فالحكمُ يرتدُّ إلى الوَسمِ الخامِّ في صمت');
+    if (!/data-ldose-banner/.test(src) || !/if\(dose\) ldFetch\(\);/.test(src))
+      E('لافتةُ تقدّمِ الجرعةِ لا تُركَّب ولا تُجلَب — فلا يعرف أين صار ولا متى تنتهي');
+    if (!/\.then\(atJson\)/.test(src))
+      E('قراءةُ تقدّمِ الجرعةِ بلا مصفاةِ المبطَل — فورقةٌ أُبطِلت تُغلِق الجرعة');
+  }
+
+  /* ولا يُسقى بابٌ واحدٌ ويُترَك الآخر: الاثنان في البنكِ فعلًا */
+  const pool = {};
+  try { const sb3 = {}; vm.createContext(sb3);
+    vm.runInContext('f = function(qt){' + mS[1] + '\n};', sb3);
+    B.concat(L).forEach(c => (c.q||[]).forEach(q => {
+      const k = sb3.f(q[0]); if (doors.indexOf(k) >= 0) pool[k] = (pool[k]||0) + 1;
+    }));
+  } catch(e){}
+  doors.forEach(function(d){
+    const n = pool[d] || 0;
+    if (n < +mN[1])
+      E('«' + d + '» في البنكِ ' + n + ' سؤالًا فقط وورقةُ الجرعةِ ' + mN[1] + ' — فيُعاد عليه ما حلَّه');
+  });
+  return out;
+}
 function listenSkillPath(){
   const out = [];
   const F = 'reading.html', p = path.join(ROOT, F);
@@ -7624,7 +7782,7 @@ function listenSkillPath(){
     E('فهمُ المسموعِ يستعمل تصنيفَ القراءة — وقد جُرّب فوقع البنكُ كلُّه في صنفٍ واحد');
 
   /* والتصنيفُ يُفرّق فعلًا على بنكِ الاستماعِ نفسِه */
-  const m = /function listenSkill\(qt\)\{([\s\S]*?)\n    \}/.exec(src);
+  const m = /function listenSkill\(qt\)\{([\s\S]*?)\n  \}/.exec(src);
   const bp = path.join(ROOT, 'listen-bank.js');
   if (!m) { E('listenSkill لا تُنتزَع'); return out; }
   if (!fs.existsSync(bp)) { E('بنكُ الاستماعِ مفقود'); return out; }
@@ -10862,7 +11020,7 @@ function listenBankPath(){
     /* ⚠️ وفي الصفحةِ نداءان بالاسمِ نفسِه: نداءُ عطبِ الصوتِ
        (kind:"micfail") ونداءُ حفظِ الجلسة. وindexOf يقع على الأوّلِ
        فيُفحَص غيرُ المقصودِ ويصرخ الحارسُ بالباطل — وقع ذلك. */
-    const k = rs.indexOf('saveScore("فهم المسموع 🎧", correct, answered');
+    const k = rs.indexOf('saveScore(dose ? LD_LABEL : "فهم المسموع 🎧", correct, answered');
     if (k < 0) { RL('لا أجد نداءَ حفظِ جلسةِ فهمِ المسموع'); return; }
     const end = rs.indexOf('});', k);
     const call = end > k ? rs.slice(k, end) : '';
