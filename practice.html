@@ -83,7 +83,7 @@
 <!-- عزلُ العباراتِ الرياضيّةِ في نصٍّ عربيّ — نسخةٌ واحدةٌ للصفحتَين -->
 <script src="bidi-iso.js"></script>
 <script src="void-rows.js"></script>
-<script src="build-check.js?v=04e73ffbd4" defer></script>
+<script src="build-check.js?v=a44ffcd64f" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -1959,6 +1959,7 @@ app.innerHTML =
   '<div class="tabs" role="tablist">'+
     TABS.map(function(t,i){ return '<button data-tab="'+t[0]+'" aria-selected="'+(i===0?'true':'false')+'">'+t[1]+'</button>'; }).join('')+
   '</div>'+
+  '<div data-wnudge></div>'+
   TABS.map(function(t,i){ return '<section class="panel'+(i===0?' active':'')+'" id="'+t[0]+'"></section>'; }).join('')+
   '<footer>أسئلة تدريبية من إعداد المعلّم بنمط اختبارات قياس · ليست الأسئلة الرسمية</footer>';
 
@@ -2951,6 +2952,27 @@ function buildAll(){
 var _tt=document.getElementById("timedToggle"); if(_tt) _tt.addEventListener("change", function(){ TIMED = this.checked; buildAll(); });
 buildAll();
 /* عدُّ الجرعةِ يُقرأ مرّةً واحدةً للصفحة، ثمّ تُحدَّث اللافتةُ في موضعِها */
+/* ═══ لافتةُ «ما كتبتَ مقالًا» — القاعدةُ في writing-en.js وحدَها ══════
+   قرارُ الأب (١ ديسمبر ٢٠٢٦): «لهن كلهن». وفهدٌ صفرُ مقالاتٍ مع أنّ
+   بابَه مفتوحٌ منذ ٢٤ سبتمبر. */
+if(typeof WRITING !== "undefined" && WRITING){
+  (function(){
+    var el = document.querySelector("[data-wnudge]");
+    if(!el || !window.WritingEN || !WritingEN._nudge) return;
+    WritingEN._nudge({ el:el, level:3, load:function(){
+      return fetch(SUPA_URL+"/rest/v1/attempts?select=meta,created_at&student=eq."+
+          encodeURIComponent(name)+"&meta->>kind=eq.writing&order=created_at.desc&limit=200",
+        {headers:{apikey:SUPA_KEY, Authorization:"Bearer "+SUPA_KEY}})
+      .then(function(r){ return r.ok ? r.json() : []; });
+    }});
+    document.addEventListener("click", function(ev){
+      var b = ev.target && ev.target.closest && ev.target.closest("[data-goto-writing]");
+      if(!b) return;
+      var tb = document.querySelector('.tabs [data-tab="w"]');
+      if(tb){ tb.click(); el.innerHTML = ""; }
+    });
+  })();
+}
 if(typeof GDOSE !== "undefined" && GDOSE) gdFetch();
 /* وعدُّ جرعتَي حسنٍ من الخادمِ أيضًا، ثمّ تُحدَّث اللافتةُ في موضعِها
    وتُملأ لافتةُ «ما فتحتَها» إن كانت الجلساتُ صفرًا. */

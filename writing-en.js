@@ -3388,7 +3388,52 @@ function render(el, ctx){
 
 /* grammarIssues مكشوفةٌ للفحصِ الآليّ: قواعدُها تُجرَّب على جملٍ
    صحيحةٍ وخاطئةٍ معًا، والإنذارُ الكاذبُ أسوأُ من السكوت. */
+/* ═══ لافتةُ «ما كتبتَ مقالًا» — قاعدةٌ واحدةٌ لا نسختان ═════════════
+   قرارُ الأب (١ ديسمبر ٢٠٢٦) بعد قياسِ الخمسة: «لهن كلهن» — المقالُ
+   الكاملُ لكلِّ ابن، لا لفهدٍ وحده. والقياسُ يقول إنّ البابَ مفتوحٌ
+   لهم جميعًا منذ شهور، والمشكلةَ أنّهم لا يفتحونه:
+     فهد ٠ مقال · سعود ٠ · أسامة ٤ آخرُها قبل ٨٣ يومًا ·
+     رفيف ١٥ آخرُها قبل ٣٧ · حسن ٣٨ آخرُها أمس.
+   فالعلاجُ تذكيرٌ حيث هو لا بابٌ جديد — وهو ما نفع في الجرعات.
+
+   والقاعدةُ هنا وحدَها وتناديها الصفحتان (quiz.html وpractice.html)،
+   فلا تتفرّق نسختان كما حُذّر في pace.js. والصفحةُ تُعطي ما تملكه هي
+   (الصفوفَ وطريقةَ فتحِ التبويب) والوحدةُ تحكم. */
+var WN_DAYS = 30;
+function wNudgeState(rows, days){
+  var lim = Date.now() - (days || WN_DAYS) * 864e5, n = 0, last = 0;
+  (rows || []).forEach(function(r){
+    var m = (r && r.meta) || {};
+    if (m.kind !== "writing") return;
+    n++;
+    var t = +new Date(r.created_at || m.at || 0);
+    if (t > last) last = t;
+  });
+  return { n:n, last:last, due:(n === 0 || last < lim) };
+}
+function wNudgeHtml(st, level){
+  var what = (level >= 3) ? "مقالًا كاملًا" : "فقرةً كاملة";
+  var why = st.n === 0
+    ? "ما كتبتَ " + what + " قطُّ — والتدريبُ يُصلِح جملةً، والكتابةُ تُظهِر ما لا يُظهِره الاختيارُ من متعدّد."
+    : "آخرُ ما كتبتَه قبل " + Math.round((Date.now() - st.last) / 864e5) + " يومًا. اكتب واحدةً اليوم.";
+  return '<div style="border:1.5px solid var(--bad);border-radius:12px;padding:11px 13px;margin-bottom:10px;line-height:1.95">'+
+    '✍️ <b>' + (st.n === 0 ? "بابُ الكتابةِ ما فُتِح." : "كتابتُك وقفت.") + '</b> ' + why +
+    '<div style="margin-top:8px"><button type="button" data-goto-writing style="background:var(--bad);color:#fff;'+
+    'border:0;border-radius:11px;padding:9px 14px;font-weight:800;font-family:inherit;cursor:pointer">افتح التعبير ✍️</button></div></div>';
+}
+/* el: موضعُ اللافتة · load: دالّةٌ تردُّ وعدًا بصفوفِ الابن · level: مستواه */
+function mountNudge(o){
+  if (!o || !o.el || typeof o.load !== "function") return;
+  try {
+    o.load().then(function(rows){
+      var st = wNudgeState(rows, o.days);
+      o.el.innerHTML = st.due ? wNudgeHtml(st, o.level || 1) : "";
+    }).catch(function(){});
+  } catch(e){}
+}
+
 window.WritingEN = { render:render, _howto:HOWTO, grade:gradeWriting, CEFR:CEFR, PROMPTS:PROMPTS, _gens:GENS, _genN:genN,
+  _nudge:mountNudge, _nudgeState:wNudgeState,
   _drillAr:drillAr, _DRILL_AR:DRILL_AR,
                      grammar:grammarIssues, _rules:GRAMMAR, sims:sentSims, PAD_SIM:PAD_SIM,
                      reuse:reuseRatio, REUSE_MAX:REUSE_MAX,

@@ -6176,6 +6176,51 @@ function writingDrillPath(){
   const ti = src.indexOf('function tally(');
   if (ti < 0 || !/WRONG\.push/.test(src.slice(ti, ti + 700)))
     E('الخطأُ لا يُحفَظ نصُّه');
+
+  /* ٥) لافتةُ «ما كتبتَ مقالًا» — قاعدةٌ واحدةٌ تناديها الصفحتان.
+     قرارُ الأب (١ ديسمبر ٢٠٢٦): «لهن كلهن». والبابُ كان مفتوحًا لهم
+     جميعًا ولا يفتحونه: فهدٌ وسعودٌ صفرٌ، وأسامةُ آخرُ مقالٍ له قبل
+     ٨٣ يومًا. فالتذكيرُ حيث هو، لا بابٌ جديد. */
+  const ns = W._nudgeState;
+  if (typeof ns !== 'function' || typeof W._nudge !== 'function')
+    E('لافتةُ الكتابةِ غيرُ مُصدَّرةٍ من الوحدة — فلكلِّ صفحةٍ نسخةٌ تتفرّق');
+  else {
+    const DAY = 864e5, now = Date.now();
+    const row = (d, kind) => ({ created_at:new Date(now - d*DAY).toISOString(), meta:{ kind:kind } });
+    const C = [
+      ['من لم يكتب قطُّ',            [], true],
+      ['من كتب أمسِ',                [row(1,'writing')], false],
+      ['من كتب قبل ٨٣ يومًا',        [row(83,'writing')], true],
+      ['من كتب قبل ٢٩ يومًا',        [row(29,'writing')], false],
+      ['من له تدريبٌ ولا مقال',      [row(1,'writing-drill'), row(2,'writing-drill')], true],
+      ['قديمٌ وحديثٌ معًا',          [row(90,'writing'), row(3,'writing')], false]
+    ];
+    C.forEach(c => {
+      let st = null; try { st = ns(c[1]); } catch(e){}
+      if (!st) return E('حالُ اللافتةِ لا يُحسَب في: ' + c[0]);
+      if (st.due !== c[2])
+        E('لافتةُ الكتابةِ خطأٌ في «' + c[0] + '»: ردَّت ' + String(st.due) + ' والصوابُ ' + String(c[2]));
+    });
+    /* ولا تُحسَب أوراقُ التدريبِ كتابةً: هي اختيارٌ من متعدّدٍ لا إنشاء */
+    let st2 = null; try { st2 = ns([row(1,'writing-drill')]); } catch(e){}
+    if (st2 && st2.n !== 0) E('اللافتةُ تعدُّ ورقةَ التدريبِ مقالًا — وهي اختيارٌ من متعدّدٍ لا إنشاء');
+  }
+  /* والصفحتانِ تُركّبانِها وتفتحانِ تبويبَهما */
+  [['quiz.html', 'wr'], ['practice.html', 'w']].forEach(([f2, tab]) => {
+    const p2 = path.join(ROOT, f2);
+    if (!fs.existsSync(p2)) return;
+    const s2 = fs.readFileSync(p2, 'utf8');
+    if (!/<div data-wnudge><\/div>/.test(s2))
+      out.push({ sev:'خطأ', file:f2, msg:'لا موضعَ للافتةِ الكتابةِ في الصفحة' });
+    if (!/WritingEN\._nudge\(/.test(s2))
+      out.push({ sev:'خطأ', file:f2, msg:'الصفحةُ لا تنادي قاعدةَ اللافتةِ المشتركة — فنسختُها تتفرّق' });
+    if (!/meta->>kind=eq\.writing/.test(s2))
+      out.push({ sev:'خطأ', file:f2, msg:'اللافتةُ تقرأ الصفوفَ كلَّها لا صفوفَ الكتابةِ — فالعدُّ يَثقُل ويكذب' });
+    if (!/closest\("\[data-goto-writing\]"\)/.test(s2))
+      out.push({ sev:'خطأ', file:f2, msg:'زرُّ اللافتةِ بلا معالِجٍ مفوَّض — فهو زرٌّ لا يفعل شيئًا' });
+    if (!new RegExp('data-tab="' + tab + '"').test(s2))
+      out.push({ sev:'خطأ', file:f2, msg:'زرُّ اللافتةِ لا يفتح تبويبَ التعبير' });
+  });
   return out;
 }
 

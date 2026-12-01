@@ -123,7 +123,7 @@
   .fr .frn{padding:0 5px;border-bottom:1.7px solid currentColor}
   .fr .frd{padding:0 5px}
 </style>
-<script src="build-check.js?v=04e73ffbd4" defer></script>
+<script src="build-check.js?v=a44ffcd64f" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -2220,6 +2220,7 @@ if(!STUDENTS[who]){
       <button role="tab" aria-selected="false" data-tab="res">النتيجة 🏁</button>
       <button role="tab" aria-selected="false" data-tab="log">محاولاتي 📚</button>
     </div>
+    <div data-wnudge></div>
     <section class="panel active" id="en" role="tabpanel"></section>
     <section class="panel" id="wr" role="tabpanel"></section>
     <section class="panel" id="ma" role="tabpanel"></section>
@@ -3347,10 +3348,34 @@ if(!STUDENTS[who]){
       if(b.dataset.tab==="log") renderLog();
       if(b.dataset.tab==="arb") renderArb();
       if(b.dataset.tab==="rem") renderRemedial();
+      /* واللافتةُ تختفي متى فُتح التعبير: صارت خبرًا لا تذكيرًا */
+      if(b.dataset.tab==="wr"){ var __wn=document.querySelector("[data-wnudge]"); if(__wn) __wn.innerHTML=""; }
       if(b.dataset.tab==="myerr" && !meBuilt) renderMyErr();
       if(b.dataset.tab==="wr") renderWriting();
     });
   });
+
+  /* ═══ لافتةُ «ما كتبتَ مقالًا» ═══════════════════════════════════
+     قرارُ الأب (١ ديسمبر ٢٠٢٦): «لهن كلهن». والقاعدةُ في writing-en.js
+     وحدَها، وهذه الصفحةُ تُعطيها ما تملكه: صفوفَ الابنِ وطريقةَ فتحِ
+     التبويب. فإن غُيّرت القاعدةُ تغيّرت للخمسةِ معًا. */
+  (function(){
+    var el = document.querySelector("[data-wnudge]");
+    if(!el || !window.WritingEN || !WritingEN._nudge) return;
+    var lvl = (who==="hasan"||who==="rafeef") ? 2 : 1;
+    WritingEN._nudge({ el:el, level:lvl, load:function(){
+      return fetch(SUPA_URL+"/rest/v1/attempts?select=meta,created_at&student=eq."+
+          encodeURIComponent(S.name)+"&meta->>kind=eq.writing&order=created_at.desc&limit=200",
+        {headers:{apikey:SUPA_KEY, Authorization:"Bearer "+SUPA_KEY}})
+      .then(function(r){ return r.ok ? r.json() : []; });
+    }});
+    document.addEventListener("click", function(ev){
+      var b = ev.target && ev.target.closest && ev.target.closest("[data-goto-writing]");
+      if(!b) return;
+      var tb = document.querySelector('.tabs [data-tab="wr"]');
+      if(tb) tb.click();
+    });
+  })();
 
   /* ===== التعبير ✍️ — تُبنى مرّة واحدة عند أوّل فتح (writing-en.js) ===== */
   let writingBuilt = false;

@@ -133,6 +133,31 @@ async function run(){
     }
   } catch(e){}
 
+  /* ١ج) جرعةُ التحليلِ الكتابيِّ تنتظر قياسًا — لهم كلِّهم.
+     قرارُ الأب (١ ديسمبر ٢٠٢٦): «لهن كلهن». وأربعةٌ من خمسةٍ بين ٤٦٪
+     و٥٠٪ في تدريبِ التحليل، ولا يُعرَف أيُّ بابٍ يسقط فيه أحدُهم لأنّ
+     الجلساتِ القديمةَ حُفظت بلا تفصيل. فمن اليومِ تُحفظ المهاراتُ،
+     ومتى بلغ ابنٌ ثلاثَ أوراقٍ مسجَّلةٍ بالتفصيلِ (١٨ سؤالًا) صار
+     القياسُ ممكنًا — فيظهر هنا باسمِه، ولا ينتظر أن أتذكّره. */
+  try {
+    const DRILL_MIN = 3;
+    const per = {};
+    rows.forEach(r => {
+      const m = r.meta || {};
+      if (m.kind !== 'writing-drill') return;
+      const sk = m.skills && Object.keys(m.skills).length;
+      const k = r.student || '(فارغ)';
+      const o = per[k] || (per[k] = { withSk:0, c:0, t:0 });
+      if (sk){ o.withSk++; o.c += (+m.correct || 0); o.t += (+m.total || 0); }
+    });
+    Object.keys(per).forEach(k => {
+      const o = per[k];
+      if (o.withSk >= DRILL_MIN)
+        issues.push({ sev:'تنبيه', msg:'تدريبُ التحليلِ عند «' + k + '» صار مقيسًا (' + o.withSk +
+          ' ورقةً بالتفصيل · ' + o.c + '/' + o.t + ') — فاقرأ مهاراتِه وابنِ جرعتَه' });
+    });
+  } catch(e){}
+
   /* ٢) صفوفٌ يتيمة */
   const orphan = {};
   rows.forEach(r => { if (!KIDS.includes(r.student)) orphan[r.student || '(فارغ)'] = (orphan[r.student || '(فارغ)'] || 0) + 1; });
