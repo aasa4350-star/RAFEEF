@@ -21,6 +21,7 @@ const eduvid  = require('./eduvid');
 const mic     = require('./mic');
 const banks   = require('./banks');
 const gram    = require('./gram');
+const m9c34   = require('./math9-c34');
 const azure   = require('./azure');
 
 const BAR = '─'.repeat(56);
@@ -112,6 +113,16 @@ function head(t){ console.log('\n' + BAR + '\n  ' + t + '\n' + BAR); }
     i.sev === 'خطأ' ? errors++ : warns++;
   });
   if (!gm.issues.length) console.log('  ✅ لا ملاحظات');
+
+  head('٨ج · أسئلة الفصلَين الثالث والرابع — رياضيات ثالث متوسط');
+  const m9 = m9c34();
+  console.log('مولّدات: ' + m9.gens + ' · أسئلة وُلّدت: ' + m9.total +
+    ' · حُقِّق حسابيًّا بحلٍّ مستقلّ: ' + m9.verified + ' · أسئلةُ مفاهيمَ: ' + m9.concept);
+  m9.issues.forEach(i => {
+    console.log('  ' + (i.sev === 'خطأ' ? '❌' : '⚠️ ') + ' ' + i.file + ' — ' + i.msg);
+    i.sev === 'خطأ' ? errors++ : warns++;
+  });
+  if (!m9.issues.length) console.log('  ✅ لا ملاحظات');
 
   head('٩ · خدمة النطق (أزور)');
   const az = await azure();
