@@ -384,6 +384,7 @@ function run(){
   issues.push(...en5VocabPath());
   issues.push(...listenSkillPath());
   issues.push(...listenDosePath());
+  issues.push(...vocabDosePath());
   issues.push(...quranTilawaPath());
   issues.push(...tajweedPath());
   issues.push(...quizExplainPath());
@@ -7762,6 +7763,108 @@ function en5VocabPath(){
    renderListen فرُفع ReferenceError وظهر التبويبُ فارغًا.
    وثالثًا: الورقةُ لا تُؤخَذ إلّا من البابَين. وهذا يُشغَّل لا يُوصَف:
    تُنتزَع دالّتا الصفحةِ نفسِها وتُجرَّان على البنكَين. */
+/* ═══ جرعةُ المفرداتِ من السياق ═══════════════════════════════════════
+   طلبُ الأب (٢ ديسمبر ٢٠٢٦): «جرعة فهد». والمقيس: «معنى كلمةٍ من
+   السياق» ٥٢٪ وبقيّةُ فهمِ المقروءِ ٨٩٪ — فجوةٌ داخلَ قسمِه الأقوى،
+   وهو أربعون في المئةِ من درجةِ ستيب.
+
+   والمحروسُ هنا ما يُفسدها صامتًا: جملةٌ لا تحوي كلمتَها (فالسؤالُ
+   بلا سياقٍ يُخمَّن منه)، وخياراتٌ أقلُّ من أربعةٍ أو متكرّرة، وبنكٌ
+   لا يكفي ورقةً، وبابُ خروجٍ يُقفَل بأرخصَ من قاعدةِ الموقع. */
+function vocabDosePath(){
+  const out = [];
+  const F = 'reading.html', p = path.join(ROOT, F);
+  const E = m => out.push({ sev:'خطأ', file:F, msg:m });
+  if (!fs.existsSync(p)) return [{ sev:'خطأ', file:F, msg:'الصفحةُ مفقودة' }];
+  const src = fs.readFileSync(p, 'utf8');
+
+  const iD = src.indexOf('var VDOSE =');
+  const iT = src.indexOf('data-tab="vocdose"');
+  if (iD < 0) { E('قرارُ جرعةِ المفرداتِ (VDOSE) غيرُ معلَن'); return out; }
+  if (iT < 0) E('تبويبُ جرعةِ المفرداتِ غيرُ موجود');
+  if (iT > 0 && iD > iT)
+    E('VDOSE يُعلَن بعد بناءِ شريطِ التبويبات — فيُقرأ undefined ولا يظهر التبويب');
+  if (!/\(VDOSE \? '<button data-tab="vocdose"/.test(src))
+    E('تبويبُ جرعةِ المفرداتِ غيرُ مشروطٍ بـVDOSE');
+  if (!/\(VDOSE \? '<section class="panel" id="vocdose"/.test(src))
+    E('لوحُ جرعةِ المفرداتِ غيرُ مشروطٍ بـVDOSE');
+  if (!/if\(VDOSE\) renderVocabCtx\(\)/.test(src))
+    E('جرعةُ المفرداتِ لا تُعرَض في renderAll — فالتبويبُ يُفتَح على فراغ');
+  if (!/saveScore\(VD_LABEL, correct, answered/.test(src))
+    E('ورقةُ جرعةِ المفرداتِ لا تُحفَظ باسمِها');
+  if (!/"معنى كلمة من السياق":\{ c:correct, t:answered \}/.test(src))
+    E('ورقةُ الجرعةِ تُحفَظ بلا مهارتِها — فلا يُعرَف أتحسّن البابُ أم لا');
+
+  /* ═══ وبابُ الخروجِ بقاعدةِ الموقعِ: ٣ · ٣٠ · ٨٠٪ ═══ */
+  const mc = /var VD_NEED_SES = (\d+), VD_NEED_Q = (\d+), VD_NEED_PCT = ([\d.]+);/.exec(src);
+  if (!mc) E('حدودُ إقفالِ جرعةِ المفرداتِ غيرُ معلَنة');
+  else if (+mc[1] !== 3 || +mc[2] !== 30 || +mc[3] !== 0.8)
+    E('حدودُ إقفالِ جرعةِ المفرداتِ (' + mc[1] + '·' + mc[2] + '·' + mc[3] + ') تخالف قاعدةَ الموقعِ ٣·٣٠·٠٫٨');
+  const fd = EXTRACT.literalAfter(src, /function vdDone\(s\)\s*/, '{', '}');
+  if (!fd) E('بابُ خروجِ جرعةِ المفرداتِ غيرُ موجود — فتبقى دواءً دائمًا');
+  else {
+    const sb = { VD_NEED_SES:3, VD_NEED_Q:30, VD_NEED_PCT:0.8 };
+    vm.createContext(sb);
+    let f = null;
+    try { vm.runInContext('f = function(s)' + fd + ';', sb); f = sb.f; } catch(e){}
+    if (!f) E('بابُ خروجِ جرعةِ المفرداتِ لا يُشغَّل');
+    else [[{ sessions:3, correct:27, total:30 }, true,  'ثلاثُ جلساتٍ و٩٠٪'],
+          [{ sessions:2, correct:27, total:30 }, false, 'جلستان'],
+          [{ sessions:3, correct:20, total:24 }, false, 'أقلُّ من ثلاثين سؤالًا'],
+          [{ sessions:5, correct:20, total:40 }, false, 'خمسون في المئة'],
+          [null, false, 'لا إحصاءَ بعد']].forEach(t => {
+      if (!!f(t[0]) !== t[1]) E('بابُ خروجِ جرعةِ المفرداتِ يُخطئ في «' + t[2] + '»');
+    });
+  }
+
+  /* ═══ والورقةُ تُبنى فعلًا: تُنتزَع vdSentence وvdPool ويُجرّان على
+     بنكِ القطعِ الحقيقيّ — فجملةٌ بلا كلمتِها سؤالٌ بلا سياق ═══ */
+  const fSen = EXTRACT.literalAfter(src, /function vdSentence\(txt, w\)\s*/, '{', '}');
+  const fPool = EXTRACT.literalAfter(src, /function vdPool\(\)\s*/, '{', '}');
+  if (!fSen || !fPool) { E('vdSentence أو vdPool لا تُنتزَع'); return out; }
+  const mG = /var EN_GLOSS = \[([\s\S]*?)\n  \];/.exec(src);
+  if (!mG) { E('بنكُ شرحِ الكلماتِ (EN_GLOSS) غيرُ موجود'); return out; }
+  let pool = null;
+  try {
+    const sb = { window:{}, console };
+    sb.globalThis = sb; vm.createContext(sb);
+    ['step-reading.js','step-reading-story.js'].forEach(f2 => {
+      const fp = path.join(ROOT, f2);
+      if (fs.existsSync(fp)) { try { vm.runInContext(fs.readFileSync(fp,'utf8'), sb); } catch(e){} }
+    });
+    vm.runInContext('var EN_GLOSS = [' + mG[1] + '\n];\n' +
+      'function vdSentence(txt, w)' + fSen + '\n' +
+      'function vdPool()' + fPool + '\n' +
+      'out = vdPool();', sb);
+    pool = sb.out;
+  } catch(e){ E('vdPool لا تُشغَّل: ' + String(e.message).slice(0,60)); return out; }
+  if (!Array.isArray(pool)) { E('vdPool لا تُرجع قائمة'); return out; }
+  const mN = /var VD_N = (\d+);/.exec(src);
+  const need = mN ? +mN[1] : 8;
+  if (pool.length < need * 2)
+    E('مواضعُ الجرعةِ ' + pool.length + ' وورقتُها ' + need + ' سؤالًا — فيتكرّر عليه الموضعُ من أوّلِ أسبوع');
+  let noWord = 0, shortSen = 0;
+  pool.forEach(o => {
+    if (!new RegExp('\\b' + o.w + '\\b', 'i').test(o.sen)) noWord++;
+    if (String(o.sen).length < 25) shortSen++;
+  });
+  if (noWord) E(noWord + ' موضعًا من ' + pool.length + ' جملتُه لا تحوي كلمتَه — فالسؤالُ بلا سياقٍ يُخمَّن منه');
+  if (shortSen) E(shortSen + ' جملةً أقصرُ من خمسةٍ وعشرين حرفًا — لا جوارَ فيها يُستدَلُّ به');
+  /* ⚠️ وحدُّ الطولِ يُفحَص في المصدرِ أيضًا: نزعُه لا يُظهر جملةً قصيرةً
+     في هذا البنكِ بعينِه، فنجت طفرتُه — والحدُّ يحرس بنكًا يتغيّر. */
+  if (!/if\(!sen \|\| sen\.length < 25\) return;/.test(src))
+    E('حدُّ طولِ الجملةِ منزوع — فجملةٌ من ثلاثِ كلماتٍ تصير سؤالًا بلا جوارٍ يُستدَلُّ به');
+  /* ⚠️ ومصفاةُ المبطَلِ تُفحَص في موضعِها لا في الصفحةِ كلِّها: الصفحةُ
+     فيها then(atJson) في قراءاتٍ أخرى، فالنمطُ العامُّ يمرّ وإن نُزع
+     من هذه — ونجت طفرتُه. */
+  {
+    const i0 = src.indexOf('function vdFetch');
+    const seg = i0 >= 0 ? src.slice(i0, i0 + 1200) : '';
+    if (!/\.then\(atJson\)/.test(seg))
+      E('قراءةُ تقدّمِ جرعةِ المفرداتِ بلا مصفاةِ المبطَل — فورقةٌ أُبطِلت تُقفل الجرعة');
+  }
+  return out;
+}
 function listenDosePath(){
   const out = [];
   const F = 'reading.html', p = path.join(ROOT, F);
@@ -7784,6 +7887,24 @@ function listenDosePath(){
     E('لوحُ الجرعةِ غيرُ مشروطٍ بـLDOSE');
   if (!/if\(LDOSE\) renderListen\("dose"\)/.test(src))
     E('الجرعةُ لا تُعرَض في renderAll — فالتبويبُ يُفتَح على فراغ');
+  /* ═══ والسؤالُ يُقرأ عليه من نفسِه ═══════════════════════════════════
+     بلاغُ الأب (٢ ديسمبر ٢٠٢٦): فهدٌ يقول «ما يظهر السؤال إلا لين
+     يجاوب». ونصُّ السؤالِ محجوبٌ عمدًا (شرطُ الكُتيِّب)، لكنّ صوتَه كان
+     لا يُشغَّل إلّا بزرّ — فمن لم يضغط رأى أربعةَ خياراتٍ بلا سؤالٍ
+     أصلًا فأجاب تخمينًا، وذلك ليس شرطَ الاختبارِ بل عطبٌ فيه. */
+  if (!/function qAutoSay\(qEl\)/.test(src))
+    E('صوتُ السؤالِ لا يُشغَّل من نفسِه — فمن لم يضغط الزرَّ رأى الخياراتِ بلا سؤال');
+  else {
+    if (!/qAutoSay\(qsEl\.querySelector\('\[data-qi="0"\]'\)\);/.test(src))
+      E('أوّلُ سؤالٍ لا يُنطَق عند فتحِ الأسئلة');
+    if (!/if\(nxt\)\{ nxt\.style\.display = "block"; qAutoSay\(nxt\); \}/.test(src))
+      E('السؤالُ التالي يُكشَف ولا يُنطَق — فيقف الطفلُ أمامَ خياراتٍ بلا سؤال');
+    if (!/if\(!qEl \|\| qEl\.dataset\.said\) return;/.test(src))
+      E('نطقُ السؤالِ بلا حارسِ تكرار — فيُعاد على الطفلِ مرّتَين معًا');
+    /* ونصُّه يبقى محجوبًا: العونُ صوتٌ لا قراءة */
+    if (!/data-qtext class="stem" dir="ltr" style="display:none/.test(src))
+      E('نصُّ السؤالِ ظاهرٌ قبل الإجابة — فيصير القسمُ قراءةً لا استماعًا');
+  }
 
   /* ═══ (٢) ورقةٌ واحدةٌ لا نسختان: الجرعةُ وضعٌ من أوضاعِ العارض ═══ */
   const nR = (src.match(/function renderListen\(/g) || []).length;

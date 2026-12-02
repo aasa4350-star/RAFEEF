@@ -120,7 +120,7 @@
   .hint{color:var(--muted);font-size:.85rem;margin:2px 4px 0}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
 </style>
-<script src="build-check.js?v=a6cc4064c6" defer></script>
+<script src="build-check.js?v=5f17996550" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -2767,6 +2767,7 @@ if(!META[who] || !DATA[who]){
      undefined حين يُقرأ فلا يظهر التبويبُ أصلًا — رأيتُها في التجربةِ
      قبل النشرِ لا بعدَه. */
   var LDOSE = (who === "fahad");
+  var VDOSE = (who === "fahad");   /* جرعةُ المفرداتِ من السياق — انظر vdPick */
   app.innerHTML =
     '<header class="top"><p class="eyebrow">'+S.grade+' · استماع وكتابة</p><h1>'+S.emoji+' قراءة '+S.name+'</h1></header>'+
     /* quiz.html إنجليزيٌّ ورياضيّاتُ منهجٍ مدرسيّ ولا يعرف فهد، فيحفظ
@@ -2790,6 +2791,7 @@ if(!META[who] || !DATA[who]){
       '<button data-tab="listen" aria-selected="false">فهم المسموع 🎧</button>'+
       /* والجرعةُ تلي بابَها مباشرةً: ما جاء بعد التبويبِ الخامسِ لا يُفتَح */
       (LDOSE ? '<button data-tab="lisdose" aria-selected="false">جرعة مسموع 💊</button>' : '')+
+      (VDOSE ? '<button data-tab="vocdose" aria-selected="false">جرعة مفردات 💊</button>' : '')+
       (QSURAH[who] ? '<button data-tab="tilawa" aria-selected="false">تلاوة 📖</button>' : '')+
     '</div>'+
     '<section class="panel active" id="dict"></section>'+
@@ -2797,6 +2799,7 @@ if(!META[who] || !DATA[who]){
     '<section class="panel" id="vocab"></section>'+
     '<section class="panel" id="listen"></section>'+
     (LDOSE ? '<section class="panel" id="lisdose"></section>' : '')+
+    (VDOSE ? '<section class="panel" id="vocdose"></section>' : '')+
     (QSURAH[who] ? '<section class="panel" id="tilawa"></section>' : '')+
     '<footer>استمع، اكتب، وافهم · صفحة تعليمية</footer>';
 
@@ -4672,6 +4675,121 @@ if(!META[who] || !DATA[who]){
     if(/^how\b/i.test(q)) return "الكيفيّةُ أو الإجراء";
     return "تفصيلٌ آخر";
   }
+  /* ═══ جرعةُ المفرداتِ من السياق ═══════════════════════════════════
+     طلبُ الأب (٢ ديسمبر ٢٠٢٦): «جرعة فهد» بعد التشخيص. والمقيس:
+     «معنى كلمةٍ من السياق» ٢٤/٤٦ = ٥٢٪، وبقيّةُ فهمِ المقروءِ عنده
+     ٨٩٪ — فجوةٌ سبعٌ وثلاثون نقطةً داخلَ قسمِه الأقوى، وهو أربعون في
+     المئةِ من درجةِ ستيب.
+
+     ⚠️ وهذه الجرعةُ تخالف أخواتِها في شيء: البابُ ٥٢٪ لا دونَ النصف،
+     فلا تنطبق عليه قاعدةُ «دون النصفِ» حرفًا. وأُدخل لأنّ المقياسَ
+     هنا نسبيٌّ لا مطلق: الفجوةُ مع قسمِه نفسِه هي الدليل، ولأنّ
+     عيّنتَه ستٌّ وأربعون في شهرَين — سؤالٌ واحدٌ لكلِّ قطعةٍ يقرؤها،
+     فلا يمرّن البابَ أصلًا. وهذا اجتهادٌ موسومٌ لا قاعدةٌ عامّة.
+
+     وبناؤها يخالف ورقةَ القراءةِ عمدًا: لا يُقرأ ثمانُ قطعٍ كاملةٍ
+     لثمانيةِ أسئلة، بل تُقتطَع الجملةُ التي وردت فيها الكلمةُ وحدَها —
+     وهي صيغةُ ستيبَ نفسُها حين تقتبس سطرًا. فيتمرّن على المهارةِ
+     ثماني مرّاتٍ في وقتِ قطعةٍ واحدة.
+
+     والعرضُ من بنكِ القطعِ نفسِه: ٩٤ قطعةً من ١٥٤ فيها كلمةٌ مشروحة،
+     و١٥٥ موضعًا — تكفي نحوَ عشرين ورقةً بلا تكرار. */
+  var VD_LABEL = "مفردات من السياق — جرعة 💊";
+  var VD_N = 8;
+  /* الجملةُ التي وردت فيها الكلمةُ وحدَها، لا القطعةُ كلُّها */
+  function vdSentence(txt, w){
+    var parts = String(txt).split(/(?<=[.!?])\s+/);
+    var re = new RegExp("\\b" + w + "\\b", "i");
+    for(var i = 0; i < parts.length; i++) if(re.test(parts[i])) return parts[i].trim();
+    return null;
+  }
+  function vdPool(){
+    var G = (typeof EN_GLOSS !== "undefined") ? EN_GLOSS : [];
+    var P = (window.STEP_READING || []).concat(window.STEP_READING_STORY || []);
+    var out = [];
+    P.forEach(function(item, pi){
+      var txt = (item && item[0]) || (typeof item === "string" ? item : "");
+      if(!txt) return;
+      var low = String(txt).toLowerCase();
+      G.forEach(function(g){
+        if(low.indexOf(g[0].toLowerCase()) < 0) return;
+        var sen = vdSentence(txt, g[0]);
+        if(!sen || sen.length < 25) return;
+        out.push({ k:pi + "|" + g[0], w:g[0], def:g[1], sen:sen });
+      });
+    });
+    return out;
+  }
+  function vdPick(){
+    var pool = vdPool();
+    if(pool.length < 4) return [];
+    var G = (typeof EN_GLOSS !== "undefined") ? EN_GLOSS : [];
+    var order = pickFresh(pool.map(function(o){ return o.k; }), "vocab_ctx_en", VD_N);
+    var byK = {}; pool.forEach(function(o){ byK[o.k] = o; });
+    var out = [];
+    order.forEach(function(k){
+      var o = byK[k]; if(!o) return;
+      /* المشتّتاتُ تعريفاتٌ أخرى من البنكِ نفسِه، فلا تُميَّز بالشكل */
+      var others = shuffle(G.filter(function(x){ return x[1] !== o.def; }).slice()).slice(0,3);
+      if(others.length < 3) return;
+      out.push({ w:o.w, sen:o.sen, opts:[o.def, others[0][1], others[1][1], others[2][1]] });
+    });
+    return out;
+  }
+  /* بابُ الخروجِ وتقدّمُه — بقاعدةِ الموقعِ نفسِها */
+  var VD_NEED_SES = 3, VD_NEED_Q = 30, VD_NEED_PCT = 0.8;
+  var VD_STAT = null;
+  function vdDone(s){
+    return !!(s && s.sessions >= VD_NEED_SES && s.total >= VD_NEED_Q &&
+              (s.correct / s.total) >= VD_NEED_PCT);
+  }
+  function vdFetch(){
+    try{
+      var nm = (META[who] && META[who].name) || who;
+      fetch(SUPA_URL+"/rest/v1/attempts?select=meta,created_at&student=eq."+encodeURIComponent(nm)+
+            "&meta->>test=eq."+encodeURIComponent(VD_LABEL)+"&order=created_at.desc&limit=200",
+        { headers:{ "apikey":SUPA_KEY, "Authorization":"Bearer "+SUPA_KEY } })
+      .then(atJson)
+      .then(function(rows){
+        if(!Array.isArray(rows)) return;
+        var g = {};
+        rows.forEach(function(x){
+          var m = x.meta || {};
+          if(m.test !== VD_LABEL) return;
+          var ok = (window.RR && RR.rowTrusted) ? RR.rowTrusted(x) : (m.trusted !== false);
+          if(!ok) return;
+          var k = m.pid || m.cid || x.created_at;
+          if(!g[k] || (+m.total || 0) > (+g[k].total || 0)) g[k] = m;
+        });
+        var ks = Object.keys(g), c = 0, t = 0;
+        ks.forEach(function(k){ c += (+g[k].correct || 0); t += (+g[k].total || 0); });
+        VD_STAT = { sessions:ks.length, correct:c, total:t };
+        var el = document.querySelector("[data-vdose-banner]");
+        if(el) el.innerHTML = vdBanner();
+      }).catch(function(){});
+    }catch(e){}
+  }
+  function vdBanner(){
+    var s = VD_STAT;
+    if(!s) return '<div style="color:var(--muted)">⏳ نحسب تقدّمك من الخادم…</div>';
+    if(vdDone(s))
+      return '<div style="background:#064e3b;color:#d1fae5;border-radius:12px;padding:11px 13px;line-height:1.95">'+
+        '<b>✅ تمّت الجرعة</b> — '+s.correct+' من '+s.total+' في '+s.sessions+' جلسات. '+
+        'ارجع إلى القطعِ كاملةً، وسيبقى هذا التبويبُ مفتوحًا إن أردتَ تثبيتًا.</div>';
+    var pct = s.total ? Math.round(100*s.correct/s.total) : 0;
+    var need = [];
+    if(s.sessions < VD_NEED_SES){
+      var ns = VD_NEED_SES - s.sessions;
+      need.push(ns === 1 ? 'جلسةٍ واحدة' : ns === 2 ? 'جلستَين' : ns + ' جلسات');
+    }
+    if(s.total < VD_NEED_Q) need.push((VD_NEED_Q - s.total)+' سؤالًا');
+    if(s.total >= VD_NEED_Q && pct < 100*VD_NEED_PCT) need.push('رفعَ النسبةِ إلى ٨٠٪');
+    return '<div style="background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;line-height:1.95">'+
+      '<b>💊 معنى الكلمةِ من السياق</b> — بابٌ وقف عندك: <b>٥٢٪</b> بينما بقيّةُ فهمِ المقروءِ عندك <b>٨٩٪</b>. '+
+      'وفي كلِّ سؤالٍ هنا جملةٌ واحدةٌ من قطعةٍ حقيقيّة — خمّنِ المعنى من جوارِ الكلمةِ لا من حفظِها.<br>'+
+      'تقدّمك: <b>'+pct+'٪</b> ('+s.correct+' من '+s.total+' في '+s.sessions+' جلسة) · الهدف ٨٠٪ في ثلاثِ جلسات'+
+      (need.length ? ' — باقي '+need.join(' و')+'.' : '.')+'</div>';
+  }
   var LD_SKILLS = ["الحالُ أو المشكلة", "الطلبُ أو المقصود"];
   var LD_LABEL = "فهم المسموع — جرعة 💊";
   var LD_N = 8;                 /* أسئلةُ الورقةِ الواحدةِ من البابَين */
@@ -4769,6 +4887,69 @@ if(!META[who] || !DATA[who]){
     }
     return out;
   }
+  /* ورقةُ جرعةِ المفردات: جملةٌ واحدةٌ لكلِّ سؤالٍ وأربعةُ تعريفات */
+  function renderVocabCtx(){
+    var sec = document.getElementById("vocdose");
+    if(!sec) return;
+    if(curLang !== "en"){
+      sec.innerHTML = '<p class="hint">📖 هذا القسم للإنجليزي.</p>'; return;
+    }
+    var items = vdPick();
+    if(!items.length){ sec.innerHTML = '<p class="hint">💊 لا أسئلةَ في هذا البابِ الآن.</p>'; return; }
+    var attId = (window.newAttId ? newAttId() : (Date.now().toString(36)+Math.random().toString(36).slice(2,7)));
+    var correct = 0, answered = 0, savedN = 0, t0 = Date.now(), aw0 = awaySnap();
+    var html = '<div class="block-title" style="font-size:.98rem"><span class="dot"></span> 💊 جرعة المفردات</div>'+
+      '<div data-vdose-banner>'+vdBanner()+'</div>';
+    items.forEach(function(it, i){
+      /* الكلمةُ تُعلَّم في جملتِها ليُقرأ جوارُها لا لتُنتزَع منه */
+      var marked = it.sen.replace(new RegExp("\\b(" + it.w + ")\\b", "i"),
+        '<b style="color:var(--accent)">$1</b>');
+      var pairs = it.opts.map(function(o, ix){ return [o, ix]; });
+      for(var z = pairs.length-1; z > 0; z--){ var y = Math.floor(Math.random()*(z+1)); var tm = pairs[z]; pairs[z] = pairs[y]; pairs[y] = tm; }
+      var ans = 0, opts = pairs.map(function(pr, ni){ if(pr[1] === 0) ans = ni; return pr[0]; });
+      html += '<div class="q" data-vi="'+i+'" data-ans="'+ans+'">'+
+        '<div class="num">سؤال '+(i+1)+' من '+items.length+'</div>'+
+        '<div dir="ltr" style="text-align:left;background:var(--bg);border-radius:11px;padding:10px 12px;line-height:1.9;margin:7px 0">'+marked+'</div>'+
+        '<div class="stem" dir="ltr" style="text-align:left;font-weight:700">What does <b>'+it.w+'</b> mean here?</div>'+
+        '<div class="opts" style="display:flex;flex-direction:column;gap:7px;margin-top:9px">'+
+        opts.map(function(o, j){ return '<button data-j="'+j+'" dir="ltr" style="text-align:left;background:transparent;border:1.5px solid var(--line);color:var(--ink);padding:10px 12px;border-radius:11px;font-weight:700;cursor:pointer;font-family:inherit">'+o+'</button>'; }).join('')+
+        '</div><div class="fb" data-ex style="display:none;margin-top:8px;font-weight:700"></div></div>';
+    });
+    html += '<div class="scorebar" style="text-align:center;font-weight:800;margin-top:6px"><span data-vscore dir="ltr">0 / '+items.length+'</span></div>';
+    sec.innerHTML = html;
+    vdFetch();
+    var scoreEl = sec.querySelector("[data-vscore]");
+    function save(){
+      if(answered < 2 || answered <= savedN) return;
+      savedN = answered;
+      var aw = awaySince(aw0);
+      saveScore(VD_LABEL, correct, answered,
+        { dur:Math.round((Date.now()-t0)/1000), away:aw.away, exits:aw.exits,
+          trusted:(aw.exits === 0), pid:attId, lang:"en",
+          skills:{ "معنى كلمة من السياق":{ c:correct, t:answered } } });
+    }
+    sec.querySelectorAll("[data-vi]").forEach(function(qEl){
+      var ans = +qEl.dataset.ans;
+      qEl.querySelectorAll(".opts button").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          if(qEl.dataset.done) return; qEl.dataset.done = 1;
+          qEl.querySelectorAll(".opts button").forEach(function(b2){ b2.disabled = true; });
+          var good = (+btn.dataset.j === ans);
+          btn.style.borderColor = good ? "var(--good)" : "var(--bad)";
+          btn.style.background  = good ? "var(--good-bg)" : "var(--bad-bg)";
+          if(!good) qEl.querySelectorAll(".opts button")[ans].style.borderColor = "var(--good)";
+          var ex = qEl.querySelector("[data-ex]");
+          ex.style.display = "block";
+          ex.innerHTML = (good ? '✅ ' : '❌ ') + 'المعنى الصحيح: <span dir="ltr">'+
+            qEl.querySelectorAll(".opts button")[ans].textContent + '</span>';
+          answered++; if(good) correct++;
+          scoreEl.textContent = correct + " / " + items.length;
+          save();
+        });
+      });
+    });
+  }
+
   function renderListen(mode){
     var dose = (mode === "dose");
     var sec = document.getElementById(dose ? "lisdose" : "listen");
@@ -4998,7 +5179,24 @@ if(!META[who] || !DATA[who]){
             opts.map(function(o,j){ return '<button data-j="'+j+'" dir="ltr" style="text-align:left;background:transparent;border:1.5px solid var(--line);color:var(--ink);padding:10px 12px;border-radius:11px;font-weight:700;cursor:pointer;font-family:inherit">'+o+'</button>'; }).join('')+
             '</div><div class="fb" data-ex style="display:none;margin-top:8px;font-weight:700"></div></div>';
         });
+        /* ═══ والسؤالُ يُقرأ عليه كما يُقرأ في القاعة ═══════════════
+           بلاغُ الأب (٢ ديسمبر ٢٠٢٦) بصورةٍ من شاشةِ فهد: «يقول ما
+           يظهر السؤال إلا لين يجاوب». وهو صادقٌ في وصفِه: نصُّ السؤالِ
+           لا يظهر قبلَ الإجابةِ عمدًا (كُتيِّبُ قياس: «you will NOT see
+           the printed dialogue OR the questions»)، ولكنّ صوتَه كان لا
+           يُشغَّل إلّا بضغطِ زرّ — فمن لم يضغط رأى أربعةَ خياراتٍ بلا
+           سؤالٍ أصلًا، لا مسموعًا ولا مكتوبًا، فأجاب تخمينًا.
+           وهذا ليس شرطَ الاختبار: في القاعةِ يُقرأ عليه السؤالُ من
+           نفسِه. فيُشغَّل الصوتُ ساعةَ يُكشَف السؤال، ويبقى الزرُّ
+           لمن أراد إعادةً. */
+        function qAutoSay(qEl){
+          if(!qEl || qEl.dataset.said) return;
+          qEl.dataset.said = 1;
+          var qi2 = +qEl.dataset.qi;
+          try{ listenQSay(it.q[qi2][0], box.querySelector("[data-src]")); }catch(e){}
+        }
         qsEl.innerHTML = h; qsEl.style.display = "block";
+        qAutoSay(qsEl.querySelector('[data-qi="0"]'));
         qsEl.querySelectorAll("[data-qi]").forEach(function(qEl){
           var qi = +qEl.dataset.qi, ans = +qEl.dataset.ans;
           var srcN = box.querySelector("[data-src]");
@@ -5032,7 +5230,7 @@ if(!META[who] || !DATA[who]){
               scoreEl.textContent = correct + " / " + total;
               /* والسؤالُ التالي يُكشَف الآن لا قبلَ الآن */
               var nxt = qsEl.querySelector('[data-qi="'+(qi+1)+'"]');
-              if(nxt) nxt.style.display = "block";
+              if(nxt){ nxt.style.display = "block"; qAutoSay(nxt); }
               /* النصُّ يظهر بعد أن تُجاب أسئلةُ المقطعِ كلُّها — لا قبلها */
               if(qsEl.querySelectorAll("[data-qi][data-done]").length === it.q.length){
                 scEl.style.display = "block";
@@ -6059,7 +6257,7 @@ if(!META[who] || !DATA[who]){
     try{ wireMicTest(sec.querySelector("[data-q-wrap]")); }catch(e){}
   }
 
-  function renderAll(){ renderDict(); renderRead(); renderVocab(); renderListen(); if(LDOSE) renderListen("dose"); if(QSURAH[who]) renderTilawa(); syncVocabTab(); populateVoices(); updateVoiceBars(); }
+  function renderAll(){ renderDict(); renderRead(); renderVocab(); renderListen(); if(LDOSE) renderListen("dose"); if(VDOSE) renderVocabCtx(); if(QSURAH[who]) renderTilawa(); syncVocabTab(); populateVoices(); updateVoiceBars(); }
   renderAll();
 
   /* ═══ تبديلُ اللغةِ كان يمحو إجاباتِه بلا حفظ ═══════════════════════
