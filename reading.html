@@ -120,7 +120,7 @@
   .hint{color:var(--muted);font-size:.85rem;margin:2px 4px 0}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
 </style>
-<script src="build-check.js?v=9ede6bcd2d" defer></script>
+<script src="build-check.js?v=8874320570" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -4579,27 +4579,47 @@ if(!META[who] || !DATA[who]){
      حسنٍ ٨١٪ كانت مقيسةً على الأولى والاختبارُ يقيس الثانية — وهو فرقٌ
      لم يُقَس قطُّ لأنّ القسمَ لم يُجرَّب على الشرطِ الصحيح.
 
-     ولا يُشغَّل السؤالُ تلقائيًّا: الحوارُ قد يكون ما زال يُسمَع،
-     فيتراكب الصوتان. فالطفلُ يضغط «اسمع السؤال» بنفسِه.
+     والسؤالُ يُنطَق عند انتهاءِ المقطعِ لا عند فتحِ الأسئلةِ: الحوارُ
+     لو كان ما زال يُسمَع تراكب الصوتان — وقد وقع ذلك فعلًا فمات صوتُ
+     السؤالِ (AbortError)، وهو بلاغُ فهدٍ الأوّل.
      وإن لم يسمع — صوتٌ معطَّلٌ أو مقطعٌ ناقصٌ — فله «اعرضه مكتوبًا»
      كيلا يُحبَس عن سؤالٍ، ويُسجَّل العددُ في الصفِّ (qRead) فيُعرَف أنّ
-     الجلسةَ قُرئت لا سُمِعت ولا يُحسَب الرقمُ على الشرطِ الرسميّ. */
-  function listenQSay(text, note){
-    if(!MANI_DONE){ MANI_P.then(function(){ listenQSay(text, note); }); return; }
+     الجلسةَ قُرئت لا سُمِعت ولا يُحسَب الرقمُ على الشرطِ الرسميّ.
+
+     ═══ وعطبُ الصوتِ يُعلَن لا يُسكَت عليه ═══════════════════════════
+     بلاغُ الأب (٢ ديسمبر ٢٠٢٦، الثاني): «لازالت المشكلة · السؤال
+     مايظهر». وقِستُ المسارَ في المتصفّحِ بلا تخفيفٍ لسياسةِ التشغيل:
+     الحوارُ انتهى عند ١١٫٤ ثانيةٍ فنُطِق السؤالُ فورًا بلا منع. فالعطبُ
+     ليس في الصوتِ بل في أنّ **الصوتَ وحدَه كان الخبر**: من لم يصلْه —
+     جهازٌ صامتٌ أو سمّاعةٌ مفصولةٌ أو مقطعٌ عطب — لم يتغيّر عندَه شيءٌ
+     على الشاشةِ ساعةَ نُطِق السؤال، فظنّ أنّ السؤالَ لم يأتِ أصلًا.
+     فصار للنُّطقِ أثرٌ مرئيٌّ (data-qmark)، وصار للعطبِ مخرجٌ: onFail
+     يكشف النصَّ ويَعُدُّ القراءةَ فتصير الجلسةُ تدريبًا. */
+  function listenQSay(text, note, onEnd, onFail){
+    if(!MANI_DONE){ MANI_P.then(function(){ listenQSay(text, note, onEnd, onFail); }); return; }
     var f = MANIFEST && MANIFEST.listen && MANIFEST.listen["Q|" + text];
     if(f){
       try{
         if(CUR_AUDIO) CUR_AUDIO.pause();
         var a = new Audio("audio/" + f + "?v=" + AUDIO_VER);
         CUR_AUDIO = a;
+        if(onEnd)  a.addEventListener("ended", onEnd);
+        if(onFail) a.addEventListener("error", onFail);
         var pr = a.play();
-        if(pr && pr.catch) pr.catch(function(){ if(note) listenSrcNote(note, "net"); azureTTS(text, false, "-10%", null, 0.9); });
+        if(pr && pr.catch) pr.catch(function(){
+          if(note) listenSrcNote(note, "net");
+          azureTTS(text, false, "-10%", null, 0.9);
+          if(onFail) onFail();          /* مُنع التشغيلُ: لا يُترَك بلا سؤال */
+        });
         if(note) listenSrcNote(note, "file");
         return;
       }catch(e){}
     }
+    /* لا مقطعَ محفوظٌ لهذا السؤال — نسخةٌ قديمةٌ في الجهازِ غالبًا.
+       والشبكةُ بديلٌ لا يُعرَف وصولُه، فيُقال له الحقيقةُ ولا يُخمّن. */
     if(note) listenSrcNote(note, "net");
     azureTTS(text, false, "-10%", null, 0.9);
+    if(onFail) onFail();
   }
   /* ═══ الحوارُ الطويلُ: مقطعٌ واحدٌ بصوتَين ════════════════════════
      مقاطعُه مولَّدةٌ بـtools/generate-long.js: المتحدّثان صوتان
@@ -5098,8 +5118,9 @@ if(!META[who] || !DATA[who]){
          وفيها عددُ جلساتِه الناقصةِ باسمِه لا في صفٍّ مخبوء. */
       (dose ? '<div data-ldose-banner>'+ldBanner()+'</div>' : '')+
       '<p class="hint">🎧 <b>خُمس درجة ستيب.</b> اضغط «اسمع» — ما فيه نصّ مكتوب، مثل الاختبار. و<b>تسمعه مرّة واحدة</b>: هذا شرط الاختبار نفسه. وبعدها يجيك <b>سؤال واحد في كل مرّة</b>، و<b>السؤال نفسه مسموع ما هو مكتوب</b> — تشوف الخيارات بس. '+
+      'و<b>السؤال يُقال لك صوتًا أوّل ما يخلص المقطع</b> من نفسه، وتشوف سطرًا يقول لك إنه يُقال الآن. '+
       (AIDS ? 'وفيه زرّ يعيد لك السماع وزرّ يعرض السؤال مكتوبًا، لكنهما <b>خارج شروط الاختبار</b>: من استعملهما صارت جلسته تدريبًا ما تُحسب في نسبته. '
-            : '<b>وما فيه إعادة ولا عرض مكتوب</b> — اختبارك قريب، فتتمرّن على الشرط نفسه. ')+
+            : '<b>وما فيه إعادة للمقطع</b> — اختبارك قريب فتتمرّن على الشرط نفسه. وإن ما وصلك صوت السؤال — جهاز صامت أو سمّاعة مفصولة — فعندك زرّ يعرضه مكتوبًا ولا تبقى بلا سؤال، بس <b>جلستك تصير تدريبًا</b> ما تُحسب في نسبتك. ')+
       'والنصّ والسؤال يظهران بعد ما تجاوب، تقارن فيهما.</p>'+
       '<p data-train class="hint" style="display:none;border:1.5px solid var(--warn);border-radius:12px;padding:9px 11px;font-weight:700;color:var(--warn)"></p>'+
       /* ولا يُكرَّر عليه في صمت: إن بدأت الدورةُ الثالثةُ قيل له */
@@ -5170,11 +5191,34 @@ if(!META[who] || !DATA[who]){
          وهذا ليس شرطَ الاختبار: في القاعةِ يُقرأ عليه السؤالُ من
          نفسِه. فيُشغَّل الصوتُ ساعةَ يُكشَف السؤال، ويبقى الزرُّ
          لمن أراد إعادةً. */
+      /* وما قيل صوتًا يُرى أثرُه: سطرٌ يقول «يُقال لك الآن» ثمّ «انتهى» */
+      function qMark(qEl, txt, col){
+        var m = qEl && qEl.querySelector("[data-qmark]");
+        if(!m) return;
+        m.style.display = "block"; m.textContent = txt; m.style.color = col;
+      }
+      /* ونصُّ السؤالِ يُكشَف عند العطبِ أو بطلبِه — ويُعَدُّ في الحالَين:
+         الجلسةُ التي قُرئ فيها سؤالٌ تدريبٌ لا تُحسَب في نسبتِه. */
+      function qShowText(qEl, warn){
+        var qt = qEl && qEl.querySelector("[data-qtext]");
+        if(!qt || qt.dataset.shown) return;
+        qt.dataset.shown = 1; qt.style.display = "block";
+        var shb = qEl.querySelector("[data-qshow]"); if(shb) shb.style.display = "none";
+        if(warn) qMark(qEl, warn, "var(--bad)");
+        qReadN++; markTraining();
+      }
       function qAutoSay(qEl){
         if(!qEl || qEl.dataset.said) return;
         qEl.dataset.said = 1;
         var qi2 = +qEl.dataset.qi;
-        try{ listenQSay(it.q[qi2][0], box.querySelector("[data-src]")); }catch(e){}
+        qMark(qEl, "🔊 السؤال يُقال لك الآن — اسمعه زين.", "var(--ink)");
+        try{
+          listenQSay(it.q[qi2][0], box.querySelector("[data-src]"),
+            function(){ qMark(qEl, "✅ خلص السؤال — جاوب من اللي سمعت. وإن ما وصلك الصوت فاضغط 🔊 أو اعرضه مكتوبًا.", "var(--muted)"); },
+            function(){ qShowText(qEl, "⚠️ صوت السؤال ما وصلك، فهذا نصّه مكتوبًا — والجلسة تُحسب تدريبًا."); });
+        }catch(e){
+          qShowText(qEl, "⚠️ صوت السؤال ما اشتغل، فهذا نصّه مكتوبًا — والجلسة تُحسب تدريبًا.");
+        }
       }
       function openQs(){
         if(opened) return; opened = true;
@@ -5196,8 +5240,16 @@ if(!META[who] || !DATA[who]){
             '<div class="num">سؤال '+(qi+1)+' من '+it.q.length+'</div>'+
             '<div class="row" style="margin:7px 0 4px;gap:8px;flex-wrap:wrap">'+
               '<button class="say small" data-qsay>🔊 اسمع السؤال</button>'+
-              (AIDS ? '<button class="say small" data-qshow style="background:transparent;border:1.5px solid var(--line);color:var(--muted)">👁️ ما سمعت؟ اعرضه مكتوبًا</button>' : '')+
+              /* ⚠️ ولا يُشرَط هذا الزرُّ بـAIDS: كان مشروطًا بها، فالطفلُ
+                 الذي أُطفئت عنه المعيناتُ — وهو المقبلُ على الاختبار —
+                 كان وحدَه بلا مخرجٍ إن لم يصلْه الصوت. وشرطُ الاختبارِ
+                 يُحفَظ بالقياسِ (qRead فتصير الجلسةُ تدريبًا) لا بإغلاقِ
+                 البابِ في وجهِه، ونصُّ التعليقِ أعلاه كان يَعِدُ بذلك. */
+              '<button class="say small" data-qshow style="background:transparent;border:1.5px solid var(--line);color:var(--muted)">'+
+                (AIDS ? '👁️ ما سمعت؟ اعرضه مكتوبًا'
+                      : '👁️ ما وصلك الصوت؟ اعرضه — والجلسة تصير تدريب')+'</button>'+
             '</div>'+
+            '<div data-qmark style="display:none;font-weight:800;font-size:.9rem;margin:2px 2px 4px"></div>'+
             '<div data-qtext class="stem" dir="ltr" style="display:none;text-align:left;font-weight:700;margin-top:4px">'+q[0]+'</div>'+
             '<div class="opts" style="display:flex;flex-direction:column;gap:7px;margin-top:9px">'+
             opts.map(function(o,j){ return '<button data-j="'+j+'" dir="ltr" style="text-align:left;background:transparent;border:1.5px solid var(--line);color:var(--ink);padding:10px 12px;border-radius:11px;font-weight:700;cursor:pointer;font-family:inherit">'+o+'</button>'; }).join('')+
@@ -5208,20 +5260,24 @@ if(!META[who] || !DATA[who]){
           var qi = +qEl.dataset.qi, ans = +qEl.dataset.ans;
           var srcN = box.querySelector("[data-src]");
           qEl.querySelector("[data-qsay]").addEventListener("click", function(){
-            listenQSay(it.q[qi][0], srcN);
+            qMark(qEl, "🔊 السؤال يُقال لك الآن — اسمعه زين.", "var(--ink)");
+            listenQSay(it.q[qi][0], srcN,
+              function(){ qMark(qEl, "✅ خلص السؤال — جاوب من اللي سمعت.", "var(--muted)"); },
+              function(){ qShowText(qEl, "⚠️ صوت السؤال ما وصلك، فهذا نصّه مكتوبًا — والجلسة تُحسب تدريبًا."); });
           });
           /* ولا يُحبَس عن سؤالٍ لعطبٍ في الصوت: يُعرَض مكتوبًا ويُعَدّ */
           var qshowBtn = qEl.querySelector("[data-qshow]");
           if(qshowBtn) qshowBtn.addEventListener("click", function(){
-            qEl.querySelector("[data-qtext]").style.display = "block";
-            this.style.display = "none";
-            qReadN++; markTraining();
+            qShowText(qEl, null);
           });
           qEl.querySelectorAll(".opts button").forEach(function(btn){
             btn.addEventListener("click", function(){
               if(qEl.dataset.done) return; qEl.dataset.done = 1;
-              /* ونصُّ السؤالِ يُكشَف بعد الإجابةِ على كلِّ حالٍ ليتعلّم */
-              qEl.querySelector("[data-qtext]").style.display = "block";
+              /* ونصُّ السؤالِ يُكشَف بعد الإجابةِ على كلِّ حالٍ ليتعلّم.
+                 ويُؤشَّر «قد كُشِف» كيلا يَعُدَّه onFail قراءةً متأخّرةً
+                 فتصير جلستُه تدريبًا بعد أن أجاب سمعًا. */
+              var qtE = qEl.querySelector("[data-qtext]");
+              qtE.dataset.shown = 1; qtE.style.display = "block";
               var shb = qEl.querySelector("[data-qshow]"); if(shb) shb.style.display = "none";
               qEl.querySelectorAll(".opts button").forEach(function(b2){ b2.disabled = true; });
               var good = (+btn.dataset.j === ans);
