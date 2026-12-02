@@ -83,7 +83,7 @@
 <!-- عزلُ العباراتِ الرياضيّةِ في نصٍّ عربيّ — نسخةٌ واحدةٌ للصفحتَين -->
 <script src="bidi-iso.js"></script>
 <script src="void-rows.js"></script>
-<script src="build-check.js?v=92d879e4c5" defer></script>
+<script src="build-check.js?v=a6cc4064c6" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -197,8 +197,31 @@ var GD_BY_CHILD = {
      ٥٢٪ على عيّنةٍ ضِعفَي عيّنتِه وأخطأ فيه مرّتَين في نموذجِ ٢٥
      نوفمبر — فبُدّل مكانَه. وأمّا Pronouns (٥١٪) فبينه وبين Present
      (٥٤٪) ثلاثُ نقاطٍ وهي داخلُ الضجيج، فلا يُبدَّل على فرقٍ كهذا. */
-  fahad: ["Present Tenses", "Past Tenses", "If Conditions",
-          "Comparative / Superlative", "Modal Auxiliaries", "Verb + to / ing / base"],
+  /* ═══ وضُيِّقت جرعةُ فهدٍ إلى اثنتَين في ٢ ديسمبرَ ٢٠٢٦ ═════════════
+     سأل الأب: «وش رايك ننتظر بعد جولتين او ثلاث؟» فقِيس قبل الجواب.
+     والمقيسُ بعد ٢٠ جلسةً (١٩٧ سؤالًا منذ ٢٤ نوفمبر):
+       النصفُ الأوّل ٤١٪ · النصفُ الثاني ٤٤٪ · آخرُ خمسِ جلساتٍ ٤٦٪
+     وجلساتُه تتأرجح بين ٢٠٪ و٧٠٪ لأنّ كلَّ جلسةٍ عشرةُ أسئلةٍ فقط،
+     فلا قاعدةَ فيها حركتُها تتجاوز الضجيجَ (Modal ٢/١٦ ⇐ ٧/١٨،
+     والمقارنة ١٢/١٦ ⇐ ٧/١٣). فثلاثُ جلساتٍ أخرى تعطي خمسةَ أسئلةٍ
+     للقاعدةِ ولا تُجيب السؤال.
+
+     والعلّةُ ليست في الجرعةِ بل في عرضِها: ستُّ قواعدَ في ورقةِ عشرةٍ
+     = ١٫٧ سؤالٍ للقاعدةِ في الجلسة. والتضييقُ إلى اثنتَين يجعلها
+     خمسةً — ثلاثةَ أضعافِ التعرّضِ في اليومِ نفسِه، والامتحانُ بعد
+     نحوِ ثلاثين يومًا.
+
+     ولا يُخسِرنا التضييقُ شيئًا: الأربعُ الخارجاتُ تبقى تأتيه في
+     أوراقِ ستيبَ العاديّةِ وفي النموذجِ الكامل — وهو يسأله في قواعدَ
+     ليست في الجرعةِ أصلًا (Reported Speech · Relative Clauses ·
+     Subject-Verb). فمكسبٌ بلا خسارةٍ تُوازَن.
+
+     والاثنتانِ اختيرتا بالقياس: «الفعلُ الثاني» ٢٧٪ وهي الوحيدةُ التي
+     لم تتحرّك (٣٣٪ ⇐ ٢٢٪)، و«الأفعالُ الناقصة» ٣٤٪ وهي أكثرُ ورودًا
+     في النموذجِ الكامل. وقواعدُه في عملِه كلِّه ٣٤٪ ⇐ ٤٤٪ في أربعةَ
+     عشرَ يومًا (٣٨٣ ثمّ ٦٢٢ سؤالًا) — وهي الإشارةُ الصادقةُ الوحيدةُ
+     كبيرةُ العيّنة: الرجلُ يتحسّن، والتضييقُ ليُسرِع لا ليُنقِذ. */
+  fahad: ["Verb + to / ing / base", "Modal Auxiliaries"],
   hasan: ["Past Tenses", "Countable / Uncountable", "Passive Voice",
           "If Conditions", "Relative Clauses"]
 };
@@ -2585,6 +2608,15 @@ function gdFetch(){
         var m = x.meta || {};
         if(m.test !== GD_LABEL) return;
         if(m.trusted === false) return;             /* لا تُحسَب جلسةُ النقر */
+        /* ⚠️ وجلسةُ جرعةٍ قديمةٍ لا تُحسَب على جرعةٍ جديدة: ضُيِّقت
+           قائمةُ فهدٍ من ستٍّ إلى اثنتَين في ٢ ديسمبرَ ٢٠٢٦، فظهرت
+           اللافتةُ تقول «٨٤ من ١٩٧ في ٢٠ جلسة» عن قواعدَ لم يعد
+           يتدرّب عليها — ولا ينقصه إلّا «رفعُ النسبةِ إلى ٨٠٪»، فكانت
+           جلسةٌ واحدةٌ جيّدةٌ تُقفل جرعةً لم تبدأ. رأيتُه في المتصفّحِ
+           بعد التضييقِ لا قبلَه.
+           والاحتسابُ من المحفوظِ نفسِه بلا حقلٍ جديد: الجلسةُ تُحسَب
+           إن كانت أبوابُها كلُّها من أبوابِ الجرعةِ اليوم. */
+        if(!gdSameSet(m)) return;
         var k = m.pid || m.cid || x.created_at;
         if(!g[k] || (+m.total || 0) > (+g[k].total || 0)) g[k] = m;
       });
@@ -2595,6 +2627,16 @@ function gdFetch(){
       if(el) el.innerHTML = gdBanner();
     }).catch(function(){});
   }catch(e){}
+}
+/* أبوابُ الصفِّ محفوظةٌ في meta.skills باسمِ «Grammar — X» */
+function gdSameSet(m){
+  var ks = Object.keys((m && m.skills) || {});
+  if(!ks.length) return false;                 /* صفٌّ بلا تفصيلٍ لا يُنسَب */
+  for(var i = 0; i < ks.length; i++){
+    var nm = String(ks[i]).replace(/^Grammar\s*—\s*/, "").trim();
+    if(GD6.indexOf(nm) < 0) return false;
+  }
+  return true;
 }
 var GD_NEED_SES = 3, GD_NEED_Q = 30, GD_NEED_PCT = 0.8;
 function gdDone(s){
@@ -2611,7 +2653,11 @@ function gdBanner(){
   }
   var pct = s.total ? Math.round(100*s.correct/s.total) : 0;
   var need = [];
-  if(s.sessions < GD_NEED_SES) need.push((GD_NEED_SES - s.sessions)+' جلسة');
+  /* والعددُ يطابق معدودَه: «3 جلسة» ليست عربيّةً، والطفلُ يقرأها */
+  if(s.sessions < GD_NEED_SES){
+    var ns = GD_NEED_SES - s.sessions;
+    need.push(ns === 1 ? 'جلسةً واحدة' : ns === 2 ? 'جلستَين' : ns + ' جلسات');
+  }
   if(s.total < GD_NEED_Q) need.push((GD_NEED_Q - s.total)+' سؤالًا');
   if(s.total >= GD_NEED_Q && pct < 100*GD_NEED_PCT) need.push('رفعَ النسبةِ إلى ٨٠٪');
   return '<div style="background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 13px;line-height:1.95">'+

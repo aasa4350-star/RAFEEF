@@ -12268,8 +12268,10 @@ function gdosePath(){
      ارتفع إلى أعلى القائمة، ودخل «Verb + to / ing / base» وهو ٥٢٪ على
      عيّنةٍ ضِعفَي عيّنتِه وأخطأ فيه مرّتَين في نموذجِ ٢٥ نوفمبر. */
   const WANT_BY = {
-    fahad: ['Present Tenses','Past Tenses','If Conditions',
-            'Comparative / Superlative','Modal Auxiliaries','Verb + to / ing / base'],
+    /* ضُيِّقت في ٢ ديسمبرَ ٢٠٢٦ إلى اثنتَين — انظر الشرحَ عند
+       GD_BY_CHILD في practice.html: ستُّ قواعدَ في ورقةِ عشرةٍ تعطي
+       ١٫٧ سؤالٍ للقاعدة، والاثنتانِ تعطيان خمسةً. */
+    fahad: ['Verb + to / ing / base','Modal Auxiliaries'],
     hasan: ['Past Tenses','Countable / Uncountable','Passive Voice',
             'If Conditions','Relative Clauses']
   };
@@ -12440,6 +12442,34 @@ function gdosePath(){
   /* ⚠️ والبوّابةُ تُشتَقُّ من القائمةِ لا تُكتَب اسمًا ثانيًا: كان الشرطُ
      «who === "fahad"» فلمّا أُضيف حسنٌ إلى القائمةِ لم يُفتَح له التبويبُ
      ولا شيءَ يصيح — موضعُ القرارِ واحدٌ أو يتفرّق. */
+  /* ═══ وتبديلُ قائمةِ الجرعةِ يُصفّر عدَّها ═══════════════════════════
+     ضُيِّقت قائمةُ فهدٍ من ستٍّ إلى اثنتَين (٢ ديسمبرَ ٢٠٢٦)، فظهرت
+     اللافتةُ تقول «٨٤ من ١٩٧ في ٢٠ جلسة» عن قواعدَ لم يعد يتدرّب
+     عليها، ولا ينقصه إلّا «رفعُ النسبةِ إلى ٨٠٪» — فجلسةٌ واحدةٌ
+     جيّدةٌ تُقفل جرعةً لم تبدأ. والاحتسابُ من المحفوظِ نفسِه: جلسةٌ
+     تُحسَب إن كانت أبوابُها كلُّها من أبوابِ الجرعةِ اليوم. */
+  {
+    const fSame = EXTRACT.literalAfter(src, /function gdSameSet\(m\)\s*/, '{', '}');
+    if (!fSame) E('gdSameSet غائبة — فجلساتُ جرعةٍ قديمةٍ تُحسَب على جرعةٍ جديدةٍ فتُقفَل بلا تدريب');
+    else {
+      if (!/if\(!gdSameSet\(m\)\) return;/.test(src))
+        E('gdSameSet معرَّفةٌ ولا تُستعمَل في عدِّ الجرعة — فهي حرفٌ لا عمل');
+      const sb = { GD6:['Modal Auxiliaries','Verb + to / ing / base'] };
+      vm.createContext(sb);
+      let f = null;
+      try { vm.runInContext('f = function(m)' + fSame + ';', sb); f = sb.f; } catch(e){}
+      if (!f) E('gdSameSet لا تُشغَّل');
+      else {
+        const T = [
+          [{ skills:{ 'Grammar — Modal Auxiliaries':{c:1,t:2}, 'Grammar — Verb + to / ing / base':{c:1,t:3} } }, true,  'جلسةٌ من أبوابِ الجرعةِ وحدَها'],
+          [{ skills:{ 'Grammar — Modal Auxiliaries':{c:1,t:2}, 'Grammar — Past Tenses':{c:1,t:2} } },            false, 'جلسةٌ فيها بابٌ من خارجِها'],
+          [{ skills:{} },                                                                                        false, 'صفٌّ بلا تفصيل'],
+          [{},                                                                                                   false, 'صفٌّ بلا مهاراتٍ أصلًا']
+        ];
+        T.forEach(t => { if (!!f(t[0]) !== t[1]) E('gdSameSet تُخطئ في «' + t[2] + '»'); });
+      }
+    }
+  }
   if (!/var GDOSE = \(GD6\.length > 0 && !!window\.STEP_BANK\);/.test(src))
     E('بوّابةُ الجرعةِ لا تُشتَقُّ من قائمةِ القواعدِ — فتُعرَض لمن لا قياسَ له أو تُحجَب عن مَن قِيس');
   if (!/if\(GDOSE\) TABS\.push\(\["gd"/.test(src))
