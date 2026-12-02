@@ -83,7 +83,7 @@
 <!-- عزلُ العباراتِ الرياضيّةِ في نصٍّ عربيّ — نسخةٌ واحدةٌ للصفحتَين -->
 <script src="bidi-iso.js"></script>
 <script src="void-rows.js"></script>
-<script src="build-check.js?v=162e7294b2" defer></script>
+<script src="build-check.js?v=92d879e4c5" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -3093,7 +3093,55 @@ function renderWriting(){
     return;
   }
   writingBuilt = true;
-  WritingEN.render(sec, { who:who, name:name, level:3, cefr:"B2", save:saveWriting });
+  WritingEN.render(sec, { who:who, name:name, level:3, cefr:"B2", save:saveWriting,
+                          dose:WDOSE, doseStat:wdFetch });
+}
+
+/* ═══ جرعةُ التحليلِ الكتابيِّ — أبوابُها مقيسةٌ لا مختارة ═══════════
+   طلبُ الأب (٢ ديسمبر ٢٠٢٦): «جرعة فهد». وقِيست أوراقُه السّتُّ
+   والعشرون (٧٧/١٥٤ = ٥٠٪ بالضبط، تسعُ مهاراتٍ مرصودةٍ منذ أن صار
+   التدريبُ يحفظ تفصيلَه في ١ ديسمبر):
+
+     مستوى اللغة (رسميّ/عاميّ)   ٠٪  (٠/٢)
+     شبه الجملة الناقصة          ٢٥٪ (١/٤)
+     أداة الربط المنطقيّة        ٢٥٪ (١/٤)
+     خطأ نحويّ في جملة           ٣٣٪ (١/٣)
+     ترتيب جملة كاملة            ٣٣٪ (١/٣)
+     ———— وما لا يدخل ————
+     تمييز المسطَّر الخاطئ        ٥٠٪ (٥/١٠) — على الحدِّ لا دونَه
+     ترتيب فقرة أكاديميّة        ١٠٠٪ · الخارجة عن الموضوع ١٠٠٪ · المتّصلة ١٠٠٪
+
+   والقراءةُ من الأرقامِ: ضعفُه ليس في بناءِ النصِّ (الترتيبُ والوحدةُ
+   مئةٌ في المئة) بل في <b>صحّةِ الجملةِ الواحدة</b> — متى تتمّ، وبأيِّ
+   أداةٍ تُربَط، وأين خطؤها. فالخمسةُ بابٌ واحدٌ لا خمسة.
+
+   ⚠️ وثلاثةٌ منها عيّنتُها دون الأربعِ (٢ و٣ و٣)، والقاعدةُ تشترط
+   أربعًا. وأُدخلت عمدًا لأنّها من البابِ نفسِه، ولأنّ إدخالَها يكبّر
+   عيّنتَها فيصير الحكمُ عليها أصدقَ بدل انتظارِ شهرٍ وامتحانُه قريب.
+   وهذا اجتهادٌ موسومٌ هنا لا قاعدةٌ عامّة. */
+var WDOSE_GENS = ["wFragment","wConnector3","wRegister","wGrammar3","wWordOrder3"];
+var WDOSE_LABEL = "تحليل كتابيّ — جرعة 💊";
+var WDOSE = (who === "fahad") ? { gens:WDOSE_GENS, label:WDOSE_LABEL } : null;
+/* تقدّمُ الجرعةِ من الخادم: تُعَدّ الجلساتُ بالورقةِ لا بالصفّ، ويُؤخَذ
+   أكملُ صفٍّ لكلِّ ورقةٍ فلا يُحسَب الجزئيُّ والتامُّ مرّتَين. */
+function wdFetch(label){
+  return fetch(SUPA_URL+"/rest/v1/attempts?select=meta,created_at&student=eq."+encodeURIComponent(name)+
+      "&meta->>kind=eq.writing-drill&order=created_at.desc&limit=200",
+    { headers:{ "apikey":SUPA_KEY, "Authorization":"Bearer "+SUPA_KEY } })
+  .then(atJson)
+  .then(function(rows){
+    if(!Array.isArray(rows)) return null;
+    var g = {};
+    rows.forEach(function(x){
+      var m = x.meta || {};
+      if(m.dose !== label) return;
+      var k = m.pid || m.cid || x.created_at;
+      if(!g[k] || (+m.total || 0) > (+g[k].total || 0)) g[k] = m;
+    });
+    var ks = Object.keys(g), c = 0, t = 0;
+    ks.forEach(function(k){ c += (+g[k].correct || 0); t += (+g[k].total || 0); });
+    return { sessions:ks.length, correct:c, total:t };
+  });
 }
 
 // ===== قسم علاجي — يشرح نقاط ضعف القدرات الكمي والتحصيلي وSTEP + فيديو + تدريب =====

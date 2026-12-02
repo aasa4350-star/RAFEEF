@@ -6189,6 +6189,93 @@ function writingDrillPath(){
     if (!AR[g.name]) E('مولّدُ التدريبِ «' + g.name + '» بلا اسمٍ عربيٍّ في DRILL_AR — فيظهر اسمُ الدالّةِ في التقرير أو «غير محدّد»');
   });
 
+  /* ═══ جرعةُ التحليلِ الكتابيّ ═══════════════════════════════════════
+     طلبُ الأب (٢ ديسمبر ٢٠٢٦): «جرعة فهد». وأبوابُها مقيسةٌ من أوراقِه
+     السّتِّ والعشرين، لا مختارةً بالظنّ — وهو العطبُ الذي وقع في جرعةِ
+     حسنٍ الرياضيّةِ أمسِ (مهارةٌ يُتقنها ١٠٠٪ دخلت الجرعة). فيُفحَص هنا
+     أنّ كلَّ بابٍ موسومٌ في DRILL_AR (وهو ما يُحفَظ ويُقاس)، وأنّ الورقةَ
+     لا تُؤخَذ إلّا منها، وأنّ لها بابَ خروجٍ كبقيّةِ الجرعات. */
+  {
+    const pf = 'practice.html', pp = path.join(ROOT, pf);
+    const PE = m => out.push({ sev:'خطأ', file:pf, msg:m });
+    if (!fs.existsSync(pp)) PE('صفحةُ التدرّبِ غائبة');
+    else {
+      const psrc = fs.readFileSync(pp, 'utf8');
+      const WANT = ['wFragment','wConnector3','wRegister','wGrammar3','wWordOrder3'];
+      const mg = /var WDOSE_GENS = \[([^\]]*)\]/.exec(psrc);
+      if (!mg) PE('أبوابُ جرعةِ التحليلِ غيرُ معلَنة — فلا جرعةَ أصلًا');
+      else {
+        const got = mg[1].split(',').map(x => x.trim().replace(/^["']|["']$/g, '')).filter(Boolean);
+        const miss = WANT.filter(w => got.indexOf(w) < 0);
+        const extra = got.filter(g => WANT.indexOf(g) < 0);
+        if (miss.length) PE('جرعةُ التحليلِ لا تدرّب ما قِيس: ناقصٌ ' + miss.join(' · '));
+        if (extra.length) PE('جرعةُ التحليلِ تدرّب ما لم يُقَس: زائدٌ ' + extra.join(' · ') + ' — فيُهدَر وقتُه في غيرِ ضعفِه');
+        const lv3 = (W._gens[3] || []).map(g => g.name);
+        got.forEach(g => {
+          if (lv3.indexOf(g) < 0) PE('بابُ الجرعةِ «' + g + '» ليس من مولّداتِ المستوى الثالث — فلا يُولَّد سؤالٌ منه');
+          if (!AR[g]) PE('بابُ الجرعةِ «' + g + '» بلا وسمٍ في DRILL_AR — فمهارتُه تُحفَظ «غير محدّد» ولا تُقاس');
+        });
+      }
+      if (!/\(who === "fahad"\) \? \{ gens:WDOSE_GENS/.test(psrc))
+        PE('جرعةُ التحليلِ غيرُ مشروطةٍ بصاحبِها — فتُعرَض لمن لم تُقَس أبوابُه');
+      if (!/\.then\(atJson\)/.test(psrc.slice(psrc.indexOf('function wdFetch'))))
+        PE('قراءةُ تقدّمِ جرعةِ التحليلِ بلا مصفاةِ المبطَل');
+      /* ولكلِّ بابٍ رابطُ شرحٍ: الجرعةُ تبدأ بالشرحِ لا بالأسئلة */
+      const dyt = src.slice(src.indexOf('var DOSE_YT'), src.indexOf('var DOSE_NEED'));
+      ['wFragment','wConnector3','wRegister','wGrammar3','wWordOrder3'].forEach(g => {
+        if (!new RegExp('\\b' + g + '\\s*:').test(dyt))
+          E('بابُ الجرعةِ «' + g + '» بلا رابطِ شرحٍ في DOSE_YT');
+      });
+    }
+    /* وبابُ الخروجِ يُشغَّل بقاعدةِ الموقعِ نفسِها: ٣ · ٣٠ · ٨٠٪ */
+    const md = /var DOSE_NEED = \{ ses:(\d+), q:(\d+), pct:([\d.]+) \};/.exec(src);
+    if (!md) E('حدودُ إقفالِ جرعةِ التحليلِ غيرُ معلَنة');
+    else if (+md[1] !== 3 || +md[2] !== 30 || +md[3] !== 0.8)
+      E('حدودُ إقفالِ جرعةِ التحليلِ (' + md[1] + '·' + md[2] + '·' + md[3] + ') تخالف قاعدةَ الموقعِ ٣·٣٠·٠٫٨');
+    const fd = EXTRACT.literalAfter(src, /function doseDone\(s\)\s*/, '{', '}');
+    if (!fd) E('بابُ خروجِ جرعةِ التحليلِ غيرُ موجود — فتبقى دواءً دائمًا');
+    else {
+      const sb2 = { DOSE_NEED:{ ses:3, q:30, pct:0.8 } };
+      vm.createContext(sb2);
+      let f = null;
+      try { vm.runInContext('f = function(s)' + fd + ';', sb2); f = sb2.f; } catch(e){}
+      if (!f) E('بابُ خروجِ جرعةِ التحليلِ لا يُشغَّل');
+      else [[{ sessions:3, correct:27, total:30 }, true, 'ثلاثُ جلساتٍ و٩٠٪'],
+            [{ sessions:2, correct:27, total:30 }, false, 'جلستان'],
+            [{ sessions:3, correct:20, total:24 }, false, 'أقلُّ من ثلاثين سؤالًا'],
+            [{ sessions:5, correct:20, total:40 }, false, 'خمسون في المئة'],
+            [null, false, 'لا إحصاءَ بعد']].forEach(t => {
+        if (!!f(t[0]) !== t[1]) E('بابُ خروجِ جرعةِ التحليلِ يُخطئ في «' + t[2] + '»');
+      });
+    }
+    /* والورقةُ لا تُؤخَذ إلّا من أبوابِ الجرعة — تُشغَّل doseGens نفسُها */
+    const fg = EXTRACT.literalAfter(src, /function doseGens\(ctx, level\)\s*/, '{', '}');
+    if (!fg) E('doseGens غيرُ موجودة — فالورقةُ تُؤخَذ من البنكِ كلِّه');
+    else {
+      const sb3 = { GENS:W._gens };
+      vm.createContext(sb3);
+      let g = null;
+      try { vm.runInContext('f = function(ctx, level)' + fg + ';', sb3); g = sb3.f; } catch(e){}
+      if (!g) E('doseGens لا تُشغَّل');
+      else {
+        const picked = g({ dose:{ gens:['wFragment','wConnector3'] } }, 3) || [];
+        const nm = picked.map(x => x.name);
+        if (nm.length !== 2 || nm.indexOf('wFragment') < 0 || nm.indexOf('wConnector3') < 0)
+          E('doseGens لا تحصر الورقةَ في أبوابِ الجرعةِ (رجعت: ' + (nm.join('، ') || 'لا شيء') + ')');
+        if (g({}, 3) !== null) E('doseGens تُفعّل الجرعةَ بلا أبوابٍ ممرَّرة — فتنقلب على من لا جرعةَ له');
+      }
+    }
+    if (!/dose:\(DGENS \? DLABEL : undefined\)/.test(src))
+      E('ورقةُ الجرعةِ تُحفَظ بلا اسمِها — فتُخلَط بنسبةِ التدريبِ كلِّه ولا يُعرَف أثرُها');
+    /* ⚠️ ولا يكفي أن تعمل doseGens: يجب أن تُستعمَل فعلًا في بناءِ
+       الورقةِ وفي «أسئلة جديدة» معًا. نجت طفرةُ «الورقةُ من البنكِ كلِّه»
+       من حارسٍ يفحص الآلةَ ولا يفحص استعمالَها — وهي أخطرُ الطفراتِ
+       لأنّ الجرعةَ تُعرَض ولافتتُها تُقرَأ والأسئلةُ من غيرِ أبوابِها. */
+    const uses = (src.match(/genN\(DGENS \|\| GENS\[level\] \|\| GENS\[1\], 6\)/g) || []).length;
+    if (uses < 2)
+      E('بناءُ ورقةِ الجرعةِ لا يمرُّ بأبوابِها في ' + (2 - uses) + ' من موضعَيه (الورقةُ الأولى و«أسئلة جديدة») — فتُعرَض الجرعةُ وأسئلتُها من البنكِ كلِّه');
+  }
+
   /* ٢) الوسمُ يُشغَّل: كلُّ سؤالٍ يخرج من genN يحمل مولّدَه، واسمُه عربيّ */
   if (typeof W._genN !== 'function') E('genN غيرُ مُصدَّرة');
   else Object.keys(W._gens).forEach(lv => {

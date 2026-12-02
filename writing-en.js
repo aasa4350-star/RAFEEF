@@ -2913,9 +2913,79 @@ function injectCss(){
   document.head.appendChild(st);
 }
 
+/* ═══ جرعةُ التحليلِ الكتابيّ ══════════════════════════════════════
+   طلبُ الأب (٢ ديسمبر ٢٠٢٦): «جرعة فهد». وأبوابُها تُمرَّر من الصفحةِ
+   المضيفةِ لا تُكتَب هنا: القياسُ عند المضيفِ (فهدٌ في practice.html)،
+   والآليّةُ هنا فتكون واحدةً لمن يحتاجها من إخوتِه بعدَه.
+   وهي كجرعاتِ الموقعِ كلِّها: ورقةٌ من أبوابِ الضعفِ وحدَها، يسبقها
+   مثالٌ محلولٌ من كلِّ باب، ولها بابُ خروجٍ (٣ جلسات · ٣٠ سؤالًا · ٨٠٪)
+   فالجرعةُ دواءٌ لا طعامٌ دائم. */
+function doseGens(ctx, level){
+  var all = GENS[level] || GENS[1];
+  var want = (ctx.dose && ctx.dose.gens) || [];
+  var out = all.filter(function(f){ return want.indexOf(f.name) >= 0; });
+  return out.length ? out : null;
+}
+/* مثالٌ محلولٌ من كلِّ بابٍ — من المولّدِ نفسِه، فلو تغيّر تغيّر معه */
+function doseWorked(gens){
+  var out = '';
+  gens.forEach(function(g){
+    var q = null;
+    for(var t = 0; t < 40 && !q; t++){ try{ q = g(); }catch(e){} }
+    if(!q) return;
+    out += '<div style="background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:10px 12px;margin-top:9px">'+
+      '<div style="font-weight:800;margin-bottom:5px">'+(DRILL_AR[g.name] || g.name)+'</div>'+
+      '<div style="margin-bottom:5px">'+q[0]+'</div>'+
+      '<div style="color:var(--good);font-weight:800;margin-bottom:5px">الجواب: '+q[1][q[2]]+'</div>'+
+      '<div style="line-height:1.95">'+q[3]+'</div>'+
+      '<div style="margin-top:7px"><a href="https://www.youtube.com/results?search_query='+
+        encodeURIComponent(DOSE_YT[g.name] || (DRILL_AR[g.name] || g.name))+
+        '" target="_blank" rel="noopener" data-eduvid style="display:inline-block;text-decoration:none;'+
+        'background:#dc2626;color:#fff;padding:6px 11px;border-radius:9px;font-weight:800;font-size:.86rem">'+
+        '🎬 شرح هذا الباب</a></div></div>';
+  });
+  return out;
+}
+var DOSE_YT = {
+  wFragment:"شرح sentence fragment كيف تعرف الجملة الناقصة",
+  wConnector3:"شرح linking words however therefore although",
+  wRegister:"شرح formal vs informal academic writing English",
+  wGrammar3:"شرح subject verb agreement common grammar mistakes",
+  wWordOrder3:"شرح English sentence word order SVO adverbs"
+};
+var DOSE_NEED = { ses:3, q:30, pct:0.8 };
+function doseDone(s){
+  return !!(s && s.sessions >= DOSE_NEED.ses && s.total >= DOSE_NEED.q &&
+            (s.correct / s.total) >= DOSE_NEED.pct);
+}
+function doseBanner(st, gens){
+  var names = gens.map(function(g){ return DRILL_AR[g.name] || g.name; });
+  if(!st)
+    return '<div style="color:var(--muted)">⏳ نحسب تقدّمك من الخادم…</div>';
+  if(doseDone(st))
+    return '<div style="background:#064e3b;color:#d1fae5;border-radius:11px;padding:10px 12px;line-height:1.95">'+
+      '<b>✅ تمّت الجرعة</b> — '+st.correct+' من '+st.total+' في '+st.sessions+' جلسات. '+
+      'الأبوابُ خرجت من دائرةِ الضعف، فارجع إلى التدريبِ كاملًا.</div>';
+  var pct = st.total ? Math.round(100*st.correct/st.total) : 0;
+  var need = [];
+  if(st.sessions < DOSE_NEED.ses){
+    var ns = DOSE_NEED.ses - st.sessions;
+    need.push(ns === 1 ? 'جلسةٍ واحدة' : ns === 2 ? 'جلستَين' : ns + ' جلسات');
+  }
+  if(st.total < DOSE_NEED.q) need.push((DOSE_NEED.q - st.total)+' سؤالًا');
+  if(st.total >= DOSE_NEED.q && pct < 100*DOSE_NEED.pct) need.push('رفعَ النسبةِ إلى ٨٠٪');
+  return '<div style="background:var(--bg);border:1.5px solid var(--accent);border-radius:11px;padding:10px 12px;line-height:1.95">'+
+    '<b>أبوابٌ وقفت عندك:</b> <b>'+names.join('</b> · <b>')+'</b>. '+
+    'فلا يجيك في هذه الورقةِ غيرُها.<br>'+
+    'تقدّمك: <b>'+pct+'٪</b> ('+st.correct+' من '+st.total+' في '+st.sessions+' جلسة) · الهدف ٨٠٪ في ثلاثِ جلسات'+
+    (need.length ? ' — باقي '+need.join(' و')+'.' : '.')+'</div>';
+}
+
 function render(el, ctx){
   injectCss();
   var level = ctx.level || 1;
+  var DGENS = doseGens(ctx, level);
+  var DLABEL = (ctx.dose && ctx.dose.label) || "تحليل — جرعة 💊";
   /* خدمةُ تقييم النطق تصل من الصفحة المضيفة (quiz.html) — وصفحةُ فهدٍ
      (practice.html) لا تمرّرها، فلا يظهر الجزءُ الثالثُ فيها أصلًا:
      زرٌّ لا يعمل أسوأ من غيابه. */
@@ -2940,7 +3010,7 @@ function render(el, ctx){
   var _cyc  = Math.floor(dayIdx / _cycN);
   var _pos  = ((dayIdx % _cycN) + _cycN) % _cycN;
   var pIdx  = cycleOrder(_cycN, _h32(String(ctx.who||"") + "|" + _cyc))[_pos];
-  var items = genN(GENS[level]||GENS[1], 6);
+  var items = genN(DGENS || GENS[level] || GENS[1], 6);
 
   /* «أسئلة جديدة» يُعيد رسم التدريب، فنفكّ مستمعي النسخة السابقة لئلّا
      تتراكم ويُحفظ صفٌّ عن قائمةٍ لم تعد معروضة. */
@@ -2960,7 +3030,12 @@ function render(el, ctx){
       '<span class="wtag">🎯 مستواك المستهدف: '+cef.name+'</span></div></div>'+
     /* الشرح أوّل ما يقع عليه البصر، مطويًّا فلا يزحم من يعرف الطريقة */
     howToHtml(level, cef)+
-    '<div class="wsec"><b>الجزء الأول — تدريب</b>'+trs("Part 1 — Practice")+'<div id="wquiz"></div>'+
+    /* لافتةُ الجرعةِ ومثالُها المحلولُ في رأسِ الجزءِ الأوّلِ لا في ذيلِه */
+    (DGENS ? ('<div class="wsec"><b>💊 جرعة التحليل</b>'+
+      '<div data-wdose-banner style="margin-top:7px">'+doseBanner(null, DGENS)+'</div>'+
+      '<div style="margin-top:9px"><b>📖 اقرأ أوّلًا — مثالٌ محلولٌ من كلِّ باب:</b>'+
+      doseWorked(DGENS)+'</div></div>') : '')+
+    '<div class="wsec"><b>الجزء الأول — '+(DGENS ? 'جرعة' : 'تدريب')+'</b>'+trs("Part 1 — Practice")+'<div id="wquiz"></div>'+
       /* dir="ltr" على الرقم وحده — بلاه ينعكس بصريًّا داخل السياق العربيّ
          («3 / 10» يظهر «10 / 3»)، وهو عيبٌ وقع في كل عدّادات الدرجة
          على الموقع، هنا وفي كل صفحات الاختبارات. */
@@ -3044,7 +3119,7 @@ function render(el, ctx){
       if(n<3) return;
       saved=true;
       ctx.save({ kind:"writing-drill", correct:correct, total:n, level:level, partial:true,
-                 skills:SKILLS, wrong:WRONG });
+                 skills:SKILLS, wrong:WRONG, dose:(DGENS ? DLABEL : undefined) });
     }
     if(_drillLeaveHooked) document.removeEventListener("visibilitychange", _drillLeaveHooked.v),
                           window.removeEventListener("pagehide", _drillLeaveHooked.p);
@@ -3068,15 +3143,25 @@ function render(el, ctx){
           if(Object.keys(answered).length===total && !saved){
             saved=true;
             ctx.save({ kind:"writing-drill", correct:correct, total:total, level:level,
-                       skills:SKILLS, wrong:WRONG });
+                       skills:SKILLS, wrong:WRONG, dose:(DGENS ? DLABEL : undefined) });
           }
         });
       });
     });
   }
   paintQuiz(items);
+  /* وتقدّمُ الجرعةِ من الخادمِ لا من الجهاز، فلا يضيع بتبديلِ جهازٍ
+     ولا بتفريغِ ذاكرة. والمضيفُ هو من يقرأ لأنّ المفتاحَ عنده. */
+  if(DGENS && ctx.doseStat){
+    try{
+      ctx.doseStat(DLABEL).then(function(st){
+        var b2 = el.querySelector("[data-wdose-banner]");
+        if(b2) b2.innerHTML = doseBanner(st || { sessions:0, correct:0, total:0 }, DGENS);
+      }).catch(function(){});
+    }catch(e){}
+  }
   el.querySelector("#wnew").addEventListener("click", function(){
-    items = genN(GENS[level]||GENS[1], 6); paintQuiz(items);
+    items = genN(DGENS || GENS[level] || GENS[1], 6); paintQuiz(items);
   });
 
   /* ---- الجزء الثاني ---- */
