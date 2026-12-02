@@ -1,5 +1,51 @@
 [
     {
+        "id": "cb5f1a50-36c9-4c87-9257-d311923fe58e",
+        "created_at": "2026-12-02T15:33:29.073889+00:00",
+        "student": "\u0641\u0647\u062f",
+        "grade": "\u062b\u0627\u0644\u062b \u062b\u0627\u0646\u0648\u064a",
+        "en_correct": 0,
+        "en_total": 0,
+        "ma_correct": 0,
+        "ma_total": 0,
+        "wrong": [],
+        "meta": {
+            "at": "2026-12-02T13:58:10.122Z",
+            "cid": "1796219890122_a7zs56bpmss",
+            "kind": "writing-drill",
+            "level": 3,
+            "total": 5,
+            "wrong": [
+                "\u062e\u0637\u0623 \u0646\u062d\u0648\u064a\u0651 \u0641\u064a \u062c\u0645\u0644\u0629: \u0623\u064a\u064f\u0651 \u062c\u0645\u0644\u0629\u064d \u0635\u062d\u064a\u062d\u0629\u064c \u0646\u062d\u0648\u064a\u064b\u0651\u0627 \u061f Which sentence is grammatically correct?",
+                "\u0623\u062f\u0627\u0629 \u0627\u0644\u0631\u0628\u0637 \u0627\u0644\u0645\u0646\u0637\u0642\u064a\u0651\u0629: \u0627\u062e\u062a\u0631 \u0627\u0644\u0623\u062f\u0627\u0629\u064e \u0627\u0644\u0645\u0646\u0627\u0633\u0628\u0629: Choose the correct linking word: The experiment was repeated three times. ___ , the results remai"
+            ],
+            "skills": {
+                "\u062a\u0631\u062a\u064a\u0628 \u062c\u0645\u0644\u0629 \u0643\u0627\u0645\u0644\u0629": {
+                    "c": 1,
+                    "t": 1
+                },
+                "\u062e\u0637\u0623 \u0646\u062d\u0648\u064a\u0651 \u0641\u064a \u062c\u0645\u0644\u0629": {
+                    "c": 0,
+                    "t": 1
+                },
+                "\u0623\u062f\u0627\u0629 \u0627\u0644\u0631\u0628\u0637 \u0627\u0644\u0645\u0646\u0637\u0642\u064a\u0651\u0629": {
+                    "c": 0,
+                    "t": 1
+                },
+                "\u062a\u0631\u062a\u064a\u0628 \u0641\u0642\u0631\u0629 \u0623\u0643\u0627\u062f\u064a\u0645\u064a\u0651\u0629": {
+                    "c": 1,
+                    "t": 1
+                },
+                "\u0627\u0644\u062c\u0645\u0644\u0629 \u0627\u0644\u0645\u062a\u0651\u0635\u0644\u0629 \u0628\u0644\u0627 \u0641\u0627\u0635\u0644": {
+                    "c": 1,
+                    "t": 1
+                }
+            },
+            "correct": 3,
+            "partial": true
+        }
+    },
+    {
         "id": "37aff061-d92c-444f-a463-390cfca98031",
         "created_at": "2026-12-02T14:46:43.208094+00:00",
         "student": "\u0623\u0633\u0627\u0645\u0629",
@@ -71594,61 +71640,6 @@
                 }
             },
             "correct": 6
-        }
-    },
-    {
-        "id": "029b25ac-de77-4d99-b216-3be887c64ad4",
-        "created_at": "2026-11-25T04:08:29.945444+00:00",
-        "student": "\u0641\u0647\u062f",
-        "grade": "\u062b\u0627\u0644\u062b \u062b\u0627\u0646\u0648\u064a",
-        "en_correct": 0,
-        "en_total": 0,
-        "ma_correct": 0,
-        "ma_total": 0,
-        "wrong": [],
-        "meta": {
-            "at": "2026-11-25T04:08:29.837Z",
-            "cid": "1795579709837_nv7u0odexw",
-            "dur": 52,
-            "pid": "mwvlrn4m_2anotl",
-            "kind": "practice",
-            "lang": "en",
-            "test": "\u0641\u0643\u0651 \u0627\u0644\u0623\u0635\u0648\u0627\u062a \ud83c\udfa7",
-            "items": [
-                {
-                    "f": "been published earlier",
-                    "w": 0,
-                    "hear": 1
-                },
-                {
-                    "f": "increasingly value",
-                    "w": 0,
-                    "hear": 1
-                },
-                {
-                    "f": "be submitted before",
-                    "w": 0,
-                    "hear": 1
-                },
-                {
-                    "f": "nor the teacher",
-                    "w": 0,
-                    "hear": 1
-                },
-                {
-                    "f": "Under no circumstances",
-                    "w": 0,
-                    "hear": 1
-                }
-            ],
-            "total": 6,
-            "skills": {
-                "\u0641\u0643\u0651 \u0627\u0644\u0643\u0644\u0645\u0627\u062a \u0627\u0644\u0648\u0638\u064a\u0641\u064a\u0651\u0629": {
-                    "c": 5,
-                    "t": 6
-                }
-            },
-            "correct": 5
         }
     }
 ]
