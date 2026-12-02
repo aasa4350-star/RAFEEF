@@ -1556,6 +1556,18 @@ function bidiIsoPath(){
         E(F, 'لا تُعزَل «' + w + '» كتلةً واحدةً في «' + d + '» — فتنقلب على الشاشةِ ويقرأ الطالبُ غيرَ المكتوب (المعزولُ فعلًا: ' + (got.length ? got.map(x => '«' + x + '»').join(' ') : 'لا شيء') + ')');
     });
   });
+  /* ═══ الفاصلةُ العشريّةُ العربيّةُ من جسمِ العدد ═══════════════════
+     بلاغُ الأب (٢ ديسمبر ٢٠٢٦) وفي صورتِه «س ÷ ص 0 = 16 ÷ 6 = 375.,»،
+     والمكتوبُ «س ÷ ص = 6 ÷ 16 = 0٫375.». فالعددُ انقسم نصفَين وتبعثرا.
+     وقِيس الترتيبُ البصريُّ في متصفّحٍ حقيقيٍّ قبلَ الإصلاحِ وبعدَه. */
+  [['٫','0٫375'], ['٫','1٫5'], ['٬','12٬500']].forEach(function(pair){
+    const got = parts(iso('القيمة ' + pair[1] + ' تقريبًا'));
+    if (got.indexOf(pair[1]) < 0)
+      E(F, 'العددُ «' + pair[1] + '» لا يُعزَل كتلةً واحدةً — فالفاصلةُ العربيّةُ «' + pair[0] +
+           '» تُخرجه من الركضةِ فينقسم ويتبعثر على الشاشة (المعزولُ: ' +
+           (got.length ? got.map(x => '«' + x + '»').join(' ') : 'لا شيء') + ')');
+  });
+
   /* ولا يُلَفُّ نصٌّ عربيٌّ محض، ولا تُكسَر الوسوم */
   const ar = iso('ما قيمة المتوسّط الحسابيّ لهذه الأعداد؟');
   if (/unicode-bidi/.test(ar)) E(F, 'يُعزَل نصٌّ عربيٌّ محضٌ — عزلٌ بلا موجب');
@@ -1569,8 +1581,17 @@ function bidiIsoPath(){
     const body = EXTRACT.literalAfter(psrc, /function frx\(s\)\s*/, '{', '}');
     if (!body) E(pf, 'frx لا تُنتزَع');
     else {
-      const b = { window:{ bidiIso:iso, mtxHold:sb.window.mtxHold, mtxFill:sb.window.mtxFill },
-                  bidiIso:iso, mtxHold:sb.window.mtxHold, mtxFill:sb.window.mtxFill };
+      /* ⚠️ وكلُّ ما تناديه frx يُمرَّر إليها: أغفلتُ svgHold/svgFill مرّةً
+         فصاح الحارسُ على الصفحةِ وهي سليمةٌ — والنقصُ في الصندوقِ لا
+         فيها. فتُجمَع المصدَّراتُ كلُّها من الملفِّ نفسِه. */
+      const api = { bidiIso:iso, mtxHold:sb.window.mtxHold, mtxFill:sb.window.mtxFill,
+                    mtxHtml:sb.window.mtxHtml, blkHtml:sb.window.blkHtml,
+                    svgHold:sb.window.svgHold, svgFill:sb.window.svgFill };
+      ['svgHold','svgFill'].forEach(function(n){
+        if (typeof api[n] !== 'function')
+          E(F, n + ' غيرُ مُصدَّرة — فالرسمُ البيانيُّ لا يُخبَّأ قبل العزلِ وينكسر');
+      });
+      const b = Object.assign({ window:api }, api);
       vm.createContext(b);
       let fx = null;
       try { vm.runInContext('var window = this.window; function frx(s)' + body + '\n; f = frx;', b); fx = b.f; } catch(e){}
@@ -1591,6 +1612,34 @@ function bidiIsoPath(){
         const inside = parts(t2).filter(x => /<(?!\/?(?:sub|sup)>)/.test(x));
         if (inside.length)
           E(pf, 'جزيرةٌ معزولةٌ تحوي وسمًا: «' + inside[0].slice(0, 60) + '» — والعزلُ للنصِّ لا للوسم، ولفُّه يُفسِد البناء');
+
+        /* ═══ والرسمُ البيانيُّ يخرج من frx كما دخل ═══════════════════
+           بلاغُ الأب (٢ ديسمبر ٢٠٢٦): «هذا الكمي متلخبط» — رسمٌ عمودُه
+           واحدٌ وبقيّةُ أعمدتِه أرقامٌ منثورةٌ في نصِّ السؤال. والعلّةُ
+           أنّ العزلَ يلفُّ أرقامَ <text> بـ<span>، و<span> وسمُ HTML
+           إذا وقع في محتوًى أجنبيٍّ (SVG) أغلق <svg> عندَه. فيُخبَّأ
+           الرسمُ كلُّه قبلَ العزلِ ويُردُّ بعدَه. */
+        const svgIn = '<svg viewBox="0 0 320 150"><line x1="26"></line>' +
+          '<rect x="38.7" y="102" width="41.5" height="22"></rect>' +
+          '<text x="59.5" y="98">40</text><text x="59.5" y="137">2019</text>' +
+          '<rect x="105.7" y="26" width="41.5" height="98"></rect>' +
+          '<text x="126.5" y="22">85</text><text x="126.5" y="137">2016</text>' +
+          '<text x="294" y="14">المبيعات (بالألف)</text></svg>';
+        const svgOut = fx(svgIn + 'ما الفرقُ بين مبيعات 2019 ومبيعات 2016؟');
+        const keep = (svgOut.match(/<svg[\s\S]*?<\/svg>/) || [''])[0];
+        if (keep !== svgIn){
+          if (!keep) E(pf, 'الرسمُ البيانيُّ يختفي من مُخرَجِ frx — فالسؤالُ يُعرَض بلا رسمٍ وأرقامُه منثورةٌ في نصِّه');
+          else if (/<span/.test(keep))
+            E(pf, 'frx تُدخل <span> داخلَ الرسمِ البيانيّ — ومحلّلُ الصفحةِ يُغلق <svg> عندَه فلا يُرسَم إلّا أوّلُ عمودٍ وتتساقط بقيّةُ الأرقامِ في نصِّ السؤال');
+          else E(pf, 'الرسمُ البيانيُّ يخرج من frx مغيَّرًا — وأيُّ تغييرٍ فيه يكسر رسمَه');
+        }
+        /* وعلامةُ حجزِ الرسمِ غيرُ علاماتِ المصفوفةِ والمعادلة: كانت
+           إيّاها فابتلعها mtxFill واختفى الرسمُ بلا صيحة. */
+        const bsrc = fs.readFileSync(p, 'utf8');
+        const marks = (bsrc.match(/\\uE00[0-9A-Fa-f]/g) || []).map(x => x.toUpperCase());
+        const uniq = [...new Set(marks)];
+        if (marks.length && uniq.length < 2)
+          E(F, 'علاماتُ الحجزِ كلُّها واحدةٌ (' + uniq.join('، ') + ') — فما يُخبَّأ أوّلًا يبتلعه رادُّ غيرِه');
 
         /* ——— المصفوفةُ تُرسَم شبكةً بصفَّين وقوسَين ———
            والقياسُ على الخلايا بترتيبِ ظهورِها في البناء: لو انقلبت

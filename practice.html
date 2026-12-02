@@ -83,7 +83,7 @@
 <!-- عزلُ العباراتِ الرياضيّةِ في نصٍّ عربيّ — نسخةٌ واحدةٌ للصفحتَين -->
 <script src="bidi-iso.js"></script>
 <script src="void-rows.js"></script>
-<script src="build-check.js?v=83d3150227" defer></script>
+<script src="build-check.js?v=162e7294b2" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -116,6 +116,10 @@
    كسرٌ يُرصَف. */
 function frx(s){
   var held;
+  /* الرسمُ البيانيُّ يُخبَّأ أوّلًا ويُردُّ آخرًا — انظر svgHold في
+     bidi-iso.js: وسمٌ من HTML داخلَ SVG يُغلقه فيضيع الرسم. */
+  var svgs = [];
+  if(window.svgHold) s = svgHold(s, svgs);
   /* ⚠️ وسومُ الأُسِّ والدليلِ شفّافةٌ لا فاصلة: الجذعُ قد يكون
      «log<sub>3</sub> 9 − log<sub>3</sub> 27»، فلو عُدَّ كلُّ وسمٍ حدًّا
      للركضةِ صارت خمسَ جزرٍ متفرّقةٍ تُرتَّب من اليمينِ لليسارِ فتتبعثر
@@ -133,7 +137,8 @@ function frx(s){
       return '<span class="fr">'+(sg?'<span class="frs">−</span>':'')+
         '<span class="frb"><span class="frn">'+n+'</span>'+
         '<span class="frd">'+(dg?'−':'')+d+'</span></span></span>'; });
-  return (window.mtxFill ? mtxFill(fin, mtx) : fin);
+  var done = (window.mtxFill ? mtxFill(fin, mtx) : fin);
+  return (window.svgFill ? svgFill(done, svgs) : done);
 }
 function qs(k){ return new URLSearchParams(location.search).get(k); }
 var who = (qs("who")||"hasan").toLowerCase();

@@ -163,7 +163,12 @@
     }
     return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:360px;display:block;margin:8px auto" role="img" aria-label="رسم بياني بالأعمدة">'+
            '<line x1="'+pad+'" y1="'+(H-pad)+'" x2="'+(W-pad)+'" y2="'+(H-pad)+'" stroke="currentColor" stroke-width="1" opacity=".45"></line>'+
-           bars+'<text x="'+pad+'" y="14" font-size="10" fill="currentColor" opacity=".75">'+unit+'</text></svg>';
+           bars+
+           /* ⚠️ وعنوانُ المحورِ عربيٌّ يمتدُّ إلى يسارِ مرتكزِه، فكان
+              مرتكزُه عند الحافّةِ اليسرى فخرج أكثرُه عن اللوحةِ وظهر
+              «المبيعا» مقطوعًا — رأيتُه في الصورةِ بعد الإصلاح.
+              فمرتكزُه الحافّةُ اليمنى، ويمتدُّ داخلَ اللوحة. */
+           '<text x="'+(W-pad)+'" y="14" font-size="10" fill="currentColor" opacity=".75" direction="rtl">'+unit+'</text></svg>';
   }
   function years(n){ var y0 = gp([2015,2016,2017,2018]); var a = []; for(var i=0;i<n;i++) a.push(String(y0+i)); return a; }
   function distinct(n, lo, hi){

@@ -123,7 +123,7 @@
   .fr .frn{padding:0 5px;border-bottom:1.7px solid currentColor}
   .fr .frd{padding:0 5px}
 </style>
-<script src="build-check.js?v=83d3150227" defer></script>
+<script src="build-check.js?v=162e7294b2" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -191,6 +191,10 @@ function mdir(s){
 function expl(s){ return frx(mdir(s)); }
 function frx(s){
   var held;
+  /* الرسمُ البيانيُّ يُخبَّأ أوّلًا ويُردُّ آخرًا — انظر svgHold في
+     bidi-iso.js: وسمٌ من HTML داخلَ SVG يُغلقه فيضيع الرسم. */
+  var svgs = [];
+  if(window.svgHold) s = svgHold(s, svgs);
   /* العزلُ أوّلًا — انظر bidi-iso.js. وبلا هذا تنقلب «[2 −7 ; 3 8]»
      على الشاشةِ «]8 3 ; 7− 2[» وقد تسوق الطالبَ إلى صارفٍ موجود. */
   var mtx = [], t = (window.mtxHold ? mtxHold(s, mtx) : String(s));
@@ -205,7 +209,8 @@ function frx(s){
       return '<span class="fr">'+(sg?'<span class="frs">−</span>':'')+
         '<span class="frb"><span class="frn">'+n+'</span>'+
         '<span class="frd">'+(dg?'−':'')+d+'</span></span></span>'; });
-  return (window.mtxFill ? mtxFill(fin, mtx) : fin);
+  var done = (window.mtxFill ? mtxFill(fin, mtx) : fin);
+  return (window.svgFill ? svgFill(done, svgs) : done);
 }
 const SUPA_URL = APP_CONFIG.supaUrl;
 const SUPA_KEY = APP_CONFIG.supaKey;
