@@ -120,7 +120,7 @@
   .hint{color:var(--muted);font-size:.85rem;margin:2px 4px 0}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
 </style>
-<script src="build-check.js?v=8874320570" defer></script>
+<script src="build-check.js?v=d26e730eaa" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -2920,6 +2920,8 @@ if(!META[who] || !DATA[who]){
         '<div class="row"><button class="say" data-msay>🔊 اسمع</button>'+
           '<button class="say small" data-mslow>🐢 أبطأ</button>'+
           '<button class="say small" data-mvoice>🔁 صوتٌ ثانٍ</button></div>'+
+        /* وإن لم يصلْه الصوتُ قيل له — لا يُترَك ينتظر ما لن يأتي */
+        '<div data-mnote style="display:none;font-weight:800;font-size:.86rem;color:var(--warn);margin:6px 2px 0"></div>'+
         '<span style="font-weight:700;font-size:.9rem;color:var(--muted);display:block;margin:10px 2px 4px">'+(function(){ var A=(window.MICRO_ASK||{})[who];
           return A ? g(A.m, A.f) : g('أيُّهما سمعتَ؟','أيُّهما سمعتِ؟'); })()+'</span>'+
         '<div class="row" style="gap:6px">'+
@@ -2937,15 +2939,36 @@ if(!META[who] || !DATA[who]){
     h += '<div class="score" style="margin-bottom:14px">فكُّ الأصوات: <span data-mscore dir="ltr">0 / '+list.length+'</span></div>';
     return h;
   }
+  /* ═══ بابُ الصوتِ لا يُفتَح إلّا بلمسةٍ من الطفل ════════════════════
+     سياسةُ المتصفّحِ تمنع كلَّ صوتٍ قبل أوّلِ لمسةٍ على الصفحة
+     (NotAllowedError). وتبويبُ الإملاءِ هو الافتراضيُّ فيُبنى مع
+     الصفحةِ قبل أيِّ لمسة — فما شُغِّل ساعةَ البناءِ لم يُسمَع قطّ،
+     ولا عَلِم به أحد. فصارت اللمسةُ الأولى تُرصَد مرّةً واحدةً للصفحةِ
+     كلِّها، ومن أراد صوتًا قبلَها سجّل نداءَه هنا فيُؤدَّى عندها. */
+  var TOUCHED = false, TOUCH_Q = [];
+  function onFirstTouch(fn){ if(TOUCHED){ fn(); return; } TOUCH_Q.push(fn); }
+  (function(){
+    var f = function(){
+      if(TOUCHED) return; TOUCHED = true;
+      document.removeEventListener("pointerdown", f, true);
+      document.removeEventListener("keydown", f, true);
+      var q = TOUCH_Q.slice(); TOUCH_Q.length = 0;
+      q.forEach(function(g){ try{ g(); }catch(e){} });
+    };
+    document.addEventListener("pointerdown", f, true);
+    document.addEventListener("keydown", f, true);
+  })();
   /* مقطعٌ محفوظٌ بصوتٍ معيَّن — صفرُ انتظارٍ وصوتٌ ثابت. وإن غاب
-     المقطعُ رجعنا إلى أزور بالصوتِ نفسِه، وإلّا إلى نطقِ المتصفّح. */
-  function microSay(text, vIx, slow){
+     المقطعُ رجعنا إلى أزور بالصوتِ نفسِه، وإلّا إلى نطقِ المتصفّح.
+     و«onFail» لمن شُغِّل من نفسِه: إن لم يصل الصوتُ قيل له «اضغط 🔊»
+     ولم يُترَك ينتظر صوتًا لن يأتي. */
+  function microSay(text, vIx, slow, onFail){
     /* ═══ الفهرسُ يُنتظَر ولا يُسبَق ═══════════════════════════════════
        أوّلُ تشغيلٍ يقع قبل أن يصل audio/manifest.json (جلبٌ غيرُ متزامن)،
        فكان MANIFEST صفرًا فيُهبَط إلى أزور — فيسمع الطفلُ أوّلَ مقطعٍ
        من الشبكةِ بتأخيرٍ وبقيّتَه من الملفّات، وهو عينُ ما يشكو منه:
        «يبطي ما بدا». وspeak() يحتاط لهذا أصلًا، وفاتني هنا. */
-    if(!MANI_DONE){ MANI_P.then(function(){ microSay(text, vIx, slow); }); return; }
+    if(!MANI_DONE){ MANI_P.then(function(){ microSay(text, vIx, slow, onFail); }); return; }
     var V = (window.MICRO_VOICES || []), voice = V[vIx % Math.max(V.length,1)] || V[0];
     /* السرعتان محفوظتان كلتاهما (tools/generate-micro.js)، فالبطيءُ عند
        الخطأِ فوريٌّ كالطبيعيّ — وهو أحرجُ موضعٍ للتأخير. */
@@ -2955,11 +2978,15 @@ if(!META[who] || !DATA[who]){
       try{
         if(CUR_AUDIO) CUR_AUDIO.pause();
         var a = new Audio("audio/" + f + "?v=" + AUDIO_VER);
-        CUR_AUDIO = a; var pr = a.play(); if(pr && pr.catch) pr.catch(function(){ azureTTS(text,false,"-10%",null,0.8); });
+        CUR_AUDIO = a;
+        if(onFail) a.addEventListener("error", onFail);
+        var pr = a.play();
+        if(pr && pr.catch) pr.catch(function(){ azureTTS(text,false,"-10%",null,0.8); if(onFail) onFail(); });
         return;
       }catch(e){}
     }
     azureTTS(text, false, slow ? "-40%" : "-10%", null, slow ? 0.6 : 0.8);
+    if(onFail) onFail();
   }
   function wireMicro(sec){
     var list = _microSt && _microSt.list; if(!list || !list.length) return;
@@ -2973,16 +3000,72 @@ if(!META[who] || !DATA[who]){
            الفكُّ والهجاءُ منفصلَين، وإلّا خُلط عطبُ الأذنِ بعطبِ اليد. */
         items:per.slice(0,12), skills:{ "فكّ الكلمات الوظيفيّة":{ c:correct, t:list.length } } });
     }
+    /* ═══ المقطعُ يُسمَع حين يَبلُغه الطفلُ لا حين تُبنى الصفحة ════════
+       كان كلُّ بندٍ من الستّةِ يُشغِّل مقطعَه ساعةَ التوصيل، فتُطلَب
+       ستّةُ مقاطعَ معًا — وmicroSay يُسكِت ما قبلَه، فلو سُمح لها لَقتل
+       آخرُها أوّلَها ولم يبقَ إلّا السادس. ولم يُسمع شيءٌ أصلًا: تبويبُ
+       الإملاءِ افتراضيٌّ فيُبنى مع الصفحةِ قبل أيِّ لمسة، فمنعت السياسةُ
+       الستّةَ كلَّها — رأيتُ أربعةَ رفضٍ بعيني في آثارِ المتصفّح.
+       والأزرارُ كانت تُنجي من الحبس، لكنّ من انتظر الصوتَ التلقائيَّ
+       أجاب بلا سماع — وهو بابٌ مقيسٌ لرفيفَ (٤٨٪) فقد يكون خلط رقمَها.
+
+       فصار لكلِّ بندٍ ثلاثةُ مواضعَ يُنطَق فيها، وكلُّها محروسةٌ بأنّه
+       لا يُنطَق إلّا مرّةً واحدة:
+         · أن يدخل في نظرِ الطفلِ ويلبث فيه لحظةً (لا بمرورٍ عابر)،
+         · أو أوّلَ لمسةٍ منه إن كان في النظرِ قبلَها — وأعلاه وحدَه
+           لئلّا تنطق الستّةُ معًا،
+         · أو فراغَه من كتابةِ البندِ الذي قبلَه، وهو بلوغٌ له حقيقةً. */
+    var SEEN = {}, VIEW = {}, FIRE = {}, tmr = null;
+    /* ⚠️ والحكمُ موضعٌ واحدٌ لا موضعٌ في كلِّ بند: كان لكلِّ بندٍ مُهلتُه،
+       فتمريرةٌ واحدةٌ تُدخِل ثلاثةَ بنودٍ في النظرِ معًا فتنطق ثلاثةٌ
+       ويَقتُل آخرُها أوّلَها (AbortError، قِستُه بعيني). فصار الموضعُ
+       واحدًا مؤجَّلًا: ما دام النظرُ يتحرّك لا يُنطَق شيء، وحين يستقرّ
+       يُنطَق **الأعلى** ممّا لم يُسمَع، واحدًا لا أكثر. */
+    function schedule(){
+      if(tmr) clearTimeout(tmr);
+      tmr = setTimeout(function(){
+        tmr = null;
+        if(!TOUCHED) return;
+        var ks = Object.keys(FIRE).filter(function(k){ return VIEW[k] && !SEEN[k]; })
+                   .sort(function(a,b){ return (+a) - (+b); });
+        if(ks.length) tryPlay(ks[0]);
+      }, 450);
+    }
+    function tryPlay(i){
+      var f = FIRE[i];
+      if(!f || SEEN[i] || !TOUCHED || !VIEW[i]) return;
+      SEEN[i] = 1; f();
+    }
+    onFirstTouch(schedule);
     sec.querySelectorAll("[data-micro]").forEach(function(el){
-      var it = list[+el.dataset.micro]; if(!it) return;
+      var i = +el.dataset.micro, it = list[i]; if(!it) return;
       var vIx = Math.floor(Math.random()*2), picked = false, logged = false;
       var fb = el.querySelector(".fb"), box = el.querySelector("[data-mtype]");
       var inp = el.querySelector(".minp"), fb2 = el.querySelector(".mfb2");
-      function play(slow){ microSay(it.heard, vIx, slow); }
-      el.querySelector("[data-msay]").addEventListener("click", function(){ play(false); });
-      el.querySelector("[data-mslow]").addEventListener("click", function(){ play(true); });
-      el.querySelector("[data-mvoice]").addEventListener("click", function(){ vIx = (vIx+1)%2; play(false); });
-      play(false);
+      var note = el.querySelector("[data-mnote]");
+      function noSound(){
+        if(!note) return;
+        note.style.display = "block";
+        note.textContent = "🔇 ما وصلك الصوت؟ اضغط 🔊 اسمع.";
+      }
+      function play(slow, onFail){
+        if(note) note.style.display = "none";
+        microSay(it.heard, vIx, slow, onFail);
+      }
+      /* ومن ضغط بيدِه ولم يصلْه شيءٌ أحقُّ بأن يُقال له من غيرِه */
+      el.querySelector("[data-msay]").addEventListener("click", function(){ play(false, noSound); });
+      el.querySelector("[data-mslow]").addEventListener("click", function(){ play(true, noSound); });
+      el.querySelector("[data-mvoice]").addEventListener("click", function(){ vIx = (vIx+1)%2; play(false, noSound); });
+      FIRE[i] = function(){ play(false, noSound); };
+      if(window.IntersectionObserver){
+        var io = new IntersectionObserver(function(ents){
+          ents.forEach(function(en){
+            VIEW[i] = en.isIntersecting;
+            schedule();
+          });
+        }, { threshold: 0.55 });
+        io.observe(el);
+      } else VIEW[i] = true;   /* متصفّحٌ قديمٌ: اللمسةُ وحدَها بابُه */
       el.querySelectorAll(".mopt").forEach(function(b){
         b.addEventListener("click", function(){
           if(picked) return; picked = true;
@@ -3001,7 +3084,7 @@ if(!META[who] || !DATA[who]){
             fb.innerHTML = '❌ '+((window.MICRO_ASK||{})[who] ? 'الصحيح' : 'الي قاله')+': <span class="corr" dir="ltr">'+it.heard+'</span>'+
               '<div style="font-weight:600;font-size:.88rem;margin-top:5px;line-height:1.8">'+it.why+'</div>'+
               '<div style="font-weight:600;font-size:.88rem;margin-top:3px">'+g('اسمعها مرّةً ثانيةً — واضغط','اسمعيها مرّةً ثانيةً — واضغطي')+' «🐢 أبطأ».</div>';
-            play(true);
+            play(true, noSound);
           }
           if(!logged){ logged = true; per.push({ f:it.heard, hear:good?1:0, w:0 }); save(); }
           box.style.display = "block";
@@ -3017,6 +3100,8 @@ if(!META[who] || !DATA[who]){
           fb2.innerHTML = '🎉 بالضبط. وهي من جملةِ: <span dir="ltr" style="font-weight:700">'+it.from+'</span>';
           for(var k=0;k<per.length;k++) if(per[k].f===it.heard){ per[k].w = 1; break; }
           saved = 0; save();
+          /* وفَرَغ من هذا البند: فأعلى ما لم يُسمَع في نظرِه يُنطَق الآن */
+          schedule();
         } else {
           fb2.className = "fb mfb2 no";
           fb2.innerHTML = '❌ الصحيح: <span class="corr" dir="ltr">'+it.heard+'</span>'+
