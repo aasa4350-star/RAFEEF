@@ -7895,8 +7895,24 @@ function listenDosePath(){
   if (!/function qAutoSay\(qEl\)/.test(src))
     E('صوتُ السؤالِ لا يُشغَّل من نفسِه — فمن لم يضغط الزرَّ رأى الخياراتِ بلا سؤال');
   else {
-    if (!/qAutoSay\(qsEl\.querySelector\('\[data-qi="0"\]'\)\);/.test(src))
-      E('أوّلُ سؤالٍ لا يُنطَق عند فتحِ الأسئلة');
+    /* ⚠️ والنطقُ عند انتهاءِ المقطعِ لا عند فتحِ الأسئلة: الأسئلةُ
+       تُفتَح قبل تشغيلِ الحوارِ بسطر، فكان السؤالُ يُنطَق ثمّ يَقتُله
+       صوتُ الحوارِ بـAbortError — فيسمع الطفلُ أوّلَ كلمةٍ ثمّ ينقطع،
+       وقال فهدٌ «لا زالت نفس المشكلة». ولم أرَه أوّلَ مرّةٍ لأنّي
+       شغّلتُ المتصفّحَ بخيارٍ يسمح بالتشغيلِ التلقائيِّ بلا لمسة. */
+    if (!/var sayQ = function\(\)\{ qAutoSay\(qsEl\.querySelector\('\[data-qi="0"\]'\)\); \};/.test(src))
+      E('نداءُ نطقِ السؤالِ عند نهايةِ المقطعِ غيرُ معرَّف');
+    if (!/listenLongSay\(it\.t, box\.querySelector\("\[data-src\]"\), sayQ\)/.test(src))
+      E('الحوارُ الطويلُ لا يُنطَق سؤالُه عند انتهائِه');
+    if (!/listenSay\(it\.t, box\.querySelector\("\[data-src\]"\), li \+ plays - 1, sayQ\)/.test(src))
+      E('المقطعُ القصيرُ لا يُنطَق سؤالُه عند انتهائِه');
+    if (!/function listenSay\(text, note, vIx, onEnd\)/.test(src) ||
+        !/function listenLongSay\(text, note, onEnd\)/.test(src))
+      E('دالّتا التشغيلِ لا تقبلان نداءَ النهاية — فلا يُعرَف متى ينتهي المقطع');
+    if ((src.match(/if\(onEnd\) a\.addEventListener\("ended", onEnd\);/g) || []).length < 2)
+      E('نداءُ النهايةِ غيرُ مربوطٍ بحدثِ «ended» في إحدى دالّتَي التشغيل');
+    if (/qsEl\.style\.display = "block";\n        qAutoSay/.test(src))
+      E('السؤالُ يُنطَق عند فتحِ الأسئلةِ — وهو قبل تشغيلِ الحوارِ بسطر، فيَقتُله صوتُ الحوار');
     if (!/if\(nxt\)\{ nxt\.style\.display = "block"; qAutoSay\(nxt\); \}/.test(src))
       E('السؤالُ التالي يُكشَف ولا يُنطَق — فيقف الطفلُ أمامَ خياراتٍ بلا سؤال');
     if (!/if\(!qEl \|\| qEl\.dataset\.said\) return;/.test(src))
@@ -11249,7 +11265,9 @@ function listenBankPath(){
      إلى موضعِ النصِّ في البنكِ لرجع احتمالُ الجلسةِ ذاتِ الصوتِ الواحد. */
   if (!/MANIFEST\.listen\[voice \+ "\|" \+ text\]/.test(rs))
     RE('listenSay لا يختار المقطعَ بالصوت — فلا تناوبَ أصلًا');
-  if (!/listenSay\(it\.t, box\.querySelector\("\[data-src\]"\), li \+ plays - 1\)/.test(rs))
+  /* ⚠️ والمحروسُ دليلُ الصوتِ لا شكلُ النداءِ بحرفِه: أُضيف نداءُ
+     النهايةِ وسيطًا رابعًا فصاح الحارسُ والسلوكُ أصحُّ ممّا كان. */
+  if (!/listenSay\(it\.t, box\.querySelector\("\[data-src\]"\), li \+ plays - 1\s*[,)]/.test(rs))
     RE('اختيارُ الصوتِ ليس بموضعِ البطاقةِ وعددِ السماع — يرجع احتمالُ جلسةٍ بصوتٍ واحد');
   if (/var it = items\[\+box\.dataset\.li\], plays/.test(rs))
     RE('موضعُ البطاقةِ غيرُ محفوظٍ في متغيّر — أُخذ «i» من حلقةٍ أخرى فصار اختيارُ الصوتِ NaN وسقط كلُّ بندٍ إلى الشبكة');

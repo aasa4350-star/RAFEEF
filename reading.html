@@ -120,7 +120,7 @@
   .hint{color:var(--muted);font-size:.85rem;margin:2px 4px 0}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
 </style>
-<script src="build-check.js?v=5f17996550" defer></script>
+<script src="build-check.js?v=9ede6bcd2d" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -4537,8 +4537,14 @@ if(!META[who] || !DATA[who]){
      وفائدةُ الثانيةِ أكبرُ من التنويع: من أعاد السماعَ بالصوتِ نفسِه
      قد يلتقط نغمةً حفظها لا معنًى فهمه. والإعادةُ بصوتٍ آخرَ تُلزمه
      الفهم. والنصُّ يُكشَف بعد الإجابةِ على كلّ حال، فلا يبقى بلا مخرج. */
-  function listenSay(text, note, vIx){
-    if(!MANI_DONE){ MANI_P.then(function(){ listenSay(text, note, vIx); }); return; }
+  /* ⚠️ ونداءُ النهايةِ لازمٌ لا زينة: صوتُ السؤالِ يُنطَق بعد انتهاءِ
+     المقطعِ لا قبلَه — وكان يُنطَق عند فتحِ الأسئلةِ (وهو قبل تشغيلِ
+     المقطعِ بسطر) فيبدأ ثمّ يَقتُله صوتُ الحوارِ بـAbortError، فيسمع
+     فهدٌ أوّلَ كلمةٍ منه ثمّ ينقطع. رأيتُه حين شغّلتُ المتصفّحَ بلا
+     تساهلٍ في سياسةِ التشغيلِ التلقائيّ — وتجربتي الأولى كانت تمنح
+     نفسَها إذنًا لا يمنحه جوّالُه، فمرّ العطبُ وقلتُ إنّه أُصلح. */
+  function listenSay(text, note, vIx, onEnd){
+    if(!MANI_DONE){ MANI_P.then(function(){ listenSay(text, note, vIx, onEnd); }); return; }
     var V = (window.MICRO_VOICES || ["en-GB-RyanNeural","en-GB-SoniaNeural"]);
     var voice = V[(vIx || 0) % V.length];
     var f = MANIFEST && MANIFEST.listen && (MANIFEST.listen[voice + "|" + text] || MANIFEST.listen[text]);
@@ -4547,6 +4553,7 @@ if(!META[who] || !DATA[who]){
         if(CUR_AUDIO) CUR_AUDIO.pause();
         var a = new Audio("audio/" + f + "?v=" + AUDIO_VER);
         CUR_AUDIO = a;
+        if(onEnd) a.addEventListener("ended", onEnd);
         var pr = a.play();
         if(pr && pr.catch) pr.catch(function(){
           listenSrcNote(note, "net"); listenFellBack(text, "playfail");
@@ -4597,14 +4604,15 @@ if(!META[who] || !DATA[who]){
   /* ═══ الحوارُ الطويلُ: مقطعٌ واحدٌ بصوتَين ════════════════════════
      مقاطعُه مولَّدةٌ بـtools/generate-long.js: المتحدّثان صوتان
      متناوبان، والأسماءُ لا تُقرَأ (الاختبارُ يُميّزهما بالصوت). */
-  function listenLongSay(text, note){
-    if(!MANI_DONE){ MANI_P.then(function(){ listenLongSay(text, note); }); return; }
+  function listenLongSay(text, note, onEnd){
+    if(!MANI_DONE){ MANI_P.then(function(){ listenLongSay(text, note, onEnd); }); return; }
     var f = MANIFEST && MANIFEST.listen && MANIFEST.listen["LD|" + text];
     if(f){
       try{
         if(CUR_AUDIO) CUR_AUDIO.pause();
         var a = new Audio("audio/" + f + "?v=" + AUDIO_VER);
         CUR_AUDIO = a;
+        if(onEnd) a.addEventListener("ended", onEnd);
         var pr = a.play();
         if(pr && pr.catch) pr.catch(function(){ if(note) listenSrcNote(note, "net"); });
         if(note) listenSrcNote(note, "file");
@@ -5152,6 +5160,22 @@ if(!META[who] || !DATA[who]){
       var it = items[li], plays = 0, opened = false;
       var playBtn = box.querySelector("[data-play]"), cnt = box.querySelector("[data-plays]");
       var qsEl = box.querySelector("[data-qs]"), scEl = box.querySelector("[data-script]");
+      /* ═══ والسؤالُ يُقرأ عليه كما يُقرأ في القاعة ═══════════════
+         بلاغُ الأب (٢ ديسمبر ٢٠٢٦) بصورةٍ من شاشةِ فهد: «يقول ما
+         يظهر السؤال إلا لين يجاوب». وهو صادقٌ في وصفِه: نصُّ السؤالِ
+         لا يظهر قبلَ الإجابةِ عمدًا (كُتيِّبُ قياس: «you will NOT see
+         the printed dialogue OR the questions»)، ولكنّ صوتَه كان لا
+         يُشغَّل إلّا بضغطِ زرّ — فمن لم يضغط رأى أربعةَ خياراتٍ بلا
+         سؤالٍ أصلًا، لا مسموعًا ولا مكتوبًا، فأجاب تخمينًا.
+         وهذا ليس شرطَ الاختبار: في القاعةِ يُقرأ عليه السؤالُ من
+         نفسِه. فيُشغَّل الصوتُ ساعةَ يُكشَف السؤال، ويبقى الزرُّ
+         لمن أراد إعادةً. */
+      function qAutoSay(qEl){
+        if(!qEl || qEl.dataset.said) return;
+        qEl.dataset.said = 1;
+        var qi2 = +qEl.dataset.qi;
+        try{ listenQSay(it.q[qi2][0], box.querySelector("[data-src]")); }catch(e){}
+      }
       function openQs(){
         if(opened) return; opened = true;
         var h = "";
@@ -5179,24 +5203,7 @@ if(!META[who] || !DATA[who]){
             opts.map(function(o,j){ return '<button data-j="'+j+'" dir="ltr" style="text-align:left;background:transparent;border:1.5px solid var(--line);color:var(--ink);padding:10px 12px;border-radius:11px;font-weight:700;cursor:pointer;font-family:inherit">'+o+'</button>'; }).join('')+
             '</div><div class="fb" data-ex style="display:none;margin-top:8px;font-weight:700"></div></div>';
         });
-        /* ═══ والسؤالُ يُقرأ عليه كما يُقرأ في القاعة ═══════════════
-           بلاغُ الأب (٢ ديسمبر ٢٠٢٦) بصورةٍ من شاشةِ فهد: «يقول ما
-           يظهر السؤال إلا لين يجاوب». وهو صادقٌ في وصفِه: نصُّ السؤالِ
-           لا يظهر قبلَ الإجابةِ عمدًا (كُتيِّبُ قياس: «you will NOT see
-           the printed dialogue OR the questions»)، ولكنّ صوتَه كان لا
-           يُشغَّل إلّا بضغطِ زرّ — فمن لم يضغط رأى أربعةَ خياراتٍ بلا
-           سؤالٍ أصلًا، لا مسموعًا ولا مكتوبًا، فأجاب تخمينًا.
-           وهذا ليس شرطَ الاختبار: في القاعةِ يُقرأ عليه السؤالُ من
-           نفسِه. فيُشغَّل الصوتُ ساعةَ يُكشَف السؤال، ويبقى الزرُّ
-           لمن أراد إعادةً. */
-        function qAutoSay(qEl){
-          if(!qEl || qEl.dataset.said) return;
-          qEl.dataset.said = 1;
-          var qi2 = +qEl.dataset.qi;
-          try{ listenQSay(it.q[qi2][0], box.querySelector("[data-src]")); }catch(e){}
-        }
         qsEl.innerHTML = h; qsEl.style.display = "block";
-        qAutoSay(qsEl.querySelector('[data-qi="0"]'));
         qsEl.querySelectorAll("[data-qi]").forEach(function(qEl){
           var qi = +qEl.dataset.qi, ans = +qEl.dataset.ans;
           var srcN = box.querySelector("[data-src]");
@@ -5274,11 +5281,13 @@ if(!META[who] || !DATA[who]){
         try{
           /* الحوارُ الطويلُ مقطعٌ واحدٌ بصوتَين مخيطٌ مسبقًا، فله ناطقُه؛
              والقصيرُ يتناوب صوتَين بموضعِ البطاقةِ وعددِ مرّاتِ السماع. */
+          /* والسؤالُ يُنطَق عند انتهاءِ المقطعِ — كما يُقرأ في القاعة */
+          var sayQ = function(){ qAutoSay(qsEl.querySelector('[data-qi="0"]')); };
           if(it.v){
-            if(!listenLongSay(it.t, box.querySelector("[data-src]"))) throw new Error("no-clip");
+            if(!listenLongSay(it.t, box.querySelector("[data-src]"), sayQ)) throw new Error("no-clip");
             playedOK = true;
           } else {
-            playedOK = (listenSay(it.t, box.querySelector("[data-src]"), li + plays - 1) === true);
+            playedOK = (listenSay(it.t, box.querySelector("[data-src]"), li + plays - 1, sayQ) === true);
           }
         }
         catch(e){
