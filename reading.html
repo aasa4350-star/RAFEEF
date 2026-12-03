@@ -120,7 +120,7 @@
   .hint{color:var(--muted);font-size:.85rem;margin:2px 4px 0}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
 </style>
-<script src="build-check.js?v=d26e730eaa" defer></script>
+<script src="build-check.js?v=62da3d9734" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -4642,16 +4642,18 @@ if(!META[who] || !DATA[who]){
         var pr = a.play();
         if(pr && pr.catch) pr.catch(function(){
           listenSrcNote(note, "net"); listenFellBack(text, "playfail");
-          azureTTS(text, false, "-10%", null, 0.9);
+          azureTTS(text, false, "-10%", onEnd, 0.9);
         });
         listenSrcNote(note, "file");
         return true;          /* ⚠️ ويُعرَف أنّ الصوتَ سُمع فعلًا: عليه يُبنى منعُ الإعادة */
       }catch(e){}
     }
-    /* لا مقطعَ في الفهرسِ أصلًا — وهو ما يحدث على نسخةٍ قديمةٍ محفوظةٍ في الجهاز */
+    /* لا مقطعَ في الفهرسِ أصلًا — وهو ما يحدث على نسخةٍ قديمةٍ محفوظةٍ في الجهاز
+       ⚠️ ونداءُ النهايةِ يُمرَّر إلى أزور أيضًا: السؤالُ معلّقٌ على انتهاءِ
+       المقطعِ، فمن سمعه من الشبكةِ كان يبقى بلا سؤالٍ حتّى يقع حدُّ الأمان. */
     listenSrcNote(note, "net");
     listenFellBack(text, f ? "throw" : "nomanifest");
-    azureTTS(text, false, "-10%", null, 0.9);
+    azureTTS(text, false, "-10%", onEnd, 0.9);
   }
   /* ═══ نصُّ السؤالِ يُسمَع ولا يُقرَأ ════════════════════════════════
      كُتيِّبُ المركزِ الوطنيِّ للقياسِ، بنصِّه:
@@ -5292,22 +5294,59 @@ if(!META[who] || !DATA[who]){
         if(warn) qMark(qEl, warn, "var(--bad)");
         qReadN++; markTraining();
       }
-      function qAutoSay(qEl){
+      /* ═══ ولا يُنطَق صوتٌ على صوت ═══════════════════════════════════
+         بلاغُ الأب (٣ ديسمبر ٢٠٢٦): «إذا حلّ السؤالَ الأوّلَ ينقطع
+         الصوت». وقِستُه فكان بنصِّه: الحوارُ ١٢٫٦ ثانيةً، أجاب عند
+         الثانيةِ الثالثةِ فمات المقطعُ عند ٢٫٧ وعلا عليه صوتُ السؤالِ
+         الثاني — لأنّ listenQSay تُسكِت ما قبلَها قبل أن تبدأ.
+         فصار النطقُ يُؤجَّل حتّى يفرغ ما يُسمَع، ولو أُسكِت لغيرِه
+         أُعيد الانتظارُ له. */
+      function sayWhenFree(fn){
+        var a = CUR_AUDIO;
+        if(!a || a.paused || a.ended){ fn(); return; }
+        var once = false;
+        var go = function(){
+          if(once) return; once = true;
+          a.removeEventListener("ended", go);
+          a.removeEventListener("pause", go);
+          /* وإن كان الإسكاتُ لمقطعٍ آخرَ بدأ، انتُظر ذاك أيضًا */
+          setTimeout(function(){ sayWhenFree(fn); }, 60);
+        };
+        a.addEventListener("ended", go);
+        a.addEventListener("pause", go);
+      }
+      /* ═══ ولا يُكشَف سؤالٌ قبل أن يُنطَق ═══════════════════════════════
+         كانت خياراتُ السؤالِ الأوّلِ مفتوحةً من لحظةِ الضغطِ على «اسمع»:
+         قِستُ حالتَه بعد ثلاثِ ثوانٍ فكانت «نُطِق: لا · الخياراتُ غيرُ
+         معطَّلة» — أي أنّه كان يُجيب سؤالًا **لم يُنطَق له قطُّ**، تخمينًا،
+         ويدخل تخمينُه في نسبتِه. وتعليقُ needSecs يحمل أثرَ ذلك بيدي:
+         قلتُ عن جلسةِ ٢٩ نوفمبرَ «أجاب عن كلِّ سؤالٍ قبل أن ينتهيَ
+         نطقُه… وذلك ليس غشًّا: من عرف السؤالَ أجاب» — وكان الصوابُ أنّه
+         لم يكن يعرفه، بل لم يكن يسمعه أصلًا.
+         فالسؤالُ الآن يُكشَف ويُنطَق معًا، ولا يُكشَف قبلَ ذلك. */
+      function qOpen(qEl){
         if(!qEl || qEl.dataset.said) return;
         qEl.dataset.said = 1;
         var qi2 = +qEl.dataset.qi;
-        qMark(qEl, "🔊 السؤال يُقال لك الآن — اسمعه زين.", "var(--ink)");
-        try{
-          listenQSay(it.q[qi2][0], box.querySelector("[data-src]"),
-            function(){ qMark(qEl, "✅ خلص السؤال — جاوب من اللي سمعت. وإن ما وصلك الصوت فاضغط 🔊 أو اعرضه مكتوبًا.", "var(--muted)"); },
-            function(){ qShowText(qEl, "⚠️ صوت السؤال ما وصلك، فهذا نصّه مكتوبًا — والجلسة تُحسب تدريبًا."); });
-        }catch(e){
-          qShowText(qEl, "⚠️ صوت السؤال ما اشتغل، فهذا نصّه مكتوبًا — والجلسة تُحسب تدريبًا.");
-        }
+        sayWhenFree(function(){
+          var w = qsEl.querySelector("[data-qwait]");
+          if(w) w.style.display = "none";
+          qEl.style.display = "block";
+          qMark(qEl, "🔊 السؤال يُقال لك الآن — اسمعه زين.", "var(--ink)");
+          try{
+            listenQSay(it.q[qi2][0], box.querySelector("[data-src]"),
+              function(){ qMark(qEl, "✅ خلص السؤال — جاوب من اللي سمعت. وإن ما وصلك الصوت فاضغط 🔊 أو اعرضه مكتوبًا.", "var(--muted)"); },
+              function(){ qShowText(qEl, "⚠️ صوت السؤال ما وصلك، فهذا نصّه مكتوبًا — والجلسة تُحسب تدريبًا."); });
+          }catch(e){
+            qShowText(qEl, "⚠️ صوت السؤال ما اشتغل، فهذا نصّه مكتوبًا — والجلسة تُحسب تدريبًا.");
+          }
+        });
       }
       function openQs(){
         if(opened) return; opened = true;
-        var h = "";
+        /* ولا يُترَك أمام فراغٍ ينتظره: يُقال له ما ينتظر */
+        var h = '<div data-qwait class="hint" style="margin:10px 0 0;font-weight:800;color:var(--muted)">'+
+          '🎧 اسمع المقطع كامل — والسؤال يجيك بعد ما يخلص، مسموعًا لا مكتوبًا.</div>';
         /* ═══ سؤالٌ واحدٌ في وقتٍ واحد ═════════════════════════════════
            الكُتيِّبُ الرسميّ: «The questions that relate to each dialogue
            follow immediately after you have heard that dialogue… After
@@ -5321,7 +5360,9 @@ if(!META[who] || !DATA[who]){
           var pairs = q[1].map(function(o,ix){ return [o,ix]; });
           for(var z=pairs.length-1; z>0; z--){ var y=Math.floor(Math.random()*(z+1)); var tmp=pairs[z]; pairs[z]=pairs[y]; pairs[y]=tmp; }
           var ans = 0; var opts = pairs.map(function(p,ni){ if(p[1]===0) ans=ni; return p[0]; });
-          h += '<div class="q" data-qi="'+qi+'" data-ans="'+ans+'" style="box-shadow:none;margin:10px 0 0;padding:12px 14px'+(qi?';display:none':'')+'">'+
+          /* ⚠️ والأوّلُ مخفيٌّ كغيرِه: كان «qi ? مخفيّ : ظاهر» فظهرت
+             خياراتُ الأوّلِ قبل أن يُنطَق — انظر qOpen. */
+          h += '<div class="q" data-qi="'+qi+'" data-ans="'+ans+'" style="box-shadow:none;margin:10px 0 0;padding:12px 14px;display:none">'+
             '<div class="num">سؤال '+(qi+1)+' من '+it.q.length+'</div>'+
             '<div class="row" style="margin:7px 0 4px;gap:8px;flex-wrap:wrap">'+
               '<button class="say small" data-qsay>🔊 اسمع السؤال</button>'+
@@ -5378,7 +5419,7 @@ if(!META[who] || !DATA[who]){
               scoreEl.textContent = correct + " / " + total;
               /* والسؤالُ التالي يُكشَف الآن لا قبلَ الآن */
               var nxt = qsEl.querySelector('[data-qi="'+(qi+1)+'"]');
-              if(nxt){ nxt.style.display = "block"; qAutoSay(nxt); }
+              if(nxt) qOpen(nxt);     /* يُكشَف حين يُنطَق لا قبلَه */
               /* النصُّ يظهر بعد أن تُجاب أسئلةُ المقطعِ كلُّها — لا قبلها */
               if(qsEl.querySelectorAll("[data-qi][data-done]").length === it.q.length){
                 scEl.style.display = "block";
@@ -5389,7 +5430,9 @@ if(!META[who] || !DATA[who]){
           });
         });
       }
-      var playedOK = false;
+      /* ⚠️ وsayQ معرَّفةٌ خارجَ try: كتبتُها داخلَه أوّلًا، وcatch ينادونها
+         — فلو وقع الخطأُ قبل سطرِها لكانت undefined وانكسر المخرج. */
+      var playedOK = false, qTmr = null, sayQ = function(){};
       playBtn.addEventListener("click", function(){
         /* ⚠️ ولا يُعطَّل الزرُّ: طفلٌ لم يصلْه الصوتُ يبقى بلا مخرج —
            وهو ما حرسناه من قبل. فالمنعُ مشروطٌ بأنّ المقطعَ سُمع فعلًا،
@@ -5423,7 +5466,13 @@ if(!META[who] || !DATA[who]){
           /* الحوارُ الطويلُ مقطعٌ واحدٌ بصوتَين مخيطٌ مسبقًا، فله ناطقُه؛
              والقصيرُ يتناوب صوتَين بموضعِ البطاقةِ وعددِ مرّاتِ السماع. */
           /* والسؤالُ يُنطَق عند انتهاءِ المقطعِ — كما يُقرأ في القاعة */
-          var sayQ = function(){ qAutoSay(qsEl.querySelector('[data-qi="0"]')); };
+          sayQ = function(){ qOpen(qsEl.querySelector('[data-qi="0"]')); };
+          /* ⚠️ وشبكةُ أمانٍ: الأسئلةُ معلّقةٌ الآن على انتهاءِ المقطعِ،
+             فلو تعلّق الصوتُ أو لم يُبلِّغ انتهاءَه بقي الطفلُ أمام سطرِ
+             الانتظارِ أبدًا — وذلك حبسٌ أشدُّ من الأوّل. فحدٌّ أقصى:
+             طولُ المقطعِ المعروفُ وثلاثون ثانية، ثمّ تُفتَح على كلِّ حال. */
+          if(qTmr) clearTimeout(qTmr);
+          qTmr = setTimeout(sayQ, (Math.max(textSecs(it.t), 20) + 30) * 1000);
           if(it.v){
             if(!listenLongSay(it.t, box.querySelector("[data-src]"), sayQ)) throw new Error("no-clip");
             playedOK = true;
@@ -5435,6 +5484,9 @@ if(!META[who] || !DATA[who]){
           /* لا صوتَ أصلًا: نفتح النصَّ ونقول له الحقيقة — قراءةٌ لا استماع */
           scEl.style.display = "block";
           scEl.innerHTML = '<b style="color:var(--bad)">⚠️ الصوت ما اشتغل، فهذي قراءة مو استماع:</b><div dir="ltr" style="text-align:left;margin-top:6px">'+scriptHtml(it)+'</div>';
+          /* ولا يبقى أمام سطرِ انتظارٍ لمقطعٍ لن يُسمَع: يُفتَح سؤالُه الآن */
+          if(qTmr) clearTimeout(qTmr);
+          sayQ();
         }
       });
     });
