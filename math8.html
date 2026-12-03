@@ -69,7 +69,7 @@
   .fr .frn{padding:0 5px;border-bottom:1.7px solid currentColor}
   .fr .frd{padding:0 5px}
 </style>
-<script src="build-check.js?v=79a724097b" defer></script>
+<script src="build-check.js?v=8736a084c8" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -850,6 +850,100 @@ var T8=[gIndirectMeasure];
 
 var ALL3 = T1.concat(T2).concat(T3).concat(T4).concat(T5).concat(T6).concat(T7).concat(T8);
 
+/* ═══ 🎯 اختبارُ الفترةِ الثانية — خاصٌّ برفيف ═══════════════════════
+   تحديدُ الأب (٣ ديسمبر ٢٠٢٦) لدروسِ الاختبارِ بعينِها، تسعةٌ تقع في
+   فصلَين لا فصلٍ واحد — فلا يجمعها تبويبُ فصلٍ من تبويباتِ الصفحة:
+     ٢-٥ · ٢-٦ · ٢-٧   من الفصلِ الثاني
+     ٣-١ · ٣-٢ · ٣-٣ · ٣-٤ · ٣-٧ · ٣-٨   من الفصلِ الثالث
+   وقائمتُه تتخطّى ٣-٥ (الرسم) و٣-٦ (تشابه المضلعات) — فلا يُزادان ولو
+   كانا بينهما في الكتاب: المحدَّدُ ما حدَّده هو.
+
+   وسؤالان من كلِّ درسٍ لا سحبٌ عشوائيٌّ من بنكٍ واحد: السحبُ العشوائيُّ
+   يُسقِط درسًا أو درسَين من التسعةِ في كلِّ ورقة، واختبارُ المدى يُراد
+   به المدى كلُّه.
+
+   ⚠️ ولا يُسمّى «فتريًّا»: طلبُ الأب (١٩ أكتوبر ٢٠٢٦) «شِلّ من عندي
+   جميع اختبارات الفتري، لأنها تسبّب لي زحمة» — وقاعدةُ الحجبِ في
+   report-rules.js تحجب كلَّ عنوانٍ فيه «الفتري». فعنوانُه «اختبار
+   الفترة الثانية»، وهو ما طلبه اليومَ صراحةً فيظهر له. */
+var X2_LESSONS = [
+  ["2-5 نظرية فيثاغورس",               R5],
+  ["2-6 تطبيقات على نظرية فيثاغورس",   R6],
+  ["2-7 الأبعاد في المستوى الإحداثي",  R7],
+  ["3-1 العلاقات المتناسبة وغير المتناسبة", T1],
+  ["3-2 معدل التغيّر",                 T2],
+  ["3-3 المعدل الثابت في التغيّر",     T3],
+  ["3-4 حل التناسب",                   T4],
+  ["3-7 التكبير والتصغير",             T7],
+  ["3-8 القياس غير المباشر",           T8]
+];
+var X2_GENS = X2_LESSONS.reduce(function(a, L){ return a.concat(L[1]); }, []);
+var X2_PER  = 2;                       /* سؤالان من كلِّ درس ⟵ ١٨ */
+function x2Pick(){
+  var out = [];
+  X2_LESSONS.forEach(function(L){
+    genN(L[1], X2_PER).forEach(function(q){ out.push(q); });
+  });
+  return shuffle(out);
+}
+
+/* ═══ المقاليّان: «سؤال من نظريه فيثاغورس وسؤال من حل التناسب» ═══════
+   والمقاليُّ يُسأل عن الخطواتِ لا عن الرقمِ وحدَه، فنموذجُه يعرض
+   القانونَ والتعويضَ والناتجَ — وعليها تُوزَّع درجاتُه الثلاث. */
+function x2EssayPythag(){
+  var t = gp(PYTHAG_TRIPLES), k = ri(1,3);
+  var a = t[0]*k, b = t[1]*k, c = t[2]*k;
+  var V = [
+    { stem: "سلّمٌ مستندٌ إلى حائطٍ رأسيّ: بُعد أسفلِه عن الحائط "+mn(fmt(a))+" مترًا، "+
+            "ويصل أعلاه إلى ارتفاع "+mn(fmt(b))+" مترًا على الحائط.<br>"+
+            "<b>أوجد طول السلّم</b> مع كتابة القانون وخطوات الحل كاملةً.",
+      law:  "جـ² = أ² + ب²  (جـ: الوتر — وهو السلّم هنا لأنه أطول الأضلاع ومقابلٌ للزاوية القائمة)",
+      sub:  "جـ² = "+mn(fmt(a))+"² + "+mn(fmt(b))+"² = "+mn(fmt(a*a))+" + "+mn(fmt(b*b))+" = "+mn(fmt(a*a+b*b)),
+      ans:  "جـ = "+mn("√"+fmt(a*a+b*b))+" = "+mn(fmt(c))+" مترًا — وهو طول السلّم." },
+    { stem: "مثلثٌ قائم الزاوية: طول وترِه "+mn(fmt(c))+" سم، وطول إحدى ساقيه "+mn(fmt(a))+" سم.<br>"+
+            "<b>أوجد طول الساق الأخرى</b> مع كتابة القانون وخطوات الحل كاملةً.",
+      law:  "جـ² = أ² + ب² ⟵ ب² = جـ² − أ²  (جـ: الوتر، وهو أطول الأضلاع)",
+      sub:  "ب² = "+mn(fmt(c))+"² − "+mn(fmt(a))+"² = "+mn(fmt(c*c))+" − "+mn(fmt(a*a))+" = "+mn(fmt(c*c-a*a)),
+      ans:  "ب = "+mn("√"+fmt(c*c-a*a))+" = "+mn(fmt(b))+" سم." },
+    { stem: "مثلثٌ أطوال أضلاعه "+mn(fmt(a))+" سم و"+mn(fmt(b))+" سم و"+mn(fmt(c))+" سم.<br>"+
+            "<b>هل هو قائم الزاوية؟</b> أثبت إجابتك بعكس نظرية فيثاغورس مع الخطوات.",
+      law:  "عكس نظرية فيثاغورس: إذا كان مربّع أطول ضلعٍ = مجموع مربّعي الضلعين الآخرين فالمثلث قائم الزاوية.",
+      sub:  "أطول ضلعٍ "+mn(fmt(c))+": "+mn(fmt(c))+"² = "+mn(fmt(c*c))+"، "+
+            "ومجموع مربّعي الآخرين = "+mn(fmt(a))+"² + "+mn(fmt(b))+"² = "+mn(fmt(a*a))+" + "+mn(fmt(b*b))+" = "+mn(fmt(a*a+b*b)),
+      ans:  "الطرفان متساويان، فالمثلث <b>قائم الزاوية</b>." }
+  ];
+  var v = gp(V);
+  return { lesson:"2-5 نظرية فيثاغورس", stem: v.stem,
+    model: '<b>١) القانون:</b> '+v.law+'<br><b>٢) التعويض:</b> '+v.sub+'<br><b>٣) الناتج:</b> '+v.ans };
+}
+/* تمييزُ العددِ: من ثلاثةٍ إلى عشرةٍ جمعُ قِلّةٍ مجرور، وما فوقها مفردٌ
+   منصوب — «٩ أقلام» لا «٩ قلمًا»، و«١٢ قلمًا» لا «١٢ أقلام». */
+function x2N(n, few, many){ n = Math.abs(n); return (n >= 3 && n <= 10) ? few : many; }
+function x2EssayProportion(){
+  var m = ri(2,9), n = ri(2,9); if(m === n) n = m + 1;
+  var k1 = ri(2,6), k2 = ri(2,7); if(k1 === k2) k2 = k1 + 1;
+  var a = m*k1, b = n*k1, c = m*k2, d = n*k2;
+  var V = [
+    { stem: "<b>حلّ التناسب التالي</b> موضّحًا خطوات الضرب التبادلي:<br>"+
+            mn(fmt(a)+"/"+fmt(b))+" = "+mn(fmt(c)+"/س"),
+      s1:   "الضرب التبادلي: "+mn(fmt(a))+" × س = "+mn(fmt(b))+" × "+mn(fmt(c)),
+      s2:   mn(fmt(a))+" س = "+mn(fmt(b*c)),
+      s3:   "س = "+mn(fmt(b*c))+" ÷ "+mn(fmt(a))+" = "+mn(fmt(d)) },
+    { stem: "إذا كان ثمن "+mn(fmt(a))+" "+x2N(a,"أقلام","قلمًا")+" "+mn(fmt(b))+" "+x2N(b,"ريالات","ريالًا")+"، "+
+            "<b>فكم ثمن "+mn(fmt(c))+" "+x2N(c,"أقلام","قلمًا")+"</b> بالسعر نفسه؟ اكتب التناسب وخطوات حلّه.",
+      s1:   "نكتب التناسب (الأقلام إلى الريالات في الطرفين): "+mn(fmt(a)+"/"+fmt(b))+" = "+mn(fmt(c)+"/س"),
+      s2:   "بالضرب التبادلي: "+mn(fmt(a))+" س = "+mn(fmt(b))+" × "+mn(fmt(c))+" = "+mn(fmt(b*c)),
+      s3:   "س = "+mn(fmt(b*c))+" ÷ "+mn(fmt(a))+" = "+mn(fmt(d))+" ريالًا." }
+  ];
+  var v = gp(V);
+  return { lesson:"3-4 حل التناسب", stem: v.stem,
+    model: '<b>١)</b> '+v.s1+'<br><b>٢)</b> '+v.s2+'<br><b>٣)</b> '+v.s3 };
+}
+var X2_ESSAYS = [x2EssayPythag, x2EssayProportion];
+var X2_EMARK  = 3;                                  /* درجةُ المقاليِّ الواحد */
+var X2_MCQ    = X2_LESSONS.length * X2_PER;         /* ١٨ */
+var X2_TOTAL  = X2_MCQ + X2_ESSAYS.length * X2_EMARK;   /* ٢٤ */
+
 /* ============================================================
    الفصل الرابع: النسبة المئوية (ص ١٤٩–١٧٥)
    ============================================================ */
@@ -1343,6 +1437,16 @@ if(!NAMES[who]){
     n8:{tab:"1-8 القوى والأسس", gens:N8, n:10, intro:"<b>الدرس <span class=en>1-8</span> — القوى والأسس:</b> الأُسّ يعني كم مرّة يُستعمل الأساس عاملًا في الضرب. والأُسّ السالب يعني المقلوب.", label:"رياضيات م٢ — 1-8 القوى والأسس"},
     n9:{tab:"1-9 الصيغة العلمية", gens:N9, n:10, intro:"<b>الدرس <span class=en>1-9</span> — الصيغة العلمية:</b> طريقةٌ مختصرة لكتابة الأعداد الكبيرة جدًّا أو الصغيرة جدًّا، بصورة (عاملٌ بين ١ و١٠) × (قوّة للعدد ١٠).", label:"رياضيات م٢ — 1-9 الصيغة العلمية"},
 
+    /* 🎯 اختبارُ الفترةِ الثانية — تسعةُ دروسٍ من فصلَين، انظر X2_LESSONS */
+    allx:{tab:"اختبار الفترة الثانية 📝", gens:X2_GENS, n:X2_MCQ, pick:x2Pick,
+        essays:X2_ESSAYS, emark:X2_EMARK,
+        intro:"<b>🎯 اختبار الفترة الثانية</b> — على الدروس التسعة المحدّدة: "+
+          "<span class=en>2-5</span> فيثاغورس · <span class=en>2-6</span> تطبيقاتها · <span class=en>2-7</span> الأبعاد في المستوى الإحداثي · "+
+          "<span class=en>3-1</span> المتناسبة وغير المتناسبة · <span class=en>3-2</span> معدل التغيّر · <span class=en>3-3</span> المعدل الثابت · "+
+          "<span class=en>3-4</span> حل التناسب · <span class=en>3-7</span> التكبير والتصغير · <span class=en>3-8</span> القياس غير المباشر."+
+          "<div style='margin-top:6px;color:var(--muted);font-weight:700'>سؤالان من كل درس ("+X2_MCQ+" سؤالًا بدرجة) + مقاليّان: واحد من فيثاغورس وواحد من حل التناسب (٣ درجات لكلٍّ) · المجموع "+X2_TOTAL+" درجة.</div>",
+        label:"رياضيات م٢ — اختبار الفترة الثانية 📝"},
+
     all2:{tab:"اختبار شامل 📝", gens:ALL2, n:12, intro:"<b>اختبار شامل</b> على دروس الفصل الثاني السبعة.", label:"رياضيات م٢ — شامل ف٢"},
     r1:{tab:"2-1 الجذور التربيعية", gens:R1, n:10, intro:"<b>الدرس <span class=en>2-1</span> — الجذور التربيعية:</b> الجذر التربيعي لعددٍ هو أحد عامليه المتساويين. وكل عددٍ موجب له جذران تربيعيان: موجب وسالب.", label:"رياضيات م٢ — 2-1 الجذور التربيعية"},
     r2:{tab:"2-2 تقدير الجذور", gens:R2, n:10, intro:"<b>الدرس <span class=en>2-2</span> — تقدير الجذور التربيعية:</b> نحصر العدد بين أقرب مربعين كاملين، ونختار الأقرب.", label:"رياضيات م٢ — 2-2 تقدير الجذور"},
@@ -1381,6 +1485,13 @@ if(!NAMES[who]){
   };
 
   var CHAPS = {
+    /* ═══ تبويبُ الفترةِ الثانيةِ أوّلًا ولرفيفَ وحدَها ═══════════════
+       «خاص لرفيف» بنصِّه. ودروسُه موجودةٌ في فصولِها لا تُنسَخ: يُعاد
+       سردُ معرِّفاتِها هنا فتُفتَح الأقسامُ نفسُها — فنتيجةُ الدرسِ
+       واحدةٌ من أيِّ بابٍ دخلت، ولا يَنشأُ للدرسِ الواحدِ صفَّان. */
+    cx: {name:"🎯 الفترة الثانية", only:"rafeef",
+         unit:'🎯 <b>اختبار الفترة الثانية</b> — الدروس التسعة المحدّدة من الفصلين الثاني والثالث · ومعها مقاليّان: فيثاغورس وحلّ التناسب',
+         ids:["allx","r5","r6","r7","t1","t2","t3","t4","t7","t8"]},
     c1: {name:"الفصل الأول", unit:'📘 مطابق لكتاب الرياضيات — ثاني متوسط (الجزء الأول) · الفصل الأول: الجبر — الأعداد النسبية (ص <span class="en">10–59</span>)',
          ids:["n1","n2","n3","n4","n5","n6","n7","n8","n9","all1"]},
     c2: {name:"الفصل الثاني", unit:'📘 مطابق لكتاب الرياضيات — ثاني متوسط (الجزء الأول) · الفصل الثاني: الأعداد الحقيقية ونظرية فيثاغورس (ص <span class="en">60–101</span>)',
@@ -1393,7 +1504,14 @@ if(!NAMES[who]){
          ids:["g1","g2","g3","g4","g5","g6","g7","g8","all5"]}
   };
 
-  var curCh = "c1", curId = "n1";
+  /* ⚠️ وتبويبٌ بـonly لا يراه غيرُ صاحبِه: «خاص لرفيف» بنصِّه، فلا
+     يُفتَح لأحدٍ سواها ولا يُحشَر في شريطِ من لا اختبارَ له.
+     وأوّلُ المتاحِ هو المفتوح: فرفيفُ تفتح على فترتِها، وغيرُها على
+     الفصلِ الأوّلِ كما كان. */
+  var CHAP_KEYS = Object.keys(CHAPS).filter(function(c){
+    return !CHAPS[c].only || CHAPS[c].only === who;
+  });
+  var curCh = CHAP_KEYS[0], curId = CHAPS[curCh].ids[0];
 
   function panelOf(id){
     var pan = document.getElementById("p_"+id);
@@ -1404,7 +1522,13 @@ if(!NAMES[who]){
 
   function render(id){
     var c = CFG[id], sec = panelOf(id);
-    var items = genN(c.gens, c.n);
+    /* وللاختبارِ المحدَّدِ ساحبُه: سؤالان من كلِّ درسٍ لا سحبٌ عشوائيٌّ
+       يُسقِط درسًا من التسعة. وما عداه على السحبِ المعتاد. */
+    var items = c.pick ? c.pick() : genN(c.gens, c.n);
+    /* المقاليّاتُ — إن كان للقسمِ مقاليّات. انظر X2_ESSAYS. */
+    var ESS = (c.essays || []).map(function(f){ return f(); });
+    var EMARK = c.emark || 3, EMAX = ESS.length * EMARK;
+    var MTOTAL = items.length + EMAX;
     // 📚 اتعلّم أولًا: فيديو شرح الدرس (من عين) قبل الأسئلة — مستثنى من كشف الخروج
     var html = '';
     var topic=null; for(var ti=0;ti<REMTOPICS.length;ti++){ if(REMTOPICS[ti].id===id){ topic=REMTOPICS[ti]; break; } }
@@ -1425,7 +1549,20 @@ if(!NAMES[who]){
       }
       html += '<div class="explain">'+q[3]+'</div></div>';
     });
-    html += '<div class="scorebar"><span data-score dir="ltr">0 / '+items.length+'</span></div>'+
+    /* ═══ المقاليّاتُ بعد الاختيارات ═══════════════════════════════════
+       والحلُّ النموذجيُّ لا يظهر قبل أن تكتب — وإلّا نقلته ولم تُفد.
+       ثمّ تضع درجتَها بصدقٍ بعد المقارنة، ويقرأ أبوها نصَّ جوابِها
+       ودرجتَها في التقرير فيراجعها (نمطُ اختبارِ المذكّرة في العلوم). */
+    ESS.forEach(function(E, k){
+      html += '<div class="q" data-essay="'+k+'"><div class="num">سؤال '+(items.length+1+k)+
+        ' <span style="color:var(--muted);font-weight:600">· مقالي · '+EMARK+' درجات · '+E.lesson+'</span></div>'+
+        '<div class="stem">'+E.stem+'</div>'+
+        '<textarea data-etext="'+k+'" rows="7" placeholder="اكتبي حلّك بخطواته هنا..." style="width:100%;margin-top:10px;padding:12px;border:1.5px solid var(--line);border-radius:12px;font-family:inherit;font-size:1rem;line-height:1.9;background:var(--bg);color:var(--ink)"></textarea>'+
+        '<button data-eshow="'+k+'" style="margin-top:8px;background:var(--accent);color:#fff;border:0;padding:11px 18px;border-radius:12px;font-weight:800;cursor:pointer;font-family:inherit">✅ خلّصت — أريني الحلّ النموذجي</button>'+
+        '<div data-emodel="'+k+'" style="display:none;margin-top:10px;background:var(--bg);border-radius:12px;padding:12px 14px;line-height:2"></div>'+
+        '<div data-erub="'+k+'" style="display:none;margin-top:10px"></div></div>';
+    });
+    html += '<div class="scorebar"><span data-score dir="ltr">0 / '+MTOTAL+'</span></div>'+
       '<button class="reset">أسئلة جديدة 🔄</button>';
     sec.innerHTML = html; mergeMath(sec);
     var ev=sec.querySelector("[data-eduvid]"); if(ev) ev.addEventListener("click",function(){ window.__eduExempt=true; });
@@ -1440,6 +1577,14 @@ if(!NAMES[who]){
     var pid = (sec._pid && sec._frag) ? sec._pid : newPid();
     sec._pid = pid; sec._frag = true;
     var answered={}, correct=0, total=items.length, saved=false, savedN=0;
+    /* درجاتُ المقاليِّ ونصوصُه — صفرُ أثرٍ على الأقسامِ التي لا مقاليَّ فيها */
+    var essayMark = ESS.map(function(){ return null; });
+    var essayText = ESS.map(function(){ return ""; });
+    function essaySum(){ return essayMark.reduce(function(a,b){ return a + (b||0); }, 0); }
+    function essayN(){ return essayMark.filter(function(m){ return m != null; }).length; }
+    function essayDone(){ return essayMark.every(function(m){ return m != null; }); }
+    function marks(){ return correct + essaySum(); }
+    function markedOf(){ return Object.keys(answered).length + essayN() * EMARK; }
     /* تفصيلُ المهارات: لكلِّ سؤالٍ مولّدُه ووسمُه العربيُّ وأصاب أم أخطأ
        وكم مكث. والعتبةُ أدناه حدٌّ أدنى صريحٌ لا رقمٌ معاير — العتبةُ
        المعياريّةُ تُحسَب عند التحليل من تاريخِ الطفلِ نفسِه (كما شُرح
@@ -1451,7 +1596,13 @@ if(!NAMES[who]){
                /* لا استبعادَ بسرعةِ النقر — طلبُ الأب (٧ أكتوبر): «شِلّ الخاصّية
                   هذي منهم كلّهم ما عدا فهد». وتبقى fast محفوظةً فتُقرأ ولا يُحذف بها شيء. */
                trusted: true,
-               skills: SKILLS, items: ITEMS, rgMs: RG_MS };
+               skills: SKILLS, items: ITEMS, rgMs: RG_MS,
+               /* ونصوصُ المقاليِّ ودرجاتُها الذاتيّةُ يقرؤها تقريرُ الأبِ
+                  (home.html وchild.html) فيراجع تقديرَها بنفسِه — وهي
+                  المفاتيحُ نفسُها التي يقرؤها من اختبارِ المذكّرة. */
+               essay: ESS.length ? essayText.map(function(t,i){ return "("+(i+1)+") "+t; }).join("\n\n").slice(0, 2400) : undefined,
+               essaySelf: ESS.length ? essaySum() : undefined,
+               essayMax:  ESS.length ? EMAX : undefined };
     }
     /* وسمُ بنكِ الدرسِ يُشتقّ من CFG نفسِه لا يُؤلَّف، فلا يتناقض مع اسمِ
        الدرسِ المعروضِ على الشاشة. ويُقرأ عند الحاجةِ لا عند التحميلِ،
@@ -1500,7 +1651,22 @@ if(!NAMES[who]){
     }
     var TALLY={};   /* نتيجةُ كلّ درسٍ داخل الاختبار الشامل */
     var scoreEl = sec.querySelector("[data-score]");
-    sec.querySelectorAll(".q").forEach(function(qEl){
+    function drawScore(){ scoreEl.textContent = marks()+" / "+MTOTAL; }
+    /* ═══ الورقةُ لا تُحفَظ تامّةً حتّى يتمَّ ما فيها كلُّه ═══════════════
+       والمقاليُّ جزءٌ منها: لو حُفظت عند آخرِ اختيارٍ لَحُسبت ١٨ من ٢٤
+       وهي لم تُصحَّح بعد — فتُقرأ ٧٥٪ وهي لم تُقَس. */
+    function finish(){
+      if(Object.keys(answered).length !== total || !essayDone()) return;
+      if(savedN >= MTOTAL) return;
+      savedN = MTOTAL; saved = true; sec._frag=false;
+      saveScore(c.label, marks(), MTOTAL, pid, __meta(MTOTAL));
+      if(!/^all/.test(id) && !ESS.length){ try{ localStorage.setItem(remKey(id), JSON.stringify({pct:Math.round(correct/total*100)})); }catch(e){} }
+      else if(/^all/.test(id)) saveTopicTallies(TALLY);
+    }
+    /* ⚠️ [data-i] لازمة: بطاقةُ المقاليِّ صنفُها «q» أيضًا وهي بلا رقمٍ،
+       فكانت تدخل الحلقةَ فتُقرأ items[NaN][2] وتُرمى، فيُبتَر بقيّةُ
+       البناءِ ولا تُربَط أزرارُ المقاليِّ أصلًا — كشفه المتصفّح. */
+    sec.querySelectorAll(".q[data-i]").forEach(function(qEl){
       var i=+qEl.dataset.i, ans=items[i][2];
       /* مسارُ الحساب واحدٌ للاختيار والكتابة، فلا يختلفان في التسجيل */
       function answer(__ok, chosen){
@@ -1509,9 +1675,7 @@ if(!NAMES[who]){
         if(/^all/.test(id)){ var __t=topicOfGen(items[i].__g, items[i].__gf); if(__t){ var __e=TALLY[__t]||(TALLY[__t]={c:0,t:0}); __e.t++; if(__ok) __e.c++; } }
         if(__ok) correct++;
         qEl.querySelector(".explain").classList.add("show");
-        scoreEl.textContent = correct+" / "+total;
-        if(Object.keys(answered).length===total && savedN<total){ savedN=total; saved=true; sec._frag=false; saveScore(c.label, correct, total, pid, __meta(total));
-          if(!/^all/.test(id)){ try{ localStorage.setItem(remKey(id), JSON.stringify({pct:Math.round(correct/total*100)})); }catch(e){} } else saveTopicTallies(TALLY); }
+        drawScore(); finish();
       }
       /* والمكتوب يُسجَّل بـ j = −١: لم يختر مشتّتًا بل كتب جوابَه */
       if(qEl.dataset.typed){
@@ -1529,7 +1693,49 @@ if(!NAMES[who]){
         });
       });
     });
-    function savePartial(){ var n=Object.keys(answered).length; if(n<1||n<=savedN) return;   /* كان ثلاثةً: فدرسٌ أجاب فيه سؤالَين لا يظهر في التقرير أصلًا — بلاغُ الأب «حلّ ٣ دروس وما طلع إلا درسان» */ savedN=n; saved=true; saveScore(c.label, correct, n, pid, __meta(n)); if(!/^all/.test(id)){ try{ localStorage.setItem(remKey(id), JSON.stringify({pct:Math.round(correct/n*100)})); }catch(e){} } else saveTopicTallies(TALLY); }
+    /* ═══ أزرارُ المقاليّ ═══════════════════════════════════════════════
+       تكتب ⟵ يظهر النموذج ⟵ تقارن وتضع درجتَها. ولا يظهر النموذجُ قبل
+       أن تكتب عشرةَ أحرفٍ على الأقلّ — وإلّا نقلته ولم تُفد. */
+    ESS.forEach(function(E, k){
+      var eBtn = sec.querySelector('[data-eshow="'+k+'"]');
+      var eTa  = sec.querySelector('[data-etext="'+k+'"]');
+      if(!eBtn || !eTa) return;
+      eBtn.addEventListener("click", function(){
+        essayText[k] = (eTa.value||"").trim();
+        if(essayText[k].length < 10){
+          eBtn.textContent = "✍️ اكتبي حلّك أوّلًا";
+          setTimeout(function(){ eBtn.textContent = "✅ خلّصت — أريني الحلّ النموذجي"; }, 1800);
+          return;
+        }
+        eTa.readOnly = true; eBtn.disabled = true; eBtn.style.opacity = ".5";
+        var m = sec.querySelector('[data-emodel="'+k+'"]');
+        m.style.display = "block"; m.innerHTML = '<b>الحلّ النموذجي:</b><br>' + E.model;
+        var r = sec.querySelector('[data-erub="'+k+'"]');
+        r.style.display = "block";
+        r.innerHTML = '<div style="font-weight:800;margin-bottom:8px">⚖️ قارني حلّك بالنموذج وضعي درجتك بصدق:</div>'+
+          '<div class="row" style="display:flex;gap:7px;flex-wrap:wrap">'+
+          [[3,"كامل — القانون والتعويض والناتج"],[2,"أكثره صحيح"],[1,"جزءٌ يسير"],[0,"ما ضبط شي"]]
+            .map(function(x){ return '<button data-em="'+x[0]+'" style="flex:1;min-width:140px;padding:11px 8px;border-radius:12px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:800;cursor:pointer;font-family:inherit">'+x[0]+' — '+x[1]+'</button>'; }).join('')+
+          '</div><div style="color:var(--muted);font-size:.88rem;margin-top:8px;font-weight:600">درجتك هذي تطلع لأبوك مع نصّ حلّك — فيراجعها.</div>';
+        r.querySelectorAll("[data-em]").forEach(function(b){
+          b.addEventListener("click", function(){
+            if(essayMark[k]!=null) return;
+            essayMark[k] = +b.dataset.em;
+            r.querySelectorAll("[data-em]").forEach(function(x){ x.disabled=true; x.style.opacity=".45"; });
+            b.style.background="var(--accent)"; b.style.color="#fff"; b.style.opacity="1";
+            drawScore(); finish();
+          });
+        });
+      });
+    });
+    function savePartial(){
+      /* ونصُّ ما كتبته يُحفَظ ولو لم تضع درجتَه: الأبُ يقرؤه */
+      essayText = essayText.map(function(t,i){ var ta=sec.querySelector('[data-etext="'+i+'"]'); return t || ((ta && ta.value)||"").trim(); });
+      var n = markedOf(); if(n<1||n<=savedN) return;   /* كان ثلاثةً: فدرسٌ أجاب فيه سؤالَين لا يظهر في التقرير أصلًا — بلاغُ الأب «حلّ ٣ دروس وما طلع إلا درسان» */
+      savedN=n; saved=true; saveScore(c.label, marks(), n, pid, __meta(n));
+      if(!/^all/.test(id) && !ESS.length){ try{ localStorage.setItem(remKey(id), JSON.stringify({pct:Math.round(correct/n*100)})); }catch(e){} }
+      else if(/^all/.test(id)) saveTopicTallies(TALLY);
+    }
     sec._leave=savePartial; sec._done=function(){ return saved; };
     sec.querySelector(".reset").addEventListener("click", function(){ savePartial(); render(id); });
   }
@@ -1648,7 +1854,7 @@ if(!NAMES[who]){
   }
   function drawChap(){
     var e = document.getElementById("chapsel");
-    e.innerHTML = Object.keys(CHAPS).map(function(c){
+    e.innerHTML = CHAP_KEYS.map(function(c){
       return '<button data-ch="'+c+'" aria-selected="'+(c===curCh?"true":"false")+'">'+CHAPS[c].name+'</button>';
     }).join("");
     e.querySelectorAll("button").forEach(function(b){
@@ -1661,7 +1867,7 @@ if(!NAMES[who]){
   }
   function chapOf(id){
     var found = null;
-    Object.keys(CHAPS).forEach(function(c){ if(CHAPS[c].ids.indexOf(id) >= 0) found = c; });
+    CHAP_KEYS.forEach(function(c){ if(CHAPS[c].ids.indexOf(id) >= 0) found = c; });
     return found;
   }
   function goTo(id){

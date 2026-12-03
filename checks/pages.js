@@ -355,6 +355,7 @@ function run(){
   issues.push(...rulesPdfPath());
   issues.push(...dosePath());
   issues.push(...math7Link());
+  issues.push(...rafeefTerm2Path());
   issues.push(...mawhiba3BookPath());
   issues.push(...mawhibaMechGens());
   issues.push(...muthPath());
@@ -3680,6 +3681,96 @@ function math7Link(){
     out.push({ sev:'خطأ', file:'math7.html', msg:'لا وسمَ «رياضيات م١» فيها — فلا يُميَّز ما تحفظه' });
   if (/<title>[^<]*ثاني متوسط/.test(m7))
     out.push({ sev:'تنبيه', file:'math7.html', msg:'العنوانُ يقول «ثاني متوسط» ومحتواها منهجُ الأوّل' });
+  return out;
+}
+
+/* ═══ 🎯 اختبارُ الفترةِ الثانيةِ لرفيف ══════════════════════════════
+   تحديدُ الأب (٣ ديسمبر ٢٠٢٦) بتسعةِ دروسٍ بأعيانِها، تقع في فصلَين
+   لا فصلٍ واحد. وثلاثةٌ تنكسر هنا بلا صوتٍ ولا تظهر إلّا في ورقتِها:
+   ١) يُزاد درسٌ أو يسقط درسٌ — فتدرُس ما ليس في اختبارِها أو يفوتها
+      ما فيه. وقائمتُه تتخطّى ٣-٥ و٣-٦ عن قصدٍ منه، فزيادتُهما خطأٌ
+      كنقصِ غيرِهما.
+   ٢) يعود السحبُ عشوائيًّا فيُسقِط درسًا أو درسَين من كلِّ ورقة.
+   ٣) أو يُسمّى العنوانُ «فتريًّا» فيسقط تحت قاعدةِ الحجب (طلبُ الأب
+      ١٩ أكتوبر: «شِلّ من عندي جميع اختبارات الفتري») — فتحلُّ رفيفُ
+      ورقتَها ولا يرى أبوها منها شيئًا، ولا رسالةَ خطأ. */
+function rafeefTerm2Path(){
+  const out = [];
+  const F = 'math8.html', p = path.join(ROOT, F);
+  if (!fs.existsSync(p)) return out;
+  const src = fs.readFileSync(p, 'utf8');
+  const E = m => out.push({ sev:'خطأ', file:F, msg:m });
+
+  /* ── ١) الدروسُ التسعةُ بأعيانِها ── */
+  const WANT = ['R5','R6','R7','T1','T2','T3','T4','T7','T8'];
+  const mL = /var X2_LESSONS = \[([\s\S]*?)\n\];/.exec(src);
+  if (!mL) { E('X2_LESSONS غيرُ موجودةٍ — فلا اختبارَ للفترةِ الثانية'); return out; }
+  const got = (mL[1].match(/,\s*(R\d|T\d)\]/g) || []).map(s => s.replace(/[,\s\]]/g, ''));
+  const miss = WANT.filter(k => got.indexOf(k) < 0);
+  const extra = got.filter(k => WANT.indexOf(k) < 0);
+  if (miss.length)  E('دروسٌ من اختبارِ الفترةِ ساقطةٌ من X2_LESSONS: ' + miss.join(' · ') + ' — فيفوتها ما هي مسؤولةٌ عنه');
+  if (extra.length) E('دروسٌ لم يحدِّدها الأبُ أُدخلت في اختبارِ الفترة: ' + extra.join(' · ') + ' — ومنها ٣-٥ و٣-٦ تخطّاهما قصدًا');
+  if (got.length !== 9) E('دروسُ اختبارِ الفترةِ ' + got.length + ' والمحدَّدُ تسعة');
+
+  /* ── ٢) سؤالان من كلِّ درسٍ: السحبُ العشوائيُّ يُسقِط دروسًا ── */
+  if (!/function x2Pick\(\)/.test(src))
+    E('لا ساحبَ خاصًّا للاختبار — فالسحبُ العشوائيُّ يُسقِط درسًا أو درسَين من التسعةِ في كلِّ ورقة');
+  if (!/X2_LESSONS\.forEach\(function\(L\)\{\s*\n\s*genN\(L\[1\], X2_PER\)/.test(src))
+    E('الساحبُ لا يأخذ من كلِّ درسٍ نصيبَه — فالتغطيةُ غيرُ مضمونة');
+  if (!/pick:x2Pick/.test(src))
+    E('القسمُ لا يستعمل ساحبَه — فيعود إلى السحبِ العشوائيّ');
+  if (!/var items = c\.pick \? c\.pick\(\) : genN\(c\.gens, c\.n\);/.test(src))
+    E('العارضُ لا يسأل عن ساحبٍ خاصّ — فـpick معلَنةٌ ولا تعمل');
+
+  /* ── ٣) المقاليّان: فيثاغورس وحلُّ التناسب، لا غيرُهما ── */
+  if (!/var X2_ESSAYS = \[x2EssayPythag, x2EssayProportion\];/.test(src))
+    E('المقاليّان ليسا من فيثاغورس وحلِّ التناسب — وهو تحديدُه نصًّا');
+  ['x2EssayPythag', 'x2EssayProportion'].forEach(f => {
+    if (!new RegExp('function ' + f + '\\(\\)').test(src)) E('المقاليُّ ' + f + ' مفقود');
+  });
+  /* والنموذجُ محجوبٌ حتّى تكتب — وإلّا نقلته ولم تُفد */
+  if (!/if\(essayText\[k\]\.length < 10\)\{/.test(src))
+    E('الحلُّ النموذجيُّ يظهر بلا أن تكتب — فتنقله ولا تُفيد');
+  if (!/data-emodel="'\+k\+'" style="display:none/.test(src))
+    E('الحلُّ النموذجيُّ ظاهرٌ من أوّلِ الورقة');
+
+  /* ── ٤) الورقةُ لا تتمُّ قبل تصحيحِ المقاليِّ ── */
+  if (!/if\(Object\.keys\(answered\)\.length !== total \|\| !essayDone\(\)\) return;/.test(src))
+    E('الورقةُ تُحفَظ تامّةً قبل تصحيحِ المقاليّ — فتُقرأ ١٨ من ٢٤ وهي لم تُقَس');
+  if (!/essaySelf: ESS\.length \? essaySum\(\) : undefined/.test(src) ||
+      !/essay: ESS\.length \?/.test(src))
+    E('درجةُ المقاليِّ الذاتيّةُ أو نصُّه لا يُحفَظان — فلا يراجعها أبوها');
+
+  /* ── ٥) بطاقةُ المقاليِّ ليست سؤالَ اختيار ── */
+  if (!/sec\.querySelectorAll\("\.q\[data-i\]"\)\.forEach/.test(src))
+    E('حلقةُ الأسئلةِ تلتقط بطاقةَ المقاليِّ (صنفُها «q» بلا رقم) — فتُرمى items[NaN][2] ويُبتَر بقيّةُ البناء');
+
+  /* ── ٦) خاصٌّ برفيفَ وحدَها، ومفتوحٌ عندها أوّلًا ── */
+  if (!/cx: \{name:"🎯 الفترة الثانية", only:"rafeef"/.test(src))
+    E('تبويبُ الفترةِ ليس خاصًّا برفيف — «خاص لرفيف» بنصِّه');
+  if (!/return !CHAPS\[c\]\.only \|\| CHAPS\[c\]\.only === who;/.test(src))
+    E('بوّابةُ only معلَنةٌ ولا تُطبَّق — فيراه كلُّ الأبناء');
+  if (!/e\.innerHTML = CHAP_KEYS\.map/.test(src))
+    E('شريطُ الفصولِ يُبنى من القائمةِ كلِّها لا من المتاحِ لصاحبِه');
+  if (!/var curCh = CHAP_KEYS\[0\]/.test(src))
+    E('المفتوحُ أوّلًا ليس أوّلَ المتاحِ — فلا تفتح رفيفُ على فترتِها');
+
+  /* ── ٧) ولا يُسمّى «فتريًّا» فيُحجَب عن تقريرِ الأب ── */
+  const mLab = /label:"(رياضيات م٢ — اختبار الفترة[^"]*)"/.exec(src);
+  if (!mLab) E('عنوانُ الاختبارِ المحفوظُ غيرُ موجود');
+  else {
+    const RF = 'report-rules.js', rp = path.join(ROOT, RF);
+    if (fs.existsSync(rp)){
+      try {
+        const box = { window:{} }; vm.createContext(box);
+        vm.runInContext(fs.readFileSync(rp, 'utf8'), box);
+        const RR = box.window.RR;
+        if (RR && typeof RR.retired === 'function' &&
+            RR.retired({ student:'رفيف', meta:{ test: mLab[1] } }))
+          E('عنوانُ «' + mLab[1] + '» يسقط تحت قاعدةِ حجبِ الفتريّ — فتحلُّ رفيفُ ورقتَها ولا يراها أبوها');
+      } catch(e){ out.push({ sev:'تنبيه', file:F, msg:'تعذّر فحصُ الحجبِ: ' + e.message }); }
+    }
+  }
   return out;
 }
 
