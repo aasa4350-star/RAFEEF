@@ -120,7 +120,7 @@
   .hint{color:var(--muted);font-size:.85rem;margin:2px 4px 0}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
 </style>
-<script src="build-check.js?v=62da3d9734" defer></script>
+<script src="build-check.js?v=79a724097b" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -5307,14 +5307,29 @@ if(!META[who] || !DATA[who]){
         var once = false;
         var go = function(){
           if(once) return; once = true;
+          clearTimeout(tm);
           a.removeEventListener("ended", go);
           a.removeEventListener("pause", go);
           /* وإن كان الإسكاتُ لمقطعٍ آخرَ بدأ، انتُظر ذاك أيضًا */
           setTimeout(function(){ sayWhenFree(fn); }, 60);
         };
+        /* ⚠️ ولا يُنتظَر إلى الأبد: مقطعٌ يتعلّق في التحميلِ لا يُبلِّغ
+           انتهاءً ولا إسكاتًا، فيبقى السؤالُ معلّقًا والورقةُ واقفة. */
+        var tm = setTimeout(function(){ once = true; fn(); }, 20000);
         a.addEventListener("ended", go);
         a.addEventListener("pause", go);
       }
+      /* ═══ ولا يُنتظَر إلّا الحوارُ ═══════════════════════════════════
+         بلاغُ فهد (٣ ديسمبر، الثاني): «إذا حليت السؤال الأول يوقف…
+         خله يستمر بالقراءة لا يوقف». وقِستُه: أجاب عند الثانيةِ ١٫٢ من
+         سؤالٍ طولُه ٢٫٧ فانتظر ١٫٨ ثانيةً حتّى ظهر الثاني — ينتظر بقيّةَ
+         صوتِ سؤالٍ قد أجابه، ولا فائدةَ فيها.
+         والتأجيلُ إنّما وُضع ليحفظ **الحوارَ** من القتل (كان يُقتَل عند
+         ٢٫٧ من ١٢٫٦)، وذلك محفوظٌ اليومَ بوجهٍ أقوى: لا سؤالَ يُكشَف
+         قبل أن ينتهيَ الحوارُ، فلا يَقدِر على الإجابةِ وهو يُسمَع.
+         فبقي التأجيلُ للحوارِ وحدَه — ومسارُه الحدُّ الأقصى والانقطاعُ —
+         وما بعد الحوارِ يمضي بلا وقفة. */
+      var dlgDone = false;
       /* ═══ ولا يُكشَف سؤالٌ قبل أن يُنطَق ═══════════════════════════════
          كانت خياراتُ السؤالِ الأوّلِ مفتوحةً من لحظةِ الضغطِ على «اسمع»:
          قِستُ حالتَه بعد ثلاثِ ثوانٍ فكانت «نُطِق: لا · الخياراتُ غيرُ
@@ -5326,9 +5341,13 @@ if(!META[who] || !DATA[who]){
          فالسؤالُ الآن يُكشَف ويُنطَق معًا، ولا يُكشَف قبلَ ذلك. */
       function qOpen(qEl){
         if(!qEl || qEl.dataset.said) return;
-        qEl.dataset.said = 1;
         var qi2 = +qEl.dataset.qi;
-        sayWhenFree(function(){
+        /* ⚠️ والوسمُ يُكتَب ساعةَ الكشفِ لا قبل التأجيل: كُتب قبلَه أوّلًا،
+           فلو لم يُنادَ المؤجَّلُ بقي السؤالُ موسومًا «قد نُطِق» وهو مخفيٌّ
+           فلا يُفتَح أبدًا — وقوفٌ لا مخرجَ منه. */
+        var go = function(){
+          if(qEl.dataset.said) return;
+          qEl.dataset.said = 1;
           var w = qsEl.querySelector("[data-qwait]");
           if(w) w.style.display = "none";
           qEl.style.display = "block";
@@ -5340,7 +5359,11 @@ if(!META[who] || !DATA[who]){
           }catch(e){
             qShowText(qEl, "⚠️ صوت السؤال ما اشتغل، فهذا نصّه مكتوبًا — والجلسة تُحسب تدريبًا.");
           }
-        });
+        };
+        /* فرغ الحوارُ؟ فلا وقفةَ بعدَه: صوتُ سؤالٍ أُجيب عنه يُقطَع ولا
+           يُنتظَر. وما زال يُسمَع؟ فهو وحدَه الذي لا يُقطَع. */
+        if(dlgDone){ go(); return; }
+        sayWhenFree(go);
       }
       function openQs(){
         if(opened) return; opened = true;
@@ -5466,7 +5489,9 @@ if(!META[who] || !DATA[who]){
           /* الحوارُ الطويلُ مقطعٌ واحدٌ بصوتَين مخيطٌ مسبقًا، فله ناطقُه؛
              والقصيرُ يتناوب صوتَين بموضعِ البطاقةِ وعددِ مرّاتِ السماع. */
           /* والسؤالُ يُنطَق عند انتهاءِ المقطعِ — كما يُقرأ في القاعة */
-          sayQ = function(){ qOpen(qsEl.querySelector('[data-qi="0"]')); };
+          /* ومنها وحدَها يُرفَع «فرغ الحوار»: نهايتُه، أو حدُّه الأقصى،
+             أو انقطاعُه — فالثلاثةُ تُنادي sayQ. */
+          sayQ = function(){ dlgDone = true; qOpen(qsEl.querySelector('[data-qi="0"]')); };
           /* ⚠️ وشبكةُ أمانٍ: الأسئلةُ معلّقةٌ الآن على انتهاءِ المقطعِ،
              فلو تعلّق الصوتُ أو لم يُبلِّغ انتهاءَه بقي الطفلُ أمام سطرِ
              الانتظارِ أبدًا — وذلك حبسٌ أشدُّ من الأوّل. فحدٌّ أقصى:
