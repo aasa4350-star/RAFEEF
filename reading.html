@@ -120,7 +120,7 @@
   .hint{color:var(--muted);font-size:.85rem;margin:2px 4px 0}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
 </style>
-<script src="build-check.js?v=9539fa1333" defer></script>
+<script src="build-check.js?v=0adb837ed2" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -1241,7 +1241,21 @@ function dictDoseAfter(lang, correct, total){
    أن يدري أحد. وفهمُ المسموعِ عنده دورتان وشيءٌ (٢٫٢ عرضًا للنصّ).
    فصار العدُّ ظاهرًا: pickFresh.cycle يحمل رقمَ الدورةِ التي بدأت،
    فتقوله الصفحةُ للطفلِ صراحةً إن تجاوزت الحدَّ. */
-function pickFresh(pool, key, n){
+/* ═══ وما لم يُسمَع لا يُوسَم «سُمِع» ══════════════════════════════════
+   صورةُ الأب (٤ ديسمبر ٢٠٢٦) من شاشةِ فهد: «خلّصت بنك الاستماع كلّه
+   ٣٥ مرّات». وقِيس فكان الخبرُ كاذبًا: مقاطعُ فهدٍ المسموعةُ ٧٦ منها
+   ٦٢ مختلفة، وأكثرُ مقطعٍ تكرارًا ثلاثُ مرّاتٍ والوسيطُ واحدة — وبنكُه
+   ١٥٠ قصيرًا و٢٠ طويلًا. فالبنكُ لم يُستهلَك ولا قريبًا.
+
+   وعلّتُه هنا: السجلُّ يُوسَم ساعةَ **البناء** لا ساعةَ السماع.
+   وrenderAll تبني أقسامَ الصفحةِ كلَّها عند كلِّ فتحة — فكلُّ فتحةٍ
+   لصفحةِ القراءةِ تَسِم مقاطعَ لم تُسمَع، والجرعةُ تطلب البِركةَ كلَّها
+   (n = pool.length) فتُستنفَد في كلِّ فتحةٍ وتُزاد دورةٌ. فـ«٣٥» عددُ
+   فتحاتِ الصفحةِ لا عددُ دوراتِ البنك.
+
+   فصار الوسمُ مؤجَّلًا: pickFresh تُرجِع الاختيارَ ولا تَسِمه إن طُلب
+   التأجيل، ويُوسَم بـcommit عند أوّلِ تشغيلٍ حقيقيّ. */
+function pickFresh(pool, key, n, defer){
   n = Math.min(n||8, pool.length);
   var k = "seen_"+key+"_"+who, kc = "cyc_"+key+"_"+who;
   var seen; try{ seen=JSON.parse(localStorage.getItem(k)||"{}")||{}; }catch(e){ seen={}; }
@@ -1252,11 +1266,20 @@ function pickFresh(pool, key, n){
     cyc++; try{ localStorage.setItem(kc, String(cyc)); }catch(e){}
   }
   var pick = shuffle(remaining).slice(0, n);
-  pick.forEach(function(x){ seen[x]=1; });
-  try{ localStorage.setItem(k, JSON.stringify(seen)); }catch(e){}
+  if(!defer){
+    pick.forEach(function(x){ seen[x]=1; });
+    try{ localStorage.setItem(k, JSON.stringify(seen)); }catch(e){}
+  }
   pickFresh.cycle = cyc;              /* ٠ = الدورةُ الأولى */
   return pick;
 }
+/* يُوسَم ما سُمِع فعلًا — يُنادى عند أوّلِ تشغيلٍ لا عند البناء */
+pickFresh.commit = function(key, keys){
+  var k = "seen_"+key+"_"+who;
+  var seen; try{ seen=JSON.parse(localStorage.getItem(k)||"{}")||{}; }catch(e){ seen={}; }
+  (keys||[]).forEach(function(x){ seen[x]=1; });
+  try{ localStorage.setItem(k, JSON.stringify(seen)); }catch(e){}
+};
 // اختيار قطعة قراءة مختلفة كل مرة — نلفّ على كل القطع ثم نعيد
 function pickIndex(len, key){
   if(len<=1) return 0;
@@ -2498,7 +2521,7 @@ function voicesFor(isAr){
   var re = isAr ? /^ar/i : /^en/i;
   return speechSynthesis.getVoices().filter(function(x){return re.test(x.lang);});
 }
-var AUDIO_VER = "s20";  /* AUDIO_SIG: c40effcb */
+var AUDIO_VER = "s21";  /* AUDIO_SIG: 77c49951 */
 var MANIFEST = null, MANI_DONE = false, CUR_AUDIO = null, AUDUR = null;
 var MANI_P = Promise.all([
     fetch("audio/manifest.json?v=" + AUDIO_VER).then(function(r){ return r.ok ? r.json() : null; }),
@@ -4993,11 +5016,16 @@ if(!META[who] || !DATA[who]){
     (window.LISTEN_BANK || []).forEach(function(it,i){ var o = trim(it); if(o){ o.__k = "s"+i; pool.push(o); } });
     (window.LISTEN_LONG || []).forEach(function(it,i){ var o = trim(it); if(o){ o.__k = "l"+i; pool.push(o); } });
     if(!pool.length) return [];
-    var order = pickFresh(pool.map(function(o){ return o.__k; }), "listen_dose_en", pool.length);
+    /* ⚠️ ولا تُطلَب البِركةُ كلُّها: كان n = pool.length، فتُستنفَد في كلِّ
+       بناءٍ وتُزاد دورةٌ — وهي علّةُ «خلّصت البنك ٣٥ مرّات» الكاذبة.
+       فيُطلَب قدرُ ما تحتاجه الورقةُ، والوسمُ مؤجَّلٌ إلى أوّلِ تشغيل. */
+    var order = pickFresh(pool.map(function(o){ return o.__k; }), "listen_dose_en",
+                          Math.min(pool.length, LD_N), true);
     var byK = {}; pool.forEach(function(o){ byK[o.__k] = o; });
     var out = [], n = 0;
     for(var i = 0; i < order.length && n < LD_N; i++){
       var o = byK[order[i]]; if(!o) continue;
+      o.__ck = "listen_dose_en|" + o.__k;
       out.push(o); n += o.q.length;
     }
     return out;
@@ -5088,13 +5116,14 @@ if(!META[who] || !DATA[who]){
       lCycle = pickFresh.cycle || 0;
       if(!items.length){ sec.innerHTML = '<p class="hint">💊 لا أسئلةَ في بابَي الجرعةِ الآن.</p>'; return; }
     } else {
-    items = pickFresh(B.map(function(_,i){ return String(i); }), "listen_en", 2)
-                  .map(function(i){ return B[+i]; });
+    /* والوسمُ مؤجَّلٌ إلى أوّلِ تشغيل — انظر pickFresh */
+    var shortKeys = pickFresh(B.map(function(_,i){ return String(i); }), "listen_en", 2, true);
+    items = shortKeys.map(function(i){ var o = B[+i]; o.__ck = "listen_en|" + i; return o; });
     lCycle = pickFresh.cycle || 0;   /* ٠ = أوّلُ مرور · ٢ فأكثر = تجاوزَ الحدّ */
     var LB = window.LISTEN_LONG || [];
     if(LB.length){
-      var lg = pickFresh(LB.map(function(_,i){ return String(i); }), "listen_long_en", 1)
-                 .map(function(i){ return LB[+i]; });
+      var lg = pickFresh(LB.map(function(_,i){ return String(i); }), "listen_long_en", 1, true)
+                 .map(function(i){ var o = LB[+i]; o.__ck = "listen_long_en|" + i; return o; });
       lgCycle = pickFresh.cycle || 0;
       items = items.concat(lg);          /* الطويلُ آخرًا: يبدأ بالأسهل */
     }
@@ -5366,6 +5395,12 @@ if(!META[who] || !DATA[who]){
            بلغته أذنُه. والمفتاحُ أوّلُ ستّةٍ وثلاثينَ حرفًا من النصِّ
            فيُعرَف ولا يُثقَل الصفّ. */
         if(heardKeys.indexOf(it.t.slice(0,36)) < 0) heardKeys.push(it.t.slice(0,36));
+        /* ويُوسَم الآنَ في سجلِّ الطزاجةِ لا عند البناء: مقطعٌ لم يُشغَّل
+           لا يُحسَب مسموعًا، فلا تُستهلَك طزاجةُ البنكِ بفتحِ الصفحة. */
+        if(it.__ck && plays === 1){
+          var __p = String(it.__ck).split("|");
+          try{ pickFresh.commit(__p[0], [__p[1]]); }catch(e){}
+        }
         cnt.textContent = plays === 1
           ? "سمعته مرّة — وهذا شرط الاختبار. جاوب من اللي سمعت."
           : ("سمعته "+plays+" مرّات — فهذي الجلسة تدريب، ما تُحسب في نسبتك.");
