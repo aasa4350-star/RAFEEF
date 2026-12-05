@@ -68,7 +68,7 @@ window.STUDY_TAG  = "en8";
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
   .locked{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 18px;text-align:center;color:var(--muted)}
 </style>
-<script src="build-check.js?v=0adb837ed2" defer></script>
+<script src="build-check.js?v=ae78b4c5aa" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -996,6 +996,31 @@ var U5 = [u5Count, u5SomeAny, u5Part, u5TooEnough, u5WouldLike];
 var U6 = [u6PastBe, u6PastReg, u6PastIrr, u6PastQ, u6Intens];
 var U7 = [u7There, u7Ago, u7Indef, u7BecSo, u7SoNeither];
 var U8 = [u8Advice, u8Should, u8When, u8Pron, u8Poss, u8Body];
+/* ═══ 📝 اختبارُ الإنجليزي — الوحداتُ ٤ و٥ و٦ (خاصٌّ برفيف) ═══════════
+   بلاغُ الأب (٥ ديسمبر ٢٠٢٦): «الأربعاء إن شاء الله اختبار الإنجليزي
+   في الوحدة الرابعة والخامسة والسادسة».
+
+   والثلاثُ تقع في بابَين من أبوابِ الصفحة (١–٤ و٥–٨) فلا يجمعها تبويبٌ
+   واحد — وهي الحالُ نفسُها في رياضيّاتِها، فعولجت بالعلاجِ نفسِه.
+
+   وخمسةٌ من كلِّ وحدةٍ لا سحبٌ عشوائيٌّ من بنكٍ واحد: العشوائيُّ يُسقِط
+   وحدةً من الثلاثِ في بعضِ الأوراق، واختبارُ المدى يُراد به المدى كلُّه.
+
+   وقِيس قبل البناءِ (٥ ديسمبر): الرابعةُ ٨٤٪ في ٤٩ سؤالًا، والخامسةُ
+   ٩٣٪ في ٣٠، والسادسةُ ١٠٠٪ في **عشرةِ أسئلةٍ** جلسةً واحدةً قبل
+   أربعين يومًا — فمئةُ المئةِ فيها رقمٌ لا يُبنى عليه. */
+var X3_UNITS = [["Unit 4", U4], ["Unit 5", U5], ["Unit 6", U6]];
+var X3_GENS  = U4.concat(U5, U6);
+var X3_PER   = 5;                              /* خمسةٌ من كلِّ وحدةٍ ⟵ ١٥ */
+var X3_N     = X3_UNITS.length * X3_PER;
+function x3Pick(){
+  var out = [];
+  X3_UNITS.forEach(function(U){
+    genN(U[1], X3_PER).forEach(function(q){ out.push(q); });
+  });
+  return shuffle(out);
+}
+
 var EXP1 = U1.concat(U2, U3, U4);
 var EXP2 = U5.concat(U6, U7, U8);
 /* الاسمان ALLU وALLU2 مقصودان: checks/pages.js يجمع المولّدات من
@@ -1063,6 +1088,12 @@ if(!NAMES[who]){
     u4:{tab:"4 Pastimes", gens:U4, n:10, intro:"<b><span class=ltr>Unit 4 — Favorite Pastimes</span> (ص <span class=ltr>26–33</span>):</b> الروتين اليوميّ والهوايات والقدرات · <span class=ltr>How often</span>، وعبارات التكرار <span class=ltr>once a week</span>، وظروف التكرار ومواضعها، و<span class=ltr>know how to</span>، والأفعال بعدها <span class=ltr>gerund</span> أو <span class=ltr>infinitive</span>.", label:"إنجليزي م٢ — Unit 4"},
     exp1:{tab:"مراجعة 1–4 ✅", gens:EXP1, n:10, intro:"<b><span class=ltr>Expansion — Units 1–4</span> (ص <span class=ltr>34–39</span>):</b> مراجعةُ لغةٍ على قواعد الوحدات الأربع كما في <span class=ltr>Language Review</span>.", label:"إنجليزي م٢ — مراجعة 1-4"},
 
+    allx:{tab:"اختبار الأربعاء 📝", gens:X3_GENS, n:X3_N, pick:x3Pick,
+        intro:"<b>📝 اختبار الأربعاء — الوحدات <span class=ltr>4</span> و<span class=ltr>5</span> و<span class=ltr>6</span></b> · "+
+          "<span class=ltr>Favorite Pastimes</span> · <span class=ltr>Is There Any Ice Cream?</span> · <span class=ltr>What Was It Like?</span>"+
+          "<div style='margin-top:6px;color:var(--muted);font-weight:700'>خمسة أسئلة من كل وحدة ("+X3_N+" سؤالًا) — مخلوطة، مثل الاختبار: ما يُقال لك من أيّ وحدة السؤال.</div>",
+        label:"إنجليزي م٢ — اختبار الوحدات 4-6 📝"},
+
     all2:{tab:"اختبار شامل 📝", gens:ALLU2, n:12, intro:"<b>اختبار شامل</b> على الوحدات <span class=ltr>5–8</span>.", label:"إنجليزي م٢ — شامل و5-8"},
     u5:{tab:"5 Ice Cream", gens:U5, n:10, intro:"<b><span class=ltr>Unit 5 — Is There Any Ice Cream?</span> (ص <span class=ltr>40–47</span>):</b> الحديث عن الطعام والطلب من القائمة والتفضيل بـ<span class=ltr>would like</span> · المعدود وغير المعدود، و<span class=ltr>some/any</span>، ووحدات الكمّية، و<span class=ltr>too/enough</span>.", label:"إنجليزي م٢ — Unit 5"},
     u6:{tab:"6 What Was It", gens:U6, n:10, intro:"<b><span class=ltr>Unit 6 — What Was It Like?</span> (ص <span class=ltr>48–55</span>):</b> السؤال عن الماضي ووصفه وإبداء الرأي · الماضي من <span class=ltr>be</span>، والأفعال المنتظمة والشاذّة، والمُقوِّيات مع الصفات.", label:"إنجليزي م٢ — Unit 6"},
@@ -1072,13 +1103,22 @@ if(!NAMES[who]){
   };
 
   var CHAPS = {
+    /* تبويبُ الاختبارِ أوّلًا ولصاحبتِه وحدَها — ومعرِّفاتُ الوحداتِ تُعاد
+       لا تُنسَخ، فنتيجةُ الوحدةِ واحدةٌ من أيِّ بابٍ دخلت. */
+    cx:{ name:"📝 اختبار الأربعاء", only:"rafeef",
+         unit:'📝 <b>اختبار الإنجليزي — الأربعاء</b> · الوحدات <span class="ltr">4</span> و<span class="ltr">5</span> و<span class="ltr">6</span>',
+         ids:["allx","u4","u5","u6"] },
     p1:{ name:"الوحدات 1–4", unit:'📘 كتابك · <span class="ltr">Part 1</span> · الوحدات <span class="ltr">1–4</span> ومراجعتها (ص <span class="ltr">2–39</span>)',
          ids:["u1","u2","u3","u4","exp1","all1"] },
     p2:{ name:"الوحدات 5–8", unit:'📘 كتابك · <span class="ltr">Part 1</span> · الوحدات <span class="ltr">5–8</span> ومراجعتها (ص <span class="ltr">40–77</span>)',
          ids:["u5","u6","u7","u8","exp2","all2"] }
   };
-  var ALL_IDS = ["all1","all2"];
-  var curCh = "p1", curId = "u1";
+  var ALL_IDS = ["all1","all2","allx"];
+  /* وتبويبٌ بـonly لا يراه غيرُ صاحبتِه، وأوّلُ المتاحِ هو المفتوح */
+  var CHAP_KEYS = Object.keys(CHAPS).filter(function(c){
+    return !CHAPS[c].only || CHAPS[c].only === who;
+  });
+  var curCh = CHAP_KEYS[0], curId = CHAPS[curCh].ids[0];
 
   function panelOf(id){
     var pan = document.getElementById("p_"+id);
@@ -1144,7 +1184,9 @@ if(!NAMES[who]){
 
   function render(id){
     var c = CFG[id], sec = panelOf(id);
-    var items = genN(c.gens, c.n);
+    /* وللاختبارِ المحدَّدِ ساحبُه: خمسةٌ من كلِّ وحدةٍ لا سحبٌ عشوائيٌّ
+       يُسقِط وحدةً من الثلاث. وما عداه على السحبِ المعتاد. */
+    var items = c.pick ? c.pick() : genN(c.gens, c.n);
     var html = '<div class="intro">'+c.intro+ytLinkHtml(id)+'</div>';
     /* سؤالان في الجولة يُكتب جوابُهما بدل الاختيار — انظر typed.js */
     var typedPick = (window.TYPED ? TYPED.pick(items, 2, "en", function(q){ return q[1][q[2]]; }) : {});
@@ -1227,7 +1269,7 @@ if(!NAMES[who]){
 
   function drawChap(){
     var e=document.getElementById("chapsel");
-    e.innerHTML = Object.keys(CHAPS).map(function(c){
+    e.innerHTML = CHAP_KEYS.map(function(c){
       return '<button data-ch="'+c+'" aria-selected="'+(c===curCh?"true":"false")+'">'+CHAPS[c].name+'</button>';
     }).join("");
     e.querySelectorAll("[data-ch]").forEach(function(b){

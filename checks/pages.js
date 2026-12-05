@@ -356,6 +356,7 @@ function run(){
   issues.push(...dosePath());
   issues.push(...math7Link());
   issues.push(...rafeefTerm2Path());
+  issues.push(...rafeefEn46Path());
   issues.push(...mawhiba3BookPath());
   issues.push(...mawhibaMechGens());
   issues.push(...muthPath());
@@ -3781,6 +3782,48 @@ function rafeefTerm2Path(){
       } catch(e){ out.push({ sev:'تنبيه', file:F, msg:'تعذّر فحصُ الحجبِ: ' + e.message }); }
     }
   }
+  return out;
+}
+
+/* ═══ 📝 اختبارُ الأربعاء لرفيف — الوحداتُ ٤ و٥ و٦ ══════════════════
+   بلاغُ الأب (٥ ديسمبر ٢٠٢٦): «الأربعاء إن شاء الله اختبار الإنجليزي
+   في الوحدة الرابعة والخامسة والسادسة». والثلاثُ تقع في بابَين من
+   أبوابِ الصفحةِ فلا يجمعها تبويبٌ واحد. وثلاثةٌ تنكسر بلا صوت:
+   تُزاد وحدةٌ أو تسقط، أو يعود السحبُ عشوائيًّا فتسقط وحدةٌ من ورقة،
+   أو يراه غيرُها فيُحشَر في شريطِ من لا اختبارَ له. */
+function rafeefEn46Path(){
+  const out = [];
+  const F = 'english8.html', p = path.join(ROOT, F);
+  if (!fs.existsSync(p)) return out;
+  const src = fs.readFileSync(p, 'utf8');
+  const E = m => out.push({ sev:'خطأ', file:F, msg:m });
+
+  const mU = /var X3_UNITS = \[([\s\S]*?)\];/.exec(src);
+  if (!mU) { E('X3_UNITS غائبة — فلا اختبارَ للأربعاء'); return out; }
+  const got = (mU[1].match(/,\s*(U\d)\]/g) || []).map(x => x.replace(/[,\s\]]/g, ''));
+  ['U4','U5','U6'].forEach(u => { if (got.indexOf(u) < 0) E('وحدةٌ ساقطةٌ من اختبارِ الأربعاء: ' + u); });
+  got.forEach(u => { if (['U4','U5','U6'].indexOf(u) < 0) E('وحدةٌ ليست في الاختبارِ أُدخلت: ' + u); });
+  if (got.length !== 3) E('وحداتُ الاختبارِ ' + got.length + ' والمحدَّدُ ثلاث');
+
+  if (!/function x3Pick\(\)/.test(src))
+    E('لا ساحبَ خاصًّا — فالسحبُ العشوائيُّ يُسقِط وحدةً من الثلاثِ في بعضِ الأوراق');
+  if (!/X3_UNITS\.forEach\(function\(U\)\{\s*\n\s*genN\(U\[1\], X3_PER\)/.test(src))
+    E('الساحبُ لا يأخذ من كلِّ وحدةٍ نصيبَها — فالتغطيةُ غيرُ مضمونة');
+  if (!/pick:x3Pick/.test(src))
+    E('القسمُ لا يستعمل ساحبَه — فيعود إلى السحبِ العشوائيّ');
+  if (!/var items = c\.pick \? c\.pick\(\) : genN\(c\.gens, c\.n\);/.test(src))
+    E('العارضُ لا يسأل عن ساحبٍ خاصّ — فـpick معلَنةٌ ولا تعمل');
+  if (!/cx:\{ name:"📝 اختبار الأربعاء", only:"rafeef"/.test(src))
+    E('تبويبُ الاختبارِ ليس خاصًّا برفيف');
+  if (!/return !CHAPS\[c\]\.only \|\| CHAPS\[c\]\.only === who;/.test(src))
+    E('بوّابةُ only معلَنةٌ ولا تُطبَّق — فيراه كلُّ الأبناء');
+  if (!/e\.innerHTML = CHAP_KEYS\.map/.test(src))
+    E('شريطُ الأبوابِ يُبنى من القائمةِ كلِّها لا من المتاحِ لصاحبتِه');
+  if (!/var curCh = CHAP_KEYS\[0\]/.test(src))
+    E('المفتوحُ أوّلًا ليس أوّلَ المتاح — فلا تفتح رفيفُ على اختبارِها');
+  /* ويُعَدُّ مختلطًا فتُحفَظ حصيلةُ كلِّ وحدة */
+  if (!/var ALL_IDS = \["all1","all2","allx"\];/.test(src))
+    E('الاختبارُ ليس في ALL_IDS — فلا يُعامَل معاملةَ المختلط');
   return out;
 }
 
