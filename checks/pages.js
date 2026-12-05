@@ -4589,7 +4589,7 @@ function fatriPartialSave(){
      يمرُّ على القاعدةِ باسمِ المواصفة، وأنّ كلَّ اسمٍ من الأسماءِ
      المعروضةِ للأبِ ما زال موجودًا في مواصفتِه. */
   const SITES = [
-    ['science9.html', ['علوم م٣ — اختبار المذكّرة 📒', 'علوم م٣ — أوراق المعلّم 📄']]
+    ['science9.html', ['علوم م٣ — اختبار المذكّرة 📒', 'علوم م٣ — أوراق المعلّم · نموذج "']]
   ];
   for (const [f, labels] of SITES) {
     const p = path.join(ROOT, f);
@@ -4599,11 +4599,12 @@ function fatriPartialSave(){
       E(f, 'الحفظُ لا يمرُّ على FATRI.row — فتعود «٠ من الورقةِ كلِّها» لمن أجاب عن سؤال');
     /* والاسمُ يُفحَص داخلَ جسدِ المواصفةِ لا في الملفِّ كلِّه: هو مكتوبٌ
        مرّتَين (CFG للعنوان، والمواصفةُ للحفظ)، فبحثٌ عامٌّ يرضيه الأوّلُ
-       ويمرّ على كسرِ الثاني. */
-    const specs = (src.match(/var \w+_SPEC = \{[\s\S]*?\n  \};/g) || []).join('\n');
+       ويمرّ على كسرِ الثاني. ومواصفةُ النموذجِ تُبنى بدالّةٍ لا بمتغيّر. */
+    const specs = (src.match(/var \w+_SPEC = \{[\s\S]*?\n  \};/g) || [])
+      .concat(src.match(/function wrqSpec\(i\)\{[\s\S]*?\n  \}/g) || []).join('\n');
     for (const label of labels)
-      if (specs.indexOf('label:"' + label + '"') < 0)
-        E(f, 'اسمُ «' + label + '» سقط من مواصفتِه — فلا يظهر في تقريرِ الأب');
+      if (specs.indexOf('label:"' + label) < 0)
+        E(f, 'اسمُ «' + label.replace(/"$/, '…') + '» سقط من مواصفتِه — فلا يظهر في تقريرِ الأب');
     if (src.indexOf('answered: Object.keys(answered).length') < 0)
       E(f, 'عددُ ما أجابه لا يُمرَّر إلى القاعدة');
   }
@@ -5299,25 +5300,76 @@ function muthPath(){
      المصدر، وبنكُه في sci9-papers.js. */
   if (!/<script src="sci9-papers\.js/.test(src))
     E('بنكُ أوراقِ المعلّم (sci9-papers.js) غيرُ محمَّلٍ — فالبابُ فارغٌ عند الطالب');
-  if (!/wrq:\s*\{\s*name:"📄 أوراق المعلّم", ids:\["wrq"\]/.test(src))
+  if (!/wrq:\s*\{\s*name:"📄 أوراق المعلّم", ids:WRQ_IDS/.test(src))
     E('بابُ أوراقِ المعلّمِ غيرُ مسجَّلٍ في CHAPS — لا يظهر للطالب');
-  if (!/CFG\.wrq\s*=/.test(src))
-    E('CFG.wrq مفقود — لا تبويبَ لأوراقِ المعلّم');
-  if (!/else if\(id==="wrq"\)\{[^}]*renderExam\(WRQ_SPEC\);/.test(src))
-    E('لوحةُ أوراقِ المعلّمِ لا تُرسَم — يُنقَر التبويبُ فلا يظهر شيء');
-  /* وكذلك اسمُ الأوراق: في CFG.wrq وفي WRQ_SPEC — والمفحوصُ الثاني */
-  const wm = /var WRQ_SPEC = \{[\s\S]*?\n  \};/.exec(src);
-  if (!wm) E('مواصفةُ لوحةِ أوراقِ المعلّم (WRQ_SPEC) مفقودة');
-  else if (!/label:"علوم م٣ — أوراق المعلّم 📄"/.test(wm[0]))
-    E('نتيجةُ أوراقِ المعلّمِ لا تُحفَظ باسمِها — فلا تظهر في تقريرِ الأب');
-  /* المقاديرُ محسوبةٌ من البنكِ لا مكتوبةٌ بيدٍ: لو زِيد موضوعٌ حين
-     تصل الأوراقُ السبعُ الباقيةُ انضبط المجموعُ وحدَه. */
-  if (!/var WRQ_MCQ\s*=\s*WRQ_KEYS\.reduce\(/.test(src))
-    E('عددُ أسئلةِ أوراقِ المعلّمِ مكتوبٌ بيدٍ لا محسوبٌ من البنك — فيكذب الشريطُ إذا زِيد موضوع');
-  if (!/var WRQ_TOTAL\s*=\s*WRQ_MCQ \+ WRQ_ESSAY;/.test(src))
-    E('مجموعُ درجاتِ أوراقِ المعلّمِ لا يُجمَع من جزأيه');
-  if (!/WRQ_KEYS\.map\(function\(k\)\{ return WRQ\.essay\[k\]; \}\)/.test(src))
-    E('مقاليّاتُ أوراقِ المعلّمِ لا تُسحَب من كلِّ موضوعٍ على حدة — فقد تقع كلُّها في موضوعٍ واحد');
+  if (!/CFG\[s\.key\] = \{ tab:"نموذج "/.test(src))
+    E('تبويباتُ النماذجِ المرقَّمةِ مفقودة — لا يظهر للطالبِ نموذجٌ يفتحه');
+  if (!/else if\(WRQ_BY\[id\]\)\{[^}]*renderExam\(WRQ_BY\[id\]\);/.test(src))
+    E('لوحةُ النموذجِ لا تُرسَم — يُنقَر التبويبُ فلا يظهر شيء');
+  /* ═══ النماذجُ المرقَّمة — طلبُ الأبِ ٥ ديسمبر ٢٠٢٦ ═══════════════
+     «ودي ترقم كل النماذج عشان ما تفوتنا الأسئلة». فالقسمةُ لازمةٌ أن
+     تكون <b>تامّةً</b>: كلُّ سؤالٍ في نموذجٍ واحدٍ لا غير. ولا يُفحَص
+     هذا بالنظرِ في النصِّ بل بتشغيلِ القسمةِ نفسِها على أطوالِ البنوك. */
+  /* أطوالُ بنوكِ الأوراقِ تُقرأ بتشغيلِ الملفِّ لا بعدِّ الأقواسِ في نصِّه */
+  let PKLENS = null;
+  try {
+    const _w = {};
+    new Function('window', fs.readFileSync(path.join(ROOT, 'sci9-papers.js'), 'utf8'))(_w);
+    const _b = _w.SCI9_PAPERS && _w.SCI9_PAPERS.bank;
+    if (_b){ PKLENS = {}; for (const k of Object.keys(_b)) PKLENS[k] = _b[k].length; }
+  } catch(e){}
+  if (!PKLENS) E('بنكُ أوراقِ المعلّمِ لا يُشغَّل — فلا تُفحَص قسمتُه على النماذج');
+
+  const wsp = /function wrqSpec\(i\)\{[\s\S]*?\n  \}/.exec(src);
+  if (!wsp) E('بانيةُ مواصفةِ النموذج (wrqSpec) مفقودة');
+  else if (wsp[0].indexOf('label:"علوم م٣ — أوراق المعلّم · نموذج "') < 0)
+    E('نتيجةُ النموذجِ لا تُحفَظ باسمِه المرقَّم — فلا يَعرِف الأبُ أيَّ نموذجٍ أتمَّه ابنُه');
+  else if (!/total:mcq \+ es/.test(wsp[0]))
+    E('مجموعُ درجاتِ النموذجِ لا يُجمَع من جزأيه');
+  if (!/var ESS = S\.essays\.map\(function\(bank, j\)\{\s*\n\s*return \(S\.eIdx == null\) \? gp\(bank\) : bank\[\(S\.eIdx \+ j\) % bank\.length\];/.test(src))
+    E('مقاليّاتُ النموذجِ لا تدور على بنوكِها — فيتكرّر المقاليُّ نفسُه في النماذجِ كلِّها');
+  if (!/muthSlice\(S\.bank\[k\], S\.slice\)/.test(src))
+    E('النموذجُ يسحب عشوائيًّا لا يأخذ شريحتَه — فتفوت أسئلةٌ وتتكرّر أخرى، وهي علّةُ الترقيمِ نفسُها');
+  /* ═══ وخلطُ الخياراتِ يُفحَص داخلَ muthSlice وحدَها ══════════════
+     حارسُ الخلطِ القديمُ مقصورٌ على جسدِ muthPick، فنجت طفرةٌ نزعت
+     الخلطَ من muthSlice وحدَها: النموذجُ ثابتُ الأسئلةِ، فلو ثبت
+     موضعُ الجوابِ أيضًا حفظ الطالبُ «الثالثُ دائمًا» لا العلم. */
+  const ms = /function muthSlice\(bank, i\)\{[\s\S]*?\n  \}/.exec(src);
+  if (!ms) E('شريحةُ النموذج (muthSlice) مفقودة');
+  else {
+    if (!/shuffle\(o\);/.test(ms[0]))
+      E('خياراتُ النموذجِ لا تُخلَط — وأسئلتُه ثابتةٌ، فيُحفَظ موضعُ الجوابِ لا الجواب');
+    if (!/o\.indexOf\(q\[1\]\[0\]\)/.test(ms[0]))
+      E('فهرسُ الجوابِ في شريحةِ النموذجِ لا يتبع الخلطَ — يُعلَّم خيارٌ ليس هو الجواب');
+    if (!/bank\.slice\(r\[0\], r\[1\]\)/.test(ms[0]))
+      E('شريحةُ النموذجِ لا تؤخَذ من موضعِها في البنك');
+  }
+
+  const wn = /var WRQ_N\s*=\s*(\d+);/.exec(src);
+  const wp = /function wrqPart\(len, i\)\{[\s\S]*?\n  \}/.exec(src);
+  if (!wn) E('عددُ النماذجِ (WRQ_N) مفقود');
+  if (!wp) E('قسمةُ النموذج (wrqPart) مفقودة');
+  if (wn && wp && PKLENS){
+    let part = null;
+    try { part = new Function('WRQ_N', wp[0] + '; return wrqPart;')(+wn[1]); } catch(e){}
+    if (typeof part !== 'function') E('قسمةُ النموذج لا تُشغَّل');
+    else for (const [k, len] of Object.entries(PKLENS)){
+      const seen = new Array(len).fill(0);
+      let bad = null;
+      for (let i = 0; i < +wn[1]; i++){
+        const r = part(len, i);
+        if (!Array.isArray(r) || r.length !== 2 || r[0] > r[1] || r[0] < 0 || r[1] > len)
+          { bad = 'الشريحةُ ' + (i + 1) + ' خارجَ البنك'; break; }
+        for (let j = r[0]; j < r[1]; j++) seen[j]++;
+      }
+      if (!bad){
+        const miss = seen.filter(x => x === 0).length, dup = seen.filter(x => x > 1).length;
+        if (miss) bad = miss + ' سؤالًا لا يقع في أيِّ نموذج — فيفوت الطالبَ';
+        else if (dup) bad = dup + ' سؤالًا يقع في أكثرَ من نموذج — فيتكرّر عليه';
+      }
+      if (bad) E('قسمةُ بنكِ «' + k + '» على ' + wn[1] + ' نماذجَ ليست تامّةً: ' + bad);
+    }
+  }
 
   /* بنوكُ الأسئلةِ: بنيةٌ سليمةٌ، وسعةٌ لا تُكرِّر */
   const BANKS = { MUTH_SCI:'sci', MUTH_EQ:'eq', MUTH_VOLC:'volc',
@@ -5359,8 +5411,10 @@ function muthPath(){
     E('المقاليّاتُ الأربعةُ لا تُسحَب من الأشكالِ الأربعةِ كلٍّ على حدة');
   if (!/essays:MUTH_E,/.test(src))
     E('مواصفةُ المذكّرةِ لا تحمل أشكالَها الأربعة');
-  if (!/var ESS = S\.essays\.map\(function\(bank\)\{ return gp\(bank\); \}\);/.test(src))
+  if (!/var ESS = S\.essays\.map\(function\(bank, j\)\{/.test(src))
     E('سحبُ المقاليّاتِ لا يتبع الأشكالَ كلًّا على حدة — فقد تقع كلُّها في شكلٍ واحد');
+  if (!/\(S\.eIdx == null\) \? gp\(bank\)/.test(src))
+    E('اختبارُ المذكّرةِ لم يَعُد يسحب مقاليَّه بالقرعة — فيثبت المقاليُّ نفسُه في كلِّ مرّة');
 
   /* ═══ ما رفعه الأبُ لا يعود صامتًا ══════════════════════════════════
      «الأسئلة المقالية هذي وكذلك سؤال التخمر — شلها لأنها تكرّرت عليه

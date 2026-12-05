@@ -59,7 +59,7 @@
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
   .locked{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 18px;text-align:center;color:var(--muted)}
 </style>
-<script src="build-check.js?v=cf929a790c" defer></script>
+<script src="build-check.js?v=13b22252ff" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -1449,26 +1449,72 @@ if(!NAMES[who]){
      مستقلّةٌ بموضوعاتٍ لم تكن في الصفحةِ أصلًا (انقسامُ الخليّةِ
      والوراثةُ ونماذجُ الذرّة). وبنكُها في sci9-papers.js.
 
-     والمقاديرُ محسوبةٌ من البنكِ لا مكتوبةٌ بيدي — فلو زِيد موضوعٌ
-     حين تصل الورقةُ ⑩ الباقيةُ انضبط المجموعُ وحدَه، ولم يبقَ رقمٌ
-     قديمٌ يكذب على الطالبِ في سطرِ الوحدةِ أو في شريطِ الدرجات. */
+     ═══ نماذجُ مرقَّمةٌ لا سحبٌ عشوائيّ ═══════════════════════════
+     طلبُ الأب (٥ ديسمبر ٢٠٢٦) بعد أن رأى حجمَ البنك: «تقريبًا ٧
+     نماذج أسئلة · ودي ترقم كل النماذج عشان ما تفوتنا الأسئلة».
+
+     وعلّتُه صحيحة: السحبُ العشوائيُّ يضمن التنويعَ ولا يضمن
+     التغطية — فقد يمرُّ حسنٌ على سؤالٍ ثلاثًا ولا يرى آخرَ أبدًا،
+     ولا سبيلَ للأبِ أن يعرف أيَّ الأسئلةِ بقيت. فصارت الأسئلةُ
+     مقسومةً على سبعةِ نماذجَ مرقَّمةٍ قسمةً تامّة: كلُّ سؤالٍ في
+     البنكِ يقع في نموذجٍ واحدٍ لا غير، فمن أتمَّ النماذجَ السبعةَ
+     فقد مرَّ على البنكِ كلِّه بلا سقوطٍ ولا تكرار.
+
+     ويبقى الخلطُ حيًّا داخلَ النموذج: ترتيبُ الأسئلةِ وترتيبُ
+     الخياراتِ يتغيّران كلَّ مرّة — فالثابتُ ما يُسأل لا موضعُ
+     جوابِه، وإلّا حفظ الطالبُ المواضعَ لا العلم.
+
+     ولكلِّ نموذجٍ اسمُه في تقريرِ الأب، فيُعرَف أيُّها أتمَّه. */
   var WRQ       = window.SCI9_PAPERS || { bank:{}, essay:{}, label:{}, per:{} };
-  var WRQ_KEYS  = Object.keys(WRQ.per);
-  var WRQ_MCQ   = WRQ_KEYS.reduce(function(a,k){ return a + WRQ.per[k]; }, 0);
+  var WRQ_KEYS  = Object.keys(WRQ.bank);
+  var WRQ_N     = 7;                      /* عددُ النماذجِ المرقَّمة */
   var WRQ_EMARK = 3;
-  var WRQ_ESSAY = WRQ_KEYS.length * WRQ_EMARK;
-  var WRQ_TOTAL = WRQ_MCQ + WRQ_ESSAY;
+  var WRQ_QN    = WRQ_KEYS.reduce(function(a,k){ return a + WRQ.bank[k].length; }, 0);
   var arNum = function(n){ return String(n).split("").map(function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d] || d; }).join(""); };
 
+  /* قسمةٌ متوازنةٌ تستوعب البنكَ كلَّه: أجزاءٌ تتفاوت بواحدٍ على
+     الأكثر، وآخرُها ينتهي عند آخرِ سؤالٍ في البنكِ بالضبط. */
+  function wrqPart(len, i){
+    var b = Math.floor(len / WRQ_N), r = len % WRQ_N;
+    var s = i * b + Math.min(i, r);
+    return [s, s + b + (i < r ? 1 : 0)];
+  }
+  function wrqCount(i){
+    return WRQ_KEYS.reduce(function(a, k){
+      var p = wrqPart(WRQ.bank[k].length, i); return a + (p[1] - p[0]);
+    }, 0);
+  }
+  function wrqSpec(i){
+    var mcq = wrqCount(i), es = WRQ_KEYS.length * WRQ_EMARK;
+    return {
+      key:"wrq" + (i + 1), bank:WRQ.bank, ar:WRQ.label, slice:i, eIdx:i,
+      essays:WRQ_KEYS.map(function(k){ return WRQ.essay[k]; }),
+      mcq:mcq, emark:WRQ_EMARK, essay:es, total:mcq + es,
+      title:"📄 أوراق المعلّم — النموذج " + arNum(i + 1),
+      head:"<b>" + arNum(mcq) + " سؤالًا و" + arNum(WRQ_KEYS.length) +
+           " مقاليّات · " + arNum(mcq + es) + " درجة</b> — درجةٌ لكلّ سؤالِ اختيار، وثلاثٌ لكلّ مقاليّ.",
+      note:"النموذج " + arNum(i + 1) + " من " + arNum(WRQ_N) +
+           " — أسئلتُه ثابتةٌ بعينِها، فمن أتمَّ النماذجَ كلَّها مرَّ على كلِّ سؤالٍ في أوراقِ معلّمك.",
+      label:"علوم م٣ — أوراق المعلّم · نموذج " + arNum(i + 1) + " 📄"
+    };
+  }
+  var WRQ_SPECS = [], WRQ_BY = {}, WRQ_IDS = [];
+  for (var __w = 0; __w < WRQ_N; __w++){
+    var __s = wrqSpec(__w);
+    WRQ_SPECS.push(__s); WRQ_BY[__s.key] = __s; WRQ_IDS.push(__s.key);
+  }
+
   CHAPS = Object.assign({
-    wrq:{ name:"📄 أوراق المعلّم", ids:["wrq"],
+    wrq:{ name:"📄 أوراق المعلّم", ids:WRQ_IDS,
     unit:'📄 <b>أوراق المعلّم</b> — ' +
          WRQ_KEYS.map(function(k){ return WRQ.label[k]; }).join(" · ") +
-         ' · ' + arNum(WRQ_MCQ) + ' سؤالًا و' + arNum(WRQ_KEYS.length) +
-         ' مقاليّات · ' + arNum(WRQ_TOTAL) + ' درجة' } }, CHAPS);
-  CFG.wrq = { tab:"أوراق المعلّم 📄", gens:[], n:0, intro:"", label:"علوم م٣ — أوراق المعلّم 📄" };
+         ' · ' + arNum(WRQ_N) + ' نماذجَ مرقَّمةٍ تستوعب ' + arNum(WRQ_QN) +
+         ' سؤالًا بلا تكرارٍ ولا سقوط' } }, CHAPS);
+  WRQ_SPECS.forEach(function(s, i){
+    CFG[s.key] = { tab:"نموذج " + arNum(i + 1), gens:[], n:0, intro:"", label:s.label };
+  });
 
-  var curCh = "wrq", curId = "wrq";
+  var curCh = "wrq", curId = WRQ_IDS[0];
 
   function panelOf(id){
     var pan = document.getElementById("p_"+id);
@@ -1684,15 +1730,20 @@ if(!NAMES[who]){
     note:"كلّه من مذكّرة معلّمك: تطبيقات الدروس وواجباتها وأوراق العمل والمراجعات.",
     label:"علوم م٣ — اختبار المذكّرة 📒"
   };
-  var WRQ_SPEC = {
-    key:"wrq", per:WRQ.per, bank:WRQ.bank, ar:WRQ.label,
-    essays:WRQ_KEYS.map(function(k){ return WRQ.essay[k]; }),
-    mcq:WRQ_MCQ, emark:WRQ_EMARK, essay:WRQ_ESSAY, total:WRQ_TOTAL,
-    title:"📄 أوراق المعلّم — العلوم",
-    head:"<b>"+WRQ_MCQ+" سؤالًا و"+WRQ_KEYS.length+" مقاليّات · "+WRQ_TOTAL+" درجة</b> — درجةٌ لكلّ سؤالِ اختيار، وثلاثٌ لكلّ مقاليّ.",
-    note:"كلّه من أوراق معلّمك نفسِها: تطبيقات الدروس وواجباتها وأوراق العمل والمراجعات.",
-    label:"علوم م٣ — أوراق المعلّم 📄"
-  };
+  /* ونموذجُ أوراقِ المعلّمِ يُبنى في موضعِه أعلاه (wrqSpec) لأنّ
+     سطرَ الوحدةِ وتبويباتِه تحتاجه قبل هذا الموضع. */
+
+  /* شريحةُ النموذجِ المرقَّم: أسئلةٌ بعينِها لا تُسحَب عشوائيًّا —
+     فلا يفوت سؤالٌ ولا يتكرّر. والخياراتُ تُخلَط كعادتِها، فالثابتُ
+     ما يُسأل لا موضعُ جوابِه. */
+  function muthSlice(bank, i){
+    var r = wrqPart(bank.length, i);
+    return bank.slice(r[0], r[1]).map(function(q){
+      var o = q[1].slice();
+      shuffle(o);
+      return [q[0], o, o.indexOf(q[1][0]), q[2]];
+    });
+  }
 
   /* سحبُ ن سؤالًا مختلفًا من بنكٍ واحد، وخلطُ خياراتِ كلِّ سؤال.
      والخلطُ لازمٌ: ترتيبُ المذكّرةِ ثابتٌ، فلو عُرِضت كما هي حفظ
@@ -1710,15 +1761,17 @@ if(!NAMES[who]){
   function renderExam(S){
     var sec = panelOf(S.key);
     var items = [];
-    Object.keys(S.per).forEach(function(k){
-      muthPick(S.bank[k], S.per[k]).forEach(function(q){
-        q.__lesson = S.ar[k]; items.push(q);
-      });
+    Object.keys(S.per || S.bank).forEach(function(k){
+      (S.slice == null ? muthPick(S.bank[k], S.per[k]) : muthSlice(S.bank[k], S.slice))
+        .forEach(function(q){ q.__lesson = S.ar[k]; items.push(q); });
     });
     shuffle(items);
     /* مقاليٌّ من كلِّ شكلٍ من أشكالِ الأوراق، لا عدّةٌ عشوائيّةٌ قد
-       تقع كلُّها في شكلٍ واحد. */
-    var ESS = S.essays.map(function(bank){ return gp(bank); });
+       تقع كلُّها في شكلٍ واحد. وفي النموذجِ المرقَّمِ يُختار بدورِه
+       لا بالقرعة، فتُستوعَب بنوكُ المقاليِّ على النماذجِ السبعة. */
+    var ESS = S.essays.map(function(bank, j){
+      return (S.eIdx == null) ? gp(bank) : bank[(S.eIdx + j) % bank.length];
+    });
 
     var html =
       '<div class="intro" style="border:1.5px solid var(--accent);background:var(--card)">'+
@@ -1853,7 +1906,7 @@ if(!NAMES[who]){
     curId = id;
     if(id==="rem"){ renderRem(); }
     else if(id==="muth"){ if(!pan.innerHTML || (pan._done && pan._done())) renderExam(MUTH_SPEC); }
-    else if(id==="wrq"){ if(!pan.innerHTML || (pan._done && pan._done())) renderExam(WRQ_SPEC); }
+    else if(WRQ_BY[id]){ if(!pan.innerHTML || (pan._done && pan._done())) renderExam(WRQ_BY[id]); }
     else if(!pan.innerHTML || (pan._done && pan._done())) render(id);
   }
   function drawTabs(){
