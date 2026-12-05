@@ -12,6 +12,7 @@
 <script src="rules-print.js?v=20261010"></script>
 <script src="attempts-queue.js"></script>
 <script src="fatri-save.js?v=20261019"></script>
+<script src="sci9-papers.js?v=20261205"></script>
 <style>
   :root{
     --accent:#0891b2; --accent-deep:#0e7490;
@@ -33,8 +34,9 @@
   .bar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
   .bar a{text-decoration:none;background:var(--card);border:1px solid var(--line);color:var(--ink);padding:10px 15px;border-radius:12px;font-weight:700;font-size:.9rem;box-shadow:var(--shadow)}
   .unit{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:6px 0 12px;box-shadow:var(--shadow);font-weight:800}
-  .chapsel{display:flex;gap:8px;margin:14px 0 8px}
-  .chapsel button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--muted);padding:11px 8px;border-radius:13px;font-weight:800;font-size:.95rem;cursor:pointer;font-family:inherit;box-shadow:var(--shadow)}
+  /* خمسةُ أبوابٍ لا تَسَعُ صفًّا واحدًا على الجوّال — فتلتفُّ ولا تنضغط */
+  .chapsel{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px}
+  .chapsel button{flex:1 1 calc(33.333% - 6px);min-width:104px;border:1px solid var(--line);background:var(--card);color:var(--muted);padding:11px 8px;border-radius:13px;font-weight:800;font-size:.95rem;cursor:pointer;font-family:inherit;box-shadow:var(--shadow)}
   .chapsel button[aria-selected="true"]{background:var(--accent-deep);color:#fff;border-color:var(--accent-deep)}
   .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}
   .tabs button{flex:1;min-width:105px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:11px 6px;border-radius:13px;font-size:.9rem;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:var(--shadow)}
@@ -57,7 +59,7 @@
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
   .locked{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 18px;text-align:center;color:var(--muted)}
 </style>
-<script src="build-check.js?v=ae78b4c5aa" defer></script>
+<script src="build-check.js?v=cf929a790c" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -1440,7 +1442,33 @@ if(!NAMES[who]){
     unit:'📒 <b>اختبار المذكّرة</b> — من مذكّرة المعلّم: طبيعة العلم · الزلازل والبراكين والصفائح · أنشطة في الخلية · ٢٠ سؤالًا وأربعةُ مقاليّات · ٣٢ درجة' } }, CHAPS);
   CFG.muth  = { tab:"المذكّرة 📒", gens:[], n:0, intro:"", label:"علوم م٣ — اختبار المذكّرة 📒" };
 
-  var curCh = "muth", curId = "muth";
+  /* ═══ أوراقُ المعلّم — بابٌ وحيدٌ في فصلِه ═══════════════════════
+     ٥ ديسمبر ٢٠٢٦: أرسل الأبُ صورَ أوراقِ المعلّمِ ورقةً ورقةً وقال:
+     «حطّها كما هي — لحسن عنده اختبار يوم الخميس القادم». وأُفرِدت
+     عن «اختبار المذكّرة» لأنّ مصدرَها غيرُ مصدرِه: هذه أوراقٌ
+     مستقلّةٌ بموضوعاتٍ لم تكن في الصفحةِ أصلًا (انقسامُ الخليّةِ
+     والوراثةُ ونماذجُ الذرّة). وبنكُها في sci9-papers.js.
+
+     والمقاديرُ محسوبةٌ من البنكِ لا مكتوبةٌ بيدي — فلو زِيد موضوعٌ
+     حين تصل الورقةُ ⑩ الباقيةُ انضبط المجموعُ وحدَه، ولم يبقَ رقمٌ
+     قديمٌ يكذب على الطالبِ في سطرِ الوحدةِ أو في شريطِ الدرجات. */
+  var WRQ       = window.SCI9_PAPERS || { bank:{}, essay:{}, label:{}, per:{} };
+  var WRQ_KEYS  = Object.keys(WRQ.per);
+  var WRQ_MCQ   = WRQ_KEYS.reduce(function(a,k){ return a + WRQ.per[k]; }, 0);
+  var WRQ_EMARK = 3;
+  var WRQ_ESSAY = WRQ_KEYS.length * WRQ_EMARK;
+  var WRQ_TOTAL = WRQ_MCQ + WRQ_ESSAY;
+  var arNum = function(n){ return String(n).split("").map(function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d] || d; }).join(""); };
+
+  CHAPS = Object.assign({
+    wrq:{ name:"📄 أوراق المعلّم", ids:["wrq"],
+    unit:'📄 <b>أوراق المعلّم</b> — ' +
+         WRQ_KEYS.map(function(k){ return WRQ.label[k]; }).join(" · ") +
+         ' · ' + arNum(WRQ_MCQ) + ' سؤالًا و' + arNum(WRQ_KEYS.length) +
+         ' مقاليّات · ' + arNum(WRQ_TOTAL) + ' درجة' } }, CHAPS);
+  CFG.wrq = { tab:"أوراق المعلّم 📄", gens:[], n:0, intro:"", label:"علوم م٣ — أوراق المعلّم 📄" };
+
+  var curCh = "wrq", curId = "wrq";
 
   function panelOf(id){
     var pan = document.getElementById("p_"+id);
@@ -1646,6 +1674,26 @@ if(!NAMES[who]){
   var MUTH_AR = { sci:"طبيعة العلم", eq:"الزلازل", volc:"البراكين",
                   plate:"الصفائح التكتونية", cell:"أنشطة في الخلية" };
 
+  /* مواصفةُ الاختبار: محرّكٌ واحدٌ يخدم البنكَين، فما أُصلِح في أحدِهما
+     أُصلِح في الآخر. */
+  var MUTH_SPEC = {
+    key:"muth", per:MUTH_PER, bank:MUTH_BANK, ar:MUTH_AR, essays:MUTH_E,
+    mcq:MUTH_MCQ, emark:MUTH_EMARK, essay:MUTH_ESSAY, total:MUTH_TOTAL,
+    title:"📒 اختبار المذكّرة — العلوم",
+    head:"<b>٢٠ سؤالًا وأربعةُ مقاليّات · ٣٢ درجة</b> — درجةٌ لكلّ سؤالِ اختيار، وثلاثٌ لكلّ مقاليّ.",
+    note:"كلّه من مذكّرة معلّمك: تطبيقات الدروس وواجباتها وأوراق العمل والمراجعات.",
+    label:"علوم م٣ — اختبار المذكّرة 📒"
+  };
+  var WRQ_SPEC = {
+    key:"wrq", per:WRQ.per, bank:WRQ.bank, ar:WRQ.label,
+    essays:WRQ_KEYS.map(function(k){ return WRQ.essay[k]; }),
+    mcq:WRQ_MCQ, emark:WRQ_EMARK, essay:WRQ_ESSAY, total:WRQ_TOTAL,
+    title:"📄 أوراق المعلّم — العلوم",
+    head:"<b>"+WRQ_MCQ+" سؤالًا و"+WRQ_KEYS.length+" مقاليّات · "+WRQ_TOTAL+" درجة</b> — درجةٌ لكلّ سؤالِ اختيار، وثلاثٌ لكلّ مقاليّ.",
+    note:"كلّه من أوراق معلّمك نفسِها: تطبيقات الدروس وواجباتها وأوراق العمل والمراجعات.",
+    label:"علوم م٣ — أوراق المعلّم 📄"
+  };
+
   /* سحبُ ن سؤالًا مختلفًا من بنكٍ واحد، وخلطُ خياراتِ كلِّ سؤال.
      والخلطُ لازمٌ: ترتيبُ المذكّرةِ ثابتٌ، فلو عُرِضت كما هي حفظ
      الطالبُ موضعَ الجوابِ لا الجواب. */
@@ -1659,24 +1707,24 @@ if(!NAMES[who]){
     });
   }
 
-  function renderMuth(){
-    var sec = panelOf("muth");
+  function renderExam(S){
+    var sec = panelOf(S.key);
     var items = [];
-    Object.keys(MUTH_PER).forEach(function(k){
-      muthPick(MUTH_BANK[k], MUTH_PER[k]).forEach(function(q){
-        q.__lesson = MUTH_AR[k]; items.push(q);
+    Object.keys(S.per).forEach(function(k){
+      muthPick(S.bank[k], S.per[k]).forEach(function(q){
+        q.__lesson = S.ar[k]; items.push(q);
       });
     });
     shuffle(items);
-    /* مقاليٌّ من كلِّ شكلٍ من أشكالِ المذكّرةِ الأربعة، لا أربعةٌ
-       عشوائيّةٌ قد تقع كلُّها في شكلٍ واحد. */
-    var ESS = MUTH_E.map(function(bank){ return gp(bank); });
+    /* مقاليٌّ من كلِّ شكلٍ من أشكالِ الأوراق، لا عدّةٌ عشوائيّةٌ قد
+       تقع كلُّها في شكلٍ واحد. */
+    var ESS = S.essays.map(function(bank){ return gp(bank); });
 
     var html =
       '<div class="intro" style="border:1.5px solid var(--accent);background:var(--card)">'+
-        '<div style="font-size:1.12rem;font-weight:800;margin-bottom:6px">📒 اختبار المذكّرة — العلوم</div>'+
-        '<b>٢٠ سؤالًا وأربعةُ مقاليّات · ٣٢ درجة</b> — درجةٌ لكلّ سؤالِ اختيار، وثلاثٌ لكلّ مقاليّ.'+
-        '<div style="margin-top:6px;color:var(--muted);font-weight:600">كلّه من مذكّرة معلّمك: تطبيقات الدروس وواجباتها وأوراق العمل والمراجعات.</div>'+
+        '<div style="font-size:1.12rem;font-weight:800;margin-bottom:6px">'+S.title+'</div>'+
+        S.head+
+        '<div style="margin-top:6px;color:var(--muted);font-weight:600">'+S.note+'</div>'+
         '<div style="margin-top:4px;color:var(--muted);font-weight:600">تأنَّ — ما فيه وقتٌ يلاحقك هنا.</div>'+
       '</div>';
     items.forEach(function(q, i){
@@ -1689,14 +1737,14 @@ if(!NAMES[who]){
     /* المقاليّاتُ: الحلُّ النموذجيُّ لا يظهر قبل أن يكتب — وإلّا نقله */
     ESS.forEach(function(E, k){
       html += '<div class="q" data-essay="'+k+'"><div class="num">سؤال '+(items.length+1+k)+
-        ' <span style="color:var(--muted);font-weight:600">· مقالي · ٣ درجات</span></div>'+
+        ' <span style="color:var(--muted);font-weight:600">· مقالي · '+S.emark+' درجات</span></div>'+
         '<div class="stem">'+E.stem+'</div>'+
         '<textarea data-etext="'+k+'" rows="7" placeholder="اكتب جوابك هنا..." style="width:100%;margin-top:10px;padding:12px;border:1.5px solid var(--line);border-radius:12px;font-family:inherit;font-size:1rem;line-height:1.9;background:var(--bg);color:var(--ink)"></textarea>'+
         '<button data-eshow="'+k+'" style="margin-top:8px;background:var(--accent);color:#fff;border:0;padding:11px 18px;border-radius:12px;font-weight:800;cursor:pointer;font-family:inherit">✅ خلّصت — أرني الحلّ النموذجي</button>'+
         '<div data-emodel="'+k+'" style="display:none;margin-top:10px;background:var(--bg);border-radius:12px;padding:12px 14px;line-height:2"></div>'+
         '<div data-erub="'+k+'" style="display:none;margin-top:10px"></div></div>';
     });
-    html += '<div class="scorebar"><span data-score dir="ltr">0 / '+MUTH_TOTAL+'</span></div>'+
+    html += '<div class="scorebar"><span data-score dir="ltr">0 / '+S.total+'</span></div>'+
       '<button class="reset">اختبار جديد 🔄</button>';
     sec.innerHTML = html;
 
@@ -1710,26 +1758,26 @@ if(!NAMES[who]){
     function essaySum(){ return essayMark.reduce(function(a,b){ return a + (b||0); }, 0); }
     function essayDone(){ return essayMark.every(function(m){ return m != null; }); }
     function marks(){ return correct + essaySum(); }
-    function draw(){ scoreEl.textContent = marks()+" / "+MUTH_TOTAL; }
+    function draw(){ scoreEl.textContent = marks()+" / "+S.total; }
     function meta(){
       return { dur: Math.round((Date.now()-t0)/1000), fast: fastN, trusted: true,
                skills: SKILLS, items: ITEMS, rgMs: RG_MS,
-               mcq: correct, mcqTotal: MUTH_MCQ,
+               mcq: correct, mcqTotal: S.mcq,
                /* نصوصُ المقاليِّ ودرجاتُها الذاتيّةُ يقرؤها تقريرُ الأبِ
                   (home.html وchild.html) فيراجع تقديرَ ابنِه بنفسه. */
                essay: essayText.map(function(t,i){ return "("+(i+1)+") "+t; }).join("\n\n").slice(0, 2400),
-               essaySelf: essaySum(), essayMax: MUTH_ESSAY };
+               essaySelf: essaySum(), essayMax: S.essay };
     }
     function save(force){
-      var done = Object.keys(answered).length === MUTH_MCQ && essayDone();
+      var done = Object.keys(answered).length === S.mcq && essayDone();
       if(!force && !done) return;
       if(savedN >= marks() && saved && !done) return;
       savedN = marks(); saved = true; if(done) sec._frag=false;
       /* الناقصُ يُحفَظ بما أجابه لا بدرجةِ الورقةِ كلِّها — fatri-save.js */
-      var __fr = FATRI.row({ got: marks(), markTotal: MUTH_TOTAL,
-            answered: Object.keys(answered).length, items: MUTH_MCQ,
-            essay: MUTH_ESSAY, done: done, meta: meta() });
-      saveScore("علوم م٣ — اختبار المذكّرة 📒", __fr.got, __fr.total, pid, __fr.meta);
+      var __fr = FATRI.row({ got: marks(), markTotal: S.total,
+            answered: Object.keys(answered).length, items: S.mcq,
+            essay: S.essay, done: done, meta: meta() });
+      saveScore(S.label, __fr.got, __fr.total, pid, __fr.meta);
     }
     sec.querySelectorAll(".q[data-i]").forEach(function(qEl){
       var i=+qEl.dataset.i, ans=items[i][2];
@@ -1743,7 +1791,7 @@ if(!NAMES[who]){
           else { btn.classList.add("wrong"); qEl.querySelectorAll(".opts button")[ans].classList.add("correct"); }
           var sk = items[i].__lesson || "غير محدّد";
           var sv = SKILLS[sk] || (SKILLS[sk]={c:0,t:0}); sv.t++; if(ok) sv.c++;
-          ITEMS.push({ g:"muth", ok:(ok?1:0), ms:ms, j:+btn.dataset.j, a:ans });
+          ITEMS.push({ g:S.key, ok:(ok?1:0), ms:ms, j:+btn.dataset.j, a:ans });
           qEl.querySelector(".explain").classList.add("show");
           draw(); save();
         });
@@ -1768,7 +1816,7 @@ if(!NAMES[who]){
         r.style.display = "block";
         r.innerHTML = '<div style="font-weight:800;margin-bottom:8px">⚖️ قارن جوابك بالنموذج وضع درجتك بصدق:</div>'+
           '<div class="row" style="display:flex;gap:7px;flex-wrap:wrap">'+
-          [[3,"كامل — كلّ المطلوب صحيح"],[2,"أكثره صحيح"],[1,"جزءٌ يسير"],[0,"ما ضبط شي"]]
+          [[S.emark,"كامل — كلّ المطلوب صحيح"],[2,"أكثره صحيح"],[1,"جزءٌ يسير"],[0,"ما ضبط شي"]]
             .map(function(x){ return '<button data-em="'+x[0]+'" style="flex:1;min-width:130px;padding:11px 8px;border-radius:12px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:800;cursor:pointer;font-family:inherit">'+x[0]+' — '+x[1]+'</button>'; }).join('')+
           '</div><div style="color:var(--muted);font-size:.88rem;margin-top:8px;font-weight:600">درجتك هذي تطلع لأبوك مع نصّ جوابك — فيراجعها.</div>';
         r.querySelectorAll("[data-em]").forEach(function(b){
@@ -1792,8 +1840,8 @@ if(!NAMES[who]){
       save(true);
     }
     sec._leave = savePartial;
-    sec._done = function(){ return Object.keys(answered).length===MUTH_MCQ && essayDone(); };
-    sec.querySelector(".reset").addEventListener("click", function(){ savePartial(); renderMuth(); });
+    sec._done = function(){ return Object.keys(answered).length===S.mcq && essayDone(); };
+    sec.querySelector(".reset").addEventListener("click", function(){ savePartial(); renderExam(S); });
     draw();
   }
 
@@ -1804,7 +1852,8 @@ if(!NAMES[who]){
     pan.classList.add("active");
     curId = id;
     if(id==="rem"){ renderRem(); }
-    else if(id==="muth"){ if(!pan.innerHTML || (pan._done && pan._done())) renderMuth(); }
+    else if(id==="muth"){ if(!pan.innerHTML || (pan._done && pan._done())) renderExam(MUTH_SPEC); }
+    else if(id==="wrq"){ if(!pan.innerHTML || (pan._done && pan._done())) renderExam(WRQ_SPEC); }
     else if(!pan.innerHTML || (pan._done && pan._done())) render(id);
   }
   function drawTabs(){
