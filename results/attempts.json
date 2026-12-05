@@ -1,5 +1,518 @@
 [
     {
+        "id": "6da54971-f954-4184-b718-6fd0299ecd38",
+        "created_at": "2026-12-05T09:27:04.410947+00:00",
+        "student": "\u062d\u0633\u0646",
+        "grade": "\u062b\u0627\u0644\u062b \u0645\u062a\u0648\u0633\u0637",
+        "en_correct": 0,
+        "en_total": 0,
+        "ma_correct": 0,
+        "ma_total": 0,
+        "wrong": [],
+        "meta": {
+            "at": "2026-12-05T09:27:07.222Z",
+            "cid": "1796462827222_uzurkybfx",
+            "dur": 59,
+            "pid": "mxa7jrju_3d93fo",
+            "fast": 0,
+            "kind": "practice",
+            "rgMs": 3000,
+            "test": "\u0631\u064a\u0627\u0636\u064a\u0627\u062a \u0645\u0663 \u2014 4-2 \u0627\u0644\u0636\u0631\u0628 \u0648\u0627\u0644\u0642\u0633\u0645\u0629",
+            "items": [
+                {
+                    "a": 1,
+                    "g": "g42WordAtLeast",
+                    "j": 1,
+                    "ms": 14734,
+                    "ok": 1
+                },
+                {
+                    "a": 1,
+                    "g": "g42FracCoeff",
+                    "j": 1,
+                    "ms": 5626,
+                    "ok": 1
+                },
+                {
+                    "a": 0,
+                    "g": "g42FracCoeff",
+                    "j": 0,
+                    "ms": 5829,
+                    "ok": 1
+                },
+                {
+                    "a": 1,
+                    "g": "g42Concept",
+                    "j": 1,
+                    "ms": 4294,
+                    "ok": 1
+                },
+                {
+                    "a": 2,
+                    "g": "g42MulDivNeg",
+                    "j": 2,
+                    "ms": 4963,
+                    "ok": 1
+                },
+                {
+                    "a": 0,
+                    "g": "g42MulDivPos",
+                    "j": 0,
+                    "ms": 3960,
+                    "ok": 1
+                },
+                {
+                    "a": 1,
+                    "g": "g42WordAtLeast",
+                    "j": 1,
+                    "ms": 7590,
+                    "ok": 1
+                },
+                {
+                    "a": 2,
+                    "g": "g42MulDivPos",
+                    "j": 2,
+                    "ms": 3560,
+                    "ok": 1
+                },
+                {
+                    "a": 1,
+                    "g": "g42MulDivNeg",
+                    "j": 1,
+                    "ms": 4254,
+                    "ok": 1
+                },
+                {
+                    "a": 1,
+                    "g": "g42WordAtLeast",
+                    "j": 1,
+                    "ms": 3970,
+                    "ok": 1
+                }
+            ],
+            "total": 10,
+            "skills": {
+                "\u0664-\u0662: \u0645\u062a\u0628\u0627\u064a\u0646\u0629 \u00ab\u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644\u0651\u00bb": {
+                    "c": 3,
+                    "t": 3
+                },
+                "\u0645\u0639\u0627\u0645\u0644 \u0643\u0633\u0631\u064a\u0651: \u0627\u0644\u0636\u0631\u0628 \u0641\u064a \u0627\u0644\u0645\u0642\u0644\u0648\u0628": {
+                    "c": 2,
+                    "t": 2
+                },
+                "\u0645\u0641\u0647\u0648\u0645: \u0645\u062a\u0649 \u064a\u064f\u0639\u0643\u0633 \u0627\u062a\u062c\u0627\u0647 \u0627\u0644\u0645\u062a\u0628\u0627\u064a\u0646\u0629": {
+                    "c": 1,
+                    "t": 1
+                },
+                "\u0627\u0644\u0636\u0631\u0628 \u0623\u0648 \u0627\u0644\u0642\u0633\u0645\u0629 \u0641\u064a \u0639\u062f\u062f\u064d \u0633\u0627\u0644\u0628 \u2014 \u064a\u062c\u0628 \u0639\u0643\u0633 \u0627\u0644\u0627\u062a\u062c\u0627\u0647": {
+                    "c": 2,
+                    "t": 2
+                },
+                "\u0627\u0644\u0636\u0631\u0628 \u0623\u0648 \u0627\u0644\u0642\u0633\u0645\u0629 \u0641\u064a \u0639\u062f\u062f\u064d \u0645\u0648\u062c\u0628 \u2014 \u0627\u0644\u0627\u062a\u062c\u0627\u0647 \u0644\u0627 \u064a\u062a\u063a\u064a\u0651\u0631": {
+                    "c": 2,
+                    "t": 2
+                }
+            },
+            "correct": 10,
+            "secPerQ": 5.9,
+            "trusted": true
+        }
+    },
+    {
+        "id": "b002536c-6191-4423-88e4-261b7eb2baa3",
+        "created_at": "2026-12-05T09:26:03.208401+00:00",
+        "student": "\u062d\u0633\u0646",
+        "grade": "\u062b\u0627\u0644\u062b \u0645\u062a\u0648\u0633\u0637",
+        "en_correct": 0,
+        "en_total": 0,
+        "ma_correct": 0,
+        "ma_total": 0,
+        "wrong": [],
+        "meta": {
+            "at": "2026-12-05T09:26:04.170Z",
+            "cid": "1796462764170_79po113v7j6",
+            "dur": 60,
+            "pid": "mxa7idle_2rxdq7",
+            "fast": 5,
+            "kind": "practice",
+            "rgMs": 3000,
+            "test": "\u0631\u064a\u0627\u0636\u064a\u0627\u062a \u0645\u0663 \u2014 4-1 \u0627\u0644\u062c\u0645\u0639 \u0648\u0627\u0644\u0637\u0631\u062d",
+            "items": [
+                {
+                    "a": 1,
+                    "g": "g41WordAtMost",
+                    "j": 1,
+                    "ms": 29715,
+                    "ok": 1
+                },
+                {
+                    "a": 1,
+                    "g": "g41AddSub",
+                    "j": 1,
+                    "ms": 3679,
+                    "ok": 1
+                },
+                {
+                    "a": 1,
+                    "g": "g41CheckSolution",
+                    "j": 1,
+                    "ms": 2473,
+                    "ok": 1
+                },
+                {
+                    "a": 1,
+                    "g": "g41WordAtMost",
+                    "j": 1,
+                    "ms": 2363,
+                    "ok": 1
+                },
+                {
+                    "a": 0,
+                    "g": "g41CheckSolution",
+                    "j": 0,
+                    "ms": 2585,
+                    "ok": 1
+                },
+                {
+                    "a": 0,
+                    "g": "g41GraphConcept",
+                    "j": 0,
+                    "ms": 2623,
+                    "ok": 1
+                },
+                {
+                    "a": 0,
+                    "g": "g41Phrase",
+                    "j": 0,
+                    "ms": 3656,
+                    "ok": 1
+                },
+                {
+                    "a": 2,
+                    "g": "g41WordAtMost",
+                    "j": 2,
+                    "ms": 4688,
+                    "ok": 1
+                },
+                {
+                    "a": 1,
+                    "g": "g41AddSub",
+                    "j": 1,
+                    "ms": 6383,
+                    "ok": 1
+                },
+                {
+                    "a": 0,
+                    "g": "g41Phrase",
+                    "j": 1,
+                    "ms": 2307,
+                    "ok": 0
+                }
+            ],
+            "total": 10,
+            "skills": {
+                "\u0664-\u0661: \u0645\u062a\u0628\u0627\u064a\u0646\u0629 \u00ab\u0639\u0644\u0649 \u0627\u0644\u0623\u0643\u062b\u0631\u00bb": {
+                    "c": 3,
+                    "t": 3
+                },
+                "\u0647\u0644 \u0642\u064a\u0645\u0629\u064c \u0645\u0639\u0637\u0627\u0629 \u062a\u062d\u0642\u0651\u0642 \u0645\u062a\u0628\u0627\u064a\u0646\u0629\u064b \u0628\u0633\u064a\u0637\u0629\u061f": {
+                    "c": 2,
+                    "t": 2
+                },
+                "\u0645\u0646 \u0639\u0628\u0627\u0631\u0629\u064d \u0644\u0641\u0638\u064a\u0629 \u0625\u0644\u0649 \u0645\u062a\u0628\u0627\u064a\u0646\u0629 (\u062c\u0645\u0639/\u0637\u0631\u062d + \u0644\u0627 \u064a\u0632\u064a\u062f \u0639\u0644\u0649/\u0644\u0627 \u064a\u0642\u0644 \u0639\u0646)": {
+                    "c": 1,
+                    "t": 2
+                },
+                "\u062d\u0644 \u0645\u062a\u0628\u0627\u064a\u0646\u0629 \u0628\u062e\u0637\u0648\u0629\u064d \u0648\u0627\u062d\u062f\u0629 \u0628\u0627\u0644\u062c\u0645\u0639 \u0623\u0648 \u0627\u0644\u0637\u0631\u062d \u2014 \u0627\u0644\u0627\u062a\u062c\u0627\u0647 \u0644\u0627 \u064a\u062a\u063a\u064a\u0651\u0631 \u0623\u0628\u062f\u064b\u0627": {
+                    "c": 2,
+                    "t": 2
+                },
+                "\u0627\u0644\u062a\u0645\u062b\u064a\u0644 \u0627\u0644\u0628\u064a\u0627\u0646\u064a \u0644\u062d\u0644 \u0627\u0644\u0645\u062a\u0628\u0627\u064a\u0646\u0629 \u2014 \u062f\u0627\u0626\u0631\u0629 \u0645\u0641\u0631\u063a\u0629 \u0623\u0648 \u0645\u0638\u0644\u0644\u0629\u060c \u0648\u0627\u062a\u062c\u0627\u0647 \u0627\u0644\u062a\u0638\u0644\u064a\u0644": {
+                    "c": 1,
+                    "t": 1
+                }
+            },
+            "correct": 9,
+            "secPerQ": 6,
+            "trusted": true
+        }
+    },
+    {
+        "id": "ac84ffc4-a83d-4200-9032-c49fdf103ec6",
+        "created_at": "2026-12-05T08:46:03.029497+00:00",
+        "student": "\u0623\u0633\u0627\u0645\u0629",
+        "grade": "\u062e\u0627\u0645\u0633 \u0627\u0628\u062a\u062f\u0627\u0626\u064a",
+        "en_correct": 0,
+        "en_total": 0,
+        "ma_correct": 0,
+        "ma_total": 0,
+        "wrong": [],
+        "meta": {
+            "at": "2026-12-05T08:46:02.493Z",
+            "cid": "1796460362493_w5oclebjqqs",
+            "dur": 221,
+            "pid": "mxa5zgbc_14z9w3",
+            "fast": 0,
+            "kind": "practice",
+            "rgMs": 2000,
+            "test": "\u0631\u064a\u0627\u0636\u064a\u0627\u062a \u062e\u0665 \u2014 \u062c\u0631\u0639\u0629 \u0645\u0631\u0643\u0651\u0632\u0629 \ud83d\udc8a",
+            "items": [
+                {
+                    "a": 0,
+                    "g": "gMixedToImproper",
+                    "j": 0,
+                    "ms": 15210,
+                    "ok": 1
+                },
+                {
+                    "a": 2,
+                    "g": "gMixedToImproper",
+                    "j": 2,
+                    "ms": 8905,
+                    "ok": 1
+                },
+                {
+                    "a": 2,
+                    "g": "gOrderOps",
+                    "j": 1,
+                    "ms": 3246,
+                    "ok": 0
+                },
+                {
+                    "a": 0,
+                    "g": "gEqMulDiv",
+                    "j": 0,
+                    "ms": 134486,
+                    "ok": 1
+                },
+                {
+                    "a": 0,
+                    "g": "gOrderOps",
+                    "j": 1,
+                    "ms": 3781,
+                    "ok": 0
+                },
+                {
+                    "a": 0,
+                    "g": "gEqMulDiv",
+                    "j": 0,
+                    "ms": 22414,
+                    "ok": 1
+                }
+            ],
+            "total": 6,
+            "skills": {
+                "\u062a\u0631\u062a\u064a\u0628 \u0627\u0644\u0639\u0645\u0644\u064a\u0651\u0627\u062a": {
+                    "c": 0,
+                    "t": 2
+                },
+                "\u062d\u0644\u0651 \u0645\u0639\u0627\u062f\u0644\u0629 \u0628\u0627\u0644\u0636\u0631\u0628 \u0623\u0648 \u0627\u0644\u0642\u0633\u0645\u0629": {
+                    "c": 2,
+                    "t": 2
+                },
+                "\u0645\u0646 \u0639\u062f\u062f\u064d \u0643\u0633\u0631\u064a\u064d\u0651 \u0625\u0644\u0649 \u0643\u0633\u0631\u064d \u063a\u064a\u0631\u0650 \u0639\u0627\u062f\u064a\u0651": {
+                    "c": 2,
+                    "t": 2
+                }
+            },
+            "correct": 4,
+            "trusted": true
+        }
+    },
+    {
+        "id": "5c79d3ca-512f-46bc-86f7-6c19e07a690e",
+        "created_at": "2026-12-05T08:15:57.907844+00:00",
+        "student": "\u0623\u0633\u0627\u0645\u0629",
+        "grade": "\u062e\u0627\u0645\u0633 \u0627\u0628\u062a\u062f\u0627\u0626\u064a",
+        "en_correct": 0,
+        "en_total": 0,
+        "ma_correct": 0,
+        "ma_total": 0,
+        "wrong": [],
+        "meta": {
+            "at": "2026-12-05T08:15:56.600Z",
+            "cid": "1796458556600_cw93u0xr9dq",
+            "dur": 48,
+            "pid": "mxa50gno_2dccym",
+            "fast": 0,
+            "kind": "practice",
+            "rgMs": 2000,
+            "test": "\u0625\u0646\u062c\u0644\u064a\u0632\u064a\u0665 \u06482 \u2014 House Designs",
+            "items": [
+                {
+                    "a": 2,
+                    "g": "gWill",
+                    "j": -1,
+                    "ms": 8100,
+                    "ok": 1
+                },
+                {
+                    "a": 0,
+                    "g": "gVerbNoun2",
+                    "j": 0,
+                    "ms": 2021,
+                    "ok": 1
+                },
+                {
+                    "a": 2,
+                    "g": "gWill",
+                    "j": 2,
+                    "ms": 3604,
+                    "ok": 1
+                },
+                {
+                    "a": 2,
+                    "g": "gHouse",
+                    "j": 2,
+                    "ms": 7143,
+                    "ok": 1
+                },
+                {
+                    "a": 0,
+                    "g": "gVerbNoun2",
+                    "j": 0,
+                    "ms": 2517,
+                    "ok": 1
+                },
+                {
+                    "a": 1,
+                    "g": "gWill",
+                    "j": -1,
+                    "ms": 5372,
+                    "ok": 1
+                },
+                {
+                    "a": 1,
+                    "g": "gHouseW",
+                    "j": 2,
+                    "ms": 5418,
+                    "ok": 0
+                },
+                {
+                    "a": 2,
+                    "g": "gHouse",
+                    "j": 2,
+                    "ms": 5581,
+                    "ok": 1
+                },
+                {
+                    "a": 1,
+                    "g": "gWillGoing",
+                    "j": 1,
+                    "ms": 3374,
+                    "ok": 1
+                },
+                {
+                    "a": 0,
+                    "g": "gWillGoing",
+                    "j": 0,
+                    "ms": 4840,
+                    "ok": 1
+                }
+            ],
+            "total": 10,
+            "skills": {
+                "\u0642\u0648\u0627\u0639\u062f: will \u0623\u0645 be going to": {
+                    "c": 2,
+                    "t": 2
+                },
+                "\u0642\u0648\u0627\u0639\u062f: will \u0644\u0644\u0645\u0633\u062a\u0642\u0628\u0644": {
+                    "c": 3,
+                    "t": 3
+                },
+                "\u0645\u0641\u0631\u062f\u0627\u062a: \u0623\u062f\u0648\u0627\u062a \u0627\u0644\u0628\u064a\u062a": {
+                    "c": 0,
+                    "t": 1
+                },
+                "\u0645\u0641\u0631\u062f\u0627\u062a: \u063a\u0631\u0641 \u0627\u0644\u0628\u064a\u062a \u0648\u0623\u062c\u0632\u0627\u0624\u0647": {
+                    "c": 2,
+                    "t": 2
+                },
+                "\u0642\u0648\u0627\u0639\u062f: \u0627\u0644\u0643\u0644\u0645\u0629 \u0627\u0633\u0645\u064b\u0627 \u0623\u0645 \u0641\u0639\u0644\u064b\u0627": {
+                    "c": 2,
+                    "t": 2
+                }
+            },
+            "correct": 9,
+            "secPerQ": 4.8,
+            "trusted": true
+        }
+    },
+    {
+        "id": "11dce8d4-2b56-40f7-a8e5-424652f64f6e",
+        "created_at": "2026-12-04T15:51:20.684234+00:00",
+        "student": "\u062d\u0633\u0646",
+        "grade": "\u062b\u0627\u0644\u062b \u0645\u062a\u0648\u0633\u0637",
+        "en_correct": 0,
+        "en_total": 0,
+        "ma_correct": 0,
+        "ma_total": 0,
+        "wrong": [],
+        "meta": {
+            "at": "2026-12-04T15:51:20.000Z",
+            "cid": "1796399480000_xase0n9l6j",
+            "dur": 50,
+            "pid": "mx95u708_18od23",
+            "kind": "activity",
+            "sect": "sent",
+            "test": "\u062c\u0645\u0644 \u0625\u0646\u062c\u0644\u064a\u0632\u064a \ud83e\udde9",
+            "asked": 1,
+            "level": 6,
+            "right": 1,
+            "total": 0,
+            "okKeys": [
+                "Adnan got married five years ago."
+            ],
+            "skills": {
+                "\u062c\u0645\u0644: \u062a\u0631\u062a\u064a\u0628 \u0627\u0644\u0643\u0644\u0645\u0627\u062a": {
+                    "c": 1,
+                    "t": 1
+                }
+            },
+            "askKeys": [
+                "Adnan got married five years ago."
+            ],
+            "correct": 0
+        }
+    },
+    {
+        "id": "786fba40-faa0-41b7-88f0-3b2b6345bfa5",
+        "created_at": "2026-12-04T15:51:20.348362+00:00",
+        "student": "\u062d\u0633\u0646",
+        "grade": "\u062b\u0627\u0644\u062b \u0645\u062a\u0648\u0633\u0637",
+        "en_correct": 0,
+        "en_total": 0,
+        "ma_correct": 0,
+        "ma_total": 0,
+        "wrong": [],
+        "meta": {
+            "at": "2026-12-04T15:51:20.000Z",
+            "cid": "1796399480000_xase0n9l6j",
+            "dur": 50,
+            "pid": "mx95u708_18od23",
+            "kind": "activity",
+            "sect": "sent",
+            "test": "\u062c\u0645\u0644 \u0625\u0646\u062c\u0644\u064a\u0632\u064a \ud83e\udde9",
+            "asked": 1,
+            "level": 6,
+            "right": 1,
+            "total": 0,
+            "okKeys": [
+                "Adnan got married five years ago."
+            ],
+            "skills": {
+                "\u062c\u0645\u0644: \u062a\u0631\u062a\u064a\u0628 \u0627\u0644\u0643\u0644\u0645\u0627\u062a": {
+                    "c": 1,
+                    "t": 1
+                }
+            },
+            "askKeys": [
+                "Adnan got married five years ago."
+            ],
+            "correct": 0
+        }
+    },
+    {
         "id": "4619f27f-b308-4def-bb2e-97d9a4b5ee97",
         "created_at": "2026-12-04T11:34:51.341555+00:00",
         "student": "\u0641\u0647\u062f",
@@ -75922,189 +76435,6 @@
                 "2u_891jv5"
             ],
             "fixedKeys": []
-        }
-    },
-    {
-        "id": "aa06dddb-e16d-481f-b8ce-b20ef79e8c07",
-        "created_at": "2026-11-26T13:11:36.568327+00:00",
-        "student": "\u0641\u0647\u062f",
-        "grade": "\u062b\u0627\u0644\u062b \u062b\u0627\u0646\u0648\u064a",
-        "en_correct": 0,
-        "en_total": 0,
-        "ma_correct": 0,
-        "ma_total": 0,
-        "wrong": [],
-        "meta": {
-            "at": "2026-11-26T13:11:36.311Z",
-            "cid": "1795698696311_rluxh3a36mb",
-            "pid": "mwxkm4mh_5zj1z8",
-            "kind": "activity",
-            "mode": "queue",
-            "sect": "gram",
-            "test": "\u0642\u0648\u0627\u0639\u062f \u0645\u0631\u0643\u0651\u0632\u0629 \u270f\ufe0f",
-            "fixed": 0,
-            "label": "\u0642\u0648\u0627\u0639\u062f \u2014 \u0627\u0644\u0645\u0642\u0627\u0631\u0646\u0629 \u0648\u0627\u0644\u062a\u0641\u0636\u064a\u0644 (Comparative / Superlative)",
-            "skill": "Grammar \u2014 Comparative / Superlative",
-            "total": 6,
-            "remain": 0,
-            "correct": 2,
-            "seenKeys": [
-                "2i_f66gwy",
-                "2f_10c0lfu"
-            ],
-            "fixedKeys": []
-        }
-    },
-    {
-        "id": "ed881600-a145-43b0-a8d5-013b1cb44cbd",
-        "created_at": "2026-11-26T13:11:30.592534+00:00",
-        "student": "\u0641\u0647\u062f",
-        "grade": "\u062b\u0627\u0644\u062b \u062b\u0627\u0646\u0648\u064a",
-        "en_correct": 0,
-        "en_total": 0,
-        "ma_correct": 0,
-        "ma_total": 0,
-        "wrong": [],
-        "meta": {
-            "at": "2026-11-26T13:11:30.259Z",
-            "cid": "1795698690259_0mwmf5zp9uu",
-            "pid": "mwxkm4mh_5zj1z8",
-            "kind": "activity",
-            "mode": "queue",
-            "sect": "gram",
-            "test": "\u0642\u0648\u0627\u0639\u062f \u0645\u0631\u0643\u0651\u0632\u0629 \u270f\ufe0f",
-            "fixed": 0,
-            "label": "\u0642\u0648\u0627\u0639\u062f \u2014 \u0627\u0644\u0645\u0642\u0627\u0631\u0646\u0629 \u0648\u0627\u0644\u062a\u0641\u0636\u064a\u0644 (Comparative / Superlative)",
-            "skill": "Grammar \u2014 Comparative / Superlative",
-            "total": 3,
-            "remain": 0,
-            "correct": 0,
-            "seenKeys": [],
-            "fixedKeys": []
-        }
-    },
-    {
-        "id": "bd9e44e3-6625-496b-9d36-554cf92088f6",
-        "created_at": "2026-11-26T13:11:14.001447+00:00",
-        "student": "\u0641\u0647\u062f",
-        "grade": "\u062b\u0627\u0644\u062b \u062b\u0627\u0646\u0648\u064a",
-        "en_correct": 0,
-        "en_total": 0,
-        "ma_correct": 0,
-        "ma_total": 0,
-        "wrong": [],
-        "meta": {
-            "at": "2026-11-26T13:11:13.836Z",
-            "cid": "1795698673836_f6hbm8fgnn",
-            "pid": "mwxkm4mg_4b2c6t",
-            "kind": "activity",
-            "mode": "queue",
-            "sect": "gram",
-            "test": "\u0642\u0648\u0627\u0639\u062f \u0645\u0631\u0643\u0651\u0632\u0629 \u270f\ufe0f",
-            "fixed": 0,
-            "label": "\u0642\u0648\u0627\u0639\u062f \u2014 \u0627\u0644\u0645\u0628\u0646\u064a \u0644\u0644\u0645\u062c\u0647\u0648\u0644 (Passive Voice)",
-            "skill": "Grammar \u2014 Passive Voice",
-            "total": 4,
-            "remain": 0,
-            "correct": 3,
-            "seenKeys": [
-                "26_1nebnv3",
-                "1w_1lm4i2j",
-                "26_j9z886"
-            ],
-            "fixedKeys": []
-        }
-    },
-    {
-        "id": "0cabff65-ee7c-456d-aacd-d2295c735c80",
-        "created_at": "2026-11-26T13:11:11.507176+00:00",
-        "student": "\u0641\u0647\u062f",
-        "grade": "\u062b\u0627\u0644\u062b \u062b\u0627\u0646\u0648\u064a",
-        "en_correct": 0,
-        "en_total": 0,
-        "ma_correct": 0,
-        "ma_total": 0,
-        "wrong": [],
-        "meta": {
-            "at": "2026-11-26T13:11:11.302Z",
-            "cid": "1795698671302_sqws801zzts",
-            "pid": "mwxkm4mg_4b2c6t",
-            "kind": "activity",
-            "mode": "queue",
-            "sect": "gram",
-            "test": "\u0642\u0648\u0627\u0639\u062f \u0645\u0631\u0643\u0651\u0632\u0629 \u270f\ufe0f",
-            "fixed": 0,
-            "label": "\u0642\u0648\u0627\u0639\u062f \u2014 \u0627\u0644\u0645\u0628\u0646\u064a \u0644\u0644\u0645\u062c\u0647\u0648\u0644 (Passive Voice)",
-            "skill": "Grammar \u2014 Passive Voice",
-            "total": 3,
-            "remain": 0,
-            "correct": 2,
-            "seenKeys": [
-                "26_1nebnv3",
-                "1w_1lm4i2j"
-            ],
-            "fixedKeys": []
-        }
-    },
-    {
-        "id": "28d02fb4-8006-4ad5-966a-3c6db45d002e",
-        "created_at": "2026-11-26T13:10:38.492304+00:00",
-        "student": "\u0641\u0647\u062f",
-        "grade": "\u062b\u0627\u0644\u062b \u062b\u0627\u0646\u0648\u064a",
-        "en_correct": 0,
-        "en_total": 0,
-        "ma_correct": 0,
-        "ma_total": 0,
-        "wrong": [],
-        "meta": {
-            "at": "2026-11-26T13:10:38.126Z",
-            "cid": "1795698638126_tvh00sdl9sh",
-            "kind": "writing-drill",
-            "level": 3,
-            "total": 6,
-            "correct": 2
-        }
-    },
-    {
-        "id": "48e66f94-16df-49ea-a69d-296a13390257",
-        "created_at": "2026-11-26T13:09:22.282659+00:00",
-        "student": "\u0641\u0647\u062f",
-        "grade": "\u062b\u0627\u0644\u062b \u062b\u0627\u0646\u0648\u064a",
-        "en_correct": 0,
-        "en_total": 0,
-        "ma_correct": 0,
-        "ma_total": 0,
-        "wrong": [],
-        "meta": {
-            "at": "2026-11-26T13:09:21.462Z",
-            "cid": "1795698561462_ft3cw3w6qlt",
-            "dur": 477,
-            "pid": "mwxk9xp3_4mbsgu",
-            "away": 0,
-            "item": "p10sm6rb",
-            "kind": "practice",
-            "test": "\u0642\u0631\u0627\u0621\u0629 \u0625\u0646\u062c\u0644\u064a\u0632\u064a \ud83d\udcd6",
-            "exits": 0,
-            "maxRz": 35,
-            "noMic": false,
-            "total": 6,
-            "skills": {
-                "\u0627\u0644\u0641\u0643\u0631\u0629 \u0627\u0644\u0631\u0626\u064a\u0633\u0629": {
-                    "c": 1,
-                    "t": 1
-                },
-                "\u0645\u0639\u0646\u0649 \u0643\u0644\u0645\u0629 \u0645\u0646 \u0627\u0644\u0633\u064a\u0627\u0642": {
-                    "c": 1,
-                    "t": 1
-                },
-                "\u0645\u0639\u0644\u0648\u0645\u0629 \u0635\u0631\u064a\u062d\u0629 \u0645\u0646 \u0627\u0644\u0646\u0635\u0651": {
-                    "c": 3,
-                    "t": 4
-                }
-            },
-            "correct": 5,
-            "trusted": true,
-            "partOnly": 0
         }
     }
 ]
