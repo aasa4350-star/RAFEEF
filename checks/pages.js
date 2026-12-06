@@ -12913,11 +12913,23 @@ function gdosePath(){
   const WANT_BY = {
     /* ضُيِّقت في ٢ ديسمبرَ ٢٠٢٦ إلى اثنتَين — انظر الشرحَ عند
        GD_BY_CHILD في practice.html: ستُّ قواعدَ في ورقةِ عشرةٍ تعطي
-       ١٫٧ سؤالٍ للقاعدة، والاثنتانِ تعطيان خمسةً. */
-    fahad: ['Verb + to / ing / base','Modal Auxiliaries'],
+       ١٫٧ سؤالٍ للقاعدة، والاثنتانِ تعطيان خمسةً.
+       ثمّ وُجِّهت في ٦ ديسمبرَ ٢٠٢٦: القائمةُ صارت ترتيبًا بالضعفِ
+       المقيسِ لا دفعةً واحدة، والنافذةُ (GD_WINDOW) تأخذ منها اثنتَين
+       فتبقى الخمسةُ أسئلةٍ للقاعدة. فالقائمةُ تضمُّ أبوابَه كلَّها —
+       ولا بابَ فوق الستّين عنده — ويُجوَّز ما فرغ رصيدُه الطازج. */
+    fahad: ['Reported Speech','Subject-Verb Agreement','Present Tenses',
+            'Relative Clauses','Modal Auxiliaries','Comparative / Superlative',
+            'Verb + to / ing / base','Time Connectors','Word Order / Error ID',
+            'Pronouns','Past Tenses','Adjectives and Adverbs',
+            'Prepositions / Articles','If Conditions','For / Since / Used to',
+            'Passive Voice','Capitalization / Punctuation',
+            'Countable / Uncountable'],
     hasan: ['Past Tenses','Countable / Uncountable','Passive Voice',
             'If Conditions','Relative Clauses']
   };
+  /* ومن له نافذةٌ يُقاس توزيعُه بها لا بطولِ قائمتِه */
+  const WIN_BY = { fahad: 2, hasan: 0 };
   const mMap = /var GD_BY_CHILD = \{([\s\S]*?)\n\};/.exec(src);
   if (!mMap) E('GD_BY_CHILD غائبة — فلا جرعةَ لأحد');
   else {
@@ -12950,8 +12962,15 @@ function gdosePath(){
       if (hit.length)
         E('عددُ قواعدِ الجرعةِ مكتوبٌ لفظًا في نصِّها («' + hit[0] + '») — والقوائمُ تختلف طولًا، فالنصُّ كذبٌ على أحدِهم');
     }
-    if (!/function gdTheN\(\)/.test(src) || !/gdTheN\(\)/.test(fn('gdIntro') || ''))
+    /* ⚠️ والعبارةُ تُصرَّف لا تُركَّب: كان «القواعدُ '+gdTheN()+'» فصار
+       مع نافذةِ الاثنتَين «القواعدُ القاعدتان». فالنصُّ يقرأ العددَ من
+       القائمةِ عبرَ gdRulesNom/gdRulesGen، وكلتاهما مبنيّةٌ على gdTheN. */
+    if (!/function gdTheN\(\)/.test(src) ||
+        !/function gdRulesNom\(\)/.test(src) || !/function gdRulesGen\(\)/.test(src) ||
+        !/gdRules(Nom|Gen)\(\)/.test(fn('gdIntro') || ''))
       E('نصُّ الجرعةِ لا يقرأ عددَ القواعدِ من القائمة');
+    if (/القواعدُ\s*'\+gdTheN\(\)/.test(src) || /القواعدِ\s*'\+gdTheN\(\)/.test(src))
+      E('«القواعدُ» تُركَّب على اسمِ العددِ مباشرةً — فتصير «القواعدُ القاعدتان» لمن نافذتُه اثنتان');
   }
   /* ولكلِّ قاعدةٍ في كلِّ قائمةٍ شرحٌ مكتوبٌ في gram-rules.js */
   {
@@ -12968,45 +12987,144 @@ function gdosePath(){
   const sSeen = fs.readFileSync(path.join(ROOT, 'seen-cap.js'), 'utf8');
   const sBank = fs.readFileSync(path.join(ROOT, 'step-bank.js'), 'utf8');
   const fPools = fn('gdPools'), fItems = fn('gdoseItems'), fMap = /var GD_BY_CHILD = \{[\s\S]*?\n\};/.exec(src);
+  const fAct = fn('gdActive'), fFresh = fn('gdFresh');
+  const mWin = /var GD_WINDOW_BY_CHILD = \{[^\n]*\};[\s\S]*?var GD_MIN_FRESH = \d+;/.exec(src);
   if (!fItems) E('gdoseItems غائبة — فلا سحبَ للجرعة');
   if (!fPools) E('gdPools غائبة — فلا بنكَ للجرعة');
-  if (fItems && fPools && fMap) Object.keys(WANT_BY).forEach(who => {
-    const WANT = WANT_BY[who];
+  if (!fAct)   E('gdActive غائبة — فالقائمةُ تُلقى كلُّها في ورقةِ عشرةٍ، والسؤالُ الواحدُ للقاعدةِ لا يُعلِّم');
+  if (!fFresh) E('gdFresh غائبة — فلا يُعرَف أيُّ بابٍ فرغ رصيدُه، فيُعاد عليه مُستهلَكٌ والرفُّ ملآن');
+  if (!mWin)   E('نافذةُ الجرعةِ (GD_WINDOW_BY_CHILD · GD_MIN_FRESH) غائبة');
+  /* ولا يُفتَح بابٌ برصيدٍ يفرغ في جلستِه: أربعُ جلساتٍ أدنى ما يُقبَل */
+  if (mWin){
+    const mf = /var GD_MIN_FRESH = (\d+);/.exec(src);
+    if (mf && +mf[1] < 20)
+      E('أدنى رصيدٍ لفتحِ بابٍ ' + mf[1] + ' سؤالًا — دون عشرينَ يفرغ البابُ في جلستَين فيعود الدورانُ الذي وُجِّهت الجرعةُ لرفعِه');
+    const mw2 = /fahad:\s*(\d+)/.exec(mWin[0]);
+    if (!mw2 || +mw2[1] !== 2)
+      E('نافذةُ فهدٍ ليست قاعدتَين — والخمسةُ أسئلةٍ للقاعدةِ هي علّةُ التضييقِ كلُّها (٢ ديسمبر ٢٠٢٦)');
+  }
+  /* ولا بابَ في البنكِ خارجَ ترتيبِ فهد: ثمانيةَ عشرَ بابًا وكلُّها دون
+     الستّين عنده، فإسقاطُ واحدٍ يَحجُبه عنه إلى الاختبار. */
+  if (WANT_BY.fahad.length !== 18)
+    E('ترتيبُ فهدٍ ' + WANT_BY.fahad.length + ' بابًا والبنكُ ثمانيةَ عشرَ — بابٌ محجوبٌ عن جرعتِه');
+  /* ═══ والقائمةُ ترتيبٌ لا نافذة: لا تُقرَأ GD6 إلّا من gdActive ══════
+     العطبُ الذي يَسري بلا صياحٍ أن تقرأ دالّةٌ الترتيبَ كلَّه بدلَ
+     نافذتِه: فيُشرَح له ثمانيةَ عشرَ شرحًا فوق ورقةِ عشرة، أو تُحتسَب
+     جلسةُ بابٍ خرج منها، أو يُبنى بنكٌ لبابٍ لا يُسأل عنه. ونجا ثلاثةُ
+     تخريباتٍ من هذا الجنسِ قبل هذا الحارس، فالقاعدةُ تُلزَم جملةً:
+     موضعُ قراءةِ الترتيبِ واحدٌ هو gdActive، وبوّابةُ التبويبِ تقرأ
+     طولَه، وتعليمةُ الجرعةِ تذكر عددَه — وما سوى ذلك يقرأ النافذة. */
+  {
+    const OK = ['gdActive', 'gdIntro'];
+    ['gdPools','gdoseItems','gdSameSet','gdLessons','gdCount','gdTheN',
+     'gdRulesNom','gdRulesGen','gdBanner','gdPassed','gdFixed'].forEach(nm => {
+      if (OK.indexOf(nm) >= 0) return;
+      const body = nm === 'gdSameSet'
+        ? (EXTRACT.literalAfter(src, /function gdSameSet\(m\)\s*/, '{', '}') || '')
+        : (fn(nm) || '');
+      if (!body) return;
+      if (/\bGD6\b/.test(body))
+        E(nm + ' تقرأ ترتيبَ الجرعةِ كلَّه (GD6) لا نافذتَه (gdActive) — فيُعرَض له أو يُحتسَب عليه ما ليس في جرعةِ اليوم');
+    });
+  }
+  const mkBox = (who, extra) => {
     const box = { window:{}, localStorage:{ _d:{}, getItem(k){ return this._d[k]||null; }, setItem(k,v){ this._d[k]=v; } },
                   document:{ addEventListener(){}, querySelector:()=>null }, console };
     box.window.localStorage = box.localStorage; box.window.document = box.document;
     vm.createContext(box);
-    try {
-      vm.runInContext(sSeen, box);
-      vm.runInContext(sBank, box);
-      vm.runInContext('var who="' + who + '";\n' +
-        'function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t; } return a; }\n' +
-        'var SeenCap = window.SeenCap; SeenCap.init("gd");\n' +
-        fMap[0] + '\nvar GD6 = GD_BY_CHILD[who] || [];\n' + fPools + '\n' + fItems + '\n' +
-        'var STEP_BANK = window.STEP_BANK;', box);
-    } catch(e){ E('مولّدُ جرعةِ ' + who + ' لا يُشغَّل: ' + String(e.message).slice(0,70)); return; }
+    vm.runInContext(sSeen, box);
+    vm.runInContext(sBank, box);
+    vm.runInContext('var who="' + who + '";\n' +
+      'function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t; } return a; }\n' +
+      'var SeenCap = window.SeenCap; SeenCap.init("gd");\n' +
+      fMap[0] + '\nvar GD6 = GD_BY_CHILD[who] || [];\n' + mWin[0] + '\n' +
+      fFresh + '\nvar _gdActive = null;\n' + fAct + '\n' + fPools + '\n' + fItems + '\n' +
+      'var STEP_BANK = window.STEP_BANK;\n' + (extra || ''), box);
+    return box;
+  };
+  if (fItems && fPools && fAct && fFresh && fMap && mWin) Object.keys(WANT_BY).forEach(who => {
+    const WANT = WANT_BY[who], WIN = WIN_BY[who] || 0;
+    let box;
+    try { box = mkBox(who); }
+    catch(e){ E('مولّدُ جرعةِ ' + who + ' لا يُشغَّل: ' + String(e.message).slice(0,70)); return; }
     if (box.GD6.length !== WANT.length)
       { E('قائمةُ ' + who + ' تُقرأ ' + box.GD6.length + ' قاعدةً والمقيسُ ' + WANT.length); return; }
-    const P = box.gdPools();
+    /* ولكلِّ بابٍ في الترتيبِ بنكٌ يكفي — ولو لم يكن في النافذةِ اليوم،
+       فالنافذةُ تمرُّ عليه غدًا. */
+    const BANK = {};
+    box.STEP_BANK.forEach(q => {
+      const m = /^<b>Grammar — ([^:<]+):<\/b>/.exec(String((q && q[0]) || ''));
+      if (m) (BANK[m[1].trim()] = BANK[m[1].trim()] || []).push(q);
+    });
     WANT.forEach(w => {
-      const n = (P[w] || []).length;
+      const n = (BANK[w] || []).length;
       /* ثلاثُ جلساتٍ من عشرةٍ موزَّعةٍ بالدور ⇒ نحوَ ستِّ سحباتٍ للقاعدة،
          وحدُّها عرضان — فعشرةُ بنودٍ أدنى ما يُسلِّم من الدورانِ المبكّر. */
       if (n < 10) E('بنكُ «' + w + '» (جرعةُ ' + who + ') ' + n + ' بندًا — لا يكفي ثلاثَ جلساتٍ تحت حدِّ العرضَين، فتُفتَح دورةٌ من أوّلِ أسبوع');
     });
+    /* ═══ النافذةُ: ما تفتحه فعلًا ═══════════════════════════════════
+       وتُشغَّل لا تُقرَأ — فقائمةٌ مرتَّبةٌ لا تَعِد بنافذةٍ صحيحة. */
+    const ACT = box.gdActive();
+    if (WIN){
+      if (ACT.length !== WIN)
+        E('نافذةُ ' + who + ' تفتح ' + ACT.length + ' بابًا والمنتظَر ' + WIN);
+      if (ACT.join('|') !== WANT.slice(0, WIN).join('|'))
+        E('نافذةُ ' + who + ' لا تبدأ بأضعفِ أبوابِه: فتحت ' + ACT.join(' + ') + ' والترتيبُ يقتضي ' + WANT.slice(0, WIN).join(' + '));
+      /* ثابتةٌ بين نداءَين: لو أُعيد حسابُها بعد العرضِ قرأ شرحَ بابٍ
+         وسُئل عن غيرِه. ⚠️ والاختبارُ يُشبِع البابَ الأوّلَ إشباعًا
+         تامًّا بعد النداءِ الأوّل، فلو لم تُحفَظ النافذةُ لتحرّكت قطعًا
+         — وبجلسةٍ واحدةٍ (عشرةُ أسئلة) بقي رصيدُه فلم يتحرّك شيءٌ ونجا
+         إسقاطُ الحفظِ صامتًا. */
+      {
+        const b1 = mkBox(who);
+        const a1 = b1.gdActive();
+        b1.SeenCap.markShown(b1.gdoseItems(10), 'w0');
+        for (let r = 0; r < b1.SeenCap.CAP; r++) b1.SeenCap.markShown(BANK[a1[0]], 'w'+r);
+        if (b1.gdActive().join('|') !== a1.join('|'))
+          E('نافذةُ ' + who + ' تتحرّك داخلَ الجلسة — فيقرأ شرحَ قاعدةٍ ويُسأل عن أخرى');
+      }
+      /* وتتجاوز البابَ الذي فرغ رصيدُه: يُشبَع أوّلُ بابٍ ثمّ تُفتَح نافذةٌ جديدة */
+      {
+        const b2 = mkBox(who);
+        const first = b2.GD6[0];
+        for (let r = 0; r < b2.SeenCap.CAP; r++) b2.SeenCap.markShown(BANK[first], 'f'+r);
+        b2._gdActive = null;
+        const a2 = b2.gdActive();
+        if (a2.indexOf(first) >= 0)
+          E('نافذةُ ' + who + ' تبقى على بابٍ استُنفد رصيدُه («' + first + '») — فيُعاد عليه مُستهلَكٌ وفي الرفِّ ما لم يرَه');
+        if (a2.length !== WIN)
+          E('نافذةُ ' + who + ' تنقص حين يُستنفَد بابٌ (' + a2.length + ' من ' + WIN + ') — فتُحمَّل الباقيةُ الورقةَ كلَّها');
+      }
+      /* وإن فرغ الترتيبُ كلُّه لم تُترَك الورقةُ فارغة */
+      {
+        const b3 = mkBox(who);
+        for (let r = 0; r < b3.SeenCap.CAP; r++) b3.SeenCap.markShown(b3.STEP_BANK, 'z'+r);
+        b3._gdActive = null;
+        if (b3.gdActive().length !== WIN)
+          E('نافذةُ ' + who + ' تَفرُغ حين يُستنفَد الترتيبُ كلُّه — فورقةٌ بلا أسئلة');
+      }
+    } else if (ACT.join('|') !== WANT.join('|')) {
+      E('جرعةُ ' + who + ' لا نافذةَ لها، فيجب أن تُردَّ قائمتُها كما هي — وقد رُدَّت ' + ACT.length + ' من ' + WANT.length);
+    }
+    const PER = ACT.length;
+    const P = box.gdPools();
+    ACT.forEach(w => { if (!(P[w] || []).length) E('بابٌ في نافذةِ ' + who + ' («' + w + '») بلا بنكٍ في gdPools'); });
+    Object.keys(P).forEach(k => { if (ACT.indexOf(k) < 0) E('gdPools تبني بنكًا لبابٍ خارجَ النافذةِ («' + k + '») — فيُسحَب ما لم يُشرَح له'); });
     /* التوزيعُ بالدور: لا تأكل قاعدةٌ الورقةَ ولا تُغيَّب أختُها */
-    const perMax = Math.ceil(10 / WANT.length);
-    let worst = 0, zero = 0, badLen = 0;
+    const perMax = Math.ceil(10 / PER);
+    let worst = 0, zero = 0, badLen = 0, outside = 0;
     for (let t=0;t<40;t++){
       const it = box.gdoseItems(10);
       if (it.length !== 10) { badLen++; break; }
       const c = {};
       it.forEach(q => { const m = /^<b>Grammar — ([^:<]+):<\/b>/.exec(String(q[0]||'')); const k = m?m[1].trim():'—'; c[k]=(c[k]||0)+1; });
-      const vals = WANT.map(w => c[w] || 0);
+      Object.keys(c).forEach(k => { if (ACT.indexOf(k) < 0) outside += c[k]; });
+      const vals = ACT.map(w => c[w] || 0);
       worst = Math.max(worst, Math.max.apply(null, vals));
       zero += vals.filter(v => !v).length;
     }
     if (badLen) E('ورقةُ جرعةِ ' + who + ' ليست عشرَ أسئلة');
+    if (outside) E('ورقةُ ' + who + ' فيها ' + outside + ' سؤالًا من خارجِ نافذتِها — فيُسأل عمّا لم يُشرَح له');
     if (worst > perMax) E('قاعدةٌ في جرعةِ ' + who + ' تأخذ ' + worst + ' أسئلةٍ من عشرةٍ (والدورُ يقتضي ' + perMax + ' على الأكثر) — فتُترَك أختُها');
     if (zero) E('قاعدةٌ تُغيَّب عن ورقةِ ' + who + ' (' + zero + ' مرّةً في أربعين) — وقواعدُ الجرعةِ سواءٌ في الاستحقاق');
     /* والحدُّ يُلزَم داخلَ الدورة */
@@ -13022,16 +13140,21 @@ function gdosePath(){
     /* وتُشبَع البنوكُ فتُعلَن دورةٌ جديدة.
        ⚠️ وعددُ الجولاتِ يُحسَب من سعةِ البنوكِ لا يُكتَب رقمًا: كان
        ثلاثين، فلمّا زِيد البنكُ من عشرين بندًا للقاعدةِ إلى سبعةٍ
-       وأربعين صارت الثلاثون لا تُشبِعه فصاح الحارسُ ولا عطبَ. */
-    box.SeenCap.init('cyc');
-    const capAll = WANT.reduce((a, w) => a + (P[w] || []).length, 0) * box.SeenCap.CAP;
-    let res2 = 0;
-    for (let r=0;r<Math.ceil(capAll/10)+3;r++){
-      const it = box.gdoseItems(10);
-      if (box.gdoseItems.reset) res2++;
-      box.SeenCap.markShown(it, 'c'+r);
+       وأربعين صارت الثلاثون لا تُشبِعه فصاح الحارسُ ولا عطبَ.
+       ومع النافذةِ يُشبَع الترتيبُ كلُّه لا نافذتُه وحدَها: النافذةُ
+       تنتقل إلى ما بعدَها قبل أن تُعلِن دورةً. */
+    {
+      const b4 = mkBox(who);
+      const capAll = WANT.reduce((a, w) => a + (BANK[w] || []).length, 0) * b4.SeenCap.CAP;
+      let res2 = 0;
+      for (let r=0;r<Math.ceil(capAll/10)+3;r++){
+        const it = b4.gdoseItems(10);
+        if (b4.gdoseItems.reset) res2++;
+        b4.SeenCap.markShown(it, 'c'+r);
+        b4._gdActive = null;              /* جلسةٌ جديدةٌ = فتحةُ صفحةٍ جديدة */
+      }
+      if (!res2) E('لا تُعلَن دورةٌ جديدةٌ حين تنفد بنوكُ جرعةِ ' + who + ' — فيُكرَّر عليه في صمتٍ وهو لا يدري');
     }
-    if (!res2) E('لا تُعلَن دورةٌ جديدةٌ حين تنفد بنوكُ جرعةِ ' + who + ' — فيُكرَّر عليه في صمتٍ وهو لا يدري');
   });
 
   /* ٣) وحدُّ التوقّفِ يُشغَّل لا يُقرَأ */
@@ -13097,7 +13220,11 @@ function gdosePath(){
     else {
       if (!/if\(!gdSameSet\(m\)\) return;/.test(src))
         E('gdSameSet معرَّفةٌ ولا تُستعمَل في عدِّ الجرعة — فهي حرفٌ لا عمل');
-      const sb = { GD6:['Modal Auxiliaries','Verb + to / ing / base'] };
+      /* ⚠️ ويُزرَع GD6 أوسعَ من النافذةِ عمدًا: لو قرأت الدالّةُ الترتيبَ
+         كلَّه بدلَ نافذتِه لاحتُسِبت جلسةُ بابٍ خرج منها، فتُقفَل جرعةٌ
+         بعملٍ في غيرِها — وبلا هذا الزرعِ نجا التخريبُ صامتًا. */
+      const sb = { gdActive: () => ['Modal Auxiliaries','Verb + to / ing / base'],
+                   GD6: ['Modal Auxiliaries','Verb + to / ing / base','Past Tenses'] };
       vm.createContext(sb);
       let f = null;
       try { vm.runInContext('f = function(m)' + fSame + ';', sb); f = sb.f; } catch(e){}
