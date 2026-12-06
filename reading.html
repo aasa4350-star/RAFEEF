@@ -120,7 +120,7 @@
   .hint{color:var(--muted);font-size:.85rem;margin:2px 4px 0}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
 </style>
-<script src="build-check.js?v=36090d61ce" defer></script>
+<script src="build-check.js?v=ee3ceec463" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -4304,6 +4304,35 @@ if(!META[who] || !DATA[who]){
     if(srIsKnown(st)) return false;              /* رسخت فلا تُعلَّم */
     return missesOf(word, st) >= TEACH_MISSES;
   }
+  /* ═══ التكرارُ يصير عدًّا تنازليًّا لا دورانًا ══════════════════════
+     شكوى حسن (٦ ديسمبر ٢٠٢٦): «تتكرّر عليّ آخر ٣٠ كلمة».
+
+     وقِيس فوُجِد أنّ الآليّةَ تعمل: «المتقَن» كان واقفًا على أربعين من
+     ٥ سبتمبرَ إلى ٧ نوفمبر، ثمّ صعد بعد إصلاحِ المجموعةِ العاملةِ إلى
+     مئةٍ وثمانٍ وثمانين، وخرجت ستٌّ وعشرون كلمةً في جلسةِ يومٍ واحد.
+     لكنّ إحساسَه صادقٌ في الوقتِ نفسِه: الكلمةُ لا تخرج حتى يسترجعها
+     صحيحًا أربعَ مرّاتٍ بفواصلَ متباعدة، فيراها ثلاثًا أو أربعًا وهو
+     يُجيبها صحيحًا — فيظنُّها حلقةً مقفلة.
+
+     ورُقِّع ترتيبُ الاختيارِ ستَّ مرّاتٍ قبل اليوم (٣١ أغسطس · ٥ و٦
+     و١٠ سبتمبر · ٥ أكتوبر · ٧ نوفمبر)، وقال الأبُ في إحداها: «أتعبتني
+     في ترتيب الكلمات، جانا إحباطٌ من كثرة اللخبطة». والترتيبُ الحاليُّ
+     هو الوحيدُ الذي حرّك الرقمَ منذ سبتمبر — فلا يُمَسُّ اختيارٌ ولا
+     خوارزميّة، وإنّما يُعرَض للطالبِ أين هو من الكلمة. فالعرضُ وحدَه
+     يحوّل الدورانَ إلى عدٍّ تنازليّ، والشكوى شكوى إحساسٍ لا آليّة. */
+  function srStepHtml(st){
+    var b = Math.min((st && st.b) || 0, KNOWN_BOX);
+    var c = (st && st.c) || 0;
+    var left = Math.max(KNOWN_BOX - b, KNOWN_MIN_HITS - c, 0);
+    if(left <= 0) return '';                     /* رسخت — لا عدَّ لها */
+    /* والتقدّمُ نقاطٌ لا كسرٌ: «خطوة ١ من ٤» مع «بقيت ٤ مرّات» رقمان
+       يتناقضان في عينِ قارئِهما، والنقاطُ تُقرأ بلمحةٍ ولا تحتاج حسابًا. */
+    var dots = '';
+    for(var k = 0; k < KNOWN_BOX; k++) dots += (k < b ? '●' : '○');
+    return ' · <span style="color:var(--accent);font-weight:800">🔁 <span dir="ltr">'+dots+'</span> ' +
+      (left === 1 ? 'بقيت لها مرّةٌ واحدة — جاوبها صح وتخرج 🎯'
+                  : 'بقيت لها ' + marratAr(left) + ' صحيحة لتخرج') + '</span>';
+  }
   /* كتبها من ذاكرتِه — دليلٌ لا درجة. فإن بلغ الدليلُ نصابَه عادت
      كلمةً عاديّةً تُختبر كغيرها. */
   function srProve(word){
@@ -5904,7 +5933,9 @@ if(!META[who] || !DATA[who]){
       var arWord = item[1][0];
       var __mn = missesOf(item[0], __srV[item[0]]);
       html += '<div class="q" data-i="'+i+'"><div class="num">كلمة '+(dayBase+i+1)+' اليوم'+
-        (__mn ? ' · <span style="color:var(--warn);font-weight:800">غلطت فيها '+marratAr(__mn)+'</span>' : '')+'</div>'+
+        (__mn ? ' · <span style="color:var(--warn);font-weight:800">غلطت فيها '+marratAr(__mn)+'</span>' : '')+
+        /* وفي المراجعةِ وحدَها: الكلمةُ الجديدةُ لا خطوةَ لها بعد */
+        (isNew ? '' : srStepHtml(__srV[item[0]]))+'</div>'+
         '<div style="font-size:1.5rem;font-weight:800;text-align:center;margin:6px 0 4px;direction:rtl">'+arWord+'</div>'+
         '<span '+lab+'>اكتب معناها بالإنجليزي:</span>'+
         '<input class="einp" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="English..." style="direction:ltr;text-align:left">'+
@@ -5927,6 +5958,11 @@ if(!META[who] || !DATA[who]){
     /* الدرجةُ على ما اختُبر وحدَه: بطاقةُ التعليمِ ليست سؤالًا، فلو
        دخلت المقامَ قُرئت الجلسةُ «٢٨ / ٣٠» وهو لم يُسأل عن اثنتين. */
     var done={}, tried={}, revealed={}, correct=0, saved=false, savedN=0, attId=newPid(), advanced=false, total=testL.length;
+    /* حصادُ الجلسة: كم كلمةً رسخت فيها وخرجت من الدفعة — يُلتقَط
+       قبلَ أوّلِ إجابةٍ ويُقاس عند الختام. وهو الوجهُ الآخرُ من
+       عدِّ الخطوات (srStepHtml): ذاك يقول أين هو من الكلمة، وهذا
+       يقول ماذا أنجز اليوم. */
+    var _knownStart = isNew ? 0 : srKnown(ownedList(getLearned()));
     /* الكلماتُ التي لم تُحسب له — مثل الإملاء: الكلمة، وما كتبه، وهل
        كشفها قبل المحاولة. بها يعرف الأب أين يقف ابنُه بالضبط. */
     var missed=[];
@@ -6026,6 +6062,19 @@ if(!META[who] || !DATA[who]){
     var scoreEl=sec.querySelector("[data-score]"), doneMsg=sec.querySelector("[data-donemsg]");
     // تحذير مباشر أول ما يخرج ويرجع للصفحة
     AWAY.onReturn = function(){ var wb=sec.querySelector("[data-exitwarn]"); if(wb) wb.style.display="block"; };
+    /* ولا يُقال «خرجت ٠» — الصمتُ أصدقُ من رقمٍ صفرٍ يُحبِط */
+    function _harvestHtml(){
+      if(isNew) return '';
+      var g = srKnown(ownedList(getLearned())) - _knownStart;
+      if(g <= 0) return '';
+      /* والمعدودُ في العربيّة: ثلاثةٌ إلى عشرةٍ جمعٌ، وما فوقها مفردٌ منصوب */
+      return '<div style="margin-top:8px;font-weight:800;color:var(--accent)">🏆 رسخت اليوم '+
+        (g===1 ? 'كلمةٌ واحدةٌ وخرجت'
+         : g===2 ? 'كلمتان وخرجتا'
+         : g<=10 ? (g+' كلماتٍ وخرجن')
+         : (g+' كلمةً وخرجت'))+
+        ' من دفعتك، ودخل مكانَها غيرُها.</div>';
+    }
     function onComplete(){
       if(Object.keys(tried).length!==total) return;
       /* كان خروجٌ واحد يُلغي الجلسة كلّها فلا يتقدّم العدّاد، فيرى الطفل
@@ -6056,7 +6105,7 @@ if(!META[who] || !DATA[who]){
       } else if(isNew && advanced){
         doneMsg.className="fb ok"; doneMsg.innerHTML="✅ خلّصت اليوم! حفظت الآن <span dir=\"ltr\">"+vocLearnedNum()+" / "+vocGoal(vocLearnedNum())+"</span>. بكرة اضغط «تعلّم ١٠ جديدة» للي بعدها، ولا تنسى «راجع المحفوظ».";
       } else {
-        doneMsg.className="fb ok"; doneMsg.innerHTML="✅ أحسنت! النتيجة <span dir=\"ltr\">"+correct+" / "+total+"</span>.";
+        doneMsg.className="fb ok"; doneMsg.innerHTML="✅ أحسنت! النتيجة <span dir=\"ltr\">"+correct+" / "+total+"</span>."+_harvestHtml();
       }
     }
     // حفظ جزئي للمراجعة: حتى لو ما كمّل كل المجموعة، نحفظ الكلمات اللي جاوبها
