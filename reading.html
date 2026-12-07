@@ -120,7 +120,7 @@
   .hint{color:var(--muted);font-size:.85rem;margin:2px 4px 0}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
 </style>
-<script src="build-check.js?v=d3744aa67c" defer></script>
+<script src="build-check.js?v=3cc0ab3e5b" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -2493,8 +2493,12 @@ function wireMicTest(wrap){
       stopFn = null; btn.textContent = "🎤 اختبر المايك";
       window.__micGrace = Date.now() + 10000;
       if(out.err){
-        box.innerHTML = '<span style="color:var(--bad);font-weight:700">❌ ما قدرت أفتح المايك ('+out.err+').</span>';
-        try{ MIC.fail(box, null, {}); }catch(e){}
+        /* ولا يُعرَض عليه اسمُ الخطأِ الإنجليزيُّ («NotFoundError»): لا
+           يدلُّه على شيء. وMIC.fail تكتب سببَه وإجراءَه بعد لحظة، فيُقال
+           له في الأثناءِ أنّي أتحقّق — والاسمُ محفوظٌ في الصفِّ للأب. */
+        box.innerHTML = '<span style="color:var(--bad);font-weight:700">⏳ أتحقّق من سبب تعذّر المايك…</span>';
+        try{ MIC.fail(box, null, {}); }
+        catch(e){ box.innerHTML = '<span style="color:var(--bad);font-weight:700">❌ ما قدرت أفتح المايك.</span>'; }
         saveMicFail("mictest", "level", {}, "level-error", { lvl:0, lvlErr:String(out.err).slice(0,40) });
         return;
       }

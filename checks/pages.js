@@ -7664,6 +7664,72 @@ function micLevelPath(){
   if (!/noiseSuppression:false/.test(mh))
     E(F, 'كبحُ الضجيجِ مُشتغِلٌ في المقياس — قد يُصفّر ضجّةَ الغرفةِ فيبدو المايكُ السليمُ ميّتًا');
 
+  /* ── ١ب) ولكلِّ سببِ تعذُّرٍ إجراؤه، وبحسبِ جهازِه ─────────────────
+     بلاغ الأب (٧ ديسمبر ٢٠٢٦): قراءةُ حسنٍ لم تُسجَّل، والسببُ في صفِّه
+     NotFoundError على Edge — أي لا مايكَ في الحاسبِ أصلًا. وكان يُقال
+     له «ما لقيت مايكروفونًا في الجهاز» ثمّ يُسكَت: خبرٌ بلا إجراء.
+     والحارسُ يُشغِّل diagnose نفسَها على كلِّ سبب: لا يُقرأ نصُّها،
+     فنصٌّ موجودٌ لا يَعِد بأنّه يُقال في موضعِه. */
+  {
+    const CASES = [
+      /* والإجراءُ يختلف بالجهاز: من على حاسبٍ يُحال إلى الجوّال، ومن هو
+         على الجوّالِ أصلًا يُفحَص مايكُه — فلا يُقال له «افتح من الجوّال». */
+      ['NotFoundError',    /الجوّال|اختبر المايك/, 'لا مايكَ في الجهاز'],
+      ['NotAllowedError',  /سماح/,               'الإذنُ ممنوع'],
+      ['NotReadableError', /أغلِق|مشغول/,        'المايكُ مشغولٌ ببرنامجٍ آخر'],
+      ['WeirdUnknownErr',  /حدّث الصفحة|الجوّال/, 'سببٌ مجهول']
+    ];
+    const PLAT = [
+      ['ويندوز', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Edg/120', /الإعدادات|القفل/, /Safari/],
+      ['آيفون',  'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) Version/17.0 Safari/605', /Safari/, /ويندوز/]
+    ];
+    /* وعدٌ يُحسَم في مكانِه، فتُقرأ الرسالةُ في حارسٍ متزامن */
+    const rejectNow = err => { const p = { then(ok, bad){ if(bad) bad(err); return p; },
+                                           catch(bad){ bad(err); return p; } }; return p; };
+    PLAT.forEach(([pname, ua, wantRe, banRe]) => {
+      const sb2 = { window:{}, navigator:{ userAgent: ua, maxTouchPoints: 0, onLine: true,
+                     mediaDevices:{ getUserMedia: null } }, location:{ protocol:'https:', hostname:'x' },
+                    isSecureContext: true, setTimeout, clearTimeout };
+      sb2.window.navigator = sb2.navigator; sb2.window.location = sb2.location;
+      sb2.window.isSecureContext = true;
+      vm.createContext(sb2);
+      try { vm.runInContext(mh, sb2); } catch(e){ E(F, 'لا يُقوَّم في سياقِ ' + pname + ': ' + String(e.message).slice(0,50)); return; }
+      const D = sb2.window.MIC && sb2.window.MIC.diagnose;
+      if (typeof D !== 'function') { E(F, 'MIC.diagnose غائبة — فالسببُ يُخمَّن ولا يُقال'); return; }
+      const seen = [];
+      CASES.forEach(([name, re, ar]) => {
+        sb2.navigator.mediaDevices.getUserMedia = () => rejectNow({ name: name });
+        let msg = null;
+        try { D(m => { msg = String(m || ''); }); } catch(e){ E(F, 'diagnose ترمي عند «' + ar + '»: ' + String(e.message).slice(0,50)); return; }
+        if (msg == null) { E(F, 'diagnose لا تُجيب عند «' + ar + '» (' + pname + ') — فيقف الطفلُ بلا رسالة'); return; }
+        if (!re.test(msg))
+          E(F, 'رسالةُ «' + ar + '» (' + pname + ') بلا إجراءٍ يُعمَل به — خبرٌ صادقٌ يقف عنده الطفلُ لا يدري');
+        if (new RegExp(name).test(msg) && name !== 'WeirdUnknownErr')
+          E(F, 'رسالةُ «' + ar + '» تعرض اسمَ الخطأِ الإنجليزيَّ على الطفل — ولا يدلُّه على شيء');
+        seen.push(msg);
+      });
+      /* ولا تُقال رسالةٌ واحدةٌ للأسبابِ كلِّها: التفريقُ هو المقصود */
+      if (new Set(seen).size !== seen.length)
+        E(F, 'أسبابُ تعذُّرِ المايكِ تُقال برسالةٍ واحدةٍ في ' + pname + ' — فلا يُفرَّق سببٌ عن سبب');
+      /* والإجراءُ بجهازِه هو: تعليماتُ سفاري لا تنفع من هو على ويندوز */
+      const perm = seen[1] || '';
+      if (!wantRe.test(perm))
+        E(F, 'رسالةُ منعِ الإذنِ في ' + pname + ' لا تدلُّ على موضعِ الإذنِ في جهازِه');
+      if (banRe.test(perm))
+        E(F, 'رسالةُ منعِ الإذنِ في ' + pname + ' تُحيله إلى إعداداتِ جهازٍ آخر');
+      /* ولا يُقال لمن هو على الجوّالِ «افتح الصفحةَ من الجوّال» */
+      if (pname === 'آيفون' && /افتح الصفحةَ من <b>الجوّال/.test(seen[0] || ''))
+        E(F, 'يُقال لمن هو على الجوّالِ «افتح الصفحةَ من الجوّال» — إحالةٌ إلى حيث هو');
+    });
+  }
+  /* والصفحةُ لا تعرض اسمَ الخطأِ الخامَ قبل أن تصل الرسالة */
+  if (/ما قدرت أفتح المايك \('\+out\.err\+'\)/.test(rd))
+    E(R2, 'زرُّ اختبارِ المايكِ يعرض اسمَ الخطأِ الإنجليزيَّ («NotFoundError») — خبرٌ لا إجراءَ فيه');
+  /* ⚠️ والنداءُ يُفحَص حيًّا لا نصًّا: كان الفحصُ على الاسمِ وحدَه
+     فطابق النداءَ وهو داخلَ تعليقٍ يُلغيه، ونجا التخريبُ صامتًا. */
+  if (!/try\{\s*MIC\.fail\(box, null, \{\}\);\s*\}/.test(rd))
+    E(R2, 'زرُّ اختبارِ المايكِ لا يستدعي التشخيصَ — فيبقى الطفلُ بلا سببٍ ولا إجراء');
+
   /* ── ٢) الصفحةُ: زرٌّ وحارسٌ وحفظُ الرقم ── */
   const need = [
     [/function micTestBtnHtml\(\)/,            'زرُّ «اختبر المايك» غيرُ معرَّف'],
