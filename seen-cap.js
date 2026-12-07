@@ -31,6 +31,16 @@
 (function(){
   "use strict";
   var CAP = 2;
+  /* ═══ سقفُ مفاتيحِ الورقةِ المحفوظة — رُفِع في ٧ ديسمبرَ ٢٠٢٦ ═══════
+     كان ستّين، وورقةُ ستيبَ الكاملةُ عند فهدٍ ثمانون بندًا وورقةُ موهبةَ
+     مئةٌ وعشرون. والورقةُ تضع القراءةَ أوّلًا، فالمحفوظُ كان أربعين
+     قراءةً وأوّلَ عشرين قاعدةً — و<b>آخرُ عشرين سؤالَ قواعدٍ في كلِّ
+     نموذجٍ لا يُسجَّل أنّه عُرِض عليه أبدًا</b>. وقِيس: إحدى وعشرون ورقةً
+     عنده أطولُ من ستّين بندًا، وإحدى وعشرون منها بلغت مفاتيحُها الحدَّ
+     بالضبط — أي أنّها كلُّها مبتورة. فيجوز أن يتكرّر ذيلُ كلِّ نموذجٍ
+     أكثرَ من مرّتَين، وهو نصُّ ما اشترطه الأبُ في ٢٠ نوفمبر.
+     والسقفُ الآن فوقَ أطولِ ورقةٍ في الموقع (موهبةُ ١٢٠) وفيه فضل. */
+  var MAX_KEYS = 160;
   var who = "", LS = "", counts = {}, pids = {};
 
   function h32(s){
@@ -80,10 +90,13 @@
 
   /* صفوفُ الخادم: لكلِّ جلسةٍ مفاتيحُ ما عُرِض فيها ومعرّفُها. ولا
      تُحسَب جلسةٌ مرّتَين — المعرّفُ هو الفاصل. */
+  /* ويُقبَل الصفُّ بشكلَيه: {meta:{…}} كما يُجلَب كاملًا، أو {seenKeys,
+     pid, cid} كما يُجلَب منتقًى من الخادم. والانتقاءُ أخفُّ حمولةً
+     بأضعاف، وبه رُفِع حدُّ الجلبِ من مئتَين إلى ألف. */
   function merge(rows){
     var n = 0;
     (rows || []).forEach(function(r){
-      var m = (r && r.meta) || {};
+      var m = (r && r.meta) || r || {};
       var id = m.pid || m.cid;
       if(!id || pids[id]) return;
       var ks = m.seenKeys;
@@ -198,14 +211,14 @@
     });
     if(pid) pids[pid] = 1;
     save();
-    lastRound = keys.slice(0, 60);
+    lastRound = keys.slice(0, MAX_KEYS);
     return lastRound;
   }
   /* ورقةُ آخرِ نداءٍ — والمستدعي يُفضَّل أن يحفظ ما ردّه markShown له،
      فصفحةٌ تبني لوحاتٍ كثيرةً في فتحةٍ واحدةٍ آخرُ نداءٍ فيها ليس
      لوحةَ الصفِّ الذي يُحفَظ. */
-  function sessionKeys(){ return lastRound.slice(0, 60); }
-  function visitKeys(){ return Object.keys(session).slice(0, 60); }
+  function sessionKeys(){ return lastRound.slice(0, MAX_KEYS); }
+  function visitKeys(){ return Object.keys(session).slice(0, MAX_KEYS); }
   function startSession(pid){ session = {}; lastRound = []; sessionPid = pid || null; }
 
   function forget(q){ delete counts[keyOf(q)]; }
@@ -213,7 +226,7 @@
   window.SeenCap = {
     CAP: CAP, forget: forget,
     init: function(w){ who = String(w || ""); LS = "rafeef_seen_" + who; load(); },
-    merge: merge, count: count, pick: pick, fresh: fresh,
+    merge: merge, count: count, pick: pick, fresh: fresh, MAX_KEYS: MAX_KEYS,
     markShown: markShown, sessionKeys: sessionKeys, visitKeys: visitKeys, startSession: startSession,
     keyOf: keyOf,
     stats: function(){ var n=0, c2=0; for(var k in counts){ n++; if(counts[k]>=CAP) c2++; } return { keys:n, atCap:c2 }; }

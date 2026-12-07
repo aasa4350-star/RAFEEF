@@ -7730,6 +7730,65 @@ function micLevelPath(){
   if (!/try\{\s*MIC\.fail\(box, null, \{\}\);\s*\}/.test(rd))
     E(R2, 'زرُّ اختبارِ المايكِ لا يستدعي التشخيصَ — فيبقى الطفلُ بلا سببٍ ولا إجراء');
 
+  /* ── ١ج) سقفُ المفاتيحِ فوقَ أطولِ ورقةٍ في الموقع ───────────────
+     ورقةُ ستيبَ الكاملةُ ثمانون بندًا وموهبةُ مئةٌ وعشرون، والمفاتيحُ
+     كانت تُقَصّ عند ستّين — فآخرُ عشرين سؤالَ قواعدٍ في كلِّ نموذجٍ لا
+     يُسجَّل أنّه عُرِض، فيجوز أن يتكرّر أكثرَ من مرّتَين وهو شرطُ الأب. */
+  {
+    const sc = fs.readFileSync(path.join(ROOT, 'seen-cap.js'), 'utf8');
+    const pr = fs.readFileSync(path.join(ROOT, 'practice.html'), 'utf8');
+    const mk = /var MAX_KEYS = (\d+);/.exec(sc);
+    /* وأطولُ ورقةٍ تُقرأ من الصفحةِ لا تُكتَب رقمًا: لو زِيدت غدًا صاح */
+    const lens = [...pr.matchAll(/var (?:FULL_N|MWF_N) = (\d+)/g)].map(m => +m[1])
+      .concat([...pr.matchAll(/SF_STEPS_BY_CHILD = \{[^}]*\}/g)]
+        .flatMap(m => [...m[0].matchAll(/(\d+)/g)].map(x => +x[1])));
+    const longest = lens.length ? Math.max.apply(null, lens) : 0;
+    if (!mk) E('seen-cap.js', 'سقفُ مفاتيحِ الورقةِ (MAX_KEYS) غيرُ مسمًّى');
+    else if (!longest) E('seen-cap.js', 'لم أجد طولَ أطولِ ورقةٍ لأقيسَ عليه السقف');
+    else if (+mk[1] < longest)
+      E('seen-cap.js', 'سقفُ المفاتيحِ ' + mk[1] + ' وأطولُ ورقةٍ ' + longest +
+        ' بندًا — فذيلُ كلِّ ورقةٍ طويلةٍ لا يُسجَّل أنّه عُرِض، فيتكرّر فوقَ الحدّ');
+    if (/slice\(0, 60\)/.test(sc))
+      E('seen-cap.js', 'ما زال موضعٌ يقصُّ المفاتيحَ عند ستّين رقمًا مكتوبًا');
+    if (/seen\.slice\(0, 60\)/.test(pr))
+      E('practice.html', 'الصفحةُ تقصُّ مفاتيحَ الورقةِ عند ستّين — فيُلغى رفعُ السقف');
+    /* وحدُّ جلبِ الذاكرةِ يسع سجلَّ أكثرِهم جلسات */
+    const ml = /meta->seenKeys=not\.is\.null&order=created_at\.desc&limit=(\d+)/.exec(pr);
+    if (!ml) E('practice.html', 'جلبُ عدّادِ العرضِ من الخادمِ غيرُ موجود');
+    else if (+ml[1] < 1000)
+      E('practice.html', 'حدُّ جلبِ عدّادِ العرضِ ' + ml[1] + ' — وصفوفُ فهدٍ التي تحمل مفاتيحَ تجاوزت الخمسَ مئةٍ وتزيد، فيسقط أكثرُ سجلِّه');
+    if (!/select=seenKeys:meta->seenKeys/.test(pr))
+      E('practice.html', 'جلبُ العدّادِ يسحب meta كلَّها — حمولةٌ ثقيلةٌ بلا داعٍ مع ألفِ صفّ');
+    /* وmerge يقبل الصفَّ منتقًى كما يقبله كاملًا، وإلّا جُلب ولم يُدمَج */
+    if (!/var m = \(r && r\.meta\) \|\| r \|\| \{\};/.test(sc))
+      E('seen-cap.js', 'merge يقرأ r.meta وحدَها — والجلبُ صار منتقًى، فلا يندمج شيءٌ وتضيع الذاكرةُ كلُّها');
+
+    /* ── شاهدُ بناءِ الورقة: سؤالٌ مفتوحٌ يُقاس لا يُخمَّن ──────────
+       تركُّزُ قواعدِ نموذجِ فهدٍ في بابَين لم يُفسَّر بعد، والشِفرةُ
+       بريئةٌ بالتشغيل. فالحالةُ تُسجَّل لحظةَ البناءِ في الصفّ. */
+    /* ⚠️ والجسمُ يُستخرَج هنا بـEXTRACT لا بـfn: تلك معرَّفةٌ في دالّةٍ
+       أخرى من هذا الملفّ، فنداؤها هنا يرمي ReferenceError فيسقط الفحصُ
+       كلُّه صامتًا — ومعه حرّاسُ المايكِ في هذه الدالّةِ نفسِها. وقع
+       ذلك عندي في ٧ ديسمبرَ ٢٠٢٦ ولم يكشفه إلّا التخريب: نجت اثنتا
+       عشرةَ محاولةً كلُّها لأنّ الحارسَ لم يكن يعمل أصلًا. */
+    const fMix = EXTRACT.literalAfter(pr, /function stepFullMix\(n\)\s*/, '{', '}') || '';
+    if (!fMix) E('practice.html', 'stepFullMix غائبة');
+    else {
+      if (!/SF_DIAG = \{ n0:n0, drawn:drawn,/.test(fMix))
+        E('practice.html', 'ورقةُ النموذجِ تُبنى بلا شاهدٍ على حالةِ العدّادِ — والسؤالُ ما زال مفتوحًا');
+      /* والحالةُ تُقرأ قبل السحب: السحبُ قد يفتح دورةً فيمحو العدّاد */
+      const iN0 = fMix.indexOf('SeenCap.count(q) === 0'), iPick = fMix.indexOf('freshPick(pool, ns');
+      if (iN0 < 0 || iPick < 0 || iN0 > iPick)
+        E('practice.html', 'الشاهدُ يقرأ العدّادَ بعد السحبِ — والسحبُ قد يفتح دورةً فيمحوه، فيُسجَّل صفرٌ كاذب');
+      if (!/reset: !!_lastReset\[wide \? "sf4" : "sf"\]/.test(fMix))
+        E('practice.html', 'الشاهدُ لا يسجّل هل فُتِحت دورةٌ جديدة — وهي أوّلُ ما يُشتبَه فيه');
+    }
+    if (!/if\(typeof SF_LABEL !== "undefined" && test === SF_LABEL && SF_DIAG\) meta\.poolDiag = SF_DIAG;/.test(pr))
+      E('practice.html', 'الشاهدُ لا يُحفَظ في صفِّ النموذجِ — فيُبنى ولا يصل');
+    if (!/window\.__capMerged = SeenCap\.merge\(j\)/.test(pr))
+      E('practice.html', 'عددُ الجلساتِ المندمجةِ لا يُعلَن — فلا يُعرَف هل بُنيت الورقةُ قبل وصولِ الذاكرة');
+  }
+
   /* ── ٢) الصفحةُ: زرٌّ وحارسٌ وحفظُ الرقم ── */
   const need = [
     [/function micTestBtnHtml\(\)/,            'زرُّ «اختبر المايك» غيرُ معرَّف'],
@@ -12902,7 +12961,9 @@ function seenCapPath(){
     PR('مفاتيحُ الورقةِ لا تُمرَّر إلى الحفظِ في موضعَيه — والحفظُ موضعان: عند الإكمالِ وعند المغادرة');
   if (!/function saveScore\(test, correct, total, wrongs, skills, pid, timing, seen\)/.test(ph))
     PR('الحفظُ لا يقبل مفاتيحَ الورقة');
-  if (!/\(seen && seen\.length\) \? seen\.slice\(0, 60\) : SeenCap\.sessionKeys\(\)/.test(ph))
+  /* ⚠️ والسقفُ يُقرأ من seen-cap لا يُكتَب رقمًا: كان ستّين مكتوبًا هنا
+     وهناك، فلمّا رُفِع (٧ ديسمبر ٢٠٢٦) صاح الحارسُ ولا عطبَ فيه. */
+  if (!/\(seen && seen\.length\) \? seen\.slice\(0, SeenCap\.MAX_KEYS \|\| \d+\) : SeenCap\.sessionKeys\(\)/.test(ph))
     PR('الحفظُ لا يُقدّم مفاتيحَ الورقةِ على مفاتيحِ آخرِ نداء');
   if (/_shown\[/.test(ph)) PR('ذاكرةُ الصفحةِ القديمةُ (_shown) ما زالت تُستعمَل — وهي تُمحى مع كلِّ فتحة');
   if (!/stepReadItems\.reset = true;/.test(ph)) PR('قطعُ المقروءِ لا تُعلِن دورةً جديدةً عند النفاد');

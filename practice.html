@@ -83,7 +83,7 @@
 <!-- عزلُ العباراتِ الرياضيّةِ في نصٍّ عربيّ — نسخةٌ واحدةٌ للصفحتَين -->
 <script src="bidi-iso.js"></script>
 <script src="void-rows.js"></script>
-<script src="build-check.js?v=3cc0ab3e5b" defer></script>
+<script src="build-check.js?v=1353540802" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -384,9 +384,14 @@ function saveScore(test, correct, total, wrongs, skills, pid, timing, seen){
        جهازٍ ثانٍ — وقِيس في صفوفِ فهدٍ: ٣٦ مفتاحًا من ٣٦ تُعاد. */
     try{
       if(window.SeenCap){
-        var sk = (seen && seen.length) ? seen.slice(0, 60) : SeenCap.sessionKeys();
+        var sk = (seen && seen.length) ? seen.slice(0, SeenCap.MAX_KEYS || 160) : SeenCap.sessionKeys();
         if(sk.length) meta.seenKeys = sk;
       }
+    }catch(e){}
+    /* شاهدُ بناءِ ورقةِ النموذجِ الكامل — انظر تعليلَه عند stepFullMix.
+       ولا يُحمَّل على غيرِه: صفٌّ واحدٌ هو موضعُ السؤالِ المفتوح. */
+    try{
+      if(typeof SF_LABEL !== "undefined" && test === SF_LABEL && SF_DIAG) meta.poolDiag = SF_DIAG;
     }catch(e){}
     if(T.dur != null){
       meta.dur = T.dur; meta.fast = T.fast || 0; meta.secPerQ = per!=null ? Math.round(per*10)/10 : null;
@@ -2053,16 +2058,25 @@ function stepMix(n){
 }
 /* ═══ ودمجُ العدِّ من الخادمِ ══════════════════════════════════════
    الصفوفُ تحمل seenKeys لكلِّ جلسةٍ ومعرّفَها، فتُجمَع ولا تُحسَب جلسةٌ
-   مرّتَين. والسحبُ من الأحدثِ: مئتان تكفي أربعةَ أشهرٍ من جلساتِه. */
+   مرّتَين. والسحبُ من الأحدث.
+   ⚠️ وكان الحدُّ مئتَين، وكتبتُ في تعليلِه «مئتان تكفي أربعةَ أشهرٍ من
+   جلساتِه» — وكان صدقًا يومَه. وقِيس في ٧ ديسمبرَ ٢٠٢٦: صفوفُ فهدٍ
+   التي تحمل مفاتيحَ خمسُ مئةٍ وثلاثَ عشرةَ، والمئتانِ تغطّي عشرةَ
+   أيّامٍ ونصفًا — فيسقط ثلاثُ مئةٍ وثلاثَ عشرةَ جلسةً، فيحسب جهازٌ
+   أعاد بناءَ عدّادِه أسئلةً رآها أنّها جديدة. فالحدُّ ألفٌ، والحمولةُ
+   خُفِّفت بانتقاءِ الحقولِ الثلاثةِ وحدَها بدل meta كلِّها — فالجلبُ
+   أخفُّ ممّا كان مع خمسةِ أضعافِ الصفوف. */
 (function(){
   if(!window.SeenCap) return;
   try{
-    fetch(SUPA_URL + "/rest/v1/attempts?select=meta&student=eq." + encodeURIComponent(name) +
-        "&meta->seenKeys=not.is.null&order=created_at.desc&limit=200",
+    fetch(SUPA_URL + "/rest/v1/attempts?select=seenKeys:meta->seenKeys,pid:meta->>pid,cid:meta->>cid&student=eq." + encodeURIComponent(name) +
+        "&meta->seenKeys=not.is.null&order=created_at.desc&limit=1000",
       { headers:{ apikey:SUPA_KEY, Authorization:"Bearer " + SUPA_KEY } })
       .then(atJson)
-      .then(function(j){ if(Array.isArray(j)) SeenCap.merge(j); })
-      .catch(function(){});
+      /* وعددُ ما اندمج يُعلَن: لو بُنيت ورقةٌ قبل وصولِه فالعدّادُ ناقصٌ
+         وقتَها، وهو أوّلُ ما يُشتبَه فيه عند تفسيرِ تركُّزِ الأبواب. */
+      .then(function(j){ if(Array.isArray(j)){ window.__capMerged = SeenCap.merge(j); } })
+      .catch(function(){ window.__capMerged = -1; });
   }catch(e){}
 })();
 
@@ -2919,13 +2933,50 @@ function sfCounts(n){
   var write = w ? Math.round(n * w / base) : 0;
   return { read: read, write: write, struct: n - read - write };
 }
+/* ═══ شاهدٌ على بناءِ ورقةِ النموذج — ٧ ديسمبرَ ٢٠٢٦ ═══════════════
+   سأل الأبُ عن تركُّزِ قواعدِ نموذجِ فهدٍ في بابَين (٢٣ توافقًا + ١٧
+   منقولًا من أربعين، ومثلُها قبلها في بابَي الجرعةِ القديمة). فأعدتُ
+   بناءَ عدّادِ عرضِه من الخادمِ بشِفرةِ seen-cap نفسِها، ووقفتُ به قبل
+   الورقةِ، وشغّلتُ السحبَ عشرَ مرّاتٍ — فأعطى توزيعًا واسعًا (Adjectives
+   ٤٫٦ · Relative ٤٫٠ · التوافقُ ١٫٤). فالشِفرةُ لا تُنتج ما جلسه.
+
+   والفرقُ الباقي عدّادُ جهازِه هو: محفوظٌ في متصفّحِه ولا أراه، والخادمُ
+   لا يحمل إلّا ستّين مفتاحًا من كلِّ ورقة (وقد رُفِع الحدُّ اليوم).
+   والتخمينُ هو الذي أوقعني في خطأِ أمسِ مرّتَين، فلا يُخمَّن: تُسجَّل
+   الحالةُ لحظةَ البناءِ في الصفِّ نفسِه — كم بندًا لم يُرَ في كلِّ باب،
+   وكم سُحِب منه، وهل فُتِحت دورةٌ جديدة. فأوّلُ ورقةٍ يجلسها بعدَها
+   تقول السببَ بلا تخمين. وهو حقلُ قياسٍ يُحذَف متى عُرِف السبب. */
+var SF_DIAG = null;
+function sfDoorOf(q){
+  var m = /^<b>Grammar — ([^:<]+):<\/b>/.exec(String((q && q[0]) || ""));
+  return m ? m[1].trim() : null;
+}
 function stepFullMix(n){
   var c = sfCounts(n);
   var read = stepReadItems(c.read), write = stepWriteItems(c.write);
   var ns = n - read.length - write.length;
   var pool4 = STEP.filter(function(q){ return q && q[1] && q[1].length >= 4; });
-  var struct = (pool4.length >= ns ? freshPick(pool4, ns, "sf4") : freshPick(STEP, ns, "sf"))
+  var wide = (pool4.length >= ns), pool = wide ? pool4 : STEP;
+  /* الحالةُ تُقرأ قبل السحب: السحبُ نفسُه قد يفتح دورةً فيمحو العدّاد */
+  var n0 = null;
+  try{
+    n0 = {};
+    pool.forEach(function(q){
+      var d = sfDoorOf(q); if(!d) return;
+      if(n0[d] == null) n0[d] = 0;
+      if(window.SeenCap && SeenCap.count(q) === 0) n0[d]++;
+    });
+  }catch(e){ n0 = null; }
+  var struct = freshPick(pool, ns, wide ? "sf4" : "sf")
                  .map(function(q){ return q.slice(); });
+  try{
+    var drawn = {};
+    struct.forEach(function(q){ var d = sfDoorOf(q) || "(بلا بابٍ)"; drawn[d] = (drawn[d] || 0) + 1; });
+    SF_DIAG = { n0:n0, drawn:drawn, pool:pool.length, wide:wide,
+                reset: !!_lastReset[wide ? "sf4" : "sf"],
+                bank: (window.STEP_BANK || []).length,
+                merged: (window.__capMerged == null ? null : window.__capMerged) };
+  }catch(e){ SF_DIAG = null; }
   return read.concat(struct, write);
 }
 /* عدُّ النماذجِ التامّةِ من الخادم — والتامَّةُ وحدَها تُصعِّد الدرجة.
