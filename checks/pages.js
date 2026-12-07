@@ -13099,6 +13099,81 @@ function gdosePath(){
     if (/القواعدُ\s*'\+gdTheN\(\)/.test(src) || /القواعدِ\s*'\+gdTheN\(\)/.test(src))
       E('«القواعدُ» تُركَّب على اسمِ العددِ مباشرةً — فتصير «القواعدُ القاعدتان» لمن نافذتُه اثنتان');
   }
+  /* ═══ تجزئةُ الكلامِ المنقول — ٨ ديسمبرَ ٢٠٢٦ ═══════════════════
+     قال الأب: «جزّئ الكلام المنقول». وتُشغَّل الشِفرةُ لا تُقرَأ:
+     التقسيمُ يجب أن يستوعب بنكَ البابِ كلَّه بلا بندٍ ساقطٍ ولا مكرَّر،
+     ولكلِّ مرحلةٍ رصيدٌ يكفي ستَّ جلسات (حدُّ «تمّت») قبل أن تدور. */
+  {
+    const rp = path.join(ROOT, 'rep-stages.js');
+    if (!fs.existsSync(rp)) E('rep-stages.js مفقود — فالكلامُ المنقولُ يعود بطاقةً واحدةً تجمع أربعةَ تحويلات');
+    else {
+      const rbox = { window:{}, console };
+      vm.createContext(rbox);
+      try {
+        vm.runInContext(fs.readFileSync(path.join(ROOT, 'step-bank.js'), 'utf8'), rbox);
+        vm.runInContext(fs.readFileSync(rp, 'utf8'), rbox);
+      } catch(e){ E('rep-stages.js لا يُشغَّل: ' + String(e.message).slice(0, 70)); }
+      const R = rbox.window.REP_STAGES, SB = rbox.window.STEP_BANK || [];
+      if (!R) E('rep-stages.js لا يُصدِّر REP_STAGES');
+      else {
+        const door = SB.filter(q => new RegExp('^<b>Grammar — ' + R.door + ':<\\/b>').test(String(q[0] || '')));
+        if (!door.length) E('بابُ «' + R.door + '» لا بندَ له في البنك');
+        /* ١) التقسيمُ يستوعب البابَ كلَّه مرّةً واحدة */
+        const seen = new Set(), counts = {};
+        door.forEach(q => {
+          const n = R.stageOf(q);
+          if (!(n >= 1 && n <= R.list.length)) E('بندٌ في الكلامِ المنقولِ لا يُصنَّف لمرحلة: ' + String(q[0]).replace(/<[^>]*>/g, '').slice(30, 90));
+          counts[n] = (counts[n] || 0) + 1;
+          seen.add(q);
+        });
+        const tot = Object.keys(counts).reduce((a, k) => a + counts[k], 0);
+        if (tot !== door.length)
+          E('تقسيمُ الكلامِ المنقولِ يستوعب ' + tot + ' من ' + door.length + ' بندًا — فبندٌ يسقط فلا يُدرَّب عليه أبدًا');
+        /* ٢) ولكلِّ مرحلةٍ رصيدٌ وشرحٌ واسم */
+        R.list.forEach(st => {
+          const pool = R.poolFor(st.n, door);
+          if (pool.length < 16)
+            E('المرحلةُ ' + st.n + ' («' + st.ar + '») ' + pool.length + ' بندًا — وخمسةُ أسئلةٍ في الجلسةِ بحدِّ عرضَين تعني أقلَّ من ستِّ جلسات، فتدور عليه قبل أن يُحكَم له');
+          if (!st.ar || !/[؀-ۿ]/.test(String(st.ar))) E('المرحلةُ ' + st.n + ' بلا اسمٍ عربيّ');
+          if (!st.lesson || String(st.lesson).length < 120) E('المرحلةُ ' + st.n + ' بلا شرحٍ كافٍ — والتجزئةُ تعليمٌ قبل أن تكون تصنيفًا');
+          /* ولا يتسرّب بندُ مرحلةٍ إلى أختِها */
+          pool.forEach(q => {
+            if (R.stageOf(q) !== st.n)
+              E('بندٌ في بنكِ المرحلةِ ' + st.n + ' يُصنَّف للمرحلةِ ' + R.stageOf(q) + ' — فيُسأل عن تحويلٍ لم يُشرَح له');
+          });
+        });
+        /* ٣) والبنودُ المزيدةُ هنا تُقاس بمقاييسِ البنكِ نفسِها */
+        const extra = [];
+        R.list.forEach(st => (st.more || []).forEach(q => extra.push(q)));
+        const stems = {};
+        SB.forEach(q => { stems[String(q[0]).replace(/<[^>]*>/g, '').trim()] = 1; });
+        extra.forEach(q => {
+          const t = String(q[0]).replace(/<[^>]*>/g, '').trim().slice(0, 70);
+          if (!Array.isArray(q[1]) || q[1].length !== 4) E('بندٌ مزيدٌ خياراتُه ليست أربعةً: ' + t);
+          else if (new Set(q[1].map(String)).size !== 4) E('بندٌ مزيدٌ فيه خيارٌ مكرَّر: ' + t);
+          if (q[2] !== 0) E('بندٌ مزيدٌ صحيحُه ليس أوّلَ الخيارات: ' + t);
+          if (!q[3] || !/[؀-ۿ]/.test(String(q[3]))) E('بندٌ مزيدٌ بشرحٍ بلا عربيّة: ' + t);
+          if (!new RegExp('^<b>Grammar — ' + R.door + ':<\\/b>').test(String(q[0])))
+            E('بندٌ مزيدٌ بلا وسمِ البابِ — فلا يُحتسَب في التقرير: ' + t);
+          const key = String(q[0]).replace(/<[^>]*>/g, '').trim();
+          if (stems[key]) E('بندٌ مزيدٌ جذعُه مكرَّرٌ مع البنك: ' + t);
+          stems[key] = 1;
+          /* ⚠️ والشرحُ يذكر الجوابَ بنصِّه — وإلّا فأيُّ خيارٍ صُدِّر
+             صار «الصحيح» ولا شيءَ يصيح. خُرِّب فنجا: قُدِّم خيارٌ خاطئٌ
+             على الصحيحِ وبقي q[2]=0 فمرّ. */
+          /* ⚠️ ولا يكفي أن يُذكَر الجوابُ في الشرح: الشروحُ تُقابل
+             الصوابَ بالخطأِ فتذكر الاثنَين («لا بـthat»)، فخُرِّب
+             بتقديمِ «that» على «if» فمرّ. فالشرطُ أن يكون الجوابُ
+             مُبرَزًا <b>…</b> — فما أُبرِز هو ما يُعلَّم. */
+          const bolds = (String(q[3] || '').match(/<b>([^<]*)<\/b>/g) || [])
+            .map(x => x.replace(/<\/?b>/g, '').trim().toLowerCase());
+          const right = String((q[1] || [])[0] || '').trim().toLowerCase();
+          if (right && bolds.indexOf(right) < 0)
+            E('بندٌ مزيدٌ لا يُبرِز جوابَه في شرحِه («' + (q[1] || [])[0] + '») — فلو انقلب ترتيبُ الخياراتِ صار الخطأُ جوابًا ولا يصيح حارس: ' + t);
+        });
+      }
+    }
+  }
   /* ولكلِّ قاعدةٍ في كلِّ قائمةٍ شرحٌ مكتوبٌ في gram-rules.js */
   {
     const gr = fs.readFileSync(path.join(ROOT, 'gram-rules.js'), 'utf8');
@@ -13161,10 +13236,15 @@ function gdosePath(){
     vm.createContext(box);
     vm.runInContext(sSeen, box);
     vm.runInContext(sBank, box);
+    /* والكلامُ المنقولُ مراحل: gdFresh وgdPools وgdMastered تنادي
+       دوالَّه، فلو لم يُحمَّل سقط الفحصُ كلُّه — وقد وقع. */
+    vm.runInContext(fs.readFileSync(path.join(ROOT, 'rep-stages.js'), 'utf8'), box);
     vm.runInContext('var who="' + who + '";\n' +
       'function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t; } return a; }\n' +
       'var SeenCap = window.SeenCap; SeenCap.init("gd");\n' +
       fMap[0] + '\nvar GD6 = GD_BY_CHILD[who] || [];\n' + mWin[0] + '\n' +
+      'var REP = window.REP_STAGES || null;\nvar REP_MIN_FRESH = 8;\nvar _repStage = null;\n' +
+      ['repIs','repBank','repFreshIn','repStage'].map(n => fn(n) || '').join('\n') + '\n' +
       (/var GD_NEED_SES[^\n]*\n/.exec(src) || [''])[0] + (fn('gdDone') || '') + '\n' +
       'var GD_MX_LS = "gd_mastery_" + who;\n' +
       (fn('gdMasteryRead') || '') + '\n' + (fn('gdMastered') || '') + '\n' +
@@ -13231,26 +13311,78 @@ function gdosePath(){
          ويُشغَّل على حالةٍ مزروعةٍ لا يُقرأ نصًّا. */
       {
         const b5 = mkBox(who);
-        const first = b5.GD6[0];
+        /* ⚠️ ويُختار بابٌ غيرُ مُجزَّأ: المُجزَّأُ لا يخرج قبل مرحلتِه
+           الأخيرة (شرطٌ مقصود)، فاختبارُ الإتقانِ عليه يقيس غيرَ ما
+           وُضِع له — وهو شرطٌ يُفحَص على حدةٍ بعد هذا. */
+        const REPD = (b5.REP && b5.REP.door) || '';
+        const first = b5.GD6.filter(d => d !== REPD)[0];
         const mx = {}; mx[first] = { s:6, c:29, t:32 };     /* ٩١٪ في ستِّ جلسات */
         b5.localStorage.setItem('gd_mastery_' + who, JSON.stringify(mx));
         b5._gdActive = null;
         const a5 = b5.gdActive();
         if (a5.indexOf(first) >= 0)
-          E('practice.html', 'نافذةُ ' + who + ' تبقى على بابٍ أتقنه («' + first + '») — فيأكل نصفَ ورقتِه والرفُّ فيه أبوابٌ لم تُمَسّ');
+          E('نافذةُ ' + who + ' تبقى على بابٍ أتقنه («' + first + '») — فيأكل نصفَ ورقتِه والرفُّ فيه أبوابٌ لم تُمَسّ');
         if (a5.length !== WIN)
-          E('practice.html', 'نافذةُ ' + who + ' تنقص حين يُتقَن بابٌ (' + a5.length + ' من ' + WIN + ')');
+          E('نافذةُ ' + who + ' تنقص حين يُتقَن بابٌ (' + a5.length + ' من ' + WIN + ')');
         /* ولا يخرج بأقلَّ من حدِّ «تمّت»: جلستان بمئةٍ بالمئةِ لا تكفيان */
         const b6 = mkBox(who);
         const mx2 = {}; mx2[first] = { s:2, c:20, t:20 };
         b6.localStorage.setItem('gd_mastery_' + who, JSON.stringify(mx2));
         b6._gdActive = null;
         if (b6.gdActive().indexOf(first) < 0)
-          E('practice.html', 'بابٌ يخرج من نافذةِ ' + who + ' بأقلَّ من حدِّ «تمّت» — فيُحكَم بالإتقانِ على عيّنةٍ لا تحتمله');
+          E('بابٌ يخرج من نافذةِ ' + who + ' بأقلَّ من حدِّ «تمّت» — فيُحكَم بالإتقانِ على عيّنةٍ لا تحتمله');
         /* وحدُّ الإتقانِ هو gdDone نفسُها لا رقمٌ يُخترَع */
         const fM = EXTRACT.literalAfter(src, /function gdMastered\(en\)\s*/, '{', '}') || '';
         if (!/gdDone\(/.test(fM))
-          E('practice.html', 'حدُّ إتقانِ البابِ لا يُقرأ من gdDone — فيتفرّق حدُّ «تمّت» عن حدِّ الانتقال');
+          E('حدُّ إتقانِ البابِ لا يُقرأ من gdDone — فيتفرّق حدُّ «تمّت» عن حدِّ الانتقال');
+
+        /* ═══ والبابُ المُجزَّأُ لا يخرج قبل مرحلتِه الأخيرة ══════════
+           قال الأب: «جزّئ الكلام المنقول». ولو خرج البابُ بإتقانِ
+           مرحلتِه الأولى لأتقن تراجعَ الزمنِ ثمّ لم يرَ السؤالَ
+           المنقولَ ولا الأمرَ والنهيَ أبدًا — وهو عينُ ما جُزِّئ له. */
+        const b7 = mkBox(who);
+        if (b7.REP && b7.GD6.indexOf(b7.REP.door) >= 0) {
+          const mxr = {}; mxr[b7.REP.door] = { s:8, c:38, t:40 };   /* ٩٥٪ في ثماني جلسات */
+          b7.localStorage.setItem('gd_mastery_' + who, JSON.stringify(mxr));
+          b7._gdActive = null; b7._repStage = null;
+          if (b7.gdActive().indexOf(b7.REP.door) < 0)
+            E('البابُ المُجزَّأُ يخرج وهو في مرحلتِه الأولى — فيُتقِن تحويلًا ولا يرى الثلاثةَ الباقية');
+          /* ثمّ تُشبَع مراحلُه كلُّها فيخرج */
+          const b8 = mkBox(who);
+          b8.localStorage.setItem('gd_mastery_' + who, JSON.stringify(mxr));
+          const rb = b8.repBank();
+          b8.REP.list.forEach(st => {
+            const pool = b8.REP.poolFor(st.n, rb);
+            for (let r = 0; r < b8.SeenCap.CAP; r++) b8.SeenCap.markShown(pool, 'rp' + st.n + r);
+          });
+          b8._gdActive = null; b8._repStage = null;
+          if (b8.gdActive().indexOf(b8.REP.door) >= 0)
+            E('البابُ المُجزَّأُ لا يخرج ولو أتقنه واستوفى مراحلَه — فيدور عليه بلا نهاية');
+        }
+      }
+      /* ═══ والبابُ المُجزَّأُ: مرحلتُه وحدَها تُسأل وتُقاس ═══════════
+         ثلاثةُ تخريباتٍ نجت قبل هذا كلُّها من جنسٍ واحد: الشِفرةُ
+         تُحذَف فيعود البابُ كلُّه بلا صياح. فتُشغَّل هنا لا تُقرَأ. */
+      {
+        const b9 = mkBox(who);
+        const REPD = (b9.REP && b9.REP.door && b9.GD6.indexOf(b9.REP.door) >= 0) ? b9.REP.door : '';
+        if (REPD) {
+        const stPool = b9.repStage().pool;
+        const pools = b9.gdPools();
+        if (!pools[REPD] || pools[REPD].length !== stPool.length)
+          E('بنكُ «' + REPD + '» في الجرعةِ ليس بنكَ مرحلتِه (' +
+            ((pools[REPD] || []).length) + ' من ' + stPool.length + ') — فيُسأل عن تحويلاتٍ لم تُشرَح له');
+        const outOfStage = (pools[REPD] || []).filter(q => b9.REP.stageOf(q) !== b9.repStage().st.n).length;
+        if (outOfStage)
+          E(outOfStage + ' بندًا في ورقةِ «' + REPD + '» من خارجِ مرحلتِه — فالتجزئةُ تُنقَض من حيث لا يُرى');
+        /* والرصيدُ يُقاس على المرحلة: يُشبَع بنكُ البابِ كلُّه ويبقى
+           المزيدُ طازجًا، فمن قاسه على البابِ قرأ صفرًا. */
+        const b10 = mkBox(who);
+        for (let r = 0; r < b10.SeenCap.CAP; r++) b10.SeenCap.markShown(b10.repBank(), 'rf' + r);
+        b10._repStage = null; b10._gdActive = null;
+        if (b10.gdFresh(REPD) <= 0)
+          E('رصيدُ «' + REPD + '» يُقاس على بنكِ البابِ لا على مرحلتِه — فيُحسَب فارغًا وفيه أسئلةُ المرحلةِ المزيدةُ لم تُمَسّ');
+        }
       }
       /* وإن فرغ الترتيبُ كلُّه لم تُترَك الورقةُ فارغة */
       {
@@ -13430,6 +13562,15 @@ function gdosePath(){
 
   /* ٧) والشرحُ قبل السؤال — وموضعُ النداءِ لا تعريفُ الدالّة */
   if (!fn('gdLessons')) E('لا شرحَ للقواعدِ — والجرعةُ تعليمٌ قبل أن تكون تدريبًا');
+  /* وبابٌ مُجزَّأٌ يُعرَض شرحُ مرحلتِه لا شرحُ البابِ الجامع — وإلّا
+     قرأ التحويلاتِ الأربعةَ وسُئل عن واحدٍ، وهي العلّةُ عينُها. */
+  {
+    const fL2 = fn('gdLessons') || '';
+    if (!/rs\.st\.lesson/.test(fL2))
+      E('شرحُ البابِ المُجزَّأِ يُعرَض جامعًا لا على مراحلِه — فتُنقَض التجزئةُ في موضعِ التعليمِ نفسِه');
+    if (!/rs\.st\.ar/.test(fL2) || !/arNumRep\(rs\.st\.n\)/.test(fL2))
+      E('لا يُقال له موضعُه من المراحل — فلا يدري أفي الأولى هو أم في الأخيرة');
+  }
   const fIntro = fn('gdIntro') || '';
   if (!/gdLessons\(\)/.test(fIntro))
     E('شرحُ القواعدِ لا يُعرَض فوقَ الورقة — والجرعةُ تعليمٌ قبل أن تكون تدريبًا');

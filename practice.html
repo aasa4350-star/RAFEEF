@@ -83,7 +83,7 @@
 <!-- عزلُ العباراتِ الرياضيّةِ في نصٍّ عربيّ — نسخةٌ واحدةٌ للصفحتَين -->
 <script src="bidi-iso.js"></script>
 <script src="void-rows.js"></script>
-<script src="build-check.js?v=dcd92ba6d9" defer></script>
+<script src="build-check.js?v=7438d72d4a" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -91,6 +91,7 @@
 <script src="gat-quant.js?v=20261114"></script>
 <script src="gat-verbal.js?v=20261114"></script>
 <script src="step-bank.js"></script>
+<script src="rep-stages.js"></script>
 <script src="gram-rules.js"></script>
 <script src="gram-passive.js?v=20261116"></script>
 <script src="tahsili-math.js"></script>
@@ -2618,6 +2619,9 @@ function gdRule(en){
    شرحَ قاعدةٍ ويُسأل عن غيرِها. ومن لا نافذةَ له تُردُّ قائمتُه كما هي
    بلا ترشيحٍ بالرصيد — فلا تتغيّر جرعةُ أحدٍ لم يُطلَب توجيهُها. */
 function gdFresh(en){
+  /* وبابٌ مُجزَّأٌ يُقاس رصيدُه على مرحلتِه الجاريةِ لا على بنكِه كلِّه:
+     النافذةُ تفتح ما فيه رصيدٌ يُدرَّب عليه اليوم. */
+  if(repIs(en)) return repFreshIn(repStage().pool);
   var P = (window.STEP_BANK || []).filter(function(q){
     var m = /^<b>Grammar — ([^:<]+):<\/b>/.exec(String((q && q[0]) || ""));
     return !!(m && m[1].trim() === en);
@@ -2639,13 +2643,55 @@ function gdFresh(en){
    والحسابُ من الخادمِ غيرُ متزامنٍ والنافذةُ تُقرَّر عند الرسم، فلا
    يُسابَق بينهما: ما يصل اليومَ يُحفَظ في الجهاز، ويُعمَل به عند
    الفتحةِ التالية. قرارٌ متزامنٌ على بيانٍ محفوظ. */
+/* ═══ الكلامُ المنقولُ مراحلُ لا بابٌ واحد — ٨ ديسمبرَ ٢٠٢٦ ═══════
+   قال الأب: «جزّئ الكلام المنقول». وتفصيلُه في rep-stages.js: أربعُ
+   تحويلاتٍ في بطاقةٍ واحدةٍ لا تُعلِّم، فصارت ثلاثَ مراحلَ تُؤخَذ
+   بالترتيب — لكلٍّ شرحُها وأسئلتُها، ولا تُفتَح الثانيةُ حتى يستوفيَ
+   الأولى. والانتقالُ بالرصيدِ لا بالإتقان: مرحلةٌ من خمسةٍ وعشرين
+   بندًا تُعطيه خمسَ جلساتٍ طازجةً قبل أن تدور، وهي مدّةُ تعلُّمٍ لا
+   مدّةُ حكم. وحدُّ الإتقانِ يبقى على البابِ كلِّه، ولا يخرج منه قبل
+   أن يبلغ مرحلتَه الأخيرة — وإلّا أتقن التراجعَ فخرج ولم يرَ
+   السؤالَ المنقولَ ولا الأمرَ والنهي. */
+var REP = window.REP_STAGES || null;
+var REP_MIN_FRESH = 8;
+function arNumRep(n){ return ({1:"الأولى",2:"الثانية",3:"الثالثة",4:"الرابعة",5:"الخامسة"}[n]) || String(n); }
+function repCountAr(n){ return ({1:"واحدة",2:"اثنتَين",3:"ثلاث",4:"أربع",5:"خمس"}[n]) || String(n); }
+var _repStage = null;
+function repIs(en){ return !!(REP && en === REP.door); }
+function repBank(){
+  return (window.STEP_BANK || []).filter(function(q){
+    var m = /^<b>Grammar — ([^:<]+):<\/b>/.exec(String((q && q[0]) || ""));
+    return !!(m && REP && m[1].trim() === REP.door);
+  });
+}
+function repFreshIn(pool){
+  if(!window.SeenCap) return (pool || []).length;
+  return (pool || []).filter(function(q){ return SeenCap.count(q) < SeenCap.CAP; }).length;
+}
+function repStage(){
+  if(_repStage) return _repStage;
+  var bank = repBank(), pick = null;
+  for(var i = 0; i < REP.list.length; i++){
+    var st = REP.list[i], pool = REP.poolFor(st.n, bank);
+    if(repFreshIn(pool) >= REP_MIN_FRESH){ pick = { st:st, pool:pool }; break; }
+  }
+  if(!pick){
+    var last = REP.list[REP.list.length - 1];
+    pick = { st:last, pool:REP.poolFor(last.n, bank) };
+  }
+  return (_repStage = pick);
+}
 var GD_MX_LS = "gd_mastery_" + who;
 function gdMasteryRead(){
   try{ return JSON.parse(localStorage.getItem(GD_MX_LS) || "{}") || {}; }catch(e){ return {}; }
 }
 function gdMastered(en){
   var m = gdMasteryRead()[en];
-  return !!(m && gdDone({ sessions:m.s, correct:m.c, total:m.t }));
+  if(!m || !gdDone({ sessions:m.s, correct:m.c, total:m.t })) return false;
+  /* وبابٌ مُجزَّأٌ لا يخرج قبل مرحلتِه الأخيرة: إتقانُ تراجعِ الزمنِ
+     وحدَه ليس إتقانًا للكلامِ المنقول. */
+  if(repIs(en) && REP && repStage().st.n < REP.list.length) return false;
+  return true;
 }
 var _gdActive = null, _gdPassed = [];
 function gdActive(){
@@ -2672,6 +2718,9 @@ function gdPools(){
     var m = /^<b>Grammar — ([^:<]+):<\/b>/.exec(String((q && q[0]) || ""));
     if(m && out[m[1].trim()]) out[m[1].trim()].push(q);
   });
+  /* والبابُ المُجزَّأُ يُستبدَل ببنكِ مرحلتِه — وفيه ما زِيد لها في
+     rep-stages.js، فلا يُسأل عن تحويلٍ لم يُشرَح له بعد. */
+  if(REP && out[REP.door] !== undefined) out[REP.door] = repStage().pool.slice();
   return out;
 }
 /* سحبٌ بالدورِ تحت حدِّ العرضَين. وإن نفد ما تحت الحدِّ في الستِّ كلِّها
@@ -2854,9 +2903,13 @@ function gdLessons(){
   gdActive().forEach(function(en){
     var g = gdRule(en);
     if(!g) return;
+    /* وبابٌ مُجزَّأٌ: شرحُ مرحلتِه وحدَها، ويُقال له موضعُها من الثلاث */
+    var rs = repIs(en) ? repStage() : null;
     h += '<div style="background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;line-height:2.05">'+
-      '<b>'+g.ar+'</b> <span dir="ltr" style="unicode-bidi:isolate;color:var(--muted)">('+g.en+')</span><br>'+
-      isoLatin(g.lesson)+
+      '<b>'+g.ar+'</b> <span dir="ltr" style="unicode-bidi:isolate;color:var(--muted)">('+g.en+')</span>'+
+      (rs ? '<div style="margin-top:4px;color:var(--accent);font-weight:800">المرحلةُ '+
+            arNumRep(rs.st.n)+' من '+repCountAr(REP.list.length)+' — '+rs.st.ar+'</div>' : '<br>')+
+      isoLatin(rs ? rs.st.lesson : g.lesson)+
       '<div style="margin-top:7px"><a href="https://www.youtube.com/results?search_query='+encodeURIComponent(g.yt)+
       '" target="_blank" rel="noopener" data-eduvid style="display:inline-block;text-decoration:none;background:#dc2626;color:#fff;padding:7px 12px;border-radius:10px;font-weight:800;font-size:.92rem">🎬 شرح القاعدة</a></div></div>';
   });
