@@ -83,7 +83,7 @@
 <!-- عزلُ العباراتِ الرياضيّةِ في نصٍّ عربيّ — نسخةٌ واحدةٌ للصفحتَين -->
 <script src="bidi-iso.js"></script>
 <script src="void-rows.js"></script>
-<script src="build-check.js?v=1353540802" defer></script>
+<script src="build-check.js?v=dcd92ba6d9" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -2625,13 +2625,41 @@ function gdFresh(en){
   if(!window.SeenCap) return P.length;
   return P.filter(function(q){ return SeenCap.count(q) < SeenCap.CAP; }).length;
 }
-var _gdActive = null;
+/* ═══ والنافذةُ تنتقل بالإتقانِ أيضًا — ٨ ديسمبرَ ٢٠٢٦ ═══════════════
+   قال الأب: «انقلها بالإتقان». وسببُه مقيس: بعد أربعِ جلساتٍ من
+   التوجيهِ كان Subject-Verb عشرين من عشرين في الجرعةِ، وواحدًا
+   وثلاثين من ثلاثةٍ وثلاثين في النموذجِ الكاملِ على أسئلةٍ لم يرَها
+   (وكان ٣٤٪ في تاريخِه كلِّه) — ومع ذلك يبقى يأخذ خمسةً من عشرةِ
+   أسئلتِه حتى يفرغ بنكُه، نحوَ يومَين ضائعَين والرفُّ فيه خمسةَ عشرَ
+   بابًا لم يُمَسّ.
+
+   وحدُّ الإتقانِ هو حدُّ «تمّت» المسجَّلُ أصلًا (gdDone): ثلاثُ جلساتٍ
+   وثلاثون سؤالًا وثمانون بالمئة — لا حدٌّ جديدٌ يُخترَع لهذا الباب.
+
+   والحسابُ من الخادمِ غيرُ متزامنٍ والنافذةُ تُقرَّر عند الرسم، فلا
+   يُسابَق بينهما: ما يصل اليومَ يُحفَظ في الجهاز، ويُعمَل به عند
+   الفتحةِ التالية. قرارٌ متزامنٌ على بيانٍ محفوظ. */
+var GD_MX_LS = "gd_mastery_" + who;
+function gdMasteryRead(){
+  try{ return JSON.parse(localStorage.getItem(GD_MX_LS) || "{}") || {}; }catch(e){ return {}; }
+}
+function gdMastered(en){
+  var m = gdMasteryRead()[en];
+  return !!(m && gdDone({ sessions:m.s, correct:m.c, total:m.t }));
+}
+var _gdActive = null, _gdPassed = [];
 function gdActive(){
   if(_gdActive) return _gdActive;
   if(!GD_WINDOW) return (_gdActive = GD6.slice());
   var out = [];
-  for(var i = 0; i < GD6.length && out.length < GD_WINDOW; i++)
+  /* ⚠️ والمُتقَنُ يُجمَع في اللحظةِ نفسِها لا يُقرأ ثانيةً عند العرض:
+     gdFetch يكتب سجلَّ الإتقانِ حين يصل الخادمُ، فلو قُرئ مرّتَين
+     لاختلف ما يُقال عمّا يُسأل في الجلسةِ الواحدة. رأيتُه في المتصفّح. */
+  _gdPassed = [];
+  for(var i = 0; i < GD6.length && out.length < GD_WINDOW; i++){
+    if(gdMastered(GD6[i])){ _gdPassed.push(GD6[i]); continue; }   /* خرج من ضعفِه */
     if(gdFresh(GD6[i]) >= GD_MIN_FRESH) out.push(GD6[i]);
+  }
   /* فرغ الترتيبُ كلُّه: تُفتَح أضعفُ قاعدتَين وتُعلَن الدورةُ الجديدةُ
      كما كانت تُعلَن — فلا يُكرَّر عليه في صمت. */
   if(!out.length) out = GD6.slice(0, GD_WINDOW);
@@ -2754,6 +2782,29 @@ function gdFetch(){
       var ks = Object.keys(g), c = 0, t = 0;
       ks.forEach(function(k){ c += (+g[k].correct || 0); t += (+g[k].total || 0); });
       GD_STAT = { sessions:ks.length, correct:c, total:t };
+      /* ونصيبُ كلِّ بابٍ على حدة — من جلساتِ الجرعةِ كلِّها لا من نافذةِ
+         اليومِ وحدَها: بابٌ أُتقِن في نافذةٍ سابقةٍ لا يُعاد فتحُه، ولو
+         مُرِّر على gdSameSet لسقط سجلُّه بتبدُّلِ النافذةِ فعاد أبدًا. */
+      try{
+        var g2 = {};
+        rows.forEach(function(x){
+          var m2 = x.meta || {};
+          if(m2.test !== GD_LABEL || m2.trusted === false) return;
+          var k2 = m2.pid || m2.cid || x.created_at;
+          if(!g2[k2] || (+m2.total || 0) > (+g2[k2].total || 0)) g2[k2] = m2;
+        });
+        var mx = {};
+        Object.keys(g2).forEach(function(k2){
+          var sk = g2[k2].skills || {};
+          Object.keys(sk).forEach(function(nm){
+            var d = String(nm).replace(/^Grammar\s*—\s*/, "").trim(), v = sk[nm];
+            if(!v || !v.t) return;
+            var o = mx[d] || (mx[d] = { s:0, c:0, t:0 });
+            o.s++; o.c += (+v.c || 0); o.t += (+v.t || 0);
+          });
+        });
+        localStorage.setItem(GD_MX_LS, JSON.stringify(mx));
+      }catch(e){}
       var el = document.querySelector("[data-gdose-banner]");
       if(el) el.innerHTML = gdBanner();
     }).catch(function(){});
@@ -2837,9 +2888,22 @@ function gdRulesGen(){
   return n === 1 ? "القاعدةِ" : n === 2 ? "القاعدتَين"
        : ("القواعدِ " + ({3:"الثلاثِ",4:"الأربعِ",5:"الخمسِ",6:"الستِّ",7:"السبعِ",8:"الثمانِ",9:"التسعِ",10:"العشرِ"}[n] || ("الـ"+n)));
 }
+/* وما خرج من ضعفِه يُقال له صراحةً: وإلّا رأى القاعدةَ اختفت فظنّها
+   سقطت، والحقُّ أنّه أتقنها فخرجت. */
+function gdPassedHtml(){
+  if(!GD_WINDOW) return '';
+  gdActive();                       /* القرارُ واحدٌ: ما تخطّته النافذةُ هو ما يُقال */
+  var p = _gdPassed;
+  if(!p.length) return '';
+  var names = p.map(function(en){ var g = gdRule(en); return g ? g.ar : en; });
+  return '<div style="margin-top:8px;background:#064e3b;color:#d1fae5;border-radius:11px;'+
+    'padding:9px 12px;line-height:1.9">✅ <b>خرجت من ضعفِك</b>: '+names.join(' · ')+
+    ' — بلغتَ فيها ثمانين بالمئةِ فأكثرَ في ثلاثِ جلساتٍ فصاعدًا، فانتقلنا إلى ما بعدَها.</div>';
+}
 function gdIntro(){
   var n = 0; gdActive().forEach(function(en){ n += (gdPools()[en] || []).length; });
   return '<div data-gdose-banner>'+gdBanner()+'</div>'+
+    gdPassedHtml()+
     (gdoseItems.reset ? '<div style="margin-top:8px;background:#78350f;color:#fde68a;border-radius:11px;padding:9px 12px">'+
        '🔄 خلصتَ بنكَ كلِّ قاعدةٍ من '+gdRulesGen()+' مرّتَين، فبدأنا دورةً جديدةً — فما يتكرّر عليك شيءٌ في صمت.</div>' : '')+
     '<div style="margin-top:10px"><b>📖 اقرأ أوّلًا — '+gdRulesNom()+':</b>'+gdLessons()+'</div>'+

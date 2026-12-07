@@ -13165,6 +13165,9 @@ function gdosePath(){
       'function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t; } return a; }\n' +
       'var SeenCap = window.SeenCap; SeenCap.init("gd");\n' +
       fMap[0] + '\nvar GD6 = GD_BY_CHILD[who] || [];\n' + mWin[0] + '\n' +
+      (/var GD_NEED_SES[^\n]*\n/.exec(src) || [''])[0] + (fn('gdDone') || '') + '\n' +
+      'var GD_MX_LS = "gd_mastery_" + who;\n' +
+      (fn('gdMasteryRead') || '') + '\n' + (fn('gdMastered') || '') + '\n' +
       fFresh + '\nvar _gdActive = null;\n' + fAct + '\n' + fPools + '\n' + fItems + '\n' +
       'var STEP_BANK = window.STEP_BANK;\n' + (extra || ''), box);
     return box;
@@ -13221,6 +13224,33 @@ function gdosePath(){
           E('نافذةُ ' + who + ' تبقى على بابٍ استُنفد رصيدُه («' + first + '») — فيُعاد عليه مُستهلَكٌ وفي الرفِّ ما لم يرَه');
         if (a2.length !== WIN)
           E('نافذةُ ' + who + ' تنقص حين يُستنفَد بابٌ (' + a2.length + ' من ' + WIN + ') — فتُحمَّل الباقيةُ الورقةَ كلَّها');
+      }
+      /* ═══ وتنتقل بالإتقانِ لا بالنفادِ وحدَه ═══════════════════════
+         بابٌ بلغ ثمانين بالمئةِ في ثلاثِ جلساتٍ وثلاثين سؤالًا خرج،
+         ولو بقي رصيدُه كاملًا — وإلّا أكل نصفَ ورقتِه وهو قد أتقنه.
+         ويُشغَّل على حالةٍ مزروعةٍ لا يُقرأ نصًّا. */
+      {
+        const b5 = mkBox(who);
+        const first = b5.GD6[0];
+        const mx = {}; mx[first] = { s:6, c:29, t:32 };     /* ٩١٪ في ستِّ جلسات */
+        b5.localStorage.setItem('gd_mastery_' + who, JSON.stringify(mx));
+        b5._gdActive = null;
+        const a5 = b5.gdActive();
+        if (a5.indexOf(first) >= 0)
+          E('practice.html', 'نافذةُ ' + who + ' تبقى على بابٍ أتقنه («' + first + '») — فيأكل نصفَ ورقتِه والرفُّ فيه أبوابٌ لم تُمَسّ');
+        if (a5.length !== WIN)
+          E('practice.html', 'نافذةُ ' + who + ' تنقص حين يُتقَن بابٌ (' + a5.length + ' من ' + WIN + ')');
+        /* ولا يخرج بأقلَّ من حدِّ «تمّت»: جلستان بمئةٍ بالمئةِ لا تكفيان */
+        const b6 = mkBox(who);
+        const mx2 = {}; mx2[first] = { s:2, c:20, t:20 };
+        b6.localStorage.setItem('gd_mastery_' + who, JSON.stringify(mx2));
+        b6._gdActive = null;
+        if (b6.gdActive().indexOf(first) < 0)
+          E('practice.html', 'بابٌ يخرج من نافذةِ ' + who + ' بأقلَّ من حدِّ «تمّت» — فيُحكَم بالإتقانِ على عيّنةٍ لا تحتمله');
+        /* وحدُّ الإتقانِ هو gdDone نفسُها لا رقمٌ يُخترَع */
+        const fM = EXTRACT.literalAfter(src, /function gdMastered\(en\)\s*/, '{', '}') || '';
+        if (!/gdDone\(/.test(fM))
+          E('practice.html', 'حدُّ إتقانِ البابِ لا يُقرأ من gdDone — فيتفرّق حدُّ «تمّت» عن حدِّ الانتقال');
       }
       /* وإن فرغ الترتيبُ كلُّه لم تُترَك الورقةُ فارغة */
       {
@@ -13366,6 +13396,32 @@ function gdosePath(){
         T.forEach(t => { if (!!f(t[0]) !== t[1]) E('gdSameSet تُخطئ في «' + t[2] + '»'); });
       }
     }
+  }
+  /* ═══ وسجلُّ الإتقانِ يُبنى من جلساتِ الجرعةِ كلِّها ══════════════
+     ولو مُرِّر على gdSameSet لسقط سجلُّ البابِ بتبدُّلِ النافذةِ فعاد
+     البابُ المُتقَنُ أبدًا — وهي العلّةُ عينُها التي أُصلِحت في عدِّ
+     اللافتةِ من الجهةِ المقابلة. */
+  {
+    const fF = fn('gdFetch') || '';
+    if (!/localStorage\.setItem\(GD_MX_LS, JSON\.stringify\(mx\)\)/.test(fF))
+      E('سجلُّ إتقانِ الأبوابِ لا يُحفَظ — فالنافذةُ لا تنتقل بالإتقانِ أبدًا');
+    const seg = (/var g2 = \{\};[\s\S]*?localStorage\.setItem\(GD_MX_LS/.exec(fF) || [''])[0];
+    if (seg && /gdSameSet/.test(seg))
+      E('سجلُّ الإتقانِ يُرشَّح بنافذةِ اليوم — فيسقط سجلُّ بابٍ أُتقِن في نافذةٍ سابقةٍ فيعود');
+    if (!/function gdMastered\(en\)/.test(src) || !/function gdMasteryRead\(\)/.test(src))
+      E('قراءةُ سجلِّ الإتقانِ غائبة');
+    if (!/if\(gdMastered\(GD6\[i\]\)\)\{ _gdPassed\.push\(GD6\[i\]\); continue; \}/.test(src))
+      E('gdActive لا تتخطّى البابَ المُتقَن — فيبقى يأخذ نصفَ الورقة');
+    if (!/function gdPassedHtml\(\)/.test(src) || !/gdPassedHtml\(\)\+/.test(src))
+      E('ما خرج من ضعفِه لا يُقال له — فيرى القاعدةَ اختفت فيظنّها سقطت');
+    /* ⚠️ ويُقال ما تخطّته النافذةُ نفسُها لا ما يُقرَأ من السجلِّ ثانيةً:
+       gdFetch يكتب السجلَّ حين يصل الخادمُ، فقراءتان في جلسةٍ واحدةٍ
+       تختلفان — فيُقال له «خرجت» عن بابٍ يُسأل عنه. رُئي في المتصفّح. */
+    const fPH = EXTRACT.literalAfter(src, /function gdPassedHtml\(\)\s*/, '{', '}') || '';
+    if (!/var p = _gdPassed;/.test(fPH))
+      E('سطرُ «خرجت من ضعفك» يقرأ سجلَّ الإتقانِ ثانيةً — فقد يُخالف النافذةَ المعروضةَ في الجلسةِ نفسِها');
+    if (!/_gdPassed\.push\(GD6\[i\]\);/.test(src))
+      E('النافذةُ لا تُسجّل ما تخطّته بالإتقان — فلا يُعرَف ما يُقال له');
   }
   if (!/var GDOSE = \(GD6\.length > 0 && !!window\.STEP_BANK\);/.test(src))
     E('بوّابةُ الجرعةِ لا تُشتَقُّ من قائمةِ القواعدِ — فتُعرَض لمن لا قياسَ له أو تُحجَب عن مَن قِيس');
