@@ -935,6 +935,37 @@ function paceCurriculum(){
      المحتسَبِ وحدَه، وأنّ المستبعَدةَ تُوسَم لا تُطوى. */
   if (!/curKeep:\s*function/.test(fs.readFileSync(path.join(ROOT, 'report-rules.js'), 'utf8')))
     E('report-rules.js', 'RR.curKeep غيرُ معرَّفة — فكلُّ صفحةٍ تختار جلسةَ الدرسِ بقاعدتِها');
+  /* ═══ والقُصاصةُ لا تُزيح درسًا أتمَّه — ٨ ديسمبرَ ٢٠٢٦ ═══════════
+     بلاغُ الأب في سعود: «الدرس الأول ويلكم ليش طالعة النتيجة كذا؟»
+     وسببُه أنّ آخرَ فتحتَين سؤالٌ واحدٌ لكلٍّ، فأزاحتا ٨/١٠ و٦/١٠.
+     وهي قاعدةُ الفتريِّ عُمِّمت على الدروسِ كلِّها. وتُشغَّل لا تُقرَأ:
+     نصُّها لا يَعِد بحكمِها. */
+  {
+    const rr = fs.readFileSync(path.join(ROOT, 'report-rules.js'), 'utf8');
+    const sb = { window:{}, console };
+    vm.createContext(sb);
+    let RRo = null;
+    try { vm.runInContext(rr, sb); RRo = sb.window.RR; } catch(e){ E('report-rules.js', 'لا يُقوَّم: ' + String(e.message).slice(0,60)); }
+    if (RRo && typeof RRo.curKeep === 'function') {
+      const R = (c, n, at) => ({ created_at:at, meta:{ test:'إنجليزي و0 — Welcome', correct:c, total:n, at:at } });
+      const fold = rows => rows.reduce((cur, p) => RRo.curKeep(cur, p), null);
+      /* قُصاصتان أحدثُ من درسٍ تامّ: لا تُزيحانه */
+      const a = fold([R(0,1,'2026-12-08T03:07:00Z'), R(0,1,'2026-12-08T03:06:00Z'), R(6,10,'2026-12-06T02:49:00Z')]);
+      if (!a || a.meta.total !== 10)
+        E('report-rules.js', 'قُصاصةٌ بسؤالٍ واحدٍ تُزيح درسًا أتمَّه — فيُعرَض صفرٌ على من حلَّ ستّةً من عشرة');
+      /* ودرسٌ قصيرٌ مشروعٌ لا يُزاح */
+      const b = fold([R(2,3,'2026-12-08T03:00:00Z'), R(5,6,'2026-12-01T03:00:00Z')]);
+      if (!b || b.meta.total !== 3)
+        E('report-rules.js', 'درسٌ قصيرٌ مشروعٌ (ثلاثةُ بنود) يُعَدُّ قُصاصةً فيُزاح — فلا يُعرَض آخرُ عملِه');
+      /* ومن كانت محاولاتُه كلُّها قُصاصاتٍ بقيت أحدثُها */
+      const c = fold([R(0,1,'2026-12-08T03:00:00Z'), R(1,2,'2026-12-07T03:00:00Z')]);
+      if (!c || c.meta.at !== '2026-12-08T03:00:00Z')
+        E('report-rules.js', 'من لم يُتِمَّ درسًا تُعرَض له محاولةٌ أقدم — فيُقال له إنّه أتمَّ ما لم يُتِمَّ');
+      /* والحدُّ مسمًّى لا رقمٌ مبثوث */
+      if (!/STUB_MAX:\s*2/.test(rr) || !/STUB_FULL:\s*5/.test(rr))
+        E('report-rules.js', 'حدُّ القُصاصةِ غيرُ مسمًّى — فيتفرّق بين المواضع');
+    } else if (RRo) E('report-rules.js', 'RR.curKeep لا تُشغَّل');
+  }
   for (const rf of ['home.html', 'child.html', 'index.html']){
     const rp = path.join(ROOT, rf);
     if (!fs.existsSync(rp)) continue;
@@ -2306,8 +2337,14 @@ function en4DosePath(){
   const src = fs.readFileSync(fp, 'utf8');
 
   /* الأبوابُ الخمسةُ ومولّداتُها — هي المقيسةُ بعينِها، لا تزيد ولا تنقص.
-     وgWhose داخلةٌ للمقابلةِ لا لضعفِها (٥٦٪)، وهو مكتوبٌ في الصفحة. */
-  const WANT = ['gToolAr','gTool','gPoss','gWhose','gVerb3Ar','gVerb3','gVerb4',
+     ═══ وأُعيد توجيهُها في ٨ ديسمبرَ ٢٠٢٦ (طلبُ الأب: «ابن له جرعة») ══
+     القياسُ من عملِه كلِّه الموثوق: أدوات الربط ٢٠٪ (٢٥) · الماضي
+     الشاذّ ٣٧٪ (١٩) · أدوات التنظيف ٣٨٪ (١٢٦) · ما بعد المدرسة ٤٤٪
+     (٣٢) · نفي الماضي ٤٦٪ (٢٤) · أفعال القصص ٤٨٪ (٣٣) · ضمائر
+     الملكيّة ٤٩٪ (٤٧) · الصفة ← حال ٥٢٪ (٢٧) · الملكيّة في جملة ٦٣٪ (٦٠).
+     فخرجت gWhose: ارتفعت إلى ثلاثٍ وستّين فوقَ أقرانِها، ودخلت gAdv:
+     اثنتان وخمسون ومولّدُها موجودٌ ولم يكن يُدرَّب عليه قطّ. */
+  const WANT = ['gToolAr','gTool','gPoss','gAdv','gVerb3Ar','gVerb3','gVerb4',
                 'gPastNeg','gIrr','gConj'];
 
   /* ١) تُحمَّل الصفحةُ باسمِ صاحبِ الجرعةِ ثمّ تُقرأ أدواتُها */
