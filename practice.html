@@ -83,7 +83,7 @@
 <!-- عزلُ العباراتِ الرياضيّةِ في نصٍّ عربيّ — نسخةٌ واحدةٌ للصفحتَين -->
 <script src="bidi-iso.js"></script>
 <script src="void-rows.js"></script>
-<script src="build-check.js?v=be8aac73f4" defer></script>
+<script src="build-check.js?v=2a118d5cc8" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -4224,6 +4224,14 @@ function renderVocabQ(){
    وبعد أن يفرغ طابورُ أخطائه في قاعدةٍ نُقدّم ثلاثةً جديدةً من بنكِها
    ليثبتَ أنّ التصحيحَ فهمٌ للقاعدةِ لا حفظٌ لسؤالٍ بعينه. */
 var GR_LS = "rafeef_gr_" + who;
+/* زمنُ قراءةِ سؤالٍ واحدٍ — من حسابِ الورقةِ نفسِه بلا زمنِ الإجابة:
+   المطلوبُ أن يكون قد أمكنه قراءتُه، لا أن يكون قد فكّر فيه. وحدٌّ
+   أدنى ثابتٌ لئلّا يَسقُط إلى الصفرِ في سؤالٍ قصيرٍ جدًّا. */
+var GR_FAST_FLOOR = 3;
+function grMinSec(q){
+  try{ return Math.max(GR_FAST_FLOOR, Math.round(paperMinSec([q]) - MIN_ANS)); }
+  catch(e){ return GR_FAST_FLOOR; }
+}
 function grHash(s){
   var t = String(s||""), h = 5381;
   for(var i=0;i<t.length;i++) h = ((h<<5) + h + t.charCodeAt(i)) | 0;
@@ -4409,6 +4417,7 @@ function grRun(box, prog, key, label, missed, full){
       drawProg(); save(true); return;
     }
     var cur = queue[0], q = shuffleQ(cur.q), ans = q[2];
+    var shownAt = Date.now(), needSec = grMinSec(q);
     box.innerHTML =
       '<div class="q" style="margin:0">'+
         '<div class="num">'+(cur.missed ? '🔁 سؤالٌ أخطأتَه'+(cur.when ? ' يوم '+cur.when : '') : '✨ سؤالٌ جديد')+
@@ -4427,6 +4436,29 @@ function grRun(box, prog, key, label, missed, full){
         if(good){ btn.classList.add("correct"); }
         else { btn.classList.add("wrong"); qEl.querySelectorAll(".opts button")[ans].classList.add("correct"); }
         qEl.querySelector(".explain").classList.add("show");
+        /* ═══ ولا يُقطَع سؤالٌ أُجيب قبل أن يُقرَأ — ٨ ديسمبرَ ٢٠٢٦ ═════
+           طلبُ الأب: «امنعها». وقِيس عند حسنٍ في ليلتِه: مئةٌ وستّةُ
+           أسئلةٍ في ثماني دقائقَ = أربعُ ثوانٍ للسؤال، وستُّ فتحاتٍ
+           للشرحِ بدقيقةٍ بينها — أي أنّه مرَّ على الشرحِ ولم يقرأه.
+           ونزل بابانِ كان أحسنَ منهما (الأفعالُ الناقصة ٥٣٪ ⇐ ٣٠٪،
+           والمعدود ٥٥٪ ⇐ ٤٣٪).
+           وهذا الطابورُ أسئلةٌ أخطأها هو، فالمقصودُ أن يقرأها لا أن
+           يمرَّ عليها. فإجابةٌ صحيحةٌ قبل أن يمضيَ زمنُ قراءتِه لا
+           تُقطَع ولا تُحسَب تصحيحًا: يعود السؤالُ آخرَ الطابورِ ويُقال
+           له لِمَ. والزمنُ من حسابِ الصفحةِ نفسِها (paperMinSec) لا من
+           رقمٍ مُخترَع — زمنُ قراءةِ جذعِه وخياراتِه. */
+        var tooFast = (Date.now() - shownAt) < needSec * 1000;
+        if(good && tooFast){
+          queue.shift(); queue.push(cur);
+          drawProg();
+          qEl.querySelector("[data-grnext]").innerHTML =
+            '<button data-grgo style="background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:11px;font-weight:800;cursor:pointer;font-family:inherit">اقرأه ثمّ التالي ⟶</button>'+
+            '<div style="margin-top:6px;color:#b45309;font-weight:700;font-size:.9rem">⏳ جوابُك صحيح، لكنّه <b>ما انحسب</b> — '+
+            'أجبتَ في أقلَّ من <span dir="ltr">'+needSec+'</span> ثانيةٍ وهي زمنُ قراءتِه. '+
+            'وهذا سؤالٌ أخطأتَه من قبل، فاقرأه — يرجع لك في آخرِ الطابور.</div>';
+          qEl.querySelector("[data-grgo]").addEventListener("click", step);
+          return;
+        }
         done++; if(good) ok++;
         if(good){
           queue.shift(); cut++;
