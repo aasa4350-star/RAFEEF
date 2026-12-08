@@ -120,7 +120,7 @@
   .hint{color:var(--muted);font-size:.85rem;margin:2px 4px 0}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
 </style>
-<script src="build-check.js?v=a91b95f68c" defer></script>
+<script src="build-check.js?v=bba3bc87f5" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -5215,6 +5215,26 @@ if(!META[who] || !DATA[who]){
        فمن لم يفصل زمنَ الجلوسِ من زمنِ الغيابِ حكم على الطفلِ بما ليس
        منه — وقد وقعتُ فيه. */
     var correct = 0, answered = 0, savedN = 0, t0 = Date.now(), aw0 = awaySnap();
+    /* ═══ والجلسةُ تبدأ بأوّلِ «اسمع» لا بفتحِ الصفحة — ٨ ديسمبر ٢٠٢٦ ══
+       عطبٌ وجدتُه بقياسِ ٨ ديسمبر: فتحَ فهدٌ الصفحةَ ١٢:٤٥ فغابَ عنها
+       ٥٣٠ ثانيةً، ثمّ رجعَ فحلَّ ورقةَ المسموعِ (١١/١٣) ثمّ الجرعةَ
+       (٨/٨ تامّةً) — فحملت صفوفُهما كلُّها «exits=1 away=530» وهي غَيبةٌ
+       سابقةٌ لجلوسِه، فرُدَّت الورقتان جميعًا وضاعَ أحسنُ ما عمِلَه.
+       والعلّةُ أنّ renderListen تُنادى في renderAll عند بناءِ الصفحة،
+       فالمِسْبارُ يُؤخَذ هناك: يرصد غيابَ من لم يبدأ بعد. وأفسدَ معه
+       dur (١٢٧٥ ثانيةً لثمانيةِ أسئلة) فأضعفَ بابَ «أجابَ قبل الصوت»،
+       إذ يُقاس بـdur منفوخًا فلا يُمسَك.
+       فالمبدأُ يُعاد عند أوّلِ ضغطةِ «اسمع» — وهي بدايةُ الورقةِ حقًّا:
+       ما قبلَها ليس من جلستِه، وما بعدَها محسوبٌ عليه كلُّه.
+       ⚠️ ولا يُعاد إلّا مرّةً: لو أُعيدَ مع كلِّ مقطعٍ لمُحِيَت غَيبةٌ
+       في وسطِ الورقةِ، وهي أحقُّ ما يُرصَد. */
+    var lStarted = false;
+    function lStart(){
+      if(lStarted) return;
+      lStarted = true;
+      t0 = Date.now();
+      aw0 = awaySnap();
+    }
     /* ويُقال له في وجهِه لا في الصفِّ وحدَه: من خرج عن الشرطِ رأى سطرًا
        ظاهرًا أنّ جلستَه تدريبٌ — فلا يُفاجأ بأنّها لم تُحسَب. */
     function markTraining(why){
@@ -5465,6 +5485,9 @@ if(!META[who] || !DATA[who]){
           qEl.querySelectorAll(".opts button").forEach(function(btn){
             btn.addEventListener("click", function(){
               if(qEl.dataset.done) return; qEl.dataset.done = 1;
+              /* ومن أجابَ بلا سماعٍ فمبدأُ جلستِه أوّلُ إجابةٍ — لا تبقى
+                 ورقتُه على مِسْبارِ فتحِ الصفحةِ فتُردَّ بغَيبةٍ ليست منها */
+              lStart();
               qEl.querySelectorAll(".opts button").forEach(function(b2){ b2.disabled = true; });
               var good = (+btn.dataset.j === ans);
               btn.style.borderColor = good ? "var(--good)" : "var(--bad)";
@@ -5500,6 +5523,7 @@ if(!META[who] || !DATA[who]){
           cnt.textContent = "سمعته مرّة — وهذي هي شروط الاختبار، ما فيه إعادة. جاوب من اللي سمعت.";
           return;
         }
+        lStart();                     /* بدايةُ الورقةِ: من هنا يُحسَب الزمنُ والغَيبة */
         plays++;
         if(plays > 1){ replayN++; markTraining(); }
         /* ويُسجَّل النصُّ عند أوّلِ تشغيلٍ لا عند الإجابة: من سمع ثمّ

@@ -2098,6 +2098,67 @@ function listenFloorPath(){
       E('reading.html', 'الحدُّ محسوبٌ ولا يدخل في الثقة — فهو حرفٌ لا عمل');
     if (!/needSec:\s*needS/.test(r) || !/underAudio:\s*underAudio/.test(r))
       E('reading.html', 'الصفُّ لا يحمل الحدَّ ولا حكمَه — فلا يُراجَع لاحقًا أكانت الجلسةُ ممكنةً');
+
+    /* ── ومبدأُ الجلسةِ أوّلُ «اسمع» لا فتحُ الصفحة ───────────────────
+       ٨ ديسمبر: renderListen تُنادى في renderAll عند البناءِ، فمِسْبارُ
+       الغَيبةِ يُؤخَذ هناك. غابَ فهدٌ ٥٣٠ ثانيةً قبل أن يبدأ، فحملت صفوفُ
+       ورقتَيه كلَّها «exits=1 away=530» فرُدَّتا جميعًا — ومنهما جرعةٌ
+       تامّةٌ ٨/٨. فيلزم إعادةُ المِسْبارِ والزمنِ عند البداية. */
+    {
+      const sMark = /function lStart\(\)\s*\{[^}]*t0 = Date\.now\(\);[^}]*aw0 = awaySnap\(\);/;
+      if (!sMark.test(r))
+        E('reading.html', 'مبدأُ جلسةِ المسموعِ لا يُعاد عند البداية — فغَيبةٌ قبل أن يبدأ تَرُدُّ ورقتَه (وقعَ ٨ ديسمبر: رُدَّت ورقتان ومنهما ٨/٨)');
+      else {
+        if (!/if\(lStarted\) return;\s*\n?\s*lStarted = true;/.test(r))
+          E('reading.html', 'مبدأُ الجلسةِ يُعاد مع كلِّ مقطعٍ لا مرّةً واحدةً — فغَيبةٌ في وسطِ الورقةِ تُمحى وهي أحقُّ ما يُرصَد');
+        /* ويُنادى من الموضعَين: ضغطةُ السماعِ، وأوّلُ إجابةٍ لمن لم يسمع */
+        const iPlay = r.indexOf('lStart();                     /* بدايةُ الورقةِ');
+        if (iPlay < 0)
+          E('reading.html', 'ضغطةُ «اسمع» لا تفتح الجلسةَ — فالمِسْبارُ يبقى على فتحِ الصفحة');
+        const nCalls = (r.match(/\blStart\(\);/g) || []).length;
+        if (nCalls < 2)
+          E('reading.html', 'مبدأُ الجلسةِ لا يُعاد عند أوّلِ إجابةٍ — فمن أجابَ بلا سماعٍ بقيت ورقتُه على مِسْبارِ فتحِ الصفحة');
+      }
+      /* ولا يُقنَع بقراءةِ الشِفرة: تُشغَّل. غَيبةٌ قبل البدايةِ ثمّ
+         ورقةٌ نظيفةٌ — يلزم أن تخرج exits صفرًا وdur زمنَ الجلوسِ وحدَه. */
+      /* ⚠️ وتُنتزَع الدالّتان من الصفحةِ ولا تُكتَبان هنا: حارسٌ يُعيد
+         كتابةَ ما يحرُسه يحرُس نفسَه. (درسٌ تكرّر عليَّ في هذا الملفّ.) */
+      const bStart  = EXTRACT.literalAfter(r, /function lStart\(\)\s*/, '{', '}');
+      const bSince  = EXTRACT.literalAfter(r, /function awaySince\(s\)\s*/, '{', '}');
+      const bSnap   = EXTRACT.literalAfter(r, /function awaySnap\(\)\s*/, '{', '}');
+      const b = { ok:null, err:null };
+      vm.createContext(b);
+      if (!bStart || !bSince || !bSnap)
+        E('reading.html', 'دوالُّ مبدأِ الجلسةِ لا تُنتزَع (lStart/awaySince/awaySnap) — فلا تُقاس');
+      else try {
+        vm.runInContext(
+          'var AWAY = { total:0, exits:0, hiddenAt:null };' +
+          'var NOW = 1000;' +
+          'var Date = { now:function(){ return NOW; } };' +
+          'function awaySnap()' + bSnap + '\n' +
+          'function awaySince(s)' + bSince + '\n' +
+          'var t0 = Date.now(), aw0 = awaySnap();' +     /* بناءُ الصفحة */
+          'var lStarted = false;' +
+          'function lStart()' + bStart + '\n' +
+          /* غابَ ٥٣٠ ثانيةً قبل أن يبدأ — كما جرى عند فهد */
+          'AWAY.total += 530000; AWAY.exits += 1; NOW += 530000;' +
+          'lStart();' +                                   /* ضغطَ «اسمع» */
+          'NOW += 240000;' +                              /* جلسَ أربعَ دقائقَ متّصلةً */
+          'lStart();' +                                   /* ولا يُعاد مرّتَين */
+          'var aw = awaySince(aw0);' +
+          'ok = { exits:aw.exits, away:aw.away, dur:Math.round((NOW-t0)/1000) };', b, { timeout: 5000 });
+      } catch(e){ b.err = e.message; }
+      if (!b.ok && !b.err && bStart) b.err = 'لم تُخرِج شيئًا';
+      if (b.err) E('reading.html', 'مبدأُ الجلسةِ لا يُشغَّل: ' + String(b.err).slice(0,80));
+      else if (b.ok) {
+        if (b.ok.exits !== 0)
+          E('reading.html', 'غَيبةٌ قبل أن يبدأ تُحسَب عليه (exits=' + b.ok.exits + ') — فتُردُّ ورقةٌ نظيفة');
+        if (b.ok.away !== 0)
+          E('reading.html', 'غَيبةٌ قبل أن يبدأ تُسجَّل في صفِّه (away=' + b.ok.away + 'ث) — وهي ليست من جلستِه');
+        if (b.ok.dur !== 240)
+          E('reading.html', 'زمنُ الجلسةِ ' + b.ok.dur + 'ث لا ٢٤٠ — فيُنفَخ بزمنِ صفحةٍ مفتوحةٍ، ويُضعِف بابَ «أجابَ قبل الصوت»');
+      }
+    }
     if (!/markTraining\("fast"\)/.test(r))
       E('reading.html', 'لا يُقال للطفلِ إنّ جلستَه لم تُحسَب لأنّها أقصرُ من الصوت — فيُفاجأ');
   }
