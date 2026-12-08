@@ -77,7 +77,7 @@
   @keyframes sp{to{transform:rotate(360deg)}}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:28px}
 </style>
-<script src="build-check.js?v=b57bfd6859" defer></script>
+<script src="build-check.js?v=be8aac73f4" defer></script>
 </head>
 <body>
 <div class="wrap"><div id="app"></div><div id="report"></div><footer id="foot"></footer></div>
@@ -784,6 +784,27 @@ async function loadReport(){
         (gRem?' · وبقي <b>'+gRem+'</b>':'')+' <span class="cnt">في '+arCount(gN,"جولة واحدة","جولتين","جولات","جولة")+' · آخرها '+RR.stamp(saTime(RR.when(ga[0])))+'</span></li>'+
         (gCov.rules?'<li>📚 جرّب <b>'+gCov.tried+'</b> من <b>'+gCov.rules+'</b> قاعدة'+
           (gCov.bank?' · وقطع <b>'+gCov.cut+'</b> سؤالًا من <b>'+gCov.bank+'</b>':'')+'</li>':'')+
+        /* ═══ النسبةُ واتّجاهُها ومتى تُرِكت — طلبُ الأب ٨ ديسمبر ٢٠٢٦ ═══
+           «حط الموجودة عندي في التقرير عشان أشوفها وأتابعه». والنسبةُ
+           تُقال بقيدِها: الطابورُ أسئلةٌ أخطأها هو، فنسبتُه فيه أدنى
+           بطبيعتِها — والمقصودُ الاتّجاهُ لا الرقم (انظر RR.gramPace). */
+        (function(){
+          var gp2 = RR.gramPace(ga); if(!gp2) return '';
+          var arrow = gp2.trend == null ? '' :
+            (gp2.trend >= 5 ? ' <b style="color:var(--good)">▲ يصعد</b>'
+             : gp2.trend <= -5 ? ' <b style="color:var(--bad)">▼ ينحدر</b>'
+             : ' <span style="color:var(--muted)">◆ ثابت</span>');
+          var col = gp2.all.p>=70?"var(--good)":gp2.all.p>=45?"var(--warn)":"var(--bad)";
+          return '<li>📊 نسبتُه في الطابور <b style="color:'+col+'">'+gp2.all.p+'%</b> '+
+            '<span class="cnt">('+gp2.all.c+' من '+gp2.all.t+')</span>'+
+            (gp2.first&&gp2.last?' · من <b>'+gp2.first.p+'%</b> إلى <b>'+gp2.last.p+'%</b>'+arrow:'')+
+            '<div style="font-weight:400;font-size:.88rem;color:var(--muted);margin-top:3px">'+
+            'والطابورُ أسئلةٌ أخطأها هو تُعاد عليه، فنسبتُه فيه أدنى بطبيعتِها من ورقةٍ جديدة — '+
+            'فالمقصودُ الاتّجاهُ لا الرقم.</div></li>'+
+            (gp2.days != null && gp2.days >= 7
+              ? '<li>⏳ <b>متروكةٌ منذ '+arCount(gp2.days,"يومٍ واحد","يومين","أيّام","يومًا")+'</b>'+
+                ' — وأخطاؤه فيها باقيةٌ كما هي حتّى يعود إليها.</li>' : '');
+        })()+
         (gCov.left.length?'<li style="font-weight:400">🆕 <b>ما جرّبه بعد:</b> '+gCov.left.slice(0,6).join(" · ")+
           (gCov.left.length>6?' <span class="cnt">و'+arCount(gCov.left.length-6,"قاعدةٌ واحدةٌ","قاعدتان","قواعدَ","قاعدةً")+' غيرها</span>':'')+'</li>':'')+
         gKeys.slice(0,6).map(function(k){ var e=gBy[k];

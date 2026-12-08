@@ -830,6 +830,38 @@
       return !!(a && a <= this.STUB_MAX && b >= this.STUB_FULL);
     },
 
+    /* ═══ نسبةُ القواعدِ المركّزةِ واتّجاهُها ومتى تُرِكت ═══════════════
+       طلبُ الأب (٨ ديسمبرَ ٢٠٢٦): «حط الموجودة عندي في التقرير عشان
+       أشوفها وأتابعه». والبطاقةُ كانت تعرض عددَ ما صحّحه وتغطيتَه، ولا
+       تعرض نسبتَه ولا إلى أين تمشي ولا متى تُرِكت — وهي الثلاثةُ التي
+       يُتابَع بها.
+
+       ⚠️ والنسبةُ تُقال بقيدِها: الطابورُ أسئلةٌ أخطأها هو تُعاد عليه،
+       فنسبتُه فيه أدنى بطبيعتِها من نسبتِه في ورقةٍ جديدة — وقِيس عند
+       حسن: خمسون بالمئةِ في الطابورِ وقواعدُه في النموذجِ الكاملِ شبهُ
+       تامّة. فمن قرأ الخمسين على أنّها مستواه ظلمه. والمقصودُ الاتّجاهُ
+       لا الرقم. */
+    gramPace: function(rows){
+      var a = (rows || []).slice().sort(function(x, y){
+        return String(x.created_at).localeCompare(String(y.created_at)); });
+      var sum = function(l){
+        var c = 0, t = 0;
+        l.forEach(function(r){ var m = (r && r.meta) || {}; c += (+m.correct || 0); t += (+m.total || 0); });
+        return t ? { c:c, t:t, p:Math.round(c / t * 100) } : null;
+      };
+      var all = sum(a);
+      if(!all) return null;
+      /* ⚠️ والثلثُ الأخيرُ يُؤخَذ من آخرِ القائمةِ لا بـ«٢×الثلث»: مع
+         أربعِ جلساتٍ يصير ceil(4/3)=2 فيكون slice(4) فارغًا، فيضيع
+         الاتّجاهُ في أوّلِ ما يُحتاج إليه — كشفه الحارسُ بتشغيلِه. */
+      var q = Math.max(1, Math.floor(a.length / 3));
+      var f = sum(a.slice(0, q)), l = sum(a.slice(a.length - q));
+      var lastAt = a.length ? (a[a.length - 1].meta && a[a.length - 1].meta.at) || a[a.length - 1].created_at : null;
+      var days = lastAt ? Math.floor((Date.now() - Date.parse(lastAt)) / 86400e3) : null;
+      return { all:all, first:f, last:l, days:days,
+               trend:(f && l) ? (l.p - f.p) : null };
+    },
+
     curKeep: function(cur, p){
       var ok = function(x){ return !(x && x.meta && x.meta.trusted === false); };
       if (!cur) return p;
