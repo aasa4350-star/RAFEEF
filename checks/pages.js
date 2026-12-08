@@ -7950,11 +7950,79 @@ function micLevelPath(){
       if (!/SF_DIAG = \{ n0:n0, drawn:drawn,/.test(fMix))
         E('practice.html', 'ورقةُ النموذجِ تُبنى بلا شاهدٍ على حالةِ العدّادِ — والسؤالُ ما زال مفتوحًا');
       /* والحالةُ تُقرأ قبل السحب: السحبُ قد يفتح دورةً فيمحو العدّاد */
-      const iN0 = fMix.indexOf('SeenCap.count(q) === 0'), iPick = fMix.indexOf('freshPick(pool, ns');
+      const iN0 = fMix.indexOf('SeenCap.count(q) === 0'), iPick = fMix.indexOf('sfBalanced(pool, ns');
       if (iN0 < 0 || iPick < 0 || iN0 > iPick)
         E('practice.html', 'الشاهدُ يقرأ العدّادَ بعد السحبِ — والسحبُ قد يفتح دورةً فيمحوه، فيُسجَّل صفرٌ كاذب');
       if (!/reset: !!_lastReset\[wide \? "sf4" : "sf"\]/.test(fMix))
         E('practice.html', 'الشاهدُ لا يسجّل هل فُتِحت دورةٌ جديدة — وهي أوّلُ ما يُشتبَه فيه');
+      /* ── وقسمُ القواعدِ حصصٌ لا طزاجةٌ عارية ──────────────────────
+         ٨ ديسمبر: ورقةُ فهدٍ ١٨:١٣ سحبت أربعينَها كلَّها من بابَين
+         لأنّ الجرعةَ محَت عدَّهما فصارا وحدَهما «لم يُرَ». فإن عاد
+         السحبُ إلى freshPick على البركةِ كلِّها رجعَ العطبُ. */
+      if (/freshPick\(pool, ns/.test(fMix))
+        E('practice.html', 'قسمُ القواعدِ يُسحَب بالطزاجةِ على البركةِ كلِّها — فبابٌ محَت الجرعةُ عدَّه يأخذ الورقةَ كلَّها (وقعَ ٨ ديسمبر: ٤٠/٤٠ من بابَين)');
+    }
+
+    /* ويُشغَّل السحبُ الموزونُ نفسُه على بنكٍ مصنوعٍ يحاكي ما جلسه فهد:
+       ثمانيةَ عشرَ بابًا × ٤٧، كلُّها عند الحدِّ إلّا بابٌ واحدٌ كلُّه
+       طازجٌ — وهي بعينِها حالةُ ١٨:١٣. فالحصصُ تمنعُ البابَ من أخذِ
+       أكثرَ من نصيبِه، ولا يُقنَع بقراءةِ الشِفرةِ عن تشغيلِها. */
+    {
+      const bodyB = EXTRACT.literalAfter(pr, /function sfBalanced\(pool, ns, key\)\s*/, '{', '}');
+      const bodyD = EXTRACT.literalAfter(pr, /function sfDoorOf\(q\)\s*/, '{', '}');
+      if (!bodyB) E('practice.html', 'السحبُ الموزونُ sfBalanced لا يُنتزَع — فلا يُقاس');
+      else if (!bodyD) E('practice.html', 'sfDoorOf لا تُنتزَع — فلا يُعرَف بابُ السؤال');
+      else {
+        const DOORS = ['Reported Speech','Subject-Verb Agreement','Present Tenses','Relative Clauses',
+          'Modal Auxiliaries','Comparative / Superlative','Verb + to / ing / base','Time Connectors',
+          'Word Order / Error ID','Pronouns','Past Tenses','Adjectives and Adverbs',
+          'Prepositions / Articles','If Conditions','For / Since / Used to','Passive Voice',
+          'Capitalization / Punctuation','Countable / Uncountable'];
+        const pool = [];
+        DOORS.forEach(d => { for (let i = 0; i < 47; i++)
+          pool.push(['<b>Grammar — ' + d + ':</b> q' + i, ['a','b','c','d'], 0, 'x']); });
+        /* العدُّ: كلُّ بابٍ عند الحدِّ (٢) إلّا التوافقَ فصفرٌ — كما محته الجرعة */
+        const FRESH = 'Subject-Verb Agreement';
+        const b = { out:null, err:null, res:undefined, POOL:pool };
+        vm.createContext(b);
+        try {
+          vm.runInContext(
+            'var _lastReset = {};' +
+            /* عدّادٌ مصنوعٌ بسلوكِ SeenCap نفسِه: الطازجُ أوّلًا ثمّ ما دونَ الحدّ */
+            'var SeenCap = { count:function(q){ return /' + FRESH.replace(/[/]/g,'\\/') + '/.test(q[0]) ? 0 : 2; },' +
+            '  pick:function(bank,n){ var f=[],s=[]; (bank||[]).forEach(function(q){' +
+            '    (SeenCap.count(q)===0?f:s).push(q); });' +
+            '    var it=f.concat(s).slice(0,n); return { items:it, reset:(f.length<n&&s.length===0) }; } };' +
+            'var window = { SeenCap: SeenCap };' +
+            /* المخلِّطُ هُويّةٌ هنا: لو خلطَ لتعذّر قياسُ الحصصِ بيقين */
+            'function shuffle(a){ return a; }' +
+            'function freshPick(bank, n, key){ var r = SeenCap.pick(bank, n);' +
+            '  _lastReset[key || "_"] = r.reset; return r.items; }' +
+            'function sfDoorOf(q)' + bodyD + '\n' +
+            'function sfBalanced(pool, ns, key)' + bodyB + '\n' +
+            'out = sfBalanced(POOL, 40, "sf4"); res = _lastReset["sf4"];', b, { timeout: 5000 });
+        } catch(e){ b.err = e.message; }
+        if (b.err) E('practice.html', 'السحبُ الموزونُ لا يُشغَّل: ' + String(b.err).slice(0,80));
+        else {
+          const got = b.out || [];
+          if (got.length !== 40)
+            E('practice.html', 'السحبُ الموزونُ أعطى ' + got.length + ' سؤالًا لا أربعين — فتنقص ورقةُ النموذج');
+          const cnt = {};
+          got.forEach(q => { const d = (/Grammar — ([^:<]+):/.exec(q[0]) || [])[1]; cnt[d] = (cnt[d]||0) + 1; });
+          const mx = Math.max.apply(null, Object.values(cnt).concat([0]));
+          if (mx > 3)
+            E('practice.html', 'بابٌ واحدٌ أخذ ' + mx + ' من أربعين في قسمِ القواعدِ — والحصّةُ اثنان أو ثلاثة، فالنموذجُ يقيسُ بابًا لا جهوزيّة');
+          if (Object.keys(cnt).length < DOORS.length)
+            E('practice.html', 'قسمُ القواعدِ غطّى ' + Object.keys(cnt).length + ' بابًا من ثمانيةَ عشرَ — والورقةُ الحقيقيّةُ تَزِن الأبوابَ كلَّها');
+          if ((cnt[FRESH] || 0) > 3)
+            E('practice.html', 'البابُ الطازجُ أخذ ' + cnt[FRESH] + ' — فمحوُ الجرعةِ ما زال يسرِّب إلى الميزان');
+          /* وفتحُ الدورةِ يُرفَع إلى مفتاحِ الورقةِ: الحصصُ تنادي
+             freshPick بمفتاحٍ لكلِّ باب، فلو لم تُجمَع سجّل الشاهدُ
+             «دورةٌ جديدة: false» دائمًا — كذبٌ صامتٌ في الصفّ. */
+          if (typeof b.res !== 'boolean')
+            E('practice.html', 'السحبُ الموزونُ لا يرفع فتحَ الدورةِ إلى مفتاحِ الورقةِ — فيسجّل الشاهدُ «دورةٌ جديدة: false» ولو فُتِحت');
+        }
+      }
     }
     if (!/if\(typeof SF_LABEL !== "undefined" && test === SF_LABEL && SF_DIAG\) meta\.poolDiag = SF_DIAG;/.test(pr))
       E('practice.html', 'الشاهدُ لا يُحفَظ في صفِّ النموذجِ — فيُبنى ولا يصل');

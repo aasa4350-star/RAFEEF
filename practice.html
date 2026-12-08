@@ -83,7 +83,7 @@
 <!-- عزلُ العباراتِ الرياضيّةِ في نصٍّ عربيّ — نسخةٌ واحدةٌ للصفحتَين -->
 <script src="bidi-iso.js"></script>
 <script src="void-rows.js"></script>
-<script src="build-check.js?v=2a118d5cc8" defer></script>
+<script src="build-check.js?v=a91b95f68c" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -3071,6 +3071,52 @@ function sfDoorOf(q){
   var m = /^<b>Grammar — ([^:<]+):<\/b>/.exec(String((q && q[0]) || ""));
   return m ? m[1].trim() : null;
 }
+/* ═══ قسمُ القواعدِ حصصًا على الأبواب — ٨ ديسمبرَ ٢٠٢٦ ═════════════════
+   الشاهدُ أعلاه أجاب سؤالَ الأب. في ورقةِ ١٢:٤٤ لم يكن في بنكِ فهدٍ بندٌ
+   واحدٌ لم يُرَ (مجموعُ n0 صفرٌ) فسُحِبت موزّعةً على خمسةَ عشرَ بابًا.
+   ثمّ جلسَ بينها وبين ورقةِ ١٨:١٣ ستَّ جولاتٍ من الجرعةِ على بابَي
+   Reported Speech و Subject-Verb، والجرعةُ متى نفِد ما تحتَ الحدِّ من
+   بابِها محَت عدَّه — فعادَ البابان وحدَهما «لم يُرَ ٣٤ و٧»، والنموذجُ
+   يُقدِّم ما لم يُرَ، فسحبَ قسمَ القواعدِ كلَّه (٣٤ + ٦ = ٤٠) منهما:
+   أصابَ ٣٩/٤٠ وارتفعت الورقةُ إلى ٨٩٪ وهي ليست جهوزيّةً، إنّما قياسُ
+   بابٍ درّبَه قبلَ ساعات. وتكرّر الأثرُ أخفَّ في ١٩:٣٧ (التوافقُ ٢١/٤٠).
+
+   والورقةُ الحقيقيّةُ لا تَزِن الطالبَ بما لم يَرَه: بنكُها موزَّعٌ على
+   الأبوابِ سواءً (٤٧ بندًا لكلِّ بابٍ من ثمانيةَ عشرَ). فصار السحبُ
+   حصصًا: لكلِّ بابٍ نصيبُه — أربعون على ثمانيةَ عشرَ: اثنان لكلِّ بابٍ
+   وبقيّةٌ لأربعةٍ بالقرعة — والطزاجةُ تعملُ داخلَ البابِ لا بينَ الأبواب،
+   فلا يسرقُ بابٌ حصّةَ غيرِه، ولا تُسرِّب الجرعةُ محوَها إلى الميزان.
+   فالنموذجُ ميزانُ جهوزيّةٍ، والجرعةُ تدريبٌ، كلٌّ في بابِه.
+   (إذنُ الأبِ ٨ ديسمبر ٢٠٢٦.) */
+function sfBalanced(pool, ns, key){
+  var doors = {}, order = [];
+  (pool || []).forEach(function(q){
+    var d = sfDoorOf(q) || "(بلا بابٍ)";
+    if(!doors[d]){ doors[d] = []; order.push(d); }
+    doors[d].push(q);
+  });
+  if(order.length < 2) return freshPick(pool, ns, key);
+  order = shuffle(order);                /* القرعةُ على البقيّةِ لا ترتيبُ البنك */
+  var base = Math.floor(ns / order.length), rem = ns - base * order.length;
+  var out = [], shortBy = 0, reset = false;
+  order.forEach(function(d, i){
+    var want = base + (i < rem ? 1 : 0);
+    if(want <= 0) return;
+    var got = freshPick(doors[d], want, key + ":" + d) || [];
+    if(_lastReset[key + ":" + d]) reset = true;
+    out = out.concat(got);
+    shortBy += want - got.length;
+  });
+  /* بابٌ أقصرُ من نصيبِه لا يُنقِص الورقةَ: نصيبُه يُردُّ على البقيّة */
+  if(shortBy > 0){
+    var had = {};
+    out.forEach(function(q){ var i = pool.indexOf(q); if(i >= 0) had[i] = 1; });
+    var rest = shuffle(pool.filter(function(q, i){ return !had[i]; }));
+    out = out.concat(rest.slice(0, shortBy));
+  }
+  _lastReset[key] = reset;
+  return shuffle(out).slice(0, ns);
+}
 function stepFullMix(n){
   var c = sfCounts(n);
   var read = stepReadItems(c.read), write = stepWriteItems(c.write);
@@ -3087,12 +3133,12 @@ function stepFullMix(n){
       if(window.SeenCap && SeenCap.count(q) === 0) n0[d]++;
     });
   }catch(e){ n0 = null; }
-  var struct = freshPick(pool, ns, wide ? "sf4" : "sf")
+  var struct = sfBalanced(pool, ns, wide ? "sf4" : "sf")
                  .map(function(q){ return q.slice(); });
   try{
     var drawn = {};
     struct.forEach(function(q){ var d = sfDoorOf(q) || "(بلا بابٍ)"; drawn[d] = (drawn[d] || 0) + 1; });
-    SF_DIAG = { n0:n0, drawn:drawn, pool:pool.length, wide:wide,
+    SF_DIAG = { n0:n0, drawn:drawn, pool:pool.length, wide:wide, bal:true,
                 reset: !!_lastReset[wide ? "sf4" : "sf"],
                 bank: (window.STEP_BANK || []).length,
                 merged: (window.__capMerged == null ? null : window.__capMerged) };
