@@ -120,7 +120,7 @@
   .hint{color:var(--muted);font-size:.85rem;margin:2px 4px 0}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
 </style>
-<script src="build-check.js?v=7438d72d4a" defer></script>
+<script src="build-check.js?v=e529b976f9" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -5281,11 +5281,36 @@ if(!META[who] || !DATA[who]){
        فالحوارُ وحدَه هو الذي لا يُختصَر — وهو المقيسُ أصلًا — ويُضاف
        نصفُ صوتِ الأسئلةِ قدرًا أدنى لمعرفةِ ما سُئل عنه. وجلسةُ
        الأربعِ والخمسينَ ثانيةً تسقط بهذا الحدِّ أيضًا (حوارُها ١١٠). */
+    /* ═══ وما أجاب أسئلتَه من المقاطعِ يُحسَب وحدَه ═══════════════════
+       كان الحدُّ الأدنى يُجمَع من مقاطعِ الورقةِ كلِّها، ومنها ما لم
+       يفتحه بعد. فمن أنصت لمقطعٍ كاملًا وأجاب أسئلتَه ثمّ توقّف عُدَّ
+       متعجّلًا وهو لم يتعجّل. فصار يُجمَع ممّا أجاب أسئلتَه — وهو
+       الحدُّ الذي يُمنَع به الإرسال. ويبقى المجموعُ الكلّيُّ محفوظًا
+       باسمِه القديمِ (needSec) فلا تنقطع المقارنةُ بما قبلَه. */
+    var ansClips = {};
+    /* ويُقال له لِمَ لم تُحسَب، وكم ينقصه — لا يُمنَع في صمت */
+    function underMsg(on, N, durS){
+      var el = sec.querySelector("[data-under]");
+      if(!el) return;
+      if(!on){ el.style.display = "none"; el.innerHTML = ""; return; }
+      var left = Math.max(1, (N.heardFloor || 0) - (durS || 0));
+      el.style.display = "block";
+      el.innerHTML = '⏳ <b>هذه الجولةُ ما تُحسَب</b> — أجبتَ قبل أن يُكمل المقطعُ صوتَه، '+
+        'فالدرجةُ لا تدلُّ على سمعِك.<div style="font-weight:400;font-size:.9rem;margin-top:6px">'+
+        'اضغط <b>▶︎</b> وأنصِت للمقطعِ إلى آخرِه ثمّ أجب — وتُحسَب لك كاملةً. '+
+        'ينقصك نحوُ <span dir="ltr">'+left+'</span> ثانيةٍ من الإنصات.</div>';
+    }
     function needSecs(){
-      var dlg = 0;
-      items.forEach(function(it){ dlg += textSecs(it.t); });
-      return { dlg:Math.round(dlg), q:Math.round(needQSec),
-               floor:Math.round(dlg + 0.5 * needQSec) };
+      var all = 0, heard = 0;
+      items.forEach(function(it, i){
+        var s = textSecs(it.t);
+        all += s;
+        if(ansClips[i]) heard += s;
+      });
+      return { dlg:Math.round(all), q:Math.round(needQSec),
+               floor:Math.round(all + 0.5 * needQSec),
+               heardDlg:Math.round(heard),
+               heardFloor:Math.round(heard + 0.5 * needQSec) };
     }
     /* ═══ ويُرصَد أيُّ مهارةٍ تخذله، لا الدرجةُ وحدَها ═══════════════
        تشخيصُ أسامة (٢٩ أكتوبر ٢٠٢٦): فهمُ المسموعِ ٥٩٪، ولا جلسةَ
@@ -5340,6 +5365,8 @@ if(!META[who] || !DATA[who]){
         '<div data-script style="display:none;margin-top:10px;background:var(--bg);border-radius:12px;padding:10px 12px;font-size:.93rem;line-height:1.8"></div>'+
       '</div>';
     });
+    html += '<div data-under style="display:none;background:#78350f;color:#fde68a;border-radius:12px;'+
+      'padding:11px 13px;margin-top:8px;font-weight:700;line-height:1.9"></div>';
     html += '<div class="scorebar" style="text-align:center;font-weight:800;margin-top:6px"><span data-lscore dir="ltr">0 / '+total+'</span></div>';
     sec.innerHTML = html;
     /* ⚠️ والجلبُ بعدَ البناءِ لا قبلَه: اللافتةُ تُستبدَل بالمحدِّد
@@ -5349,15 +5376,24 @@ if(!META[who] || !DATA[who]){
     var scoreEl = sec.querySelector("[data-lscore]");
     function save(){
       if(answered < 2 || answered <= savedN) return;
-      savedN = answered;
       var aw = awaySince(aw0);
       var durS = Math.round((Date.now()-t0)/1000), N = needSecs(), needS = N.floor;
       /* والحدُّ لا يُطبَّق إلّا إذا عُرِف: جدولٌ لم يصل = صفرٌ = لا باب */
-      var underAudio = (N.dlg > 0 && durS < needS);
-      if(underAudio) markTraining("fast");
+      var underAudio = (N.heardDlg > 0 && durS < N.heardFloor);
+      /* ═══ ولا تُرسَل جولةٌ أُجيبت قبل أن يُكمل الصوت — ٨ ديسمبر ٢٠٢٦ ══
+         طلبُ الأب: «امنعها». وقِيس عند فهد: ثمانٍ وأربعون جلسةً من
+         ستٍّ وستّين موسومةٌ غيرَ موثوقة، وأغلبُها بهذا السبب — ومتوسّطُها
+         واحدٌ وسبعون بالمئةِ مقابلَ ثمانين في الموثوقة، فالتعجّلُ
+         يُخسِره ولا يربح به، ثمّ يُفسِد ثلثَي سجلِّه فلا يرى الأبُ
+         مستواه الحقيقيّ. فتُعرَض له ولا تُرسَل، ويُقال له لِمَ.
+         ⚠️ وsavedN لا يُحرَّك هنا: إن أنصت بعدَها وأكمل، مرَّ الحفظُ
+         في النداءِ التالي ولم يضع منه شيء. */
+      if(underAudio){ markTraining("fast"); underMsg(true, N, durS); return; }
+      underMsg(false);
+      savedN = answered;
       saveScore(dose ? LD_LABEL : "فهم المسموع 🎧", correct, answered,
         { dur:durS, away:aw.away, exits:aw.exits, needSec:needS, underAudio:underAudio,
-          needDlg:N.dlg, needQ:N.q,
+          needHeard:N.heardFloor, needDlg:N.dlg, needQ:N.q,
           trusted:(aw.exits===0 && replayN===0 && qReadN===0 && !underAudio),
           why:(underAudio ? "underAudio" : (replayN ? "replay" : (qReadN ? "qread" : undefined))),
           examCond:(replayN===0 && qReadN===0), replays:replayN,
@@ -5438,6 +5474,7 @@ if(!META[who] || !DATA[who]){
               ex.style.display = "block";
               ex.innerHTML = (good ? '✅ ' : '❌ ') + it.q[qi][2];
               answered++; if(good) correct++;
+              ansClips[li] = 1;      /* مقطعٌ أُجيب سؤالٌ منه: يدخل الحدَّ الأدنى */
               /* وسؤالُه منطوقٌ له طولُه أيضًا — وقراءتُه تأخذ وقتًا كذلك،
                  فيبقى نصفُه في الحدِّ الأدنى كما كان (انظر needSecs). */
               needQSec += clipSecs("Q|" + it.q[qi][0]);
