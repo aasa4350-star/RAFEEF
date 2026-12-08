@@ -83,7 +83,7 @@
 <!-- عزلُ العباراتِ الرياضيّةِ في نصٍّ عربيّ — نسخةٌ واحدةٌ للصفحتَين -->
 <script src="bidi-iso.js"></script>
 <script src="void-rows.js"></script>
-<script src="build-check.js?v=bba3bc87f5" defer></script>
+<script src="build-check.js?v=c6fcdc7ed5" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -3176,22 +3176,40 @@ function sfFetch(){
     .then(atJson)
     .then(function(rows){
       if(!Array.isArray(rows)) return;
-      var g = {};
+      var g = {}, gAt = {};
       rows.forEach(function(x){
         var m = x.meta || {};
         if(m.test !== SF_LABEL) return;
         if(m.trusted === false) return;
         var k = m.pid || m.cid || x.created_at;
         if(!g[k] || (+m.total || 0) > (+g[k].total || 0)) g[k] = m;
+        var ts = Date.parse(m.at || x.created_at) || 0;
+        if(gAt[k] == null || ts < gAt[k]) gAt[k] = ts;
       });
+      /* ═══ والعدُّ من الأقدمِ إلى الأحدث — ٨ ديسمبرَ ٢٠٢٦ ═══════════════
+         كلُّ رُتبةٍ تُملأ بالورقةِ التي جُلِست لها. والجلبُ ينزل مرتَّبًا
+         من الأحدثِ (order=created_at.desc)، فكان المشيُ على ترتيبِه:
+         فتُقاس أوّلُ ورقةٍ بحدِّ الرُّتبةِ الأولى وهي في الحقيقةِ آخرُ
+         ما جلس، ثمّ تُقاس أقدمُ ورقةٍ بحدِّ رُتبةٍ لم تكن قد بلغتها.
+         سأل الأبُ: متى تصيرُ ورقةُ حسنٍ ثمانين؟ فعُدَّت أوراقُه فبانَ
+         العطبُ: ٥ ديسمبر ٤٠/٤٠ تامّةٌ لرُتبتِها (حدُّها ٣٦)، و٨ ديسمبر
+         ٥٦/٥٦ تامّةٌ كذلك — فحقُّه رُتبتان وورقةُ ٧٢. فلمّا مُشِي من
+         الأحدثِ قِيست ورقةُ ٤٠ بحدِّ الرُّتبةِ الثانية (٥٠) فرُدَّت،
+         وبقي على ٥٦ يُعيدُها ولا يصعد. وفهدٌ لم يظهر عنده لأنّ أوراقَه
+         كلَّها ثمانونَ تَفُوق كلَّ حدٍّ، فالعطبُ لا يُرى إلّا في الصاعد. */
+      var gKeys = Object.keys(g).sort(function(a, b){ return (gAt[a] || 0) - (gAt[b] || 0); });
       var done = 0, best = 0, lastPct = null, lastN = 0;
-      Object.keys(g).forEach(function(k){
+      gKeys.forEach(function(k){
         var m = g[k], t = +m.total || 0;
         /* تامَّةٌ: أجاب ما لا يقلُّ عن تسعةِ أعشارِ ورقتِه */
         if(t >= Math.round(0.9 * sfLen(done))) { done++; if(t > best) best = t; }
-        var p = t ? Math.round(100*(+m.correct||0)/t) : null;
-        if(lastPct === null){ lastPct = p; lastN = t; }
       });
+      /* وآخرُ نسبةٍ آخرُ ما جلس — لا أوّلُ ما في القائمةِ، فقد انقلبت */
+      var lastM = gKeys.length ? g[gKeys[gKeys.length - 1]] : null;
+      if(lastM){
+        lastN = +lastM.total || 0;
+        lastPct = lastN ? Math.round(100 * (+lastM.correct || 0) / lastN) : null;
+      }
       SF_STAT = { done:done, best:best, lastPct:lastPct, lastN:lastN, n:Object.keys(g).length };
       /* وتُحفَظ في الجهازِ ليُبنى بها لو تعذّر الخادمُ مرّةً أخرى */
       try{ localStorage.setItem(SF_DONE_KEY, String(done)); }catch(e){}
