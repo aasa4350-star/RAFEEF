@@ -7797,6 +7797,37 @@ function micLevelPath(){
     if (!/var m = \(r && r\.meta\) \|\| r \|\| \{\};/.test(sc))
       E('seen-cap.js', 'merge يقرأ r.meta وحدَها — والجلبُ صار منتقًى، فلا يندمج شيءٌ وتضيع الذاكرةُ كلُّها');
 
+    /* ═══ ولا تُعَدُّ الجلسةُ مرّتَين على جهازِها — ٨ ديسمبرَ ٢٠٢٦ ═══
+       markShown تُنادى بلا معرّفٍ (لا يُعرَف وقتَ الرسم)، فلا تدخل
+       pids، فيعيد merge عدَّ الجلسةِ نفسِها من الخادم. فكلُّ بندٍ يراه
+       الابنُ مرّةً يُعَدُّ مرّتَين على جهازِه، فيبلغ الحدَّ من أوّلِ
+       عرضٍ وينكمش ما يصلح للسحب. ويُشغَّل الحكمُ لا يُقرَأ. */
+    if (!/function claim\(pid\)\{ if\(pid\) \{ pids\[pid\] = 1; save\(\); \} \}/.test(sc))
+      E('seen-cap.js', 'لا سبيلَ لإعلانِ معرّفِ جلسةٍ عُدَّت على الجهاز (claim) — فيُعيد merge عدَّها');
+    if (!/if\(sk\.length && pid && SeenCap\.claim\) SeenCap\.claim\(pid\);/.test(pr))
+      E('practice.html', 'الحفظُ لا يُعلِن معرّفَ الجلسةِ لعدّادِ العرض — فتُعَدُّ مرّتَين على جهازِ الابنِ نفسِه');
+    {
+      const sb5 = { window:{}, localStorage:{ _d:{}, getItem(k){ return this._d[k]||null; }, setItem(k,v){ this._d[k]=v; } }, console };
+      sb5.window.localStorage = sb5.localStorage;
+      vm.createContext(sb5);
+      try {
+        vm.runInContext(sc, sb5);
+        const SC = sb5.window.SeenCap;
+        SC.init('t');
+        const q = ['<b>Grammar — X:</b> a', ['1','2','3','4'], 0, 'ش'];
+        const k = SC.keyOf(q);
+        SC.markShown([q], null);                 /* كما ترسم الصفحةُ: بلا معرّف */
+        SC.claim('p1');                          /* ثمّ يُعلَن عند الحفظ */
+        SC.merge([{ meta:{ pid:'p1', seenKeys:[k] } }]);
+        if (SC.count(q) !== 1)
+          E('seen-cap.js', 'جلسةٌ عُدَّت على الجهازِ ثمّ قُرئت من الخادمِ فعُدَّت ' + SC.count(q) + ' مرّةً والصوابُ مرّة');
+        /* ولا يُكسَر الدمجُ لجلسةٍ من جهازٍ آخرَ لم تُعَدّ هنا */
+        SC.merge([{ meta:{ pid:'p2', seenKeys:[k] } }]);
+        if (SC.count(q) !== 2)
+          E('seen-cap.js', 'جلسةُ جهازٍ آخرَ لا تُعَدّ (' + SC.count(q) + ') — فتضيع ذاكرةُ التبديلِ بين الأجهزة');
+      } catch(e){ E('seen-cap.js', 'عدّادُ العرضِ لا يُشغَّل: ' + String(e.message).slice(0,60)); }
+    }
+
     /* ── شاهدُ بناءِ الورقة: سؤالٌ مفتوحٌ يُقاس لا يُخمَّن ──────────
        تركُّزُ قواعدِ نموذجِ فهدٍ في بابَين لم يُفسَّر بعد، والشِفرةُ
        بريئةٌ بالتشغيل. فالحالةُ تُسجَّل لحظةَ البناءِ في الصفّ. */

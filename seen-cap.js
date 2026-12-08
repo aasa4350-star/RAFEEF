@@ -221,12 +221,22 @@
   function visitKeys(){ return Object.keys(session).slice(0, MAX_KEYS); }
   function startSession(pid){ session = {}; lastRound = []; sessionPid = pid || null; }
 
+  /* ═══ جلسةٌ عُدَّت على الجهازِ لا تُعَدُّ ثانيةً من الخادم ═════════
+     ٨ ديسمبرَ ٢٠٢٦: renderSet تنادي markShown(items, null) — بلا
+     معرّفٍ، لأنّ المعرّفَ لا يُعرَف وقتَ الرسم. فلا يُسجَّل في pids،
+     فإذا قُرئ صفُّ الجلسةِ نفسِها من الخادمِ في الفتحةِ التالية عدَّه
+     merge من جديد: كلُّ بندٍ يراه الابنُ مرّةً يُعَدُّ مرّتَين على
+     جهازِه هو، فيبلغ حدَّ العرضَين من أوّلِ عرض.
+     فالحفظُ يُعلِن المعرّفَ متى عُرِف (claim)، فتُستثنى الجلسةُ من
+     الدمجِ بعدها. ويُنادى مرارًا بالمعرّفِ نفسِه بلا أثر. */
+  function claim(pid){ if(pid) { pids[pid] = 1; save(); } }
+
   function forget(q){ delete counts[keyOf(q)]; }
 
   window.SeenCap = {
     CAP: CAP, forget: forget,
     init: function(w){ who = String(w || ""); LS = "rafeef_seen_" + who; load(); },
-    merge: merge, count: count, pick: pick, fresh: fresh, MAX_KEYS: MAX_KEYS,
+    merge: merge, count: count, pick: pick, fresh: fresh, MAX_KEYS: MAX_KEYS, claim: claim,
     markShown: markShown, sessionKeys: sessionKeys, visitKeys: visitKeys, startSession: startSession,
     keyOf: keyOf,
     stats: function(){ var n=0, c2=0; for(var k in counts){ n++; if(counts[k]>=CAP) c2++; } return { keys:n, atCap:c2 }; }

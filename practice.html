@@ -83,7 +83,7 @@
 <!-- عزلُ العباراتِ الرياضيّةِ في نصٍّ عربيّ — نسخةٌ واحدةٌ للصفحتَين -->
 <script src="bidi-iso.js"></script>
 <script src="void-rows.js"></script>
-<script src="build-check.js?v=e529b976f9" defer></script>
+<script src="build-check.js?v=c97adb3647" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -387,6 +387,9 @@ function saveScore(test, correct, total, wrongs, skills, pid, timing, seen){
       if(window.SeenCap){
         var sk = (seen && seen.length) ? seen.slice(0, SeenCap.MAX_KEYS || 160) : SeenCap.sessionKeys();
         if(sk.length) meta.seenKeys = sk;
+        /* والجلسةُ عُدَّت على الجهازِ وقتَ الرسم، فتُعلَن هنا متى عُرِف
+           معرّفُها لئلّا يُعيد merge عدَّها من الخادمِ — انظر claim. */
+        if(sk.length && pid && SeenCap.claim) SeenCap.claim(pid);
       }
     }catch(e){}
     /* شاهدُ بناءِ ورقةِ النموذجِ الكامل — انظر تعليلَه عند stepFullMix.
