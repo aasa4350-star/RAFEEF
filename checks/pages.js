@@ -323,6 +323,7 @@ function run(){
     }
   }
 
+  issues.push(...en5Banks());
   issues.push(...ineq4());
   issues.push(...skillLabels());
   issues.push(...typedPath());
@@ -5960,6 +5961,78 @@ function ineq4(){
     E('السؤالُ يُقفَل قبل فحصِ الزمن — فالمنعُ يُضيّع عليه السؤالَ بدل أن يُؤخّره');
   if (!/var __need = qMinSec\(qEl\)/.test(html))
     E('الحدُّ لا يُحسَب من السؤالِ نفسِه — فيصير رقمًا واحدًا لكلِّ سؤالٍ مهما طال');
+  return out;
+}
+
+/* ═══ لا بنكَ ضيّقًا في صفحةِ أسامة — ٩ ديسمبرَ ٢٠٢٦ ═══════════════════
+   شكا أسامةُ نفسُه: «الأسئلةُ أغلبُها تتكرّر نفسُها والخياراتُ نفسُها».
+   فقِيس: ثمانيةَ عشرَ مولِّدًا من ثلاثةٍ وثلاثين لا يُنتِج أحدُها أكثرَ
+   من ستّةِ أسئلة، وبنكُ «will أو be going to» أربعةُ أسئلةٍ جاءته ١٩٤
+   مرّةً — نحوَ تسعٍ وأربعينَ مرّةً للسؤالِ الواحد، وخيارُه الثالثُ
+   «went to» مكتوبٌ حرفيًّا لا يتبدّل. فالشكوى صحيحةٌ وقد قِيست.
+   وهذا الحارسُ يَمنع عودتَها: لا مولِّدَ دونَ عشرةِ أسئلةٍ ممكنة، ولا
+   مشتِّتَ ثالثٍ مكتوبٍ حرفيًّا في مولِّداتِ القواعد. */
+function en5Banks(){
+  const out = [];
+  const F = 'english5.html';
+  const E = m => out.push({ sev:'خطأ', file:F, msg:m });
+  const fp = path.join(ROOT, F);
+  if (!fs.existsSync(fp)) return out;
+  const html = fs.readFileSync(fp, 'utf8');
+
+  if (!/<script src="seen-cap\.js"><\/script>/.test(html))
+    E('عدّادُ العرضِ غيرُ محمَّل — فتُسحَب الأسئلةُ عشوائيًّا بلا ذاكرةٍ كما كانت');
+  if (!/if\(window\.SeenCap\) SeenCap\.init\(who\)/.test(html))
+    E('عدّادُ العرضِ لا يُهيَّأ باسمِ الولد — فلا يُعَدّ له شيء');
+  if (!/SeenCap\.markShown\(/.test(html))
+    E('المعروضُ لا يُسجَّل — فالعدّادُ يبقى صفرًا أبدًا ويعود التكرار');
+  if (!/SC_RESET/.test(html) || !/خلّصت أسئلة هذا الدرس كلها/.test(html))
+    E('من أنهى بنكَ درسِه لا يُقال له — فيُعاد عليه في صمتٍ وهو ما شكا منه');
+
+  const { inline, srcs } = scripts(html);
+  const ctx = makeCtx();
+  for (const sc of srcs){
+    const q = path.join(ROOT, sc);
+    if (fs.existsSync(q)) { try { vm.runInContext(fs.readFileSync(q,'utf8'), ctx); } catch(e){} }
+  }
+  for (const sc of inline){ try { vm.runInContext(sc, ctx); } catch(e){} }
+
+  const names = [];
+  try {
+    const ks = vm.runInContext('Object.keys(this)', ctx) || [];
+    ks.forEach(k => { if (/^g[A-Z]/.test(k)){
+      try { if (typeof vm.runInContext(k, ctx) === 'function') names.push(k); } catch(e){} } });
+  } catch(e){}
+  if (names.length < 25){ E('لم تُقرأ مولِّداتُ الصفحة (' + names.length + ') — فالفحصُ لا يفحص'); return out; }
+
+  /* ⚠️ والمفرداتُ تُستثنى: قائمتُها ما يُعلّمه كتابُه، فحشوُها بكلماتٍ
+     خارجَه هو بعينِه ما يمنعه حارسُ التغطية — وقد صاحَ عليَّ به ساعةَ
+     أضفتُ «chef» و«shop assistant» إلى أماكنِ العمل. فالإلزامُ على
+     مولِّداتِ القواعدِ وحدَها، وهي التي شكا منها أسامة. */
+  const AR = (/var GEN_AR = \{([\s\S]*?)\n\};/.exec(html) || [,''])[1];
+  const VOCAB_G = new Set();
+  for (const m of AR.matchAll(/^\s*(g[A-Za-z0-9_]+)\s*:\s*"مفردات:/gm)) VOCAB_G.add(m[1]);
+  const MIN = 10;
+  const tiny = [];
+  names.forEach(n => {
+    if (VOCAB_G.has(n)) return;
+    let f = null; try { f = vm.runInContext(n, ctx); } catch(e){ return; }
+    const S = new Set();
+    for (let i = 0; i < 400; i++){
+      let q = null; try { q = f(); } catch(e){ continue; }
+      if (q && q[0]) S.add(String(q[0]).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim());
+    }
+    if (S.size && S.size < MIN) tiny.push(n + '(' + S.size + ')');
+  });
+  if (tiny.length)
+    E(tiny.length + ' مولِّدًا بنكُه دونَ ' + MIN + ' أسئلةٍ — ' + tiny.slice(0,8).join('، ') +
+      (tiny.length > 8 ? '…' : '') + ' (وهو ما شكا منه أسامةُ نصًّا)');
+
+  /* والمشتِّتُ الثالثُ لا يكون كلمةً واحدةً ثابتةً في مولِّدٍ كاملٍ */
+  const fixed = [...html.matchAll(/opt\(p\[1\],\s*\[p\[2\],\s*"([^"]+)"\]\)/g)].map(m => m[1]);
+  if (fixed.length)
+    E(fixed.length + ' مولِّدًا مشتِّتُه الثالثُ كلمةٌ ثابتةٌ لا تتبدّل — ' +
+      [...new Set(fixed)].slice(0,6).join('، ') + ' (فيُحفَظ الشكلُ لا المعنى)');
   return out;
 }
 

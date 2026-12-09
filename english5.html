@@ -14,6 +14,7 @@
 <script src="pace.js?v=20261015"></script>
 <script src="mic-help.js?v=20260906-2"></script>
 <script src="attempts-queue.js"></script>
+<script src="seen-cap.js"></script>
 <!-- احفظ · ثبّت · جمل — طلبُ الأب (١٨ أكتوبر ٢٠٢٦): «نفس سعود وحسن» -->
 <script src="book-en5.js?v=20261018"></script>
 <script src="study-en4.js?v=20261018"></script>
@@ -82,13 +83,15 @@ window.STUDY_TAG  = "en5";
   .prow .en{direction:ltr;unicode-bidi:isolate;font-weight:700}
   .prow .pfb{font-weight:700;font-size:.9rem}
 </style>
-<script src="build-check.js?v=4385baffc5" defer></script>
+<script src="build-check.js?v=488e93e4ae" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
 <script>
 function qs(k){ return new URLSearchParams(location.search).get(k); }
 var who = (qs("who")||"saud").toLowerCase();
+/* عدّادُ العرضِ لهذه الصفحة — انظر تعليلَه عند genN (شكوى أسامة ٩ ديسمبر) */
+try{ if(window.SeenCap) SeenCap.init(who); }catch(e){}
 var NAMES = {saud:"سعود",osama:"أسامة",rafeef:"رفيف",hasan:"حسن"};
 var GRADES = {saud:"رابع ابتدائي",osama:"خامس ابتدائي",rafeef:"ثاني متوسط",hasan:"ثالث متوسط"};
 var name = NAMES[who] || "الطالب";
@@ -349,17 +352,52 @@ function gHowManyLong(){
              ["___ did you stay in Riyadh? — For three days.","How long","How many"],
              ["___ books do you have? — Ten.","How many","How long"],
              ["___ is the movie? — Two hours.","How long","How many"],
-             ["___ brothers do you have? — Two.","How many","How long"]];
-  var p=gp(items); var o=opt(p[1],[p[2],"How much"]);
+             ["___ brothers do you have? — Two.","How many","How long"],
+             ["___ does the lesson take? — Forty minutes.","How long","How many"],
+             ["___ chairs are in the room? — Eight.","How many","How long"],
+             ["___ did they live in Jeddah? — For six years.","How long","How many"],
+             ["___ eggs do we need? — Four.","How many","How long"],
+             ["___ is the bridge? — Two kilometres.","How long","How many"],
+             ["___ pages did you read? — Twelve.","How many","How long"],
+             ["___ does it take to make bread? — About an hour.","How long","How many"],
+             ["___ cups of tea did he drink? — Three.","How many","How long"],
+             ["___ was the flight? — Five hours.","How long","How many"],
+             ["___ teachers work in your school? — Thirty.","How many","How long"],
+             ["___ have you known him? — Since last year.","How long","How many"],
+             ["___ windows does the house have? — Ten.","How many","How long"]];
+  var p=gp(items); var o=opt(p[1],[p[2],gp(["How much","How often","How far","How old"].filter(function(z){ return z!==p[1] && z!==p[2]; }))]);
   return ["Complete the question: "+en(p[0]), o[0], o[1], en("How many")+" للعدد (أشياء تُعدّ)، و"+en("How long")+" للمدّة."]; }
 function gAgo(){
-  var items=[["I saw him two days ___.","ago","late"],["She came late, not ___.","early","ago"],["What's the ___ today? — The fifth of May.","date","calendar"],["We use a ___ to see the days and months.","calendar","festival"]];
-  var p=gp(items); var o=opt(p[1],[p[2],"month"]);
+  var items=[["I saw him two days ___.","ago","late"],["She came late, not ___.","early","ago"],
+             ["What's the ___ today? — The fifth of May.","date","calendar"],
+             ["We use a ___ to see the days and months.","calendar","festival"],
+             ["We moved to this house three years ___.","ago","before"],
+             ["The train leaves at six. Please don't be ___.","late","ago"],
+             ["My birthday is on the ___ of June.","tenth","ten"],
+             ["A big ___ is held in our city every spring.","festival","calendar"],
+             ["He finished his homework an hour ___.","ago","after"],
+             ["Winter comes ___ autumn.","after","ago"],
+             ["She always arrives ___, ten minutes before the lesson.","early","late"],
+             ["Write the ___ at the top of your letter.","date","day"],
+             ["I met my new teacher a week ___.","ago","soon"],
+             ["The shop closed two minutes ___.","ago","later"]];
+  var p=gp(items); var o=opt(p[1],[p[2],gp(["month","week","year","hour"].filter(function(z){ return z!==p[1] && z!==p[2]; }))]);
   return ["Complete: "+en(p[0]), o[0], o[1], "الكلمة المناسبة: "+en(p[1])+"."]; }
 var WSUP = [["tall","the tallest","الأطول"],["big","the biggest","الأكبر"],["small","the smallest","الأصغر"],
-  ["long","the longest","الأطول (طولًا)"],["nice","the nicest","الألطف"],["happy","the happiest","الأسعد"],["good","the best","الأفضل"]];
+  ["long","the longest","الأطول (طولًا)"],["nice","the nicest","الألطف"],["happy","the happiest","الأسعد"],["good","the best","الأفضل"],
+  ["short","the shortest","الأقصر"],["old","the oldest","الأقدم"],["young","the youngest","الأصغر سنًّا"],
+  ["fast","the fastest","الأسرع"],["slow","the slowest","الأبطأ"],["hot","the hottest","الأشدّ حرًّا"],
+  ["cold","the coldest","الأشدّ بردًا"],["easy","the easiest","الأسهل"],["busy","the busiest","الأكثر ازدحامًا"],
+  ["clean","the cleanest","الأنظف"],["bad","the worst","الأسوأ"],["far","the farthest","الأبعد"],
+  ["beautiful","the most beautiful","الأجمل"],["expensive","the most expensive","الأغلى"],
+  ["difficult","the most difficult","الأصعب"],["famous","the most famous","الأشهر"],["large","the largest","الأوسع"]];
 function gSup(){ var p=gp(WSUP); var o=opt(p[1], dist(WSUP,p,1)); return ["Superlative of "+en("«"+p[0]+"»")+"?", o[0], o[1], en(p[0]+" → "+p[1])+" ("+p[2]+")."]; }
-var WPAST = [["go","went"],["see","saw"],["eat","ate"],["take","took"],["come","came"],["make","made"],["prepare","prepared"],["climb","climbed"]];
+var WPAST = [["go","went"],["see","saw"],["eat","ate"],["take","took"],["come","came"],["make","made"],["prepare","prepared"],["climb","climbed"],
+  ["write","wrote"],["read","read"],["give","gave"],["drink","drank"],["run","ran"],["sit","sat"],["stand","stood"],
+  ["buy","bought"],["bring","brought"],["teach","taught"],["catch","caught"],["find","found"],["think","thought"],
+  ["speak","spoke"],["drive","drove"],["swim","swam"],["sing","sang"],["sleep","slept"],["leave","left"],
+  ["meet","met"],["pay","paid"],["send","sent"],["tell","told"],["wear","wore"],["win","won"],["fly","flew"],
+  ["begin","began"],["break","broke"],["choose","chose"],["fall","fell"],["feel","felt"],["hear","heard"]];
 function gWPast(){ var p=gp(WPAST); var o=opt(p[1], [p[0]+"ed", p[0]+"s"].filter(function(x){return x!==p[1];}).concat(dist(WPAST,p,1)).slice(0,2));
   return ["Simple Past of "+en("«"+p[0]+"»")+"?", o[0], o[1], en(p[0]+" → "+p[1])+"."]; }
 
@@ -370,8 +408,22 @@ var ADJ_PI = [["amazing","مدهش","so good that it surprises you"],["enormous"
   ["important","مهمّ","it matters a lot"],["interesting","مشوّق","it makes you want to know more"],["lovely","جميل / لطيف","very nice and pleasant"],["lucky","محظوظ","good things happen to you by chance"],["noisy","مُزعج الصوت","it makes a lot of sound"],
   ["popular","مشهور / محبوب","many people like it"],["special","مميّز","not ordinary, different in a good way"],["wonderful","رائع","very good indeed"],["tidy","مرتّب","everything is in its right place"],["horrible","فظيع","very bad or unpleasant"],
   ["messy","فوضويّ","nothing is in its right place"],["excited","متحمّس","very happy about something coming"],["unusual","غير عاديّ","not normal, not common"]];
+/* ═══ وُسِّعت البنوكُ بشكوى أسامةَ نفسِه — ٩ ديسمبرَ ٢٠٢٦ ══════════════
+   قال: «أنا فاهم الدرس، والأسئلة أغلبها تتكرّر نفسها والخيارات نفسها».
+   فقِيست صفحتُه: ثمانيةَ عشرَ مولِّدًا من ثلاثةٍ وثلاثين لا يُنتِج أحدُها
+   أكثرَ من ستّةِ أسئلة، والصفحةُ كلُّها لا تُخرِج إلّا ٢٥٨ سؤالًا
+   مختلفًا — وهو أجابَ ٣١٤١ سؤالًا مسجَّلًا بالتفصيل، نصفُها من تلك
+   الضيّقة. وبنكُ un- خمسُ كلماتٍ جاءته ٣٨٨ مرّةً في مولِّدَيه: نحوَ
+   ثمانيةٍ وثلاثين مرّةً للكلمةِ الواحدة. فالتسعةُ وتسعونَ بالمئةِ التي
+   يُحرزها حفظٌ لا فهم. وشكواه صحيحةٌ وقد قِيست. */
 var UN_PAIR = [["friendly","unfriendly","ودود ↔ غير ودود"],["kind","unkind","لطيف ↔ قاسٍ"],
-  ["lucky","unlucky","محظوظ ↔ سيّئ الحظّ"],["tidy","untidy","مرتّب ↔ غير مرتّب"],["usual","unusual","معتاد ↔ غير معتاد"]];
+  ["lucky","unlucky","محظوظ ↔ سيّئ الحظّ"],["tidy","untidy","مرتّب ↔ غير مرتّب"],["usual","unusual","معتاد ↔ غير معتاد"],
+  ["happy","unhappy","سعيد ↔ غير سعيد"],["safe","unsafe","آمن ↔ غير آمن"],["fair","unfair","عادل ↔ ظالم"],
+  ["clear","unclear","واضح ↔ غير واضح"],["able","unable","قادر ↔ عاجز"],["healthy","unhealthy","صحّيّ ↔ غير صحّيّ"],
+  ["important","unimportant","مهمّ ↔ غير مهمّ"],["comfortable","uncomfortable","مريح ↔ غير مريح"],
+  ["interesting","uninteresting","مشوّق ↔ غير مشوّق"],["expected","unexpected","متوقَّع ↔ غير متوقَّع"],
+  ["known","unknown","معروف ↔ مجهول"],["popular","unpopular","محبوب ↔ غير محبوب"],["ready","unready","جاهز ↔ غير جاهز"],
+  ["helpful","unhelpful","نافع ↔ غير نافع"],["pleasant","unpleasant","لطيف ↔ مزعج"]];
 var PI_EXP = [["hobby","هواية","something you enjoy doing in your free time"],["fair","معرض / مهرجان","a big event with games, food and shows"],["origami","فنّ طيّ الورق","the art of folding paper into shapes"],["carving","النحت","cutting wood or stone into a shape"],
   ["believe","يعتقد / يصدّق","to think something is true"],["prefer","يفضّل","to like one thing more than another"],["enjoy","يستمتع بـ","to get pleasure from something"],["ride","يركب","to sit on a bike or a horse and move"]];
 function gAdjPI(){ var p=gp(ADJ_PI); var o=opt(p[0], dist(ADJ_PI,p,0)); return ["Which word means: <b>"+p[2]+"</b>?", o[0].map(en), o[1], en(p[0])+" — "+p[2]+"."]; }
@@ -386,7 +438,21 @@ function gPresPast(){
              ["She ___ origami every Friday.","makes","made","«every Friday» عادة ⇐ مضارع بسيط."],
              ["Last week, we ___ a wonderful festival.","visited","visit","«Last week» ماضٍ ⇐ ماضٍ بسيط."],
              ["He usually ___ his bike after school.","rides","rode","«usually» عادة ⇐ مضارع بسيط."],
-             ["Two days ago, they ___ a funny show.","watched","watch","«ago» ماضٍ ⇐ ماضٍ بسيط."]];
+             ["Two days ago, they ___ a funny show.","watched","watch","«ago» ماضٍ ⇐ ماضٍ بسيط."],
+             ["My father ___ to work by car every day.","drives","drove","«every day» عادة ⇐ مضارع بسيط."],
+             ["Last night, I ___ a good book.","read","read it","«Last night» ماضٍ ⇐ ماضٍ بسيط."],
+             ["We ___ breakfast at seven every morning.","have","had","«every morning» عادة ⇐ مضارع بسيط."],
+             ["In 2024, we ___ to Makkah.","travelled","travel","سنةٌ مضت ⇐ ماضٍ بسيط."],
+             ["She ___ her room every Saturday.","cleans","cleaned","«every Saturday» عادة ⇐ مضارع بسيط."],
+             ["Last Ramadan, my uncle ___ us.","visited","visits","«Last Ramadan» ماضٍ ⇐ ماضٍ بسيط."],
+             ["They always ___ football on Fridays.","play","played","«always» عادة ⇐ مضارع بسيط."],
+             ["An hour ago, the teacher ___ the test.","gave","gives","«ago» ماضٍ ⇐ ماضٍ بسيط."],
+             ["I never ___ coffee.","drink","drank","«never» عادة ⇐ مضارع بسيط."],
+             ["Last summer, we ___ in the sea.","swam","swim","«Last summer» ماضٍ ⇐ ماضٍ بسيط."],
+             ["Sara ___ her homework every evening.","does","did","«every evening» عادة ⇐ مضارع بسيط."],
+             ["Three days ago, I ___ my friend at the park.","met","meet","«ago» ماضٍ ⇐ ماضٍ بسيط."],
+             ["The shop ___ at eight o'clock every day.","opens","opened","«every day» عادة ⇐ مضارع بسيط."],
+             ["Yesterday evening, they ___ a cake together.","made","make","«Yesterday» ماضٍ ⇐ ماضٍ بسيط."]];
   var p=gp(items); var o=opt(p[1],[p[2],p[1]+"ing"]);
   return ["Complete (Simple Present or Simple Past?): "+en(p[0]), o[0], o[1], p[3]]; }
 var STATE_V = [["like","حالة"],["love","حالة"],["want","حالة"],["know","حالة"],["believe","حالة"],["prefer","حالة"],["need","حالة"],
@@ -396,12 +462,30 @@ function gStateAction(){ var p=gp(STATE_V); var o=opt(p[1]==="حالة"?"a State
   return [en("«"+p[0]+"»")+" — is it a state verb or an action verb?", o[0], o[1],
     p[1]==="حالة" ? en(p[0])+" فعل حالة: يصف شعورًا أو رأيًا أو معرفة، فلا يُستعمل في المضارع المستمر عادةً (لا نقول "+en("I am liking")+")."
                   : en(p[0])+" فعل حدث: يصف عملًا يُفعل، فيصحّ في المستمر ("+en("I am "+p[0]+"ing")+")."]; }
+var SP_NOW = "حدثٌ يجري الآن ⇐ المستمرّ "+en("am/is/are + -ing")+".";
+var SP_ST  = "فعلُ حالةٍ (شعورٌ أو رأيٌ أو مِلك) ⇐ لا يأتي في المستمرّ.";
 function gStateProg(){
-  var items=[["My cousin ___ at the fair right now.","is playing","plays","حدثٌ يجري الآن ⇐ المستمرّ."],
-             ["I ___ this hobby very much.","like","am liking","فعل حالة ⇐ لا يأتي في المستمرّ."],
-             ["She ___ that origami is amazing.","believes","is believing","فعل حالة ⇐ لا يأتي في المستمرّ."],
-             ["They ___ their bikes at the moment.","are riding","ride","«at the moment» ⇐ المستمرّ."]];
-  var p=gp(items); var o=opt(p[1],[p[2],"was "+p[1].split(" ").pop()]);
+  var items=[["My cousin ___ at the fair right now.","is playing","plays",SP_NOW,"was play"],
+             ["I ___ this hobby very much.","like","am liking",SP_ST,"am like"],
+             ["She ___ that origami is amazing.","believes","is believing",SP_ST,"believing"],
+             ["They ___ their bikes at the moment.","are riding","ride",SP_NOW,"is riding"],
+             ["Listen! The baby ___.","is crying","cries",SP_NOW,"cry"],
+             ["I ___ what you mean.","understand","am understanding",SP_ST,"understands"],
+             ["He ___ a big house in Riyadh.","owns","is owning",SP_ST,"own"],
+             ["Look! They ___ a new bridge.","are building","build",SP_NOW,"builds"],
+             ["We ___ more time to finish.","need","are needing",SP_ST,"needing"],
+             ["I ___ her phone number.","remember","am remembering",SP_ST,"remembers"],
+             ["Be quiet — I ___ to the radio.","am listening","listen",SP_NOW,"listens"],
+             ["She ___ tea to coffee.","prefers","is preferring",SP_ST,"prefer"],
+             ["The children ___ in the garden now.","are playing","play",SP_NOW,"is playing"],
+             ["I ___ you are right.","think","am thinking",SP_ST,"thinks"],
+             ["Where is Ali? He ___ his homework.","is doing","does",SP_NOW,"do"],
+             ["I ___ the smell of fresh bread.","love","am loving",SP_ST,"loves"],
+             ["My father ___ the car right now.","is washing","washes",SP_NOW,"wash"],
+             ["She ___ three languages.","knows","is knowing",SP_ST,"know"],
+             ["Wait! It ___ outside.","is raining","rains",SP_NOW,"rain"],
+             ["They ___ a new car.","want","are wanting",SP_ST,"wants"]];
+  var p=gp(items); var o=opt(p[1],[p[2],p[4]]);
   return ["Complete: "+en(p[0]), o[0], o[1], p[3]]; }
 
 /* ============ Unit 2 — House Designs ============
@@ -414,20 +498,58 @@ var HOUSE_W = [["actually","في الحقيقة","in fact, really"],["else","غ�
   ["instead","بدلًا من ذلك","in place of something else"],["later","لاحقًا","after this time"],["of course","بالطبع","certainly, without doubt"],["wonder","يتساءل","to want to know, to ask yourself"],["haunted","مسكون","people say ghosts are in it"],["flashlight","كشّاف / بطّارية","a small lamp you hold in your hand"]];
 function gHouse(){ var p=gp(HOUSE); var o=opt(p[0], dist(HOUSE,p,0)); return ["Which word means: <b>"+p[2]+"</b>?", o[0].map(en), o[1], en(p[0])+" — "+p[2]+"."]; }
 function gHouseW(){ var p=gp(HOUSE_W); var o=opt(p[0], dist(HOUSE_W,p,0)); return ["Which word means: <b>"+p[2]+"</b>?", o[0].map(en), o[1], en(p[0])+" — "+p[2]+"."]; }
+var WL_D3 = ["will to","to will","willing to","shall to","wills","will be to"];
 function gWill(){
   var items=[["I ___ look for the key.","will","willing"],["We ___ come here again. (negative)","won't","don't"],
-             ["I ___ tell my dad you don't like fish.","will","am"],["Don't worry — I ___ help you.","will","did"]];
-  var p=gp(items); var o=opt(p[1],[p[2],"will to"]);
+             ["I ___ tell my dad you don't like fish.","will","am"],["Don't worry — I ___ help you.","will","did"],
+             ["She ___ be ten next month.","will","wills"],["They ___ not forget your name. (negative)","will","do"],
+             ["___ you open the window, please?","Will","Do"],["I think he ___ win the race.","will","wins"],
+             ["We ___ meet you at the gate.","will","are"],["He ___ never leave his bag here.","will","does"],
+             ["I ___ call you after school.","will","called"],["It ___ be cold tonight.","will","is being"],
+             ["___ they come with us?","Will","Are"],["I ___ bring my camera tomorrow.","will","brought"],
+             ["She ___ not be late again.","will","is"],["We ___ finish the work before noon.","will","finished"],
+             ["My sister ___ help me with my homework.","will","helping"],["You ___ like this book.","will","liked"],
+             ["I ___ send you the photos tonight.","will","sent"],["The bus ___ arrive at eight.","will","arriving"],
+             ["They ___ not play outside today. (negative)","won't","aren't"],["___ he be at home this evening?","Will","Does"]];
+  var p=gp(items);
+  var o=opt(p[1],[p[2], gp(WL_D3.filter(function(z){ return z!==p[1] && z!==p[2]; }))]);
   return ["Complete (future with will): "+en(p[0]), o[0], o[1], "بعد "+en("will")+" يأتي الفعل مجرّدًا، ونفيه "+en("won't")+"."]; }
+/* ⚠️ وكان المشتِّتُ الثالثُ «went to» مكتوبًا حرفيًّا في كلِّ مرّة، فلا
+   يتغيّر إلّا ترتيبُ الخيارات. فصارَ يُسحَب من مجموعةٍ لا يُحفَظ. */
+var WG_PLAN = "الخطّة المرتّبة سلفًا ⇐ "+en("be going to")+".";
+var WG_NOW  = "القرار وقت الكلام ⇐ "+en("will")+".";
+var WG_SEE  = "الدليل الظاهر أمامنا ⇐ "+en("be going to")+".";
+var WG_PRO  = "الوعد أو الرأي بلا دليل ⇐ "+en("will")+".";
+var WG_D3 = ["went to","was going to","will going to","am will","goes to","will be going"];
 function gWillGoing(){
-  var items=[["I ___ sleep at Luna's house tonight. (a plan made before)","am going to","will","الخطّة المرتّبة سلفًا ⇐ "+en("be going to")+"."],
-             ["The bag is heavy! I ___ carry it for you. (decision right now)","will","am going to","القرار وقت الكلام ⇐ "+en("will")+"."],
-             ["Look at those clouds — it ___ rain. (we can see the proof)","is going to","will","الدليل الظاهر ⇐ "+en("be going to")+"."],
-             ["We ___ visit the new house next Friday. (already agreed)","are going to","will","الاتّفاق السابق ⇐ "+en("be going to")+"."]];
-  var p=gp(items); var o=opt(p[1],[p[2],"went to"]);
+  var items=[["I ___ sleep at Luna's house tonight. (a plan made before)","am going to","will",WG_PLAN],
+             ["The bag is heavy! I ___ carry it for you. (decision right now)","will","am going to",WG_NOW],
+             ["Look at those clouds — it ___ rain. (we can see the proof)","is going to","will",WG_SEE],
+             ["We ___ visit the new house next Friday. (already agreed)","are going to","will",WG_PLAN],
+             ["The phone is ringing. I ___ answer it. (decision right now)","will","am going to",WG_NOW],
+             ["She has her ticket. She ___ fly to Jeddah on Monday. (a plan made before)","is going to","will",WG_PLAN],
+             ["That box looks heavy. I ___ help you. (decision right now)","will","am going to",WG_NOW],
+             ["Be careful! You ___ drop the plate. (we can see the proof)","are going to","will",WG_SEE],
+             ["They bought the paint. They ___ paint the room tomorrow. (already planned)","are going to","will",WG_PLAN],
+             ["I think it ___ be a nice day tomorrow. (just an opinion)","will","is going to",WG_PRO],
+             ["Don't worry, I ___ not tell anyone. (a promise)","will","am going to",WG_PRO],
+             ["My father ___ open a shop next year. (he decided last month)","is going to","will",WG_PLAN],
+             ["The sky is very dark. It ___ snow soon. (we can see the proof)","is going to","will",WG_SEE],
+             ["Maybe I ___ become a pilot one day. (I am not sure)","will","am going to",WG_PRO],
+             ["We ___ have a party on Friday. (we planned it last week)","are going to","will",WG_PLAN],
+             ["This bag is too big. I ___ take the small one. (decision right now)","will","am going to",WG_NOW],
+             ["Look! The glass ___ fall. (we can see it)","is going to","will",WG_SEE],
+             ["I promise I ___ study harder. (a promise)","will","am going to",WG_PRO],
+             ["She ___ start her new job in June. (already arranged)","is going to","will",WG_PLAN],
+             ["I'm thirsty. I ___ get some water. (decision right now)","will","am going to",WG_NOW]];
+  var p=gp(items);
+  var o=opt(p[1],[p[2], gp(WG_D3.filter(function(z){ return z!==p[1] && z!==p[2]; }))]);
   return ["Complete ("+en("will")+" or "+en("be going to")+"?): "+en(p[0]), o[0], o[1], p[3]]; }
 var VN_WORDS = [["design","يُصمّم","تصميم"],["screen","يفحص/يعرض","شاشة"],["phone","يتّصل","هاتف"],
-  ["key","يُدخل بالمفتاح","مفتاح"],["floor","يُذهل","أرضيّة"]];
+  ["key","يُدخل بالمفتاح","مفتاح"],["floor","يُذهل","أرضيّة"],["paint","يَدهن","دِهان"],["water","يسقي","ماء"],
+  ["plant","يَزرع","نبتة"],["light","يُضيء","ضوء"],["book","يحجز","كتاب"],["cook","يطبخ","طبّاخ"],
+  ["help","يساعد","مساعدة"],["answer","يُجيب","إجابة"],["visit","يزور","زيارة"],["dream","يحلم","حلم"],
+  ["rain","تُمطر","مطر"]];
 function gVerbNoun2(){ var p=gp(VN_WORDS); var o=opt("both a noun and a verb",["only a noun","only a verb"]);
   return ["The word "+en("«"+p[0]+"»")+" — how is it used in this unit?", o[0], o[1],
     "بعض الكلمات تُستعمل اسمًا وفعلًا: "+en(p[0])+" اسمًا = "+p[2]+"، وفعلًا = "+p[1]+"."]; }
@@ -440,32 +562,77 @@ var JOBS = [["actor","ممثّل","a man who plays a part in a film"],["actress"
   ["singer","مغنٍّ","a person who sings"],["waiter","نادل","a person who serves food in a restaurant"]];
 var WORKPLACE = [["airport","مطار","planes take off and land here"],["factory","مصنع","things are made here in large numbers"],["gallery","معرض فنّيّ","paintings are shown here"],["office","مكتب","people work at desks here"],["stage","خشبة المسرح","actors and singers perform on it"],
   ["meeting","اجتماع","people come together to talk about work"],["news","الأخبار","reports about what is happening now"],["job","وظيفة","the work a person does for money"]];
-var JOB_MATCH = [["pilot","airport"],["mechanic","factory"],["artist","gallery"],["manager","office"],["singer","stage"]];
+var JOB_MATCH = [["pilot","airport"],["mechanic","factory"],["artist","gallery"],["manager","office"],["singer","stage"],
+  ["waiter","restaurant"],["doctor","hospital"],["teacher","school"],["farmer","farm"],["businessman","company"],
+  ["journalist","newspaper"],["actor","theater"],["driver","bus station"],["engineer","building site"],
+  ["photographer","studio"],["flight attendant","plane"],["businesswoman","company"],["actress","theater"]];
 function gJob(){ var p=gp(JOBS); var o=opt(p[0], dist(JOBS,p,0)); return ["Which word means: <b>"+p[2]+"</b>?", o[0].map(en), o[1], en(p[0])+" — "+p[2]+"."]; }
 function gPlace(){ var p=gp(WORKPLACE); var o=opt(p[0], dist(WORKPLACE,p,0)); return ["Which word means: <b>"+p[2]+"</b>?", o[0].map(en), o[1], en(p[0])+" — "+p[2]+"."]; }
 function gJobPlace(){ var p=gp(JOB_MATCH); var o=opt(p[1], dist(JOB_MATCH,p,1)); return ["Where does "+en("«a "+p[0]+"»")+" usually work?", o[0], o[1], en("A "+p[0]+" works at the/a "+p[1])+"."]; }
 function gIst(){
-  var items=[["art","artist","فنّ ← فنّان"],["journal","journalist","صحيفة ← صحفيّ"],["science","scientist","علم ← عالِم"],["piano","pianist","بيانو ← عازف بيانو"]];
-  var p=gp(items); var o=opt(p[1],[p[0]+"er",p[0]+"or"]);
+  var items=[["art","artist","فنّ ← فنّان"],["journal","journalist","صحيفة ← صحفيّ"],["science","scientist","علم ← عالِم"],
+             ["piano","pianist","بيانو ← عازف بيانو"],["guitar","guitarist","قيثارة ← عازف قيثارة"],
+             ["novel","novelist","رواية ← روائيّ"],["tour","tourist","جولة ← سائح"],["cycle","cyclist","درّاجة ← درّاج"],
+             ["special","specialist","خاصّ ← أخصّائيّ"],["biology","biologist","أحياء ← عالِم أحياء"],
+             ["geology","geologist","جيولوجيا ← جيولوجيّ"],["violin","violinist","كمان ← عازف كمان"],
+             ["dent","dentist","سنّ ← طبيب أسنان"],["chemistry","chemist","كيمياء ← كيميائيّ"]];
+  var p=gp(items); var o=opt(p[1],[p[0]+"er",gp([p[0]+"or",p[0]+"ian",p[0]+"ist"+"ic",p[0]+"man"])]);
   return ["Add the suffix "+en("-ist")+" to "+en("«"+p[0]+"»")+" to make the job name:", o[0], o[1], en(p[0]+" → "+p[1])+" ("+p[2]+"). اللاحقة "+en("-ist")+" تصنع اسم من يعمل بالشيء."]; }
 function gGoingTo3(){
   var items=[["I'm ___ going to work in an office. (negative)","not","don't"],
              ["She ___ going to be a pilot.","is","are"],
              ["They ___ going to open a factory.","are","is"],
-             ["What ___ you going to be in the future?","are","do"]];
-  var p=gp(items); var o=opt(p[1],[p[2],"was"]);
+             ["What ___ you going to be in the future?","are","do"],
+             ["He ___ going to study medicine.","is","are"],
+             ["We ___ going to buy a new car.","are","is"],
+             ["I ___ going to join the school team.","am","is"],
+             ["My sisters ___ going to visit Riyadh.","are","is"],
+             ["___ he going to be a mechanic?","Is","Do"],
+             ["You ___ going to like this job.","are","is"],
+             ["She is ___ going to be late. (negative)","not","don't"],
+             ["___ they going to move house?","Are","Do"],
+             ["The engineer ___ going to design a bridge.","is","are"],
+             ["I ___ not going to forget this day. (negative)","am","do"],
+             ["Where ___ you going to work?","are","do"],
+             ["My cousin ___ going to be a journalist.","is","are"]];
+  var p=gp(items); var o=opt(p[1],[p[2],gp(["was","were","does","be"].filter(function(z){ return z!==p[1] && z!==p[2]; }))]);
   return ["Complete ("+en("be going to")+"): "+en(p[0]), o[0], o[1], "الصيغة: "+en("am/is/are + going to + verb")+"، والنفي بإضافة "+en("not")+" بعد فعل الكون."]; }
 function gMayMight(){
   var items=[["She ___ be a pilot because she likes flying. (possible)","may","will","الاحتمال غير المؤكّد ⇐ "+en("may/might")+"."],
              ["Julian ___ not be a pilot because he's scared of planes. (not likely)","might","will","الاحتمال الضعيف ⇐ "+en("might not")+"."],
-             ["I'm not sure. I ___ become an engineer.","might","am","عدم التأكّد ⇐ "+en("might")+"."]];
-  var p=gp(items); var o=opt(p[1],[p[2],"must"]);
+             ["I'm not sure. I ___ become an engineer.","might","am","عدم التأكّد ⇐ "+en("might")+"."],
+             ["It's cloudy. It ___ rain this afternoon.","may","does","الاحتمال ⇐ "+en("may")+"."],
+             ["I ___ not come to the party. I have a test.","might","don't","الاحتمال الضعيف ⇐ "+en("might not")+"."],
+             ["He studies hard, so he ___ pass the exam.","may","is","الاحتمال ⇐ "+en("may")+"."],
+             ["We ___ visit my grandmother on Friday. We haven't decided.","might","are","لم نقرّر بعدُ ⇐ "+en("might")+"."],
+             ["She ___ be at home now, but I'm not certain.","may","has","عدم التأكّد ⇐ "+en("may")+"."],
+             ["They ___ not like this food. It is very spicy.","might","aren't","الاحتمال الضعيف ⇐ "+en("might not")+"."],
+             ["Take your umbrella — it ___ be wet outside.","may","will be","الاحتمال ⇐ "+en("may")+"."],
+             ["I ___ travel to Jeddah in the summer. I'm still thinking.","might","do","لم يُقرَّر ⇐ "+en("might")+"."],
+             ["My brother ___ become a doctor one day.","may","does","الاحتمال ⇐ "+en("may")+"."],
+             ["The bus ___ be late because of the rain.","might","is being","الاحتمال ⇐ "+en("might")+"."],
+             ["Ali likes animals, so he ___ work in a zoo.","may","will to","الاحتمال ⇐ "+en("may")+"."],
+             ["I don't know the answer. It ___ be wrong.","might","musts","عدم التأكّد ⇐ "+en("might")+"."]];
+  var p=gp(items); var o=opt(p[1],[p[2],gp(["must","can't","should to","mights"].filter(function(z){ return z!==p[1] && z!==p[2]; }))]);
   return ["Complete: "+en(p[0]), o[0], o[1], p[3]]; }
 function gTag(){
   var items=[["This is a theater, ___?","isn't it","is it"],["I can come, ___?","can't I","can I"],
              ["She is a journalist, ___?","isn't she","is she"],["They aren't waiters, ___?","are they","aren't they"],
-             ["You like this job, ___?","don't you","do you"]];
-  var p=gp(items); var o=opt(p[1],[p[2],"isn't he"]);
+             ["You like this job, ___?","don't you","do you"],
+             ["He is a pilot, ___?","isn't he","is he"],
+             ["We are late, ___?","aren't we","are we"],
+             ["She works at a gallery, ___?","doesn't she","does she"],
+             ["They were at home, ___?","weren't they","were they"],
+             ["You can swim, ___?","can't you","can you"],
+             ["It isn't cold today, ___?","is it","isn't it"],
+             ["Ali doesn't drive, ___?","does he","doesn't he"],
+             ["I am right, ___?","aren't I","am I"],
+             ["The engineers will come, ___?","won't they","will they"],
+             ["She didn't call you, ___?","did she","didn't she"],
+             ["We have a test tomorrow, ___?","don't we","do we"],
+             ["He was a journalist, ___?","wasn't he","was he"],
+             ["You aren't tired, ___?","are you","aren't you"]];
+  var p=gp(items); var o=opt(p[1],[p[2],gp(["isn't he","don't they","wasn't she","can't we"].filter(function(z){ return z!==p[1] && z!==p[2]; }))]);
   return ["Complete the question tag: "+en(p[0]), o[0], o[1], "قاعدة الذيل: جملةٌ مثبتة ⇐ ذيلٌ منفيّ، وجملةٌ منفيّة ⇐ ذيلٌ مثبت. الصحيح: "+en(p[1])+"."]; }
 
 /* ============ Unit 4 — Glorious Food ============
@@ -480,28 +647,71 @@ function gFoodV(){ var p=gp(FOOD_V); var o=opt(p[0], dist(FOOD_V,p,0)); return [
 function gFoodStep(){
   var items=[["___ the flour with a cup before you add it.","Measure","Taste"],["___ the eggs and the sugar together.","Mix","Bake"],
              ["___ the milk into the bowl slowly.","Pour","Cut"],["___ the dough with a rolling pin.","Roll","Stir"],
-             ["___ the cookies in the oven for ten minutes.","Bake","Fetch"]];
-  var p=gp(items); var o=opt(p[1],[p[2],"Smell"]);
+             ["___ the cookies in the oven for ten minutes.","Bake","Fetch"],
+             ["___ the onions into small pieces.","Cut","Pour"],
+             ["___ the soup with a spoon so it doesn't burn.","Stir","Measure"],
+             ["___ the butter in a pan over low heat.","Melt","Roll"],
+             ["___ the rice in cold water before you cook it.","Wash","Bake"],
+             ["___ a little salt on the meat.","Put","Roll"],
+             ["___ the water until it boils.","Heat","Cut"],
+             ["___ the dough into small balls.","Shape","Pour"],
+             ["___ the fruit into the bowl.","Add","Bake"],
+             ["___ the cake for twenty minutes, then take it out.","Bake","Stir"],
+             ["___ the tea into two cups.","Pour","Mix"],
+             ["___ one cup of sugar with a cup.","Measure","Melt"],
+             ["___ the eggs well before you add the milk.","Mix","Cut"],
+             ["___ the bread into six pieces.","Cut","Stir"]];
+  var p=gp(items); var o=opt(p[1],[p[2],gp(["Smell","Taste","Fetch","Freeze"].filter(function(z){ return z!==p[1] && z!==p[2]; }))]);
   return ["Complete the recipe step: "+en(p[0]), o[0], o[1], "الفعل المناسب: "+en(p[1])+"."]; }
 function gShould(){
   var items=[["You ___ get your ingredients ready first. (advice)","should","must","النصيحة العادية ⇐ "+en("should")+"."],
              ["You ___ not leave the cookies in the oven too long! (stronger warning)","had better","should to","التحذير الشديد ⇐ "+en("had better not")+"."],
              ["You ___ wash your hands before you cook.","should","shoulds","بعد "+en("should")+" يأتي الفعل مجرّدًا."],
-             ["We ___ better ask the chef first.","had","have","الصيغة "+en("had better")+" ثابتة."]];
-  var p=gp(items); var o=opt(p[1],[p[2],"will"]);
+             ["We ___ better ask the chef first.","had","have","الصيغة "+en("had better")+" ثابتة."],
+             ["You ___ eat more vegetables. (advice)","should","shoulded","النصيحة ⇐ "+en("should")+"."],
+             ["He ___ not touch the hot pan! (strong warning)","had better","should to","التحذير الشديد ⇐ "+en("had better not")+"."],
+             ["We ___ ask the teacher if we don't understand. (advice)","should","shall to","النصيحة ⇐ "+en("should")+"."],
+             ["You ___ better take an umbrella — it is raining.","had","have","الصيغة "+en("had better")+" ثابتة."],
+             ["They ___ arrive early for the test. (advice)","should","shoulds","النصيحة ⇐ "+en("should")+"."],
+             ["You ___ not run near the oven! (strong warning)","had better","shoulds","التحذير الشديد ⇐ "+en("had better not")+"."],
+             ["She ___ drink more water in summer. (advice)","should","is should","النصيحة ⇐ "+en("should")+"."],
+             ["I ___ better finish my homework now.","had","have","الصيغة "+en("had better")+" ثابتة."],
+             ["We ___ keep the kitchen clean. (advice)","should","shoulding","النصيحة ⇐ "+en("should")+"."],
+             ["You ___ not leave the milk out of the fridge! (strong warning)","had better","should not to","التحذير الشديد ⇐ "+en("had better not")+"."],
+             ["Students ___ read the question twice. (advice)","should","shall","النصيحة ⇐ "+en("should")+"."],
+             ["He ___ better say sorry to his friend.","had","has","الصيغة "+en("had better")+" ثابتة."]];
+  var p=gp(items); var o=opt(p[1],[p[2],gp(["will","must to","can to","would to"].filter(function(z){ return z!==p[1] && z!==p[2]; }))]);
   return ["Complete (advice or warning?): "+en(p[0]), o[0], o[1], p[3]]; }
 function gZeroCond(){
   var items=[["We add more water ___ the sauce is too thick.","if","so"],
              ["___ it doesn't taste great, I stir in more salt.","If","But"],
              ["If you heat butter, it ___.","melts","melted"],
-             ["If you don't measure the flour, the cake ___ wrong.","goes","went"]];
-  var p=gp(items); var o=opt(p[1],[p[2],"will"]);
+             ["If you don't measure the flour, the cake ___ wrong.","goes","went"],
+             ["If you heat water to 100°C, it ___.","boils","boiled"],
+             ["If you put ice in the sun, it ___.","melts","melting"],
+             ["Plants die ___ you don't water them.","if","and"],
+             ["If you mix blue and yellow, you ___ green.","get","got"],
+             ["___ you drop an egg, it breaks.","If","So"],
+             ["If I eat too much sugar, I ___ ill.","feel","felt"],
+             ["Bread ___ hard if you leave it out.","goes","went"],
+             ["If you press this button, the light ___ on.","comes","came"],
+             ["We use a timer ___ we bake a cake.","if","but"],
+             ["If the soup is too salty, we ___ more water.","add","added"],
+             ["Metal ___ if you heat it.","expands","expanded"],
+             ["If you don't stir the sauce, it ___.","burns","burnt"]];
+  var p=gp(items); var o=opt(p[1],[p[2],gp(["will","would","is","was"].filter(function(z){ return z!==p[1] && z!==p[2]; }))]);
   return ["Complete (Zero Conditional): "+en(p[0]), o[0], o[1],
     "الشرط الصفريّ لحقيقةٍ تتكرّر دائمًا: "+en("If + present simple, present simple")+" — الصحيح: "+en(p[1])+"."]; }
 function gSmells(){
   var items=[["It ___ great! I want to eat now.","smells","smell"],["These cookies ___ delicious.","taste","tastes"],
-             ["The soup ___ too salty.","tastes","taste"]];
-  var p=gp(items); var o=opt(p[1],[p[2],"smelling"]);
+             ["The soup ___ too salty.","tastes","taste"],["This bread ___ fresh.","smells","smell"],
+             ["The flowers ___ wonderful.","smell","smells"],["Your tea ___ very sweet.","tastes","taste"],
+             ["These apples ___ sour.","taste","tastes"],["The kitchen ___ of fresh cake.","smells","smell"],
+             ["This sauce ___ a little hot.","tastes","taste"],["The onions ___ strong.","smell","smells"],
+             ["My mother's rice ___ amazing.","tastes","taste"],["These cups ___ clean.","smell","smells"],
+             ["The milk ___ bad. Don't drink it.","smells","smell"],["Those dates ___ very nice.","taste","tastes"],
+             ["The fish ___ fresh today.","smells","smell"],["These biscuits ___ of honey.","taste","tastes"]];
+  var p=gp(items); var o=opt(p[1],[p[2],gp(["smelling","tasting","is smell","are taste"].filter(function(z){ return z!==p[1] && z!==p[2]; }))]);
   return ["Complete: "+en(p[0]), o[0], o[1], "أفعال الحواسّ ("+en("smell/taste")+") تتبع الفاعل: مفردٌ يأخذ "+en("s")+"، وجمعٌ بلا "+en("s")+"."]; }
 
 var UW = [gWVoc, gMonthAr, gMonthOrder, gNum, gHowManyLong, gAgo, gSup, gWPast];
@@ -513,7 +723,43 @@ var ALL = UW.concat(U1).concat(U2).concat(U3).concat(U4);
 
 /* نَسِم كلّ سؤالٍ باسم مولّده (q.__g) لنعرف من أيّ درسٍ جاء.
    يحتاجه الاختبار الشامل ليُغذّي «علاجي» بنتيجة كلّ درسٍ على حدة. */
-function genN(gens, n){ var out=[], seen={}, t=0; while(out.length<n && t<n*20){ var f=gp(gens), q; try{ q=f(); }catch(e){ t++; continue; } t++; if(!q||seen[q[0]]) continue; seen[q[0]]=1; try{ q.__g=f.name||""; q.__gf=f; }catch(e){} out.push(q); } return out; }
+/* ═══ عدّادُ عرضٍ لصفحةِ أسامة — ٩ ديسمبرَ ٢٠٢٦ ═════════════════════
+   قال أسامةُ: «الأسئلةُ أغلبُها تتكرّر نفسُها والخياراتُ نفسُها». وقِيس
+   فصحَّ: صفحتا فهدٍ وحسنٍ فيهما SeenCap يمنع تكرارَ السؤالِ حتى يُستنفَدَ
+   بنكُه ويقول للطفلِ إنّه أنهاه — وصفحةُ أسامةَ تسحب عشوائيًّا بلا ذاكرة
+   إطلاقًا، فجاءه سؤالُ «will أو be going to» مئةً وأربعًا وتسعينَ مرّةً
+   من بنكٍ فيه أربعةُ أسئلة.
+   فالسحبُ الآن يُقدّم ما لم يُرَ: يُولَّد ضِعفُ المطلوبِ ثمّ يُرتَّب
+   بعددِ مرّاتِ العرض. ولا يُمنَع سؤالٌ ولا تُقصَّر ورقة — إنّما يُؤخَّر
+   المعروضُ حتى يُستنفَدَ الجديد. ويُرفَع علمٌ إن لم يبقَ جديدٌ، فيُقال
+   له في وجهِه بدلَ أن يُعادَ عليه في صمت. */
+var SC_RESET = false;
+function genN(gens, n){
+  var out=[], seen={}, t=0, pool=[];
+  var want = Math.max(n, Math.min(n*3, 36));      /* بركةٌ أوسعُ من الورقة */
+  while(pool.length<want && t<want*20){
+    var f=gp(gens), q; try{ q=f(); }catch(e){ t++; continue; }
+    t++; if(!q||seen[q[0]]) continue; seen[q[0]]=1;
+    try{ q.__g=f.name||""; q.__gf=f; }catch(e){}
+    pool.push(q);
+  }
+  if(!window.SeenCap || !pool.length) return pool.slice(0, n);
+  /* ترتيبٌ ثابتٌ بعددِ مرّاتِ العرض، والتساوي يُفَضُّ بالقرعةِ لا بالترتيب */
+  var byCount = {};
+  pool.forEach(function(q, i){
+    var c = 0; try{ c = SeenCap.count([q[0], q[1]]); }catch(e){ c = 0; }
+    (byCount[c] = byCount[c] || []).push(q);
+  });
+  var keys = Object.keys(byCount).map(Number).sort(function(a,b){ return a-b; });
+  keys.forEach(function(k){ shuffle(byCount[k]); });
+  var ordered = [];
+  keys.forEach(function(k){ ordered = ordered.concat(byCount[k]); });
+  out = ordered.slice(0, n);
+  /* أنهى البنك؟ أي لم يبقَ في البركةِ سؤالٌ لم يُرَ */
+  SC_RESET = (keys.length === 1 && keys[0] > 0) || (keys[0] > 0);
+  try{ SeenCap.markShown(out.map(function(q){ return [q[0], q[1]]; }), null); }catch(e){}
+  return out;
+}
 
 /* وسمٌ عربيٌّ لكلِّ مولّدٍ — يُخزَّن مع النتيجةِ فيصير التقريرُ على
    مستوى المهارةِ داخلَ الدرسِ لا الدرسِ كلِّه. وأُلِّف من نصِّ كلِّ
@@ -621,6 +867,10 @@ if(!NAMES[who]){
          (وفي english9 كانت واحدةً بواحدةٍ فلم يُؤخذ هناك.) */
       html += '<div class="explain" dir="auto">'+q[3]+'</div></div>';
     });
+    /* ولا يُعادُ عليه في صمت: من أنهى بنكَ درسِه قيل له ليطلب توسيعَه */
+    if(SC_RESET) html += '<p class="hint" style="border:1.5px solid var(--warn);border-radius:12px;'+
+      'padding:9px 11px;font-weight:700;color:var(--warn)">🔁 خلّصت أسئلة هذا الدرس كلها — '+
+      'اللي يجيك الحين سبق وشفته. قل لوالدك يوسّع البنك.</p>';
     html += '<div class="scorebar"><span data-score dir="ltr">0 / '+items.length+'</span></div>'+
       '<button class="reset">أسئلة جديدة 🔄</button>';
     sec.innerHTML = html;
