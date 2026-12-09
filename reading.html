@@ -120,7 +120,7 @@
   .hint{color:var(--muted);font-size:.85rem;margin:2px 4px 0}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
 </style>
-<script src="build-check.js?v=488e93e4ae" defer></script>
+<script src="build-check.js?v=dc23e64ef9" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -5308,17 +5308,62 @@ if(!META[who] || !DATA[who]){
        الحدُّ الذي يُمنَع به الإرسال. ويبقى المجموعُ الكلّيُّ محفوظًا
        باسمِه القديمِ (needSec) فلا تنقطع المقارنةُ بما قبلَه. */
     var ansClips = {};
-    /* ويُقال له لِمَ لم تُحسَب، وكم ينقصه — لا يُمنَع في صمت */
-    function underMsg(on, N, durS){
+    /* ═══ الحكمُ من الصوتِ نفسِه لا من تقديرِ طولِ النصّ — ٩ ديسمبرَ ٢٠٢٦ ══
+       بلاغُ الأب: «فهدٌ تطلع له رسالةُ غير محسوب من أوّلِ ما يجاوب على
+       السؤالِ الأوّلِ أثناء القراءة، بعد ما ينتصف القارئ».
+       وعلّتُه أمران:
+       ١) الحدُّ كان يُقاس بـtextSecs — تقديرٌ من عددِ الحروف، لا من
+          الصوتِ الذي سمعه. فإن كان النطقُ أسرعَ من التقديرِ فُتِح البابُ
+          على طفلٍ أنصتَ إلى آخرِ المقطع.
+       ٢) والأسوأ: الحكمُ كان يُعلَن وسطَ الورقةِ بصيغةِ «هذه الجولةُ ما
+          تُحسَب» وهو حكمٌ نهائيٌّ على جولةٍ لم تنتهِ — وجلستا فهدٍ اليومَ
+          (١٢:٢٢ و١٢:٢٦) حُسِبتا في آخرِها، فالرسالةُ كانت إنذارًا كاذبًا
+          أفزعَه ثمّ كُذِّبت.
+       فصار المقطعُ يُعلَن منتهيًا بحدثِ «ended» من الصوتِ نفسِه (وهو
+       يمرُّ من مسارَي الملفِّ وأزور كليهما)، والتقديرُ احتياطٌ وحدَه إن
+       ضاعَ الحدثُ. ويُقال له وسطَ الورقةِ «المقطعُ ما خلّص» بلا حكم،
+       ولا يُقال «ما تُحسَب» إلّا إذا أتمَّ الورقةَ وفيها مقطعٌ أجابَه
+       قبل أن ينتهي. */
+    var clipDone = {}, clipAt = {};
+    function clipOver(li){
+      if(clipDone[li]) return true;
+      if(!clipAt[li]) return false;
+      /* احتياطٌ إن ضاعَ حدثُ النهاية: تسعةُ أعشارِ التقديرِ تكفي */
+      var need = 0; try{ need = textSecs(items[li].t) * 0.9; }catch(e){ need = 0; }
+      return need > 0 && (Date.now() - clipAt[li]) / 1000 >= need;
+    }
+    /* ═══ والحكمُ مرّةً واحدةً عند آخرِ الورقة — ٩ ديسمبرَ ٢٠٢٦ ═══════
+       أرسلَ الأبُ مقطعًا مصوَّرًا: حوارٌ طويلٌ فيه ثمانيةُ أسئلة، وفهدٌ
+       يُجيب سؤالًا سؤالًا وهو يُنصِت، فطلعت له «هذه الجولةُ ما تُحسَب»
+       واللوحةُ على ٥/١٢ — أي وسطَ الورقة.
+       والحوارُ الطويلُ أسئلتُه أمامه من أوّلِ البطاقةِ عمدًا (انظر تعليلَ
+       listenLongSay)، وجوابُ السؤالِ الأوّلِ يُنطَق في أوّلِ الحوار —
+       فإجابتُه عنه وهو يُنصِت ليست تعجّلًا، إنّما هي الصورةُ المقصودة.
+       فالمقياسُ الصادقُ واحد: هل أتمَّ ورقتَه وفي المقاطعِ التي أجابَ
+       منها صوتٌ لم ينتهِ بعد؟ إن كان فقد أجابَ عمّا لم يسمعه. وما دون
+       ذلك فتنبيهٌ لطيفٌ لا حكمَ فيه، ولا يُوسَم بالتعجّل. */
+    function pendingClips(){
+      var n = 0;
+      for(var i = 0; i < items.length; i++) if(ansClips[i] && !clipOver(i)) n++;
+      return n;
+    }
+    function earlyCount(){ return pendingClips(); }
+    /* ويُقال له لِمَ لم تُحسَب — ولا يُحكَم على جولةٍ لم تنتهِ */
+    function underMsg(on, N, durS, fin){
       var el = sec.querySelector("[data-under]");
       if(!el) return;
       if(!on){ el.style.display = "none"; el.innerHTML = ""; return; }
-      var left = Math.max(1, (N.heardFloor || 0) - (durS || 0));
       el.style.display = "block";
-      el.innerHTML = '⏳ <b>هذه الجولةُ ما تُحسَب</b> — أجبتَ قبل أن يُكمل المقطعُ صوتَه، '+
-        'فالدرجةُ لا تدلُّ على سمعِك.<div style="font-weight:400;font-size:.9rem;margin-top:6px">'+
-        'اضغط <b>▶︎</b> وأنصِت للمقطعِ إلى آخرِه ثمّ أجب — وتُحسَب لك كاملةً. '+
-        'ينقصك نحوُ <span dir="ltr">'+left+'</span> ثانيةٍ من الإنصات.</div>';
+      if(!fin){
+        el.innerHTML = '🎧 <b>المقطع لسه يتكلّم</b> — كمّل إنصاتك.'+
+          '<div style="font-weight:400;font-size:.9rem;margin-top:6px">'+
+          'جوابك محفوظ وجولتك محسوبة، بس لا تخلّص ورقتك قبل ما يكمّل صوته.</div>';
+        return;
+      }
+      el.innerHTML = '⏳ <b>هذه الجولةُ ما تُحسَب</b> — خلّصت أسئلتك و<span dir="ltr">'+pendingClips()+'</span> '+
+        'مقطعٍ صوته ما انتهى، فأجبت عن كلامٍ ما سمعته.'+
+        '<div style="font-weight:400;font-size:.9rem;margin-top:6px">'+
+        'خلّ المقطع يكمّل صوته قبل ما تخلّص ورقتك — وتُحسَب لك كاملةً.</div>';
     }
     function needSecs(){
       var all = 0, heard = 0;
@@ -5398,8 +5443,10 @@ if(!META[who] || !DATA[who]){
       if(answered < 2 || answered <= savedN) return;
       var aw = awaySince(aw0);
       var durS = Math.round((Date.now()-t0)/1000), N = needSecs(), needS = N.floor;
-      /* والحدُّ لا يُطبَّق إلّا إذا عُرِف: جدولٌ لم يصل = صفرٌ = لا باب */
-      var underAudio = (N.heardDlg > 0 && durS < N.heardFloor);
+      /* والحكمُ من الصوتِ نفسِه وعند آخرِ الورقةِ وحدَها (انظر pendingClips) */
+      var finished = (answered >= total);
+      var pend = pendingClips();
+      var underAudio = (finished && pend > 0);
       /* ═══ ولا تُرسَل جولةٌ أُجيبت قبل أن يُكمل الصوت — ٨ ديسمبر ٢٠٢٦ ══
          طلبُ الأب: «امنعها». وقِيس عند فهد: ثمانٍ وأربعون جلسةً من
          ستٍّ وستّين موسومةٌ غيرَ موثوقة، وأغلبُها بهذا السبب — ومتوسّطُها
@@ -5408,8 +5455,10 @@ if(!META[who] || !DATA[who]){
          مستواه الحقيقيّ. فتُعرَض له ولا تُرسَل، ويُقال له لِمَ.
          ⚠️ وsavedN لا يُحرَّك هنا: إن أنصت بعدَها وأكمل، مرَّ الحفظُ
          في النداءِ التالي ولم يضع منه شيء. */
-      if(underAudio){ markTraining("fast"); underMsg(true, N, durS); return; }
-      underMsg(false);
+      if(underAudio){ markTraining("fast"); underMsg(true, N, durS, true); return; }
+      /* وسطَ الورقةِ تنبيهٌ لطيفٌ لا يمنع شيئًا ولا يَسِم */
+      if(pend > 0) underMsg(true, N, durS, false);
+      else underMsg(false);
       savedN = answered;
       saveScore(dose ? LD_LABEL : "فهم المسموع 🎧", correct, answered,
         { dur:durS, away:aw.away, exits:aw.exits, needSec:needS, underAudio:underAudio,
@@ -5498,6 +5547,7 @@ if(!META[who] || !DATA[who]){
               ex.innerHTML = (good ? '✅ ' : '❌ ') + it.q[qi][2];
               answered++; if(good) correct++;
               ansClips[li] = 1;      /* مقطعٌ أُجيب سؤالٌ منه: يدخل الحدَّ الأدنى */
+              /* ولا يُسجَّل هنا حكمٌ: العبرةُ بحالِ الصوتِ عند آخرِ الورقة */
               /* وسؤالُه منطوقٌ له طولُه أيضًا — وقراءتُه تأخذ وقتًا كذلك،
                  فيبقى نصفُه في الحدِّ الأدنى كما كان (انظر needSecs). */
               needQSec += clipSecs("Q|" + it.q[qi][0]);
@@ -5555,11 +5605,13 @@ if(!META[who] || !DATA[who]){
              والقصيرُ يتناوب صوتَين بموضعِ البطاقةِ وعددِ مرّاتِ السماع. */
           /* ولا نداءَ نهايةٍ بعد اليوم: الأسئلةُ أمامه من أوّلِ البطاقة،
              فلا شيءَ يُنتظَر انتهاءُ المقطعِ ليُكشَف. */
+          clipAt[li] = Date.now(); clipDone[li] = 0;
+          var onDone = function(){ clipDone[li] = 1; };
           if(it.v){
-            if(!listenLongSay(it.t, box.querySelector("[data-src]"))) throw new Error("no-clip");
+            if(!listenLongSay(it.t, box.querySelector("[data-src]"), onDone)) throw new Error("no-clip");
             playedOK = true;
           } else {
-            playedOK = (listenSay(it.t, box.querySelector("[data-src]"), li + plays - 1) === true);
+            playedOK = (listenSay(it.t, box.querySelector("[data-src]"), li + plays - 1, onDone) === true);
           }
         }
         catch(e){
