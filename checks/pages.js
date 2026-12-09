@@ -324,6 +324,7 @@ function run(){
   }
 
   issues.push(...partialDenom());
+  issues.push(...enSeenCap());
   issues.push(...en5Banks());
   issues.push(...ineq4());
   issues.push(...skillLabels());
@@ -6010,6 +6011,31 @@ function ineq4(){
    «went to» مكتوبٌ حرفيًّا لا يتبدّل. فالشكوى صحيحةٌ وقد قِيست.
    وهذا الحارسُ يَمنع عودتَها: لا مولِّدَ دونَ عشرةِ أسئلةٍ ممكنة، ولا
    مشتِّتَ ثالثٍ مكتوبٍ حرفيًّا في مولِّداتِ القواعد. */
+/* ═══ وعدّادُ العرضِ في صفحاتِ الإخوةِ كلِّها — ٩ ديسمبرَ ٢٠٢٦ ══════════
+   شكوى أسامةَ سرت على إخوتِه: صفحاتُ الإنجليزيِّ الأربعُ كانت تسحب
+   عشوائيًّا بلا ذاكرة. فأُدخِل عدّادُ العرضِ في الأربعِ ووُسِّعت بنوكُها،
+   وهذا يَمنع رجوعَها. */
+function enSeenCap(){
+  const out = [];
+  ['english.html','english5.html','english8.html','english9.html'].forEach(F => {
+    const fp = path.join(ROOT, F);
+    if (!fs.existsSync(fp)) return;
+    const h = fs.readFileSync(fp, 'utf8');
+    const E = m => out.push({ sev:'خطأ', file:F, msg:m });
+    if (!/<script src="seen-cap\.js"><\/script>/.test(h))
+      E('عدّادُ العرضِ غيرُ محمَّل — فتُسحَب الأسئلةُ عشوائيًّا بلا ذاكرةٍ كما كانت');
+    if (!/if\(window\.SeenCap\) SeenCap\.init\(who\)/.test(h))
+      E('عدّادُ العرضِ لا يُهيَّأ باسمِ الولد');
+    if (!/SeenCap\.markShown\(/.test(h))
+      E('المعروضُ لا يُسجَّل — فالعدّادُ يبقى صفرًا ويعود التكرار');
+    if (!/SC_RESET/.test(h) || !/خلّصت أسئلة هذا الدرس كلها/.test(h))
+      E('من أنهى بنكَ درسِه لا يُقال له — فيُعاد عليه في صمتٍ وهو ما شكا منه أسامة');
+    if (!/var want = Math\.max\(n, Math\.min\(n\*3, 36\)\);/.test(h))
+      E('السحبُ لا يُولِّد بركةً أوسعَ من الورقة — فلا مجالَ لتقديمِ ما لم يُرَ');
+  });
+  return out;
+}
+
 function en5Banks(){
   const out = [];
   const F = 'english5.html';

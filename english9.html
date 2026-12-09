@@ -66,7 +66,7 @@
   .ftab th{background:var(--bg);color:var(--muted);font-size:.78rem;letter-spacing:.4px}
   .locked{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 18px;text-align:center;color:var(--muted)}
 </style>
-<script src="build-check.js?v=c1a3f19e62" defer></script>
+<script src="build-check.js?v=ae1ea2da90" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -369,7 +369,15 @@ function u2PastTime(){
     ["She called me ten minutes ___.","ago",["last","yesterday"]],
     ["They travelled ___ summer.","last",["ago","yesterday"]],
     ["He arrived ___ night.","last",["ago","yesterday"]],
-    ["The day before ___ was Sunday.","yesterday",["ago","last"]]
+    ["The day before ___ was Sunday.","yesterday",["ago","last"]],
+    ["They moved here three months ___.","ago",["last","yesterday"]],
+    ["I met him ___ week at the club.","last",["ago","yesterday"]],
+    ["We arrived ___ at six o'clock.","yesterday",["ago","last"]],
+    ["She called me an hour ___.","ago",["last","yesterday"]],
+    ["He travelled ___ summer.","last",["ago","yesterday"]],
+    ["The letter came ___ morning.","yesterday",["ago","last"]],
+    ["They left ten minutes ___.","ago",["last","yesterday"]],
+    ["We played football ___ Friday.","last",["ago","yesterday"]]
   ];
   var c=gp(C);
   var o=eOpts(c[1], c[2]);
@@ -437,7 +445,17 @@ function u3PresProg(){
     ["What ___ you doing tonight?","are",["is","do"]],
     ["I ___ to Japan tomorrow morning.","am flying",["fly","am fly"]],
     ["We ___ our bags now.","are checking",["checks","are check"]],
-    ["She ___ for Paris tomorrow.","is leaving",["leave","is leave"]]
+    ["She ___ for Paris tomorrow.","is leaving",["leave","is leave"]],
+    ["Look! The plane ___ now.","is landing",["lands","is land"]],
+    ["We ___ my uncle next Friday.","are visiting",["visits","are visit"]],
+    ["Be quiet — the baby ___.","is sleeping",["sleeps","is sleep"]],
+    ["She ___ her results this afternoon.","is getting",["gets","is get"]],
+    ["They ___ to Abha on Sunday.","are driving",["drives","are drive"]],
+    ["The match ___ at seven tonight.","is starting",["starts at","are start"]],
+    ["I ___ the doctor at four o'clock.","am seeing",["see","am see"]],
+    ["My parents ___ dinner right now.","are having",["has","are have"]],
+    ["He ___ for his exam this week.","is studying",["study","is study"]],
+    ["The shops ___ early tonight.","are closing",["closes","are close"]]
   ];
   var c=gp(C);
   var o=eOpts(c[1], c[2]);
@@ -456,7 +474,17 @@ function u3GoingWill(){
     ["We have our tickets. We ___ leave on Monday.","are going to",["will","are will"]],
     ["I probably ___ stay in a hotel.","won't",["am not going to","don't going to"]],
     ["What ___ you going to do on your vacation?","are",["will","do"]],
-    ["Perhaps it ___ rain tomorrow.","will",["is going to","going to"]]
+    ["Perhaps it ___ rain tomorrow.","will",["is going to","going to"]],
+    ["Look at that cloud! It ___ rain.","is going to",["will","wills"]],
+    ["The phone is ringing. I ___ answer it.","will",["am going to","going to"]],
+    ["They've bought the paint. They ___ paint the room.","are going to",["will","will to"]],
+    ["I think our team ___ win the cup.","will",["is going to","are going to"]],
+    ["She has her ticket. She ___ fly on Monday.","is going to",["will","wills"]],
+    ["That bag looks heavy. I ___ carry it for you.","will",["am going to","going to"]],
+    ["We ___ have a party next week. We planned it already.","are going to",["will","will to"]],
+    ["Maybe I ___ study medicine one day.","will",["am going to","going to"]],
+    ["Be careful! You ___ drop the tray.","are going to",["will","will to"]],
+    ["I promise I ___ not be late again.","will",["am going to","going to"]]
   ];
   var c=gp(C);
   var o=eOpts(c[1], c[2]);
@@ -853,7 +881,15 @@ function u3TimeClause(){
     ["He won't go out until he ___ his homework.","finishes",["will finish","is finishing"]],
     ["Call me before you ___ for the airport.","leave",["will leave","are leaving"]],
     ["We'll wait here until they ___ for boarding.","call",["will call","are calling"]],
-    ["After he ___ his homework, he's going to play football.","does",["will do","is doing"]]
+    ["After he ___ his homework, he's going to play football.","does",["will do","is doing"]],
+    ["I'll call you when I ___ home.","get",["will get","am getting"]],
+    ["We'll wait here until the rain ___.","stops",["will stop","is stopping"]],
+    ["Before you ___ , please close the window.","leave",["will leave","are leaving"]],
+    ["After she ___ the test, she'll relax.","finishes",["will finish","is finishing"]],
+    ["I'll read a book while you ___.","drive",["will drive","are going to drive"]],
+    ["As soon as the shop ___ , we'll go in.","opens",["will open","is opening"]],
+    ["He'll tell us when he ___ the answer.","knows",["will know","is knowing"]],
+    ["We won't start until everyone ___ here.","is",["will be","is being"]]
   ];
   var c=gp(C);
   var o=eOpts(c[1],c[2]);
@@ -1256,7 +1292,15 @@ var U4_SAN = [
   ["Aren't you having ___ for breakfast?","anything",["something","nothing"]],
   ["You should eat ___ in the morning.","something",["anything","nothing"]],
   ["The fridge is completely empty, so I have ___ for lunch today.","nothing",["something","anything"]],
-  ["I didn't buy ___ at the supermarket.","anything",["something","nothing"]]
+  ["I didn't buy ___ at the supermarket.","anything",["something","nothing"]],
+  ["There is ___ sugar left in the jar.","some",["any","no any"]],
+  ["We don't need ___ help, thank you.","any",["some","no any"]],
+  ["There are ___ buses after midnight.","no",["any","some not"]],
+  ["Would you like ___ more rice?","some",["any","no"]],
+  ["I didn't buy ___ vegetables today.","any",["some","no any"]],
+  ["She has ___ idea where he went.","no",["any","some not"]],
+  ["Is there ___ water in the bottle?","any",["some","no"]],
+  ["He gave me ___ useful advice.","some",["any","no any"]]
 ];
 var u4SomeAnyNo = clozeGen(U4_SAN,
   "<span class=ltr>something</span> في الإثبات · <span class=ltr>anything</span> بعد النفي وفي السؤال · "+
@@ -1270,7 +1314,15 @@ var U4_SEQ = [
   ["After you put the flour in the bowl, ___ add half a cup of milk and one egg.","then",["first","finally"]],
   ["___ you have made the dough, let it stand for about 30 minutes.","After",["Finally","First"]],
   ["___ you spread the dough, make sure it has risen enough.","Before",["Finally","First"]],
-  ["___ , you cover it with cheese and tomato sauce and let it bake.","Finally",["First","Before"]]
+  ["___ , you cover it with cheese and tomato sauce and let it bake.","Finally",["First","Before"]],
+  ["___ you boil the water, add the tea.","After",["Until","Unless"]],
+  ["Wash the rice ___ you cook it.","before",["after that","until"]],
+  ["___, cut the vegetables into small pieces.","First",["At last","Finally"]],
+  ["___, serve the dish while it is hot.","Finally",["First","Next"]],
+  ["Stir the sauce ___ it becomes thick.","until",["before","after"]],
+  ["___ that, put the pan on low heat.","After",["Until","Finally"]],
+  ["___ the oven is hot, put the cake inside.","When",["Until","Unless"]],
+  ["Add the salt ___ you taste the soup.","after",["until","before that"]]
 ];
 var u4Sequence = clozeGen(U4_SEQ,
   "كلمات الترتيب: <span class=ltr>First</span> للخطوة الأولى، ثم <span class=ltr>Then / Next / After that</span>، "+
@@ -1287,7 +1339,15 @@ var U4_NOURA = [
   ["There's only ___ butter left.","a little",["a few","many"]],
   ["There isn't ___ butter for a cake.","enough",["a few","many"]],
   ["Can you get a ___ of butter?","package",["dozen",  "few"]],
-  ["Can you get a ___ eggs?","dozen",["package","little"]]
+  ["Can you get a ___ eggs?","dozen",["package","little"]],
+  ["Noura ___ her room every Saturday morning.","cleans",["clean","is cleaning"]],
+  ["She ___ to the market with her mother yesterday.","went",["goes","has gone"]],
+  ["Right now Noura ___ her homework.","is doing",["does","did"]],
+  ["She ___ already ___ her breakfast.","has / had",["had / had","is / having"]],
+  ["Noura ___ live in Dammam when she was young.","used to",["use to","is used to"]],
+  ["Next week she ___ visit her grandmother.","is going to",["will to","goes to"]],
+  ["While she ___, the phone rang.","was reading",["reads","has read"]],
+  ["Noura is ___ student in her class.","the best",["the better","best"]]
 ];
 var u4Noura = clozeGen(U4_NOURA,
   "من محادثة <span class=ltr>Noura &amp; Mona</span> في الوحدة <span class=ltr>4</span> (ص <span class=ltr>41</span>). "+
@@ -1436,7 +1496,15 @@ var U4_REFL = [
   ["When you set the timer, the oven will turn ___ off.","itself",["himself","themselves"]],
   ["Our refrigerator broke down, so we bought ___ a new one.","ourselves",["yourselves","themselves"]],
   ["The children are old enough to look after ___ .","themselves",["ourselves","himself"]],
-  ["I burned ___ when I took the cake out of the oven.","myself",["yourself","himself"]]
+  ["I burned ___ when I took the cake out of the oven.","myself",["yourself","himself"]],
+  ["He cut ___ while cooking.","himself",["him","his self"]],
+  ["She taught ___ to play the oud.","herself",["her","her self"]],
+  ["We enjoyed ___ at the party.","ourselves",["us","our selfs"]],
+  ["They built the house ___.","themselves",["them","theirselves"]],
+  ["I made this cake ___.","myself",["me","my self"]],
+  ["Be careful! You might hurt ___.","yourself",["you","your self"]],
+  ["The cat washed ___ in the sun.","itself",["it","its self"]],
+  ["Help ___ to some fruit, children.","yourselves",["you","your selfs"]]
 ];
 var u4Reflexive = clozeGen(U4_REFL,
   "نستعمل الضمير الانعكاسي حين يكون الفاعل والمفعول <b>الشخص نفسه</b>: "+
@@ -1783,7 +1851,15 @@ var U6_ASAS = [
   ["The blue car isn't ___ the red car.","as expensive as",["as expensive than","as more expensive as"]],
   ["Rome is just ___ Paris.","as amazing as",["as amazing than","so amazing as"]],
   ["Antonio's isn't ___ Gino's.","as good as",["as better as","as good than"]],
-  ["Sao Paulo is just ___ Mexico City.","as polluted as",["as polluted than","as more polluted as"]]
+  ["Sao Paulo is just ___ Mexico City.","as polluted as",["as polluted than","as more polluted as"]],
+  ["This bag is ___ heavy ___ that one.","as / as",["so / as","as / than"]],
+  ["He doesn't run ___ fast ___ his brother.","as / as",["so / than","as / than"]],
+  ["Today is not ___ hot ___ yesterday.","as / as",["so / than","as / than"]],
+  ["Her answer was ___ clear ___ mine.","as / as",["so / as","as / than"]],
+  ["This road is ___ long ___ the old one.","as / as",["so / than","as / than"]],
+  ["The test wasn't ___ difficult ___ we expected.","as / as",["so / than","as / than"]],
+  ["He speaks English ___ well ___ his teacher.","as / as",["so / as","as / than"]],
+  ["Our house is ___ big ___ theirs.","as / as",["so / than","as / than"]]
 ];
 var u6AsAs = clozeGen(U6_ASAS,
   "<span class=ltr>as + adjective + as</span> تعني أنّ الشيئين <b>متساويان</b>، ونضيف <span class=ltr>just</span> "+
@@ -2603,7 +2679,15 @@ var U7_NEGQ = [
   ["___ you going to buy one too?","Aren't",["Are not","Amn't"]],
   ["___ she work at the hospital?","Doesn't",["Don't","Does not"]],
   ["___ we meet before?","Didn't",["Don't","Did not"]],
-  ["___ they able to sell the tools?","Weren't",["Were not","Wasn't"]]
+  ["___ they able to sell the tools?","Weren't",["Were not","Wasn't"]],
+  ["___ you finish your homework yesterday?","Didn't",["Don't","Doesn't"]],
+  ["___ she your cousin?","Isn't",["Aren't","Wasn't"]],
+  ["___ they coming with us tonight?","Aren't",["Isn't","Weren't"]],
+  ["___ he told you about the trip?","Hasn't",["Haven't","Didn't"]],
+  ["___ we meet last summer?","Didn't",["Don't","Doesn't"]],
+  ["___ it a wonderful view?","Isn't",["Aren't","Wasn't"]],
+  ["___ you able to reach him?","Weren't",["Wasn't","Aren't"]],
+  ["___ your brother studying in Jeddah?","Isn't",["Aren't","Wasn't"]]
 ];
 var u7NegQ = clozeGen(U7_NEGQ,
   "السؤال المنفيّ يبدأ بالمساعد <b>مختصرًا مع</b> <span class=ltr>n't</span> ثمّ الفاعل: "+
@@ -3010,7 +3094,15 @@ var U8_MODALF = [
   ["You ___ eat when you're driving.","shouldn't",["don't should","should not to"]],
   ["You ___ always wear your seat belt. It's the law.","must",["musts","must to"]],
   ["You ___ obey the road signs. It's the law.","must",["musts","must to"]],
-  ["Drivers ___ drive too quickly.","shouldn't",["don't should","should not to"]]
+  ["Drivers ___ drive too quickly.","shouldn't",["don't should","should not to"]],
+  ["You ___ wear a helmet when you ride a bike.","must",["must to","musts"]],
+  ["Drivers ___ not use the phone while driving.","must",["must to","musting"]],
+  ["We ___ to be at the airport two hours early.","have",["has","having"]],
+  ["He ___ to wear a uniform at his new job.","has",["have","having"]],
+  ["You ___ park here. It is allowed.","can",["can to","cans"]],
+  ["Passengers ___ show their tickets at the gate.","should",["should to","shoulds"]],
+  ["She ___ not drive without a licence.","may",["may to","mays"]],
+  ["Students ___ bring their own pens.","need to",["need","needs to be"]]
 ];
 var u8ModalForm = clozeGen(U8_MODALF,
   "بعد <span class=ltr>must</span> و<span class=ltr>should</span> يأتي الفعل <b>مجرّدًا</b>: "+
@@ -3142,7 +3234,15 @@ function u1AllBothVerb(){
     ["All of them ___ science.","teach",["teaches","teaching"]],
     ["All of them ___ teachers.","are",["is","be"]],
     ["None of them ___ math.","teach",["teaches","teaching"]],
-    ["None of them ___ math teachers.","are",["is","be"]]
+    ["None of them ___ math teachers.","are",["is","be"]],
+    ["All of them ___ English at school.","teach",["teaches","teaching"]],
+    ["Neither of them ___ English at school.","teaches",["teach","teaching"]],
+    ["Both of them ___ good teachers.","are",["is","be"]],
+    ["Neither of them ___ a good teacher.","is",["are","be"]],
+    ["All of them ___ science together.","teach",["teaches","teaching"]],
+    ["Neither of them ___ science this year.","teaches",["teach","teaching"]],
+    ["All of them ___ science teachers.","are",["is","be"]],
+    ["Both of them ___ science at our school.","teach",["teaches","teaching"]]
   ];
   var c=gp(C);
   var o=eOpts(c[1],c[2]);
@@ -3164,7 +3264,15 @@ function u1AllBothPos(){
     ["Can they all speak English?",  ["All can they speak English?","Can they speak English all?"]],
     /* صورةُ الصفحة أظهرت أنّ صندوق الكتاب ثمانيةُ أمثلةٍ لا ستّة */
     ["Do you both teach science?",   ["Both do you teach science?","Do you teach science both?"]],
-    ["Are you all having fun?",      ["All are you having fun?","Are you having fun all?"]]
+    ["Are you all having fun?",      ["All are you having fun?","Are you having fun all?"]],
+    ["They are all engineers.",        ["All they are engineers.","They are engineers all."]],
+    ["We can both swim well.",         ["Both we can swim well.","We can swim well both."]],
+    ["You are both welcome here.",     ["Both you are welcome here.","You are welcome here both."]],
+    ["They have all finished.",        ["All they have finished.","They have finished all."]],
+    ["We are both from Riyadh.",       ["Both we are from Riyadh.","We are from Riyadh both."]],
+    ["They were all tired.",           ["All they were tired.","They were tired all."]],
+    ["You can all come with us.",      ["All you can come with us.","You can come with us all."]],
+    ["We have both read the book.",    ["Both we have read the book.","We have read the book both."]]
   ];
   var c=gp(C);
   var o=eOpts(c[0],c[1]);
@@ -3187,7 +3295,15 @@ function u1OfPronoun(){
     ["All of them teach science.",        ["All of they teach science.","All them teach science."]],
     ["None of them are math teachers.",   ["None of they are math teachers.","None them are math teachers."]],
     ["Both of us can cook.",              ["Both of we can cook.","Both us can cook."]],
-    ["All of you are having fun.",        ["All of your are having fun.","All you are having fun of."]]
+    ["All of you are having fun.",        ["All of your are having fun.","All you are having fun of."]],
+    ["Both of us are students.",          ["Both of we are students.","Both us are students."]],
+    ["Neither of us was at home.",        ["Neither of we was at home.","Neither us was at home."]],
+    ["All of you must bring a pen.",      ["All of ye must bring a pen.","All you of must bring a pen."]],
+    ["None of them knew the answer.",     ["None of they knew the answer.","None them knew the answer."]],
+    ["Both of you are welcome.",          ["Both of ye are welcome.","Both you of are welcome."]],
+    ["Neither of us knew the way.",       ["Neither of we knew the way.","Neither us knew the way."]],
+    ["All of them arrived early.",        ["All of they arrived early.","All them arrived early."]],
+    ["None of us wanted to leave.",       ["None of we wanted to leave.","None us wanted to leave."]]
   ];
   var c=gp(C), o=eOpts(c[0],c[1]);
   if(!o) return null;
@@ -3282,7 +3398,17 @@ function u2PastQ(){
     ["They ___ work in an office.","didn't",["don't","wasn't"]],
     ["He ___ formal clothing.","wore",["did wore","weared"]],
     ["Yes, they ___ .","did",["do","was"]],
-    ["No, he ___ .","didn't",["doesn't","wasn't"]]
+    ["No, he ___ .","didn't",["doesn't","wasn't"]],
+    ["___ he finish the book?","Did",["Does","Was"]],
+    ["When did you ___ home?","leave",["left","leaving"]],
+    ["___ they travel last summer?","Did",["Do","Were"]],
+    ["How did she ___ the news?","hear",["heard","hearing"]],
+    ["Why did he ___ so early?","go",["went","going"]],
+    ["___ you see the match yesterday?","Did",["Do","Are"]],
+    ["What did they ___ for dinner?","eat",["ate","eaten"]],
+    ["Who did you ___ at the station?","meet",["met","meeting"]],
+    ["___ the bus arrive on time?","Did",["Does","Was"]],
+    ["Where did we ___ the tickets?","buy",["bought","buying"]]
   ];
   var c=gp(C);
   var o=eOpts(c[1],c[2]);
@@ -3303,7 +3429,15 @@ function u2Born(){
     ["His parents ___ married in Tabuk.","were",["was","are"]],
     ["The team ___ called The Lions.","was",["is","were"]],
     ["He ___ educated in private schools.","was",["is","were"]],
-    ["Linda and Jenny ___ born at Newton Maternity Hospital.","were",["was","are"]]
+    ["Linda and Jenny ___ born at Newton Maternity Hospital.","were",["was","are"]],
+    ["My grandfather ___ born in Madinah.","was",["were","is"]],
+    ["We ___ born in the same year.","were",["was","are"]],
+    ["She ___ raised by her aunt.","was",["were","is"]],
+    ["They ___ born in a small village.","were",["was","is"]],
+    ["He ___ born on a Friday.","was",["were","are"]],
+    ["My sisters ___ born in Jeddah.","were",["was","is"]],
+    ["I ___ raised in a big family.","was",["were","am"]],
+    ["The puppies ___ born last night.","were",["was","are"]]
   ];
   var c=gp(C);
   var o=eOpts(c[1],c[2]);
@@ -3489,7 +3623,17 @@ var U10_PP = [
   ["A: Have you fed the goldfish ___? B: Yes, I've already given them some food.","yet",["just","never"]],
   ["A: Have you done the dishes ___? B: No, I haven't done them yet.","yet",["already","just"]],
   ["A: Have you ___ washed the clothes? B: Yes, I've already washed them.","already",["yet","never"]],
-  ["A: Have you put away your toys ___? B: Yes, I've just put them away.","yet",["already","never"]]
+  ["A: Have you put away your toys ___? B: Yes, I've just put them away.","yet",["already","never"]],
+  ["She ___ her keys, so she can't open the door.","has lost",["lost","is losing"]],
+  ["They ___ in this city since 2010.","have lived",["lived","are living"]],
+  ["I ___ never ___ to Japan.","have / been",["had / been","am / being"]],
+  ["He ___ just ___ his homework.","has / finished",["had / finished","is / finishing"]],
+  ["We ___ already ___ that film.","have / seen",["had / seen","are / seeing"]],
+  ["___ you ___ the new library yet?","Have / visited",["Did / visit","Are / visiting"]],
+  ["My sister ___ in that company for five years.","has worked",["worked","is working"]],
+  ["The train ___ not ___ yet.","has / arrived",["had / arrived","is / arriving"]],
+  ["I ___ this book three times.","have read",["am reading","was reading"]],
+  ["They ___ known each other since childhood.","have",["had","are"]]
 ];
 var u10PresPerfect = clozeGen(U10_PP,
   "المضارع التامّ لحدثٍ وقع <b>قبل الآن</b>: <span class=ltr>yet</span> في الأسئلة والنفي، و<span class=ltr>already</span> "+
@@ -3580,7 +3724,15 @@ var U10_REL = [
   ["It gets on my nerves when people say things ___ aren't true.","that",["who","whose"]],
   ["I hate advertisements ___ continuously pop up on my computer screen.","which",["who","whose"]],
   ["Car alarms ___ go off in the middle of the night are really annoying.","that",["who","whose"]],
-  ["It bothers me when a friend ___ is constantly texting doesn't listen to me.","who",["which","where"]]
+  ["It bothers me when a friend ___ is constantly texting doesn't listen to me.","who",["which","where"]],
+  ["The woman ___ lives next door is a nurse.","who",["which","whose"]],
+  ["The book ___ I borrowed was very useful.","which",["who","whose"]],
+  ["The man ___ car is parked outside is my uncle.","whose",["who","which"]],
+  ["The city ___ I was born is near the sea.","where",["which","who"]],
+  ["The day ___ we met was very hot.","when",["which","where"]],
+  ["The students ___ passed the test were happy.","who",["which","whose"]],
+  ["The house ___ roof is red belongs to them.","whose",["who","which"]],
+  ["The film ___ we watched last night was boring.","which",["who","whose"]]
 ];
 var u10RelClause = clozeGen(U10_REL,
   "نستعمل <span class=ltr>who/that</span> للناس، و<span class=ltr>which/that</span> للأشياء، و"+
@@ -3591,7 +3743,17 @@ var U10_MODAL = [
   ["Badria couldn't sleep last night. She ___ be tired.","must",["can't","might"]],
   ["Ahmed's just joking. He ___ be serious.","can't",["must","should"]],
   ["You haven't eaten all day. You ___ be hungry.","must",["can't","won't"]],
-  ["It's impossible. It ___ be true.","can't",["must","shouldn't"]]
+  ["It's impossible. It ___ be true.","can't",["must","shouldn't"]],
+  ["The lights are on. Someone ___ be at home.","must",["can't","shouldn't"]],
+  ["He is in Riyadh now, so he ___ be here.","can't",["must","should"]],
+  ["She studies every night. She ___ be a hard worker.","must",["can't","won't"]],
+  ["That isn't his car. It ___ belong to him.","can't",["must","should"]],
+  ["They have been walking for hours. They ___ be exhausted.","must",["can't","mustn't"]],
+  ["The shop is closed today. It ___ be open.","can't",["must","should"]],
+  ["She knows every answer. She ___ be clever.","must",["can't","won't"]],
+  ["He never eats meat. That ___ be his plate.","can't",["must","should"]],
+  ["The baby is crying. He ___ be hungry.","must",["can't","mustn't"]],
+  ["It's only nine o'clock. They ___ be asleep yet.","can't",["must","should"]]
 ];
 var u10Modal = clozeGen(U10_MODAL,
   "نستعمل <span class=ltr>must</span> عندما نكون متأكّدين من شيء، و<span class=ltr>can't</span> عندما نظنّ "+
@@ -3601,7 +3763,17 @@ var U10_SOSUCH = [
   ["He is ___ fast that he won the race.","so",["such","too"]],
   ["He has ___ many books that he can hardly carry them.","so",["such","too"]],
   ["It was ___ difficult a test that none of the students did well.","such",["so","too"]],
-  ["I have ___ much homework that I can't go out tonight.","so",["such","too"]]
+  ["I have ___ much homework that I can't go out tonight.","so",["such","too"]],
+  ["It was ___ a long journey that we slept on the bus.","such",["so","too"]],
+  ["The box is ___ heavy that I can't lift it.","so",["such","too"]],
+  ["She has ___ little time that she never rests.","so",["such","too"]],
+  ["They were ___ kind people that we felt at home.","such",["so","too"]],
+  ["He spoke ___ quickly that nobody understood him.","so",["such","too"]],
+  ["It was ___ an interesting film that we watched it twice.","such",["so","too"]],
+  ["There were ___ few seats that many stood up.","so",["such","too"]],
+  ["The weather was ___ hot that we stayed inside.","so",["such","too"]],
+  ["It is ___ a small room that only two can sit.","such",["so","too"]],
+  ["We had ___ much fun that we forgot the time.","so",["such","too"]]
 ];
 var u10SoSuch = clozeGen(U10_SOSUCH,
   "<span class=ltr>so + صفة/ظرف + that</span>، و<span class=ltr>so + many/much + اسم + that</span>، و"+
@@ -3708,7 +3880,19 @@ var u11Durer = factGen(U11_DURER,
 var U11_GERUND = [
   ["___ what to wear is usually of very little consequence. (Decide)","Deciding",["Decide","To decide"]],
   ["The next time it's cold, you will consider ___ a jacket. (wear)","wearing",["wear","to wear"]],
-  ["Make a list of the positive and negative aspects before ___. (decide)","deciding",["decide","to decide"]]
+  ["Make a list of the positive and negative aspects before ___. (decide)","deciding",["decide","to decide"]],
+  ["I enjoy ___ to music in the evening.","listening",["to listen","listen"]],
+  ["She avoids ___ late at night.","eating",["to eat","eat"]],
+  ["Do you mind ___ the door?","closing",["to close","close"]],
+  ["He finished ___ his report yesterday.","writing",["to write","write"]],
+  ["They suggested ___ by train.","travelling",["to travel","travel"]],
+  ["I can't imagine ___ in such a cold place.","living",["to live","live"]],
+  ["We practised ___ English every day.","speaking",["to speak","speak"]],
+  ["She kept ___ until she reached the top.","climbing",["to climb","climb"]],
+  ["Would you consider ___ to another city?","moving",["to move","move"]],
+  ["He denied ___ the window.","breaking",["to break","break"]],
+  ["I don't feel like ___ out tonight.","going",["to go","go"]],
+  ["They postponed ___ the meeting.","holding",["to hold","hold"]]
 ];
 var u11Gerund = clozeGen(U11_GERUND,
   "يمكن أن يكون <span class=ltr>gerund</span> (المصدر المؤول بـ<span class=ltr>-ing</span>) فاعلًا للجملة، "+
@@ -3724,7 +3908,15 @@ var U12_INF = [
   /* «toothbrush» لا «toothpaste»: هكذا هي في صندوق القواعد (ص ١٣٢)،
      وصورةُ الصفحة من الأب أظهرت الفرق. */
   ["I didn't remember ___ my toothbrush. (bring)","to bring",["bringing","bring"]],
-  ["She tried ___ on the plane, but she couldn't. (sleep)","to sleep",["sleeping","sleep"]]
+  ["She tried ___ on the plane, but she couldn't. (sleep)","to sleep",["sleeping","sleep"]],
+  ["He refused ___ us the truth. (tell)","to tell",["telling","tell"]],
+  ["They agreed ___ the contract. (sign)","to sign",["signing","sign"]],
+  ["I forgot ___ the door. (lock)","to lock",["locking","lock"]],
+  ["She learned ___ when she was six. (swim)","to swim",["swimming","swim"]],
+  ["We expect ___ early tomorrow. (leave)","to leave",["leaving","leave"]],
+  ["He promised ___ harder next year. (work)","to work",["working","work"]],
+  ["They offered ___ us with the bags. (help)","to help",["helping","help"]],
+  ["I managed ___ the problem alone. (solve)","to solve",["solving","solve"]]
 ];
 var u12Infinitive = clozeGen(U12_INF,
   "بعد أفعالٍ معيّنة مثل <span class=ltr>afford, choose, decide, expect, forget, hope, learn, manage, "+
@@ -3812,7 +4004,15 @@ var U12_ADVICE = [
   ["Remember ___ taxi drivers in some countries. (tip)","to tip",["tipping","tip"]],
   ["Try ___ a few words of the language. (learn)","to learn",["learning","learn"]],
   ["Make sure ___ in line for the bus. (stand)","to stand",["standing","stand"]],
-  ["Don't forget ___ a small gift for your host. (bring)","to bring",["bringing","bring"]]
+  ["Don't forget ___ a small gift for your host. (bring)","to bring",["bringing","bring"]],
+  ["Remember ___ your ticket at the gate. (show)","to show",["showing","show"]],
+  ["It's wise ___ a map of the city. (carry)","to carry",["carrying","carry"]],
+  ["Be careful not ___ your bag on the bus. (leave)","to leave",["leaving","leave"]],
+  ["Make sure ___ the hotel before you arrive. (call)","to call",["calling","call"]],
+  ["Try ___ a few words of the language. (learn)","to learn",["learning","learn"]],
+  ["Don't forget ___ enough water with you. (bring)","to bring",["bringing","bring"]],
+  ["It's polite ___ hello to your neighbours. (say)","to say",["saying","say"]],
+  ["Remember not ___ photos inside the museum. (take)","to take",["taking","take"]]
 ];
 var u12Advice = clozeGen(U12_ADVICE,
   "عباراتُ النصيحة كلُّها يتبعها المصدر بـ<span class=ltr>to</span>: <span class=ltr>Try to… · Try not to… · "+
@@ -4013,7 +4213,15 @@ var U12_USEDTO = [
   ["He has gotten used to ___ on the left side of the road. (drive)","driving",["drive","to drive"]],
   ["I had difficulty with the language at first, but I'm used to ___ it now. (speak)","speaking",
    ["speak","to speak"]],
-  ["I didn't use to ___ a nap, but now I rest every afternoon. (take)","take",["taking","took"]]
+  ["I didn't use to ___ a nap, but now I rest every afternoon. (take)","take",["taking","took"]],
+  ["My father ___ walk to school every day.","used to",["use to","is used to"]],
+  ["I ___ like fish, but now I love it.","didn't use to",["didn't used to","am not used to"]],
+  ["___ you ___ live in Makkah?","Did / use to",["Did / used to","Are / used to"]],
+  ["She ___ playing the piano for hours.","is used to",["used to","use to"]],
+  ["We ___ have a small garden behind the house.","used to",["use to","are used to"]],
+  ["He isn't ___ the cold weather here.","used to",["use to","used"]],
+  ["They ___ visit us every Friday.","used to",["use to","are used to"]],
+  ["I'm slowly getting ___ the new timetable.","used to",["use to","used"]]
 ];
 var u12UsedTo = clozeGen(U12_USEDTO,
   "<span class=ltr>used to + فعل</span> لعادةٍ ماضية انتهت. <span class=ltr>be used to + gerund/اسم</span> "+
@@ -4027,7 +4235,15 @@ var U12_PP = [
   ["No, I'd never ___ sushi until I visited Japan. (taste)","tasted",["taste","tasting"]],
   ["He'd had the car for ten years before he ___ it. (sell)","sold",["sells","selling"]],
   ["Sabah didn't know how to use chopsticks because she ___ never eaten at a Chinese restaurant before. (have)",
-   "had",["has","was"]]
+   "had",["has","was"]],
+  ["By the time we arrived, the film ___ already ___.","had / started",["has / started","was / starting"]],
+  ["She ___ never ___ a camel before that day.","had / ridden",["has / ridden","was / riding"]],
+  ["When I got home, my brother ___ the dishes.","had washed",["has washed","was washing"]],
+  ["They ___ left before the rain began.","had",["have","were"]],
+  ["He told me he ___ the keys on the table.","had put",["has put","was putting"]],
+  ["After she ___ her work, she went out.","had finished",["has finished","was finishing"]],
+  ["We couldn't enter because we ___ our tickets.","had forgotten",["have forgotten","were forgetting"]],
+  ["The train ___ gone by the time we reached the station.","had",["has","was"]]
 ];
 var u12PastPerfect = clozeGen(U12_PP,
   "الماضي التامّ (<span class=ltr>had + التصريف الثالث</span>) لحدثٍ وقع <b>قبل</b> حدثٍ آخر في الماضي "+

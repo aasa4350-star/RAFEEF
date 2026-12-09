@@ -889,7 +889,12 @@ check('u2PastQ',(t,a,opts)=>{
   const m=t.match(/Complete the sentence:\s*(.+)$/); if(!m) return 'قراءة';
   const s=m[1];
   if(/^___ you live/.test(s))            return a==='Did'||'متوقّع Did';
-  if(/did (they|she) ___/.test(s))       return /^(live|wear)$/.test(a)||('متوقّع مصدر، جاء '+a);
+  /* ⚠️ القاعدةُ لا فعلانِ محفوظان: بعد did يبقى الفعلُ مجرّدًا، فأيُّ
+     صيغةٍ ماضيةٍ أو اسمِ فاعلٍ خطأ (توسعةُ ٩ ديسمبرَ ٢٠٢٦). */
+  if(/did \w+(\s+\w+)? ___/.test(s)){
+    const PAST=/^(went|saw|ate|wore|worn|heard|met|bought|took|came|made|found|left|told|got|put|read|wrote|drove|sang|slept)$/;
+    return (!/(ed|ing)$/.test(a) && !PAST.test(a))||('متوقّع مصدر، جاء '+a);
+  }
   if(/They ___ work/.test(s))            return a==="didn't"||"متوقّع didn't";
   if(/He ___ formal/.test(s))            return a==='wore'||'متوقّع wore';
   if(/Yes, they ___/.test(s))            return a==='did'||'متوقّع did';
@@ -898,7 +903,11 @@ check('u2PastQ',(t,a,opts)=>{
 check('u2Born',(t,a)=>{
   const m=t.match(/Complete the sentence:\s*(.+)$/); if(!m) return 'قراءة';
   const s=m[1];
-  const plural=/^(The twins|His parents|Linda and Jenny)/.test(s);
+  /* ⚠️ القاعدةُ لا قائمةُ الفاعلين: كانت ثلاثةَ أسماءٍ محفوظة، فصاحَ
+     الحارسُ على «They were born» وهي صحيحة (توسعةُ ٩ ديسمبر). */
+  const su = s.replace(/\s*___.*$/, '').trim();
+  const plural = /^(we|they|you|the twins|my sisters|my brothers|the puppies|the children|the students)\b/i.test(su)
+    || /\band\b/i.test(su) || /^(The|My|His|Her|Their|Our)\s+\w+s\b/i.test(su);
   const e=plural?'were':'was';
   return e===a||('متوقّع '+e+' في: '+s);});
 const NEWS={'How often does Trent give blood?':'Every eight weeks',
