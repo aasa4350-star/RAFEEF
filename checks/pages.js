@@ -22,6 +22,8 @@ const ROOT = path.join(__dirname, '..');
 
 const LOW_CAPACITY = 12;      /* أقلّ من هذا يُعدّ قابلًا للحفظ */
 /* صفحاتٌ عددُ خياراتها مقصودٌ ثابت — انظر موضعَ استعمالِها أدناه */
+/* ورقةُ مدرسةِ حسنٍ أربعةُ خيارات، وصفحتُه كانت ثلاثةً — فاختارَ «أ» في
+   إحدى عشرةَ فقرةً من سبعَ عشرة. فالعددُ يُنَصُّ هنا لا يُترَك للثبات. */
 const EXPECT_OPTS = { 'english.html': 3, 'english5.html': 3, 'english8.html': 3, 'english9.html': 3 };
 const TRIALS = 900;
 
@@ -321,6 +323,7 @@ function run(){
     }
   }
 
+  issues.push(...ineq4());
   issues.push(...skillLabels());
   issues.push(...typedPath());
   issues.push(...remedialPath());
@@ -5807,6 +5810,156 @@ function mawhibaMechGens(){
   /* ولا يُستغنى عن القديمَين بالجديد */
   for (const g of ['gGearDir','gGearSpeed','gPulley','gLever'])
     if (!reg.includes(g)) E('المولّدُ ' + g + ' سقط من مجالِ sci');
+  return out;
+}
+
+/* ═══ الفصلُ الرابعُ: أربعةُ خياراتٍ وثلاثةُ أشكالٍ جديدة ═════════════
+   ٩ ديسمبرَ ٢٠٢٦ — ورقةُ مدرسةِ حسنٍ في المتباينات: أخطأ سبعَ عشرةَ
+   فقرةً من سبعَ عشرةَ وأصابَ اثنتَي عشرةَ من اثنتَي عشرةَ فيما لا
+   يَطلُب حلًّا. وكان قد ذاكرَ الفصلَ ٤٧ جلسةً وأحرزَ ٩٠٪. فقِيست
+   اختياراتُه: ٥١٥ اختيارًا، ولا «د» واحدة — صفحتُه ثلاثةُ خيارات
+   وورقتُه أربعة. وقُورنت فقراتُها بمولِّداتي فبانَ أنّ خمسًا منها على
+   أشكالٍ لا يُنتِجُها البنك.
+   فهذا الحارسُ يُشغّل مولِّداتِ الفصلِ كلَّها ويَلزَمُ فيها الأربعةَ،
+   ويحلُّ ما تُخرِجُه المولِّداتُ الثلاثةُ الجديدةُ حسابًا مستقلًّا — لا
+   يُقنَع بأنّها لا ترمي. */
+function ineq4(){
+  const out = [];
+  const f = 'math9.html';
+  const E = m => out.push({ sev:'خطأ', file:f, msg:m });
+  const p = path.join(ROOT, f);
+  if (!fs.existsSync(p)) return out;
+  const html = fs.readFileSync(p, 'utf8');
+  const { inline, srcs } = scripts(html);
+  const ctx = makeCtx();
+  for (const s of srcs){
+    const q = path.join(ROOT, s);
+    if (fs.existsSync(q)) { try { vm.runInContext(fs.readFileSync(q,'utf8'), ctx); } catch(e){} }
+  }
+  for (const src of inline){ try { vm.runInContext(src, ctx); } catch(e){} }
+
+  let V = null; try { V = vm.runInContext('ALLV4', ctx); } catch(e){}
+  if (!Array.isArray(V) || V.length < 20){ E('مولِّداتُ الفصلِ الرابعِ (ALLV4) لا تُقرأ — فلا يُقاس شيء'); return out; }
+
+  /* ١) أربعةُ خياراتٍ ثابتةٌ في كلِّ مولِّد */
+  const seen = {};
+  for (let t = 0; t < V.length * 60; t++){
+    const fn = V[t % V.length];
+    let q = null; try { q = fn(); } catch(e){ continue; }
+    if (!q || !Array.isArray(q[1])) continue;
+    const k = fn.name || '?';
+    (seen[k] = seen[k] || new Set()).add(q[1].length);
+  }
+  const names = Object.keys(seen);
+  if (names.length < 20) E('لم يُشغَّل إلّا ' + names.length + ' مولِّدًا من ' + V.length + ' — فالقياسُ ناقص');
+  names.forEach(k => {
+    const got = [...seen[k]];
+    if (got.length > 1) E(k + ' — عددُ خياراتِه يتذبذب: ' + got.join(' و') + ' (فيتعلّم الاستبعادَ بالشكلِ لا بالحلّ)');
+    else if (got[0] !== 4) E(k + ' — ' + got[0] + ' خياراتٍ لا أربعة؛ وورقةُ مدرستِه أربعةٌ، وفيها اختارَ «أ» إحدى عشرةَ مرّةً من سبعَ عشرة');
+  });
+
+  /* ٢) الأشكالُ الثلاثةُ التي سقطَ فيها موجودةٌ ومسجَّلةٌ في بابِها */
+  const V2 = (/var V2 = \[([^\]]*)\]/.exec(html) || [,''])[1];
+  const V3 = (/var V3 = \[([^\]]*)\]/.exec(html) || [,''])[1];
+  if (!/g4OddOneOut/.test(V2)) E('«أيُّها المختلفة» ليست في درسِ الضربِ والقسمة — وهي فقرتُه الثالثةُ التي سقطَ فيها');
+  if (!/g43BothSides/.test(V3)) E('«متغيّرٌ في الطرفين» ليست في درسِ المتعدّدةِ الخطوات — وهي فقراتُه ٨ و١٢ و١٦');
+  if (!/g43ConstFirst/.test(V3)) E('«الثابتُ أوّلًا» ليست في درسِ المتعدّدةِ الخطوات — وهي فقرتُه العاشرة');
+
+  /* ٣) وصوابُها يُحَلُّ هنا حسابًا، لا يُصدَّق منها */
+  const num = t => {
+    const m = /\{\s*\S+\s*\|\s*\S+\s*(&lt;|&gt;|≤|≥|<|>)\s*(−?\d+)\s*\}/.exec(String(t).replace(/<[^>]+>/g,''));
+    return m ? { op:m[1], v:+String(m[2]).replace('−','-') } : null;
+  };
+  [['g43BothSides', /حلّ المتباينة:\s*(−?\d+)(\S)\s*\+\s*(−?\d+)\s*(&lt;|&gt;|≤|≥)\s*(−?\d+)\2\s*\+\s*(−?\d+)/],
+   ['g43ConstFirst', null]].forEach(() => {});
+
+  let fB = null, fC = null, fO = null;
+  try { fB = vm.runInContext('g43BothSides', ctx); } catch(e){}
+  try { fC = vm.runInContext('g43ConstFirst', ctx); } catch(e){}
+  try { fO = vm.runInContext('g4OddOneOut', ctx); } catch(e){}
+  const strip = t => String(t).replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/−/g,'-');
+
+  /* «متغيّرٌ في الطرفين»: يُقرَأ من الوسمِ ثمّ يُحَلُّ بالجبرِ المستقلّ */
+  if (typeof fB !== 'function') E('g43BothSides غائبة — فلا تُقاس');
+  else {
+    let bad = 0, n = 0;
+    for (let i = 0; i < 300; i++){
+      const q = fB(); if (!q) continue; n++;
+      const tag = /bs43:([^,]+),(.+)$/.exec(q[4] || '');
+      if (!tag){ bad++; continue; }
+      const [, v, rest] = tag; const P = rest.split(',');
+      const op = P[0], a = +P[1], b = +P[2], c = +P[3], d = +P[4];
+      const k = a - c; if (!k){ bad++; continue; }
+      const x = (d - b) / k;
+      const FL = { '&lt;':'&gt;', '&gt;':'&lt;', '≤':'≥', '≥':'≤' };
+      const want = (k < 0 ? FL[op] : op);
+      const got = num(q[1][q[2]]);
+      if (!got || got.v !== x || got.op !== want) bad++;
+    }
+    if (n < 200) E('g43BothSides لا تُنتج إلّا ' + n + ' من ٣٠٠ — فتكاد تسقط من الورقة');
+    if (bad) E('g43BothSides: ' + bad + ' من ' + n + ' جوابُها المعلَّمُ لا يطابق الحلَّ الجبريّ');
+  }
+
+  /* «الثابتُ أوّلًا»: قلبُ الطرفين يقلبُ العلاقة، ثمّ السالبُ يقلبُها ثانيةً */
+  if (typeof fC !== 'function') E('g43ConstFirst غائبة — فلا تُقاس');
+  else {
+    let bad = 0, n = 0;
+    for (let i = 0; i < 300; i++){
+      const q = fC(); if (!q) continue; n++;
+      const tag = /cf43:([^,]+),(.+)$/.exec(q[4] || '');
+      if (!tag){ bad++; continue; }
+      const P = tag[2].split(',');
+      const op = P[0], a = +P[1], b = +P[2], cc = +P[3], d = +P[4];
+      const coeff = a * b; if (!coeff){ bad++; continue; }
+      const x = (d / a - cc) / b;
+      const FL = { '&lt;':'&gt;', '&gt;':'&lt;', '≤':'≥', '≥':'≤' };
+      const want = coeff < 0 ? FL[FL[op]] : FL[op];
+      const got = num(q[1][q[2]]);
+      if (!got || Math.abs(got.v - x) > 1e-9 || got.op !== want) bad++;
+    }
+    if (n < 200) E('g43ConstFirst لا تُنتج إلّا ' + n + ' من ٣٠٠');
+    if (bad) E('g43ConstFirst: ' + bad + ' من ' + n + ' جوابُها المعلَّمُ لا يطابق الحلَّ الجبريّ');
+  }
+
+  /* «أيُّها المختلفة»: تُحَلُّ الأربعُ، فتتّفق ثلاثٌ وتخالف واحدةٌ هي المعلَّمة */
+  if (typeof fO !== 'function') E('g4OddOneOut غائبة — فلا تُقاس');
+  else {
+    let bad = 0, n = 0;
+    const solve = t => {
+      const s = strip(t).trim();
+      let m = /^(-?\d+)\S\s*(<|>|≤|≥)\s*(-?\d+)$/.exec(s);
+      if (m){ const a = +m[1], r = +m[3] / a; return { v:r, op:(a < 0 ? { '<':'>','>':'<','≤':'≥','≥':'≤' }[m[2]] : m[2]) }; }
+      /* ⚠️ وax تُدمج الإشارتَين: «ن + −15» تُكتَب «ن − 15». فقارئٌ لا
+         يعرف ذلك يَقرأ المولِّدَ خاطئًا ويصيحُ على الصحيح — وقع عندي. */
+      m = /^\S\s*([+-])\s*(\d+)\s*(<|>|≤|≥)\s*(-?\d+)$/.exec(s);
+      if (m){ const r = (m[1] === '-' ? -1 : 1) * +m[2]; return { v:+m[4] - r, op:m[3] }; }
+      return null;
+    };
+    for (let i = 0; i < 300; i++){
+      const q = fO(); if (!q) continue; n++;
+      const sol = q[1].map(solve);
+      if (sol.some(z => !z)){ bad++; continue; }
+      const key = z => z.op + ':' + z.v;
+      const tally = {};
+      sol.forEach(z => { tally[key(z)] = (tally[key(z)] || 0) + 1; });
+      const odd = sol.findIndex(z => tally[key(z)] === 1);
+      const triple = Object.values(tally).filter(c => c === 3).length;
+      if (triple !== 1 || odd !== q[2]) bad++;
+    }
+    if (n < 200) E('g4OddOneOut لا تُنتج إلّا ' + n + ' من ٣٠٠');
+    if (bad) E('g4OddOneOut: ' + bad + ' من ' + n + ' ليست فيها ثلاثٌ متّفقةٌ وواحدةٌ مخالفةٌ هي المعلَّمة');
+  }
+
+  /* ٤) حارسُ الزمن: لا تُقبَل نقرةٌ أسرعُ من قراءةِ السؤال */
+  if (!/function qMinSec\(qEl\)/.test(html))
+    E('حدُّ زمنِ القراءةِ غائب — و٣٤٪ من إجاباتِه تحتَ ثلاثِ ثوانٍ، و١١٢ متباينةً أجابَها في أقلَّ من ثانيتَين');
+  const click = (/qEl\.querySelectorAll\("\.opts button"\)\.forEach\(function\(btn\)\{[\s\S]*?\n      \}\);/.exec(html) || [''])[0];
+  if (!/__left > 0/.test(click) || !/\[data-slow\]/.test(click))
+    E('النقرةُ المتعجّلةُ تُحسَب — فيبقى يَلتقِط الشكلَ ولا يحلّ');
+  if (/__left > 0[\s\S]{0,400}?answered\[i\]\s*=\s*1/.test(click))
+    E('السؤالُ يُقفَل قبل فحصِ الزمن — فالمنعُ يُضيّع عليه السؤالَ بدل أن يُؤخّره');
+  if (!/var __need = qMinSec\(qEl\)/.test(html))
+    E('الحدُّ لا يُحسَب من السؤالِ نفسِه — فيصير رقمًا واحدًا لكلِّ سؤالٍ مهما طال');
   return out;
 }
 
