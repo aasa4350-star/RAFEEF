@@ -15,11 +15,12 @@
     --accent:#0d9488; --soft:#5eead4; --deep:#0f766e;
     --bg:#f6f8fa; --card:#fff; --ink:#14202b; --muted:#5b6b78;
     --line:#e4e9ee; --good:#15803d; --good-bg:#e7f6ec; --bad:#b91c1c; --bad-bg:#fdecec;
+    --warn:#b45309;   /* لافتةُ نفادِ البنك — ليست خطأً فلا تأخذ لونَ الخطأ */
     --shadow:0 1px 2px rgba(20,32,43,.05),0 8px 24px rgba(20,32,43,.07);
   }
   @media (prefers-color-scheme:dark){
     :root{--bg:#0b1216;--card:#121e25;--ink:#e7f0f5;--muted:#93a6b2;--line:#22323c50;
-      --good:#4ade80;--good-bg:#12321f;--bad:#f87171;--bad-bg:#3a1616;
+      --good:#4ade80;--good-bg:#12321f;--bad:#f87171;--bad-bg:#3a1616;--warn:#fbbf24;
       --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.4);}
   }
   /* ═══ صندوقُ قطعةِ الاستيعاب ═══════════════════════════════════════
@@ -83,7 +84,7 @@
 <!-- عزلُ العباراتِ الرياضيّةِ في نصٍّ عربيّ — نسخةٌ واحدةٌ للصفحتَين -->
 <script src="bidi-iso.js"></script>
 <script src="void-rows.js"></script>
-<script src="build-check.js?v=79068b7432" defer></script>
+<script src="build-check.js?v=221b70c66c" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -1188,8 +1189,20 @@ function gvPick(arr, lvIdx){
 }
 /* الخطأُ السياقيّ: الجملةُ تُعرَض وكلماتُها الأربعُ مُعلَّمة، والخياراتُ
    هي الكلماتُ نفسُها — والصحيحُ منها ما لا يناسب السياق. */
-function qCtx(){
-  var it = gvPick(GV.CTX || [], 4);
+/* ═══ الأبوابُ بُناةٌ لا قُرّاعُ نردٍ — ٩ ديسمبرَ ٢٠٢٦ ═══════════════
+   سأل الأبُ عن ارتفاعِ درجاتِ حسنٍ في القدرات. وقِيس فضاؤه اللفظيُّ
+   فإذا هو خمسةٌ وخمسون سؤالًا ووَرَقتُه ثلاثةَ عشر: من الورقةِ الخامسةِ
+   يُعيد ما أجابَ، وبالتاسعةِ يُعيدها كلَّها. وظهر أثرُه في ترتيبِ
+   درجاتِه: أعلى بابٍ عنده أصغرُ بنكٍ (إكمالُ الجمل: ٨ بنودٍ · ٤٫١
+   عرضًا للبند · ٩١٪)، وأدناها أكثرُها جِدّةً (الاستيعاب: ١٫٢ عرضًا ·
+   ٧٦٪) — وليس إكمالُ الجملِ أسهلَ من التناظرِ في الاختبارِ الحقيقيّ.
+   فوُسِّع البنكُ، وصار السحبُ بعدّادِ العرضِ (seen-cap) لا بالنرد،
+   وبحصّةٍ لكلِّ بابٍ لا بالتناوبِ العشوائيّ — وهي عِلّةُ ستيبَ نفسُها
+   التي صُحّحت في ٩ ديسمبر.
+   وكلُّ بابٍ يقبل بندَه الخامَ فيبنيه، ويقبل لا شيءَ فيسحب عشوائيًّا
+   كما كان — لأنّ الجرعةَ تُناديه بلا وسيط. */
+function qCtx(it){
+  it = it || gvPick(GV.CTX || [], 4);
   if(!it) return null;
   var s = it[0], ws = it[1], bad = it[2];
   var marked = s;
@@ -1212,17 +1225,37 @@ function pRemember(t){
     localStorage.setItem("pr_pass_"+who, JSON.stringify(out.slice(0, PMEM)));
   }catch(e){}
 }
-/* استيعابُ المقروء: قطعةٌ واحدةٌ وسؤالان أو ثلاثةٌ عليها متتالية */
+/* استيعابُ المقروء: قطعةٌ واحدةٌ وسؤالان أو ثلاثةٌ عليها متتالية.
+   ⚠️ ولأسئلتِها معرّفٌ ثابتٌ (q[4]): جذعُ أوّلِ سؤالٍ يحمل نصَّ القطعةِ
+   وما بعده لا يحمله، فلو عُدَّ بالجذعِ صار السؤالُ الواحدُ بندَين. */
+function passId(p, i){ return "pass:" + String(p.t || "").replace(/\s+/g," ").slice(0, 48) + "#" + i; }
+function passBuilt(p){
+  return (p.q || []).map(function(q, i){
+    return [q[0], q[1].slice(), q[2], q[3], passId(p, i)];
+  });
+}
 function qPass(){
-  var lvl = (GV.PASS || []).filter(function(it){ return lvOk(it.lv); });
+  var lvl = (GV.PASS || []).filter(function(it){ return lvOk(it.lv) && it.q && it.q.length; });
+  if(!lvl.length) return null;
   var recent = pRecent();
   var fresh = lvl.filter(function(it){ return recent.indexOf(it.t) < 0; });
-  var pool = fresh.length ? fresh : lvl;
-  var p = pool.length ? pool[Math.floor(Math.random()*pool.length)] : null;
-  if(!p || !p.q || !p.q.length) return null;
+  var pool = shuffle((fresh.length ? fresh : lvl).slice());
+  /* أقلُّ القطعِ عرضًا أوّلًا — والعدُّ على أسئلتِها بمعرّفاتِها */
+  var p = pool[0];
+  try{
+    if(window.SeenCap){
+      var best = Infinity;
+      pool.forEach(function(it){
+        var qs = passBuilt(it), c = 0;
+        qs.forEach(function(q){ c += SeenCap.count(q); });
+        c = qs.length ? c / qs.length : 0;
+        if(c < best){ best = c; p = it; }
+      });
+    }
+  }catch(e){}
+  if(!p) return null;
   pRemember(p.t);
-  var qs = p.q.slice();
-  for(var i=qs.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=qs[i]; qs[i]=qs[j]; qs[j]=t; }
+  var qs = shuffle(passBuilt(p));
   var take = Math.min(qs.length, 3);
   var out = [];
   for(var k=0;k<take;k++){
@@ -1230,20 +1263,40 @@ function qPass(){
     var head = (k === 0)
       ? '<b>استيعاب مقروء:</b> اقرأ النصَّ ثمّ أجب:<div class="rpass">'+p.t+'</div>'
       : '<b>استيعاب مقروء:</b> <span style="color:var(--muted);font-weight:400">(من النصِّ السابق)</span><br>';
-    out.push([head + q[0], q[1].slice(), q[2], q[3]]);
+    out.push([head + q[0], q[1].slice(), q[2], q[3], q[4]]);
   }
   return out;
 }
-function qAna(){
-  var a = gvPick(GV.ANA || [], 8);
+function qAna(a){
+  a = a || gvPick(GV.ANA || [], 8);
   if(!a) return null;
   return ["<b>تناظر لفظي:</b> "+a[0]+" : "+a[1]+" ، "+a[2]+" : ؟",
           [a[3],a[4],a[5],a[6]], 0, "العلاقة: "+a[7]+"."];
 }
-function qSent(){
-  var s = gvPick(GV.SENT || [], 6);
+function qSent(s){
+  s = s || gvPick(GV.SENT || [], 6);
   if(!s) return null;
   return ["<b>إكمال جمل:</b> "+s[0], [s[1],s[2],s[3],s[4]], 0, s[5]];
+}
+/* بابٌ كاملًا مبنيًّا على مستوى الابنِ — منه يسحب عدّادُ العرض */
+function gvDoor(fn){
+  var out = [];
+  if(fn === qAna)  (GV.ANA  || []).forEach(function(a){ if(lvOk(a[8])) out.push(qAna(a)); });
+  if(fn === qSent) (GV.SENT || []).forEach(function(s){ if(lvOk(s[6])) out.push(qSent(s)); });
+  if(fn === qCtx)  (GV.CTX  || []).forEach(function(c){ if(lvOk(c[4])) out.push(qCtx(c)); });
+  return out.filter(function(q){ return !!q; });
+}
+/* سحبٌ بعدّادِ العرضِ إن وُجد، وإلّا عشوائيٌّ — ويُعلِن نفادَ البركة */
+function gvTake(pool, k){
+  if(k <= 0 || !pool || !pool.length) return [];
+  try{
+    if(window.SeenCap){
+      var r = SeenCap.pick(pool, k);
+      if(r && r.reset) V_RESET = true;
+      return (r && r.items) || [];
+    }
+  }catch(e){}
+  return shuffle(pool.slice()).slice(0, k);
 }
 
 /* ═══ لافتةُ الجرعةِ الكمّيّةِ وحدُّ توقُّفِها ═══════════════════════
@@ -1311,13 +1364,22 @@ var VD_STAT = null;
 var VD_SETS = [["🔗 التناظرُ اللفظيّ", qAna], ["🩹 الخطأُ السياقيّ", qCtx]];
 function vdoseItems(n){
   var out = [], seen = {}, t = 0;
+  V_RESET = false;
+  /* بالأقلِّ عرضًا كذلك: الجرعةُ أضيقُ بنكًا من الورقةِ فهي أحوجُ */
+  var half = Math.ceil(n / VD_SETS.length);
+  VD_SETS.forEach(function(pr){
+    gvTake(gvDoor(pr[1]), half).forEach(function(q){
+      if(!q || seen[q[0]] || out.length >= n) return;
+      seen[q[0]] = 1; out.push(q);
+    });
+  });
   while(out.length < n && t < n*40){
-    var pr = VD_SETS[out.length % VD_SETS.length], q = null;
-    t++; try{ q = pr[1](); }catch(e){ continue; }
-    if(!q || seen[q[0]]) continue; seen[q[0]] = 1;
-    out.push(q);
+    var pr2 = VD_SETS[out.length % VD_SETS.length], q2 = null;
+    t++; try{ q2 = pr2[1](); }catch(e){ continue; }
+    if(!q2 || seen[q2[0]]) continue; seen[q2[0]] = 1;
+    out.push(q2);
   }
-  return out;
+  return shuffle(out).slice(0, n);
 }
 function vdBanner(){
   return doseBannerOf(VD_STAT,
@@ -1372,19 +1434,16 @@ function genWords(n){
    يمنعه أن يعود في الجولة التالية مباشرة. والقياس بالمحاكاة: ٤٤٪ من
    السحبات مكرّرة في عشرين جولة، ولم يرَ إلّا ١٤٦ سؤالًا مختلفًا.
 
-   فصارت الصفحة تتذكّر آخر VMEM سؤالًا لكلّ ابنٍ على حدة وتتجنّبها —
+   فصارت الصفحة تتذكّر آخر سؤالٍ لكلّ ابنٍ على حدة وتتجنّبها —
    كما تفعل صفحة «مهارات التفكير». وإن ضاق البنك عن إتمام الجولة مع
-   الذاكرة خُفّف الشرط: جولةٌ ناقصةٌ أسوأ من سؤالٍ مكرّر. */
-var VMEM = 150;
-function vRecent(){ try{ return JSON.parse(localStorage.getItem("pr_vmem_"+who)||"[]")||[]; }catch(e){ return []; } }
-function vRemember(qs){
-  try{
-    var all = qs.map(function(q){ return q[0]; }).concat(vRecent());
-    var seen={}, out=[];
-    all.forEach(function(k){ if(k && !seen[k]){ seen[k]=1; out.push(k); } });
-    localStorage.setItem("pr_vmem_"+who, JSON.stringify(out.slice(0, VMEM)));
-  }catch(e){}
-}
+   الذاكرة خُفّف الشرط: جولةٌ ناقصةٌ أسوأ من سؤالٍ مكرّر.
+
+   ⚠️ وتلك الذاكرةُ أُبدِلت في ٩ ديسمبرَ ٢٠٢٦ بعدّادِ العرضِ (seen-cap).
+   وعلّتُها أنّها كانت في جهازِه وحدَه فتضيع بتبديلِه أو بتفريغِ
+   ذاكرتِه، ولا يصل منها شيءٌ إلى تقريرِ الأب. والعدّادُ يندمج من
+   الخادمِ فيتبعه إلى أيِّ جهاز، ويُعلِن نفادَ البنكِ بدل أن يُعيدَ
+   صامتًا. */
+var V_RESET = false;   /* نفدت البركةُ في هذه الجولة: يُقال له */
 /* ═══ الجولةُ اللفظيّةُ بأوزانِ الاختبار ═══════════════════════════
    أربعةُ أبوابٍ لا غير: استيعابٌ (قطعةٌ وأسئلتُها معًا) ثمّ تناظرٌ
    وإكمالٌ وخطأٌ سياقيّ. والترتيبُ مقصود: القطعةُ أوّلًا وهو مستريح.
@@ -1392,38 +1451,52 @@ function vRemember(qs){
    كما كانت — فغيابُ ملفٍّ لا يُعطّل القسم. */
 function genVerbal(n){
   var out=[], seen={}, inRound={}, t=0;
-  vRecent().forEach(function(k){ seen[k]=1; });
-  /* force: للقطعِ وحدَها — تتخطّى ذاكرةَ الجولاتِ العامّةَ ولا تتخطّى
-     منعَ التكرارِ داخلَ الجولةِ نفسِها (انظر PMEM أعلاه). */
-  function push(q, force){
+  V_RESET = false;
+  /* ⚠️ والهُويّةُ المعرّفُ إن وُجد لا الجذع: «ما الفكرةُ الرئيسةُ للنصّ؟»
+     سؤالٌ في كلِّ قطعة، وجذعُه واحدٌ متى لم يكن أوّلَ أسئلةِ قطعتِه —
+     فالمنعُ بالجذعِ يرُدُّ سؤالًا جديدًا من قطعةٍ أخرى. */
+  function idOf(q){ return (typeof q[4] === "string" && q[4]) ? q[4] : q[0]; }
+  function push(q){
     if(!q) return false;
-    if(inRound[q[0]]) return false;
-    if(!force && seen[q[0]]) return false;
-    inRound[q[0]] = 1; seen[q[0]] = 1; out.push(q); return true;
+    var k = idOf(q);
+    if(inRound[k]) return false;
+    inRound[k] = 1; seen[k] = 1; out.push(q); return true;
   }
   if(HAS_GV){
     /* قطعةُ استيعابٍ واحدةٌ بأسئلتِها (٢–٣ من ١٣) */
     var blk = qPass(), g = 0;
     while(!blk && g++ < 6) blk = qPass();
-    if(blk) blk.forEach(function(q){ if(out.length < n) push(q, true); });
-    /* ثمّ البقيّةُ على الأبوابِ الثلاثةِ بالتناوبِ العشوائيّ */
+    if(blk) blk.forEach(function(q){ if(out.length < n) push(q); });
+    /* ثمّ البقيّةُ على الأبوابِ الثلاثةِ بحصّةٍ لكلِّ باب، والأقلُّ
+       عرضًا أوّلًا داخلَ كلِّ باب. والتناوبُ العشوائيُّ القديمُ كان
+       يترك بابًا ويُثقِل بابًا — وهي عِلّةُ نموذجِ ستيبَ نفسُها. */
     var rest = [qAna, qSent, qCtx];
-    while(out.length < n && t < n*25){ t++; push(gp(rest)()); }
-    /* ضاق البنكُ مع ذاكرةِ الجولات: نُخفّف الشرطَ لا نترك الجولةَ ناقصة */
-    if(out.length < n){
-      var s2 = {}; out.forEach(function(q){ s2[q[0]] = 1; }); t = 0;
-      while(out.length < n && t < n*25){
-        t++; var q2 = gp(rest)();
-        if(!q2 || s2[q2[0]]) continue;
-        s2[q2[0]] = 1; out.push(q2);
+    var doors = shuffle(rest.slice()).map(gvDoor).filter(function(a){ return a.length; });
+    if(doors.length){
+      var want = n - out.length;
+      var base = Math.floor(want / doors.length), rem = want - base * doors.length;
+      doors.forEach(function(pool, i){
+        gvTake(pool, base + (i < rem ? 1 : 0)).forEach(push);
+      });
+      /* ما نقص — من الأبوابِ كلِّها معًا بالأقلِّ عرضًا */
+      if(out.length < n){
+        var all = [];
+        doors.forEach(function(p){ all = all.concat(p); });
+        all = all.filter(function(q){ return !inRound[idOf(q)]; });
+        gvTake(all, n - out.length).forEach(push);
       }
     }
   }
   if(out.length < n){
     while(out.length < n && t < n*40){ t++; push(gp(VGEN)()); }
   }
-  vRemember(out);
-  return out;
+  return shuffleBlocks(out, blk ? blk.length : 0, n);
+}
+/* القطعةُ وأسئلتُها تبقى متجاورةً في الصدرِ كما كانت، وما بعدها يُخلَط
+   — لئلّا يَعرِف البابَ من موضعِه في الورقة. */
+function shuffleBlocks(out, head, n){
+  var top = out.slice(0, head), tail = shuffle(out.slice(head));
+  return top.concat(tail).slice(0, n);
 }
 
 // ===== STEP — الكفايات اللغوية الإنجليزية (تدريبي) =====
@@ -2119,8 +2192,13 @@ function shuffleQ(q){
      خياراتُها الأربعةُ ثابتةُ النصِّ والترتيبِ في الاختبار (الأولى أكبر ·
      الثانية أكبر · متساويتان · المعطيات غير كافية)، فخلطُها يُدرّب على
      صورةٍ لا يراها في القاعة — انظر gat-quant.js. */
+  /* ⚠️ والمعرّفُ الثابتُ (q[4]) يُنقَل: seen-cap يُقدّمه على الجذعِ
+     والخيارات، وكان الخلطُ يُسقطه فيصير سؤالُ القطعةِ الواحدِ بندَين
+     مختلفَين — لأنّ أوّلَ أسئلةِ القطعةِ يحمل نصَّها في جذعِه وما بعده
+     لا يحمله. فيُعَدُّ معروضًا مرّةً وهو معروضٌ مرّتَين. */
   if(q && q.fixed){
     var f = [q[0], q[1].slice(), q[2], q[3]];
+    if(typeof q[4] === "string" && q[4]) f[4] = q[4];
     if(q.gen) f.gen = q.gen;
     f.fixed = true;
     return f;
@@ -2129,6 +2207,7 @@ function shuffleQ(q){
   for(var i=pairs.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=pairs[i]; pairs[i]=pairs[j]; pairs[j]=t; }
   var idx=0, newOpts=pairs.map(function(p,ni){ if(p[1]===q[2]) idx=ni; return p[0]; });
   var r=[q[0], newOpts, idx, q[3]];
+  if(typeof q[4] === "string" && q[4]) r[4] = q[4];
   if(q.gen) r.gen = q.gen;   /* نحافظ على اسم المهارة بعد خلط الخيارات */
   return r;
 }
@@ -3284,8 +3363,22 @@ function buildAll(){
   /* ⚠️ واللافتةُ تُذكَر حيث هو لا حيث الجرعة: جرعةُ حسنٍ الأولى بُنيت
      تبويبًا ظاهرًا ومضت عليها أيّامٌ بصفرِ جلسات، وجرعةُ أسامةَ مثلُها.
      فموضعُ التذكيرِ القسمُ الذي يفتحه هو، وتختفي بأوّلِ جلسة. */
-  if(!NO_GAT) renderSet("v", genVerbal(13), (VDOSE ? '<div data-vdose-nudge></div>' : '')+"القسم اللفظي: 13 سؤال"+(VERBAL_ONLY?"":" · 13 دقيقة")+tnote+". أبوابُ الاختبار الأربعة: <b>تناظر لفظي · إكمال جمل · خطأ سياقي · استيعاب مقروء</b> — أسئلة جديدة كل مرة.", function(){return genVerbal(13);}, "قدرات لفظي");
-  if(VDOSE) renderSet("vd", vdoseItems(10), vdIntro, function(){ return vdoseItems(10); }, VD_LABEL);
+  /* ═══ ويُقال له إذا نفد بنكُه ═══════════════════════════════════
+     كان البنكُ يُعاد عليه صامتًا، فيظنُّ أنّه يتقدّم وإنّما يتذكّر.
+     واللافتةُ تُبنى بعد genVerbal لأنّ V_RESET يُضبَط في سحبِها. */
+  function vLead(extra){
+    return (V_RESET ? '<p class="hint" style="border:1.5px solid var(--warn);border-radius:12px;'+
+      'padding:9px 11px;font-weight:700;color:var(--warn)">🔁 خلّصت أسئلة هذا القسم كلها — '+
+      'اللي بعدها تكرار. قل لوالدك يوسّع البنك.</p>' : '') + extra;
+  }
+  if(!NO_GAT){
+    var vItems = genVerbal(13);
+    renderSet("v", vItems, vLead((VDOSE ? '<div data-vdose-nudge></div>' : '')+"القسم اللفظي: 13 سؤال"+(VERBAL_ONLY?"":" · 13 دقيقة")+tnote+". أبوابُ الاختبار الأربعة: <b>تناظر لفظي · إكمال جمل · خطأ سياقي · استيعاب مقروء</b> — أسئلة جديدة كل مرة."), function(){return genVerbal(13);}, "قدرات لفظي");
+  }
+  if(VDOSE){
+    var vdItems = vdoseItems(10);
+    renderSet("vd", vdItems, vLead(vdIntro), function(){ return vdoseItems(10); }, VD_LABEL);
+  }
   /* المفردات: نافعةٌ للثروةِ اللغويّةِ وليست من أبوابِ الاختبار */
   if(!NO_GAT) renderSet("vw", genWords(10), "📚 <b>مفردات</b>: مرادف وضدّ ومعنى — تُوسّع ثروتَك اللغويّةَ وتنفعك في التناظرِ وإكمالِ الجمل. <b>وليست من أقسامِ اختبارِ القدرات</b>، فهي هنا لا هناك.", function(){return genWords(10);}, "مفردات عربية");
   if(!VERBAL_ONLY){

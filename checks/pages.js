@@ -7660,7 +7660,7 @@ function dosesPath(){
   if (!/var VDOSE = \(who === "hasan"/.test(src))
     E('الجرعةُ اللفظيّةُ غيرُ مقصورةٍ على من قِيس');
   if (!/TABS\.push\(\["vd"/.test(src)) E('تبويبُ الجرعةِ اللفظيّةِ غيرُ مُدرَج');
-  if (!/renderSet\("vd", vdoseItems\(10\), vdIntro/.test(src))
+  if (!/renderSet\("vd", vdItems, vLead\(vdIntro\)/.test(src) || !/var vdItems = vdoseItems\(10\);/.test(src))
     E('الجرعةُ اللفظيّةُ لا تُرسَم من vdoseItems بشرحِها');
   const vs = /var VD_SETS = \[([\s\S]*?)\];/.exec(src);
   if (!vs) E('أبوابُ الجرعةِ اللفظيّةِ غيرُ معرَّفة');
@@ -10774,6 +10774,23 @@ function gatVerbalPath(){
   });
   if (!/var rest = \[qAna, qSent, qCtx\];/.test(src))
     E(F, 'جولةُ اللفظيِّ لا تُبنى من أبوابِ الاختبارِ الثلاثةِ مع القطعة');
+
+  /* ═══ والسحبُ بعدّادِ العرضِ وبحصّةٍ لكلِّ باب — ٩ ديسمبرَ ٢٠٢٦ ══════
+     العشوائيُّ المحضُ أعطى حسنًا ٥٧ سؤالًا مختلفًا من ١٥٦ معروضًا، وأعلى
+     درجةٍ عنده في أصغرِ بنك. فالحارسُ يُشغّل الجولةَ نفسَها في بيئةٍ
+     تعُدُّ كما تعُدُّ الصفحة، لا يقرأ نصَّها. */
+  if (!/function gvDoor\(fn\)/.test(src) || !/function gvTake\(pool, k\)/.test(src))
+    E(F, 'لا سحبَ بالأبوابِ المبنيّةِ — فالجولةُ تعود إلى النرد');
+  if (!/SeenCap\.pick\(pool, k\)/.test(src))
+    E(F, 'اللفظيُّ لا يسحب بعدّادِ العرض — فيُعيد ما رآه وهو صامت');
+  if (!/var base = Math\.floor\(want \/ doors\.length\)/.test(src))
+    E(F, 'لا حصّةَ لكلِّ بابٍ في اللفظيّ — فيُثقَل بابٌ ويُترَك باب');
+  if (!/var V_RESET = false;/.test(src) || !/function vLead\(extra\)/.test(src))
+    E(F, 'نفادُ البنكِ لا يُقال للطفل — فيُعاد عليه وهو يحسب أنّه يتقدّم');
+  if (/function vRecent\(|var VMEM =/.test(src))
+    E(F, 'ذاكرةُ الجهازِ القديمةُ باقيةٌ مع العدّاد — موضعان للحقيقةِ الواحدة');
+
+  out.push(...gatCardSplit());
   if (!/TABS\.push\(\["vw","مفردات/.test(src))
     E(F, 'المفرداتُ لم تُنقَل إلى تبويبِها — فتبقى محسوبةً تدريبَ قدرات');
   if (!/function genWords\(/.test(src))
@@ -10784,8 +10801,13 @@ function gatVerbalPath(){
      جولاتٍ من عشرين، و٤٪ من القسم. */
   if (!/var PMEM = \d+;/.test(src) || !/function pRecent\(/.test(src))
     E(F, 'لا ذاكرةَ خاصّةً بقطعِ الاستيعابِ — فذاكرةُ الجولاتِ العامّةُ تُجوّعها');
-  if (!/push\(q, true\)/.test(src))
-    E(F, 'أسئلةُ القطعةِ تخضع لذاكرةِ الجولاتِ العامّة — فتختفي القطعُ بعد جولات');
+  /* ═══ ولأسئلةِ القطعةِ معرّفٌ ثابتٌ — ٩ ديسمبرَ ٢٠٢٦ ══════════════
+     جذعُ أوّلِ سؤالٍ يحمل نصَّ القطعةِ وما بعده لا يحمله، فلو عُدَّ
+     بالجذعِ صار السؤالُ الواحدُ بندَين، وما عُرِض مرّتَين عُدَّ مرّةً. */
+  if (!/function passId\(p, i\)/.test(src) || !/q\[4\]/.test(src))
+    E(F, 'أسئلةُ القطعةِ بلا معرّفٍ ثابتٍ — فيُعَدُّ السؤالُ الواحدُ بندَين في عدّادِ العرض');
+  if (!/if\(typeof q\[4\] === "string" && q\[4\]\) r\[4\] = q\[4\];/.test(src))
+    E(F, 'خلطُ الخياراتِ يُسقط المعرّفَ الثابت — فيضيع عدُّ أسئلةِ القطعة');
 
   /* ── (٢) سلّمُ المستويات ── */
   const LV = /var GAT_LV_BY = \{([^}]*)\};/.exec(src);
@@ -10817,6 +10839,24 @@ function gatVerbalPath(){
   if (V.PASS.length < 8)  E(BF, 'قطعُ الاستيعابِ ' + V.PASS.length + ' — قليلةٌ فتتكرّر');
   if (V.ANA.length  < 16) E(BF, 'التناظرُ ' + V.ANA.length + ' بندًا — قليلٌ فيتكرّر');
   if (V.SENT.length < 10) E(BF, 'إكمالُ الجملِ ' + V.SENT.length + ' بندًا — قليلٌ فيتكرّر');
+
+  /* ═══ والفضاءُ يُقاس بمستوى الابنِ لا بالبنكِ كلِّه — ٩ ديسمبرَ ٢٠٢٦ ══
+     سأل الأبُ عن ارتفاعِ درجاتِ حسنٍ في القدرات، فإذا فضاؤه خمسةٌ
+     وخمسون سؤالًا وورقتُه ثلاثةَ عشر: من الورقةِ الخامسةِ يُعيد ما
+     أجاب. والحدُّ هنا ثماني أوراقٍ بلا إعادةٍ لكلِّ مستوى. */
+  const PAPER = 13, NEED = 8;
+  [[1,'سعود'],[2,'حسنٌ ورفيف'],[3,'فهد']].forEach(function(pair){
+    const lv = pair[0];
+    const ok = function(x){ return x == null || x <= lv; };
+    let n = 0;
+    (V.ANA  || []).forEach(function(a){ if(ok(a[8])) n++; });
+    (V.SENT || []).forEach(function(s){ if(ok(s[6])) n++; });
+    (V.CTX  || []).forEach(function(c){ if(ok(c[4])) n++; });
+    (V.PASS || []).forEach(function(p){ if(ok(p.lv)) n += (p.q || []).length; });
+    if (n < PAPER * NEED)
+      E(BF, 'فضاءُ المستوى ' + lv + ' (' + pair[1] + ') ' + n + ' سؤالًا — ' +
+            'وورقتُه ' + PAPER + '، فيُعيد ما أجابَ قبل الورقةِ ' + (Math.floor(n / PAPER) + 1));
+  });
 
   /* الخطأُ السياقيّ: كلُّ كلمةٍ مُعلَّمةٍ ترد في الجملةِ مرّةً واحدةً
      بالضبط — فلو غابت لم يُعلَّم شيءٌ، ولو تكرّرت عُلِّم موضعٌ غيرُ المراد */
@@ -10881,6 +10921,167 @@ function gatVerbalPath(){
   if (!V.SENT.some(function(s){ return s[6] === 3 && (String(s[0]).split('______').length - 1) === 2; }))
     E(BF, 'لا بندَ إكمالٍ بفراغَين في المستوى الثالث — وهي صورةُ الاختبارِ الأصعب');
 
+  out.push(...gvDrawRun(src, V));
+  return out;
+}
+
+/* ═══ تُشغَّل جولةُ اللفظيِّ نفسُها عشرَ مرّات — ٩ ديسمبرَ ٢٠٢٦ ═══════
+   حارسٌ يقرأ النصَّ يرضى بأيِّ شِفرةٍ تذكر SeenCap. وهذا يستخرج دوالَّ
+   الصفحةِ ويُشغّلها مع seen-cap الحقيقيِّ وbank الحقيقيِّ، ويعُدُّ كما
+   يعُدُّ renderSet (markShown بعد shuffleQ) — فما لا يُعيد العدَّ
+   لا يُعَدّ سليمًا. */
+/* ═══ البطاقةُ تفصل ما أُزيل عن أبوابِ الاختبار — ٩ ديسمبرَ ٢٠٢٦ ═════
+   سأل الأبُ: «ليش درجاتُ حسنٍ مرتفعةٌ هنا؟» وعلى البطاقةِ ٨٥٪، ونصفُ
+   سؤالِه في «مرادف» و«ضدّ» و«معنى كلمة» — أبوابٌ ليست في اختبارِ قياسٍ
+   وأُزيلت في ١٤ نوفمبر. والمتوسّطُ الواحدُ يُخفي ذلك. */
+function gatCardSplit(){
+  const out = [];
+  const RF = 'report-rules.js';
+  const rp = path.join(ROOT, RF);
+  if (!fs.existsSync(rp)) return [{ sev:'خطأ', file:RF, msg:'الملفُّ مفقود' }];
+  let RR = null;
+  try {
+    const g = {};
+    new Function('window', fs.readFileSync(rp, 'utf8'))(g);
+    RR = g.RR;
+  } catch(e){ return [{ sev:'خطأ', file:RF, msg:'لا يُشغَّل: ' + e.message }]; }
+  if (!RR || typeof RR.doorSplit !== 'function')
+    return [{ sev:'خطأ', file:RF, msg:'doorSplit مفقودة — فالبطاقةُ تخلط ما أُزيل بأبوابِ الاختبار' }];
+
+  const rows = [
+    { meta:{ skills:{ 'مرادف':{c:9,t:10}, 'تناظر لفظي':{c:6,t:10} } } },
+    { meta:{ skills:{ 'ضدّ':{c:8,t:10}, 'استيعاب مقروء':{c:7,t:10} } } },
+    { meta:{ skills:{ 'معنى كلمة':{c:9,t:10}, 'إكمال جمل':{c:7,t:10} } } }
+  ];
+  const s = RR.doorSplit('قدرات لفظي', rows);
+  const E = m => out.push({ sev:'خطأ', file:RF, msg:m });
+  if (!s) E('doorSplit لا تفصل صفوفًا فيها البابان معًا');
+  else {
+    if (s.real.t !== 30 || s.real.c !== 20) E('نصيبُ أبوابِ الاختبارِ خطأ: ' + s.real.c + '/' + s.real.t);
+    if (s.retired.t !== 30 || s.retired.c !== 26) E('نصيبُ الأبوابِ المُزالةِ خطأ: ' + s.retired.c + '/' + s.retired.t);
+    if (s.realPct !== 67 || s.retiredPct !== 87) E('النسبتان خطأ: ' + s.realPct + ' · ' + s.retiredPct);
+  }
+  /* ولا تُقحَم على غيرِ اللفظيّ، ولا على لفظيٍّ بلا أبوابٍ مُزالة */
+  if (RR.doorSplit('قدرات كمي', rows)) E('doorSplit تُطبَّق على الكمّيّ — وليست فيه أبوابٌ مُزالة');
+  if (RR.doorSplit('قدرات لفظي', [{ meta:{ skills:{ 'تناظر لفظي':{c:5,t:10} } } }]))
+    E('doorSplit تُظهر سطرًا بلا أبوابٍ مُزالة — فهو ضجيجٌ لا خبر');
+  ['مرادف','ضدّ','معنى كلمة'].forEach(function(k){
+    if (!RR.GAT_RETIRED || !RR.GAT_RETIRED[k]) E('بابُ «' + k + '» غيرُ معدودٍ في المُزال');
+  });
+  ['child.html','home.html'].forEach(function(f){
+    const p = path.join(ROOT, f);
+    if (!fs.existsSync(p)) return;
+    const t = fs.readFileSync(p, 'utf8');
+    if (!/RR\.doorSplit\(t\s*,\s*base\)/.test(t))
+      out.push({ sev:'خطأ', file:f, msg:'البطاقةُ لا تفصل الأبوابَ المُزالةَ — فيُقرأ المتوسّطُ على أنّه مستواه في الاختبار' });
+    if (!/أبوابُ الاختبارِ الأربعة/.test(t))
+      out.push({ sev:'خطأ', file:f, msg:'سطرُ الفصلِ بلا بيانٍ لِما يعنيه' });
+  });
+  return out;
+}
+
+function gvDrawRun(src, V){
+  const out = [];
+  const E = m => out.push({ sev:'خطأ', file:'practice.html', msg:m });
+  const grab = (re, nm) => {
+    const m = re.exec(src);
+    if (!m) { E('لا تُنتزَع ' + nm + ' — الفحصُ لا يفحص'); return null; }
+    return m[0];
+  };
+  const parts = [
+    [/function shuffle\(a\)\{[\s\S]*?\n\}/, 'shuffle'],
+    [/function shuffleQ\(q\)\{[\s\S]*?\n\}/, 'shuffleQ'],
+    [/function lvOk\(x\)\{[\s\S]*?\n\}/, 'lvOk'],
+    [/function gvPick\(arr, lvIdx\)\{[\s\S]*?\n\}/, 'gvPick'],
+    [/function qCtx\(it\)\{[\s\S]*?\n\}/, 'qCtx'],
+    [/function passId\(p, i\)\{[\s\S]*?\n\}/, 'passId'],
+    [/function passBuilt\(p\)\{[\s\S]*?\n\}/, 'passBuilt'],
+    [/function pRecent\(\)\{[\s\S]*?\n\}/, 'pRecent'],
+    [/function pRemember\(t\)\{[\s\S]*?\n\}/, 'pRemember'],
+    [/function qPass\(\)\{[\s\S]*?\n\}/, 'qPass'],
+    [/function qAna\(a\)\{[\s\S]*?\n\}/, 'qAna'],
+    [/function qSent\(s\)\{[\s\S]*?\n\}/, 'qSent'],
+    [/function gvDoor\(fn\)\{[\s\S]*?\n\}/, 'gvDoor'],
+    [/function gvTake\(pool, k\)\{[\s\S]*?\n\}/, 'gvTake'],
+    [/function genVerbal\(n\)\{[\s\S]*?\n\}/, 'genVerbal'],
+    [/function shuffleBlocks\(out, head, n\)\{[\s\S]*?\n\}/, 'shuffleBlocks']
+  ].map(p => grab(p[0], p[1]));
+  if (parts.some(p => !p)) return out;
+
+  let SC = null;
+  const store = {};
+  const ls = { getItem:k => (k in store ? store[k] : null),
+               setItem:(k,v) => { store[k] = String(v); },
+               removeItem:k => { delete store[k]; } };
+  try {
+    const w = { localStorage: ls };
+    new Function('window', 'localStorage', fs.readFileSync(path.join(ROOT, 'seen-cap.js'), 'utf8'))(w, ls);
+    SC = w.SeenCap;
+  } catch(e){ E('seen-cap.js لا يُشغَّل في الفحص: ' + e.message); return out; }
+  if (!SC || !SC.pick){ E('SeenCap لا تُنتزَع'); return out; }
+
+  /* والمستوى الذي قيسَ عليه البلاغ: حسنٌ ورفيف */
+  const PAPER = 13, CLEAN = 8;
+  const env = {
+    GV: V, GAT_LV: 2, who: 'hasan', PMEM: 2, VGEN: [], HAS_GV: true,
+    V_RESET: false, localStorage: ls, JSON, Math, String, console,
+    window: { SeenCap: SC }, SeenCap: SC,
+    gp: a => a[Math.floor(Math.random() * a.length)]
+  };
+  let gen, shQ;
+  try {
+    const r = new Function(...Object.keys(env),
+      parts.join('\n') + '\nreturn [genVerbal, shuffleQ];')(...Object.values(env));
+    gen = r[0]; shQ = r[1];
+  } catch(e){ E('جولةُ اللفظيِّ لا تُشغَّل في الفحص: ' + e.message); return out; }
+
+  /* ═══ والسحبُ عشوائيٌّ، فمحاولةٌ واحدةٌ حارسٌ مُرتعِش ═══════════════
+     تُعاد التجربةُ خمسًا بعدّادٍ نظيفٍ في كلِّ مرّة، ويُحكَم على
+     أسوئِها — فلا يَسقط الفحصُ بحظٍّ ولا يَمُرُّ به.
+     والهُويّةُ مفتاحُ seen-cap لا الجذع: «ما الفكرةُ الرئيسةُ للنصّ؟»
+     جذعٌ مشتركٌ بين القطعِ كلِّها. */
+  const doors = {};
+  const firsts = [], distincts = [];
+  for (let trial = 0; trial < 5; trial++){
+    SC.init('guard' + trial);
+    const cum = {};
+    let firstRepeat = null;
+    for (let i = 1; i <= 10; i++){
+      let q;
+      try { q = gen(PAPER).map(shQ); }
+      catch(e){ E('جولةُ اللفظيِّ ترمي في الورقةِ ' + i + ': ' + e.message); return out; }
+      if (q.length !== PAPER){ E('ورقةُ اللفظيِّ ' + q.length + ' سؤالًا لا ' + PAPER); return out; }
+      const keys = q.map(x => SC.keyOf(x));
+      if (new Set(keys).size !== PAPER){ E('سؤالٌ مكرَّرٌ داخلَ الورقةِ الواحدة'); return out; }
+      let rep = 0;
+      keys.forEach(function(k, j){
+        if (cum[k]) rep++;
+        cum[k] = 1;
+        const m = /^<b>([^<]*?):<\/b>/.exec(q[j][0]);
+        doors[m ? m[1] : '؟'] = (doors[m ? m[1] : '؟'] || 0) + 1;
+      });
+      if (rep && firstRepeat === null) firstRepeat = i;
+      try { SC.markShown(q, null); } catch(e){}
+    }
+    firsts.push(firstRepeat === null ? 99 : firstRepeat);
+    distincts.push(Object.keys(cum).length);
+  }
+  const worstFirst = Math.min(...firsts), worstDist = Math.min(...distincts);
+  if (worstFirst < CLEAN)
+    E('اللفظيُّ يُعيد سؤالًا في الورقةِ ' + worstFirst + ' — والمطلوبُ ' + CLEAN +
+      ' أوراقٍ بلا إعادةٍ على الأقلّ (بلاغُ الأبِ ٩ ديسمبر)');
+  if (worstDist < 100)
+    E('عشرُ أوراقٍ تعرض ' + worstDist + ' سؤالًا مختلفًا من ' + (PAPER * 10) +
+      ' — والمطلوبُ مئةٌ فأكثر');
+  const names = Object.keys(doors);
+  if (names.length < 4)
+    E('جولةُ اللفظيِّ تعرض ' + names.length + ' أبوابٍ لا أربعة: ' + names.join(' · '));
+  else {
+    const lo = Math.min(...names.map(k => doors[k])), hi = Math.max(...names.map(k => doors[k]));
+    if (hi > lo * 2)
+      E('أبوابُ اللفظيِّ غيرُ متوازنة (' + names.map(k => k + ':' + doors[k]).join(' · ') +
+        ') — فيُثقَل بابٌ ويُترَك باب');
+  }
   return out;
 }
 

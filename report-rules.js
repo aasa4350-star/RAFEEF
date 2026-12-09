@@ -109,6 +109,30 @@
      دونه — فلا يضيع جهدُ الطفل ولا يُحسب مرّتين.
 
      والصفوف بلا pid (وهي كلّ ما سبق اليوم) لا يمسّها هذا بشيء. */
+  /* ═══ أبوابٌ أُزيلت من القسمِ اللفظيِّ — ٩ ديسمبرَ ٢٠٢٦ ═══════════
+     سأل الأبُ: «ليش درجاتُ حسنٍ مرتفعةٌ هنا؟». وكان على البطاقةِ ٨٥٪،
+     فإذا نصفُ سؤالِه (٤٢٥ من ٩٦١) في «مرادف» و«ضدّ» و«معنى كلمة» —
+     وهي أبوابٌ أُزيلت في ١٤ نوفمبرَ ٢٠٢٦ لأنّ دليلَ «قياس» يحصر
+     اللفظيَّ في أربعةٍ لا خامسَ لها. ودرجتُه فيها ٨٨٪ وفي الأبوابِ
+     الحقيقيّةِ ٨٤٪ — والمتوسّطُ الواحدُ يُخفي الفرقَ ويُخفي أنّ نصفَ
+     القياسِ ليس من الاختبار. فالبطاقةُ تفصلهما ولا تحذف شيئًا:
+     صفوفُه عملُه، وإنّما يُقال له على أيِّ شيءٍ كانت. */
+  var GAT_RETIRED = { "مرادف":1, "ضدّ":1, "معنى كلمة":1 };
+  function doorSplit(test, rows){
+    if(!/قدرات لفظي/.test(String(test || ""))) return null;
+    var real = { c:0, t:0 }, old = { c:0, t:0 };
+    (rows || []).forEach(function(r){
+      var s = (r && r.meta && r.meta.skills) || {};
+      Object.keys(s).forEach(function(k){
+        var b = GAT_RETIRED[k] ? old : real;
+        b.c += (+s[k].c || 0); b.t += (+s[k].t || 0);
+      });
+    });
+    if(!old.t || !real.t) return null;     /* لا فرقَ يُقال */
+    return { real:real, retired:old,
+             realPct:    Math.round(100 * real.c / real.t),
+             retiredPct: Math.round(100 * old.c  / old.t) };
+  }
   function RRwhen(row){ return (row && row.meta && row.meta.at) || (row && row.created_at) || ""; }
   function dedupe(rows){
     var best = {}, order = [];
@@ -318,6 +342,8 @@
 
        ولا يُمَسُّ الاسمُ المحفوظ: هذا عرضٌ فقط، فصفوفُ قاعدةِ
        البيانات القديمةُ تصحُّ كما هي. */
+    doorSplit: doorSplit,
+    GAT_RETIRED: GAT_RETIRED,
     SHORT_TEST: [
       { re: /^\s*جمل\s+إنجليزي\s*و\s*(\d+)/,   fmt: "جمل {n} 🧩" },
       { re: /^\s*تثبيت\s+إنجليزي\s*و\s*(\d+)/, fmt: "تثبيت {n} 🔁" }
