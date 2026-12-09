@@ -12,6 +12,7 @@
 <script src="gate.js"></script>
 <script src="rules-print.js?v=20261010"></script>
 <script src="attempts-queue.js"></script>
+<script src="seen-cap.js"></script>
 <script src="pace.js?v=20261009"></script>
 <script src="book-en9.js?v=20261009"></script>
 <script src="study-en4.js?v=20261009"></script>
@@ -19,12 +20,12 @@
   :root{
     --accent:#4f46e5; --accent-deep:#3730a3;
     --bg:#f6f7fb; --card:#ffffff; --ink:#14202b; --muted:#5b6b78;
-    --line:#e4e9ee; --good:#15803d; --good-bg:#e7f6ec; --bad:#b91c1c; --bad-bg:#fdecec;
+    --line:#e4e9ee; --good:#15803d; --good-bg:#e7f6ec; --bad:#b91c1c; --warn:#b45309; --bad-bg:#fdecec;
     --shadow:0 1px 2px rgba(20,32,43,.05),0 8px 24px rgba(20,32,43,.07);
   }
   @media (prefers-color-scheme:dark){
     :root{--bg:#0b1016;--card:#141b25;--ink:#e7f0f5;--muted:#93a6b2;--line:#22323c60;
-      --good:#4ade80;--good-bg:#12321f;--bad:#f87171;--bad-bg:#3a1616;
+      --good:#4ade80;--good-bg:#12321f;--bad:#f87171; --warn:#fbbf24;--bad-bg:#3a1616;
       --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.4);}
   }
   *{box-sizing:border-box}
@@ -65,13 +66,15 @@
   .ftab th{background:var(--bg);color:var(--muted);font-size:.78rem;letter-spacing:.4px}
   .locked{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 18px;text-align:center;color:var(--muted)}
 </style>
-<script src="build-check.js?v=96ae79edc5" defer></script>
+<script src="build-check.js?v=c1a3f19e62" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
 <script>
 function qs(k){ return new URLSearchParams(location.search).get(k); }
 var who = (qs("who")||"hasan").toLowerCase();
+/* عدّادُ العرضِ لهذه الصفحة — انظر تعليلَه عند genN */
+try{ if(window.SeenCap) SeenCap.init(who); }catch(e){}
 /* ═══ شريطُ احفظ · ثبّت · جمل ═══════════════════════════════════════
    الوحدةُ في study-en4.js تخدم أيَّ كتاب: تقرأ window.STUDY_BOOK،
    ومفتاحُ تخزينِ التكرارِ المتباعدِ يحمل window.STUDY_TAG مع اسمِ الابن
@@ -4120,7 +4123,37 @@ function genDistinct(gens, n){
   }
   return out;
 }
-function genN(gens, n){ var out=[], seen={}, t=0; while(out.length<n && t<n*20){ var f=gp(gens), q; try{ q=f(); }catch(e){ t++; continue; } t++; if(!q||seen[q[0]]) continue; seen[q[0]]=1; try{ q.__g=f.name||""; q.__gf=f; }catch(e){} out.push(q); } return out; }
+/* ═══ عدّادُ عرضٍ: لا يتكرّر سؤالٌ حتى يُستنفَدَ بنكُه — ٩ ديسمبرَ ٢٠٢٦ ══
+   شكا أسامةُ من تكرارِ الأسئلةِ والخيارات، فقِيست صفحاتُ إخوتِه معه فإذا
+   العطبُ فيها جميعًا: بنوكٌ ضيّقةٌ وسحبٌ عشوائيٌّ بلا ذاكرة. فوُسِّعت
+   البنوكُ، وصارَ السحبُ يُقدّم ما لم يُرَ — يُولَّد ضِعفُ المطلوبِ ثمّ
+   يُرتَّب بعددِ مرّاتِ العرض. ولا يُمنَع سؤالٌ ولا تُقصَّر ورقة، إنّما
+   يُؤخَّر المعروضُ حتى يُستنفَدَ الجديد. ويُقال للطفلِ إن أنهى بنكَه. */
+var SC_RESET = false;
+function genN(gens, n){
+  var out=[], seen={}, t=0, pool=[];
+  var want = Math.max(n, Math.min(n*3, 36));
+  while(pool.length<want && t<want*20){
+    var f=gp(gens), q; try{ q=f(); }catch(e){ t++; continue; }
+    t++; if(!q||seen[q[0]]) continue; seen[q[0]]=1;
+    try{ q.__g=f.name||""; q.__gf=f; }catch(e){}
+    pool.push(q);
+  }
+  if(!window.SeenCap || !pool.length) return pool.slice(0, n);
+  var byCount = {};
+  pool.forEach(function(q){
+    var c = 0; try{ c = SeenCap.count([q[0], q[1]]); }catch(e){ c = 0; }
+    (byCount[c] = byCount[c] || []).push(q);
+  });
+  var keys = Object.keys(byCount).map(Number).sort(function(a,b){ return a-b; });
+  keys.forEach(function(k){ shuffle(byCount[k]); });
+  var ordered = [];
+  keys.forEach(function(k){ ordered = ordered.concat(byCount[k]); });
+  out = ordered.slice(0, n);
+  SC_RESET = (keys[0] > 0);
+  try{ SeenCap.markShown(out.map(function(q){ return [q[0], q[1]]; }), null); }catch(e){}
+  return out;
+}
 
 /* وسمٌ عربيٌّ لكلِّ مولّدٍ — يُخزَّن مع النتيجةِ فيصير التقريرُ على
    مستوى المهارةِ داخلَ الدرسِ لا الدرسِ كلِّه. وأُلِّف من نصِّ كلِّ
@@ -4339,6 +4372,10 @@ if(!NAMES[who]){
       }
       html += '<div class="explain">'+q[3]+'</div></div>';
     });
+    /* ولا يُعادُ عليه في صمت: من أنهى بنكَ درسِه قيل له ليطلب توسيعَه */
+    if(SC_RESET) html += '<p class="hint" style="border:1.5px solid var(--warn);border-radius:12px;'+
+      'padding:9px 11px;font-weight:700;color:var(--warn)">🔁 خلّصت أسئلة هذا الدرس كلها — '+
+      'اللي يجيك الحين سبق وشفته. قل لوالدك يوسّع البنك.</p>';
     html += '<div class="scorebar"><span data-score dir="ltr">0 / '+items.length+'</span></div>'+
       '<button class="reset">أسئلة جديدة 🔄</button>';
     sec.innerHTML = html;

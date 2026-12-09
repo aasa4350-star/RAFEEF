@@ -12,6 +12,7 @@
 <script src="gate.js"></script>
 <script src="rules-print.js?v=20261010"></script>
 <script src="attempts-queue.js"></script>
+<script src="seen-cap.js"></script>
 <!-- احفظ · ثبّت · جمل — طلبُ الأب (١٨ أكتوبر ٢٠٢٦): «نفس سعود وحسن» -->
 <script src="book-en8.js?v=20261018"></script>
 <script src="study-en4.js?v=20261018"></script>
@@ -26,12 +27,12 @@ window.STUDY_TAG  = "en8";
   :root{
     --accent:#7c3aed; --accent-deep:#5b21b6;
     --bg:#f6f7fb; --card:#ffffff; --ink:#14202b; --muted:#5b6b78;
-    --line:#e4e9ee; --good:#15803d; --good-bg:#e7f6ec; --bad:#b91c1c; --bad-bg:#fdecec;
+    --line:#e4e9ee; --good:#15803d; --good-bg:#e7f6ec; --bad:#b91c1c; --warn:#b45309; --bad-bg:#fdecec;
     --shadow:0 1px 2px rgba(20,32,43,.05),0 8px 24px rgba(20,32,43,.07);
   }
   @media (prefers-color-scheme:dark){
     :root{--bg:#0b1016;--card:#141b25;--ink:#e7f0f5;--muted:#93a6b2;--line:#22323c60;
-      --good:#4ade80;--good-bg:#12321f;--bad:#f87171;--bad-bg:#3a1616;
+      --good:#4ade80;--good-bg:#12321f;--bad:#f87171; --warn:#fbbf24;--bad-bg:#3a1616;
       --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.4);}
   }
   *{box-sizing:border-box}
@@ -68,13 +69,15 @@ window.STUDY_TAG  = "en8";
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
   .locked{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 18px;text-align:center;color:var(--muted)}
 </style>
-<script src="build-check.js?v=96ae79edc5" defer></script>
+<script src="build-check.js?v=c1a3f19e62" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
 <script>
 function qs(k){ return new URLSearchParams(location.search).get(k); }
 var who = (qs("who")||"rafeef").toLowerCase();
+/* عدّادُ العرضِ لهذه الصفحة — انظر تعليلَه عند genN */
+try{ if(window.SeenCap) SeenCap.init(who); }catch(e){}
 var NAMES = {saud:"سعود",osama:"أسامة",rafeef:"رفيف",hasan:"حسن"};
 var GRADES = {saud:"رابع ابتدائي",osama:"خامس ابتدائي",rafeef:"ثاني متوسط",hasan:"ثالث متوسط"};
 var name = NAMES[who] || "الطالب";
@@ -461,7 +464,8 @@ function u3Pres(){
 /* أسئلة Wh في المضارع البسيط: do / does */
 function u3DoDoes(){
   var singular = ri(0,1)===1;
-  var subj = singular ? gp(["he","she","your brother","Sara"]) : gp(["they","you","your parents","the students"]);
+  var subj = singular ? gp(["he","she","your brother","Sara","your sister","Ali","the teacher","my cousin","your father","the boy"])
+                      : gp(["they","you","your parents","the students","we","the children","your friends","the players","my brothers","the girls"]);
   var right = singular ? "does" : "do";
   var o = eOpts(right, [singular ? "do" : "does", "is", "are"]);
   if(!o) return null;
@@ -477,6 +481,15 @@ var WANT = [
   { v:"study",  rest:"medicine at university" },
   { v:"travel", rest:"to London next summer" },
   { v:"work",   rest:"in a hospital" },
+  { v:"learn",  rest:"a new language" },
+  { v:"visit",  rest:"my grandparents" },
+  { v:"join",   rest:"the school team" },
+  { v:"open",   rest:"a small shop" },
+  { v:"teach",  rest:"young children" },
+  { v:"build",  rest:"a house near the sea" },
+  { v:"help",   rest:"people in my city" },
+  { v:"write",  rest:"a book one day" },
+  { v:"live",   rest:"in a quiet place" },
   { v:"learn",  rest:"French" },
   { v:"visit",  rest:"my grandmother on Friday" }
 ];
@@ -495,6 +508,15 @@ var REL = [
   { s:"The book _ I read was interesting.",      r:"which", why:"للأشياء" },
   { s:"The woman _ teaches us is very kind.",    r:"who",   why:"للأشخاص" },
   { s:"The car _ my father bought is new.",      r:"which", why:"للأشياء" },
+  { s:"The phone _ I bought is new.",             r:"which", why:"للأشياء" },
+  { s:"The boy _ sits next to me is Ali.",        r:"who",   why:"للأشخاص" },
+  { s:"The film _ we watched was long.",          r:"which", why:"للأشياء" },
+  { s:"The doctor _ helped us was kind.",         r:"who",   why:"للأشخاص" },
+  { s:"The house _ they built is big.",           r:"which", why:"للأشياء" },
+  { s:"The girl _ sings well is my cousin.",      r:"who",   why:"للأشخاص" },
+  { s:"The bag _ I lost was blue.",               r:"which", why:"للأشياء" },
+  { s:"The driver _ took us was friendly.",       r:"who",   why:"للأشخاص" },
+  { s:"The lesson _ she taught was useful.",      r:"which", why:"للأشياء" },
   { s:"The student _ won the prize is my friend.", r:"who", why:"للأشخاص" },
   { s:"The house _ we live in is old.",          r:"which", why:"للأشياء" }
 ];
@@ -546,7 +568,12 @@ function u4FreqPos(){
 /* عبارات التكرار: once a week … */
 var FREQEX = [
   { n:1, e:"once a week" }, { n:2, e:"twice a week" }, { n:3, e:"three times a week" },
-  { n:4, e:"four times a month" }, { n:5, e:"five times a year" }
+  { n:4, e:"four times a month" }, { n:5, e:"five times a year" },
+,
+  { n:1, e:"once a month" }, { n:2, e:"twice a month" }, { n:3, e:"three times a day" },
+  { n:1, e:"once a day" },   { n:2, e:"twice a year" },  { n:4, e:"four times a week" },
+  { n:5, e:"five times a month" }, { n:3, e:"three times a year" },
+  { n:2, e:"twice a day" },  { n:1, e:"once a year" }
 ];
 function u4FreqExpr(){
   var x = gp(FREQEX);
@@ -570,6 +597,17 @@ var HOWOFTEN = [
   { su:"your brother", aux:"does", v:"practice football" },
   { su:"your friends", aux:"do",   v:"travel in summer" },
   { su:"Sara",         aux:"does", v:"help at home" },
+  { su:"your sister",  aux:"does", v:"ride her bike" },
+  { su:"the children", aux:"do",   v:"visit the library" },
+  { su:"your mother",  aux:"does", v:"cook new dishes" },
+  { su:"I",            aux:"do",   v:"look tired" },
+  { su:"Ali",          aux:"does", v:"play the piano" },
+  { su:"the students", aux:"do",   v:"use the computer room" },
+  { su:"your father",  aux:"does", v:"work at night" },
+  { su:"they",         aux:"do",   v:"eat at a restaurant" },
+  { su:"he",           aux:"does", v:"clean his room" },
+  { su:"you",          aux:"do",   v:"watch the news" },
+  { su:"your cousin",  aux:"does", v:"come to Riyadh" },
   { su:"we",           aux:"do",   v:"eat out" }
 ];
 function u4HowOften(){
@@ -593,6 +631,15 @@ var KNOWHOW = [
   { v:"drive",          tail:"" },
   { v:"play the piano", tail:"" },
   { v:"speak French",   tail:"" },
+  { v:"ride a bike",    tail:" without help" },
+  { v:"use a computer", tail:" very fast" },
+  { v:"bake a cake",    tail:"" },
+  { v:"sew",            tail:" her own clothes" },
+  { v:"paint",          tail:" beautiful pictures" },
+  { v:"fix a bicycle",  tail:"" },
+  { v:"read music",     tail:"" },
+  { v:"skate",          tail:" on ice" },
+  { v:"make bread",     tail:" at home" },
   { v:"ride a horse",   tail:"" }
 ];
 function u4KnowHow(){
@@ -650,6 +697,15 @@ var SOMEANY = [
   { s:"Is there _ ice cream?",              r:"any",  t:"استفهام" },
   { s:"I have _ homework tonight.",         r:"some", t:"مثبتة" },
   { s:"We don't have _ bread at home.",     r:"any",  t:"منفية" },
+  { s:"Are there _ apples in the basket?",  r:"any",  t:"استفهام" },
+  { s:"She bought _ sugar yesterday.",      r:"some", t:"مثبتة" },
+  { s:"There aren't _ eggs left.",          r:"any",  t:"منفية" },
+  { s:"Would you like _ tea?",              r:"some", t:"عرضٌ بأدب" },
+  { s:"Do we need _ rice?",                 r:"any",  t:"استفهام" },
+  { s:"He gave me _ good advice.",          r:"some", t:"مثبتة" },
+  { s:"I can't find _ clean cups.",         r:"any",  t:"منفية" },
+  { s:"There are _ children in the garden.", r:"some", t:"مثبتة" },
+  { s:"Is there _ water in the bottle?",    r:"any",  t:"استفهام" },
   { s:"Do we need _ sugar?",                r:"any",  t:"استفهام" },
   { s:"She bought _ apples at the market.", r:"some", t:"مثبتة" }
 ];
@@ -684,6 +740,16 @@ function u5Part(){
 var TOOEN = [
   { s:"This tea is _ hot. I can't drink it.",       r:"too",    why:"«too + صفة» تعني زيادةً تمنع الفعل" },
   { s:"He isn't old _ to drive a car.",             r:"enough", why:"«صفة + enough» تعني الكفاية، وتأتي بعد الصفة" },
+  { s:"The soup is _ salty. I can't eat it.",       r:"too",    why:"«too + صفة» تعني زيادةً تمنع الفعل" },
+  { s:"She is tall _ to reach the shelf.",          r:"enough", why:"«صفة + enough» تعني الكفاية" },
+  { s:"This bag is _ small for all my books.",      r:"too",    why:"«too + صفة» تعني زيادةً تمنع الفعل" },
+  { s:"He isn't strong _ to lift the chair.",       r:"enough", why:"«صفة + enough» تعني الكفاية" },
+  { s:"The film was _ long. I slept.",              r:"too",    why:"«too + صفة» تعني زيادةً تمنع الفعل" },
+  { s:"Is the water warm _ to swim in?",            r:"enough", why:"«صفة + enough» تعني الكفاية" },
+  { s:"These shoes are _ big for me.",              r:"too",    why:"«too + صفة» تعني زيادةً تمنع الفعل" },
+  { s:"I am not old _ to drive.",                   r:"enough", why:"«صفة + enough» تعني الكفاية" },
+  { s:"The road is _ narrow for two cars.",         r:"too",    why:"«too + صفة» تعني زيادةً تمنع الفعل" },
+  { s:"Was the answer clear _ for everyone?",       r:"enough", why:"«صفة + enough» تعني الكفاية" },
   { s:"The box is _ heavy for me to carry.",        r:"too",    why:"«too + صفة» تعني زيادةً تمنع الفعل" },
   { s:"Is the room big _ for ten students?",        r:"enough", why:"«صفة + enough» تعني الكفاية، وتأتي بعد الصفة" },
   { s:"It's _ late to go out now.",                 r:"too",    why:"«too + صفة» تعني زيادةً تمنع الفعل" }
@@ -743,6 +809,19 @@ var PASTED = [
   { v:"watch", p:"watched", why:"نضيف ed بلا تغيير" },
   { v:"study", p:"studied", why:"ينتهي بـy قبلها ساكن ⇐ تتحوّل الياء إلى i ثمّ ed" },
   { v:"carry", p:"carried", why:"ينتهي بـy قبلها ساكن ⇐ تتحوّل الياء إلى i ثمّ ed" },
+  { v:"open",   p:"opened",   why:"نضيف ed بلا تغيير" },
+  { v:"clean",  p:"cleaned",  why:"نضيف ed بلا تغيير" },
+  { v:"help",   p:"helped",   why:"نضيف ed بلا تغيير" },
+  { v:"visit",  p:"visited",  why:"نضيف ed بلا تغيير" },
+  { v:"try",    p:"tried",    why:"ينتهي بـy قبلها ساكن ⇐ تتحوّل الياء إلى i ثمّ ed" },
+  { v:"cry",    p:"cried",    why:"ينتهي بـy قبلها ساكن ⇐ تتحوّل الياء إلى i ثمّ ed" },
+  { v:"copy",   p:"copied",   why:"ينتهي بـy قبلها ساكن ⇐ تتحوّل الياء إلى i ثمّ ed" },
+  { v:"close",  p:"closed",   why:"ينتهي بـe ⇐ نضيف d فقط" },
+  { v:"move",   p:"moved",    why:"ينتهي بـe ⇐ نضيف d فقط" },
+  { v:"arrive", p:"arrived",  why:"ينتهي بـe ⇐ نضيف d فقط" },
+  { v:"stop",   p:"stopped",  why:"حرفٌ ساكنٌ بعد حركةٍ قصيرة ⇐ يُضاعَف ثمّ ed" },
+  { v:"plan",   p:"planned",  why:"حرفٌ ساكنٌ بعد حركةٍ قصيرة ⇐ يُضاعَف ثمّ ed" },
+  { v:"shop",   p:"shopped",  why:"حرفٌ ساكنٌ بعد حركةٍ قصيرة ⇐ يُضاعَف ثمّ ed" },
   { v:"like",  p:"liked",   why:"ينتهي بـe ⇐ نضيف d فقط" },
   { v:"live",  p:"lived",   why:"ينتهي بـe ⇐ نضيف d فقط" },
   { v:"stop",  p:"stopped", why:"فعلٌ قصيرٌ ينتهي بساكنٍ بعد حرف علّة ⇐ يُضاعف الساكن" },
@@ -787,7 +866,9 @@ function u6PastQ(){
 
 /* المُقوِّيات مع الصفات */
 function u6Intens(){
-  var adj = gp(["interesting","boring","expensive","beautiful","delicious","crowded"]);
+  var adj = gp(["interesting","boring","expensive","beautiful","delicious","crowded",
+    "exciting","difficult","noisy","quiet","useful","tired","happy","cold","modern","famous",
+    "friendly","dangerous","comfortable","cheap"]);
   var right = "It was really "+adj+".";
   var o = eOpts(right, ["It was really "+adj+"ly.", "It really was be "+adj+".", "It was a really "+adj+"."]);
   if(!o) return null;
@@ -800,8 +881,10 @@ function u6Intens(){
 
 function u7There(){
   var plural = ri(0,1)===1;
-  var noun = plural ? gp(["many people","two cars","some children","a lot of books"])
-                    : gp(["a big tree","one student","an old house","a lot of traffic"]);
+  var noun = plural ? gp(["many people","two cars","some children","a lot of books",
+                          "three windows","some flowers","four chairs","many shops","two doctors","some birds"])
+                    : gp(["a big tree","one student","an old house","a lot of traffic",
+                          "a new school","one window","a small garden","a lot of water","an open door","a long road"]);
   var right = plural ? "There were" : "There was";
   var o = eOpts(right, [plural ? "There was" : "There were", "There is", "There are"]);
   if(!o) return null;
@@ -815,6 +898,16 @@ var AGO = [
   { s:"I saw him two days _.",         r:"ago",   why:"«ago» تأتي بعد المدّة وتعني «قبل»" },
   { s:"We traveled _ summer.",         r:"last",  why:"«last» تسبق الزمن: last summer / last week" },
   { s:"She was born _ 2010.",          r:"in",    why:"«in» مع السنوات والشهور" },
+  { s:"I finished my work an hour _.",  r:"ago",   why:"«ago» تأتي بعد المدّة وتعني «قبل»" },
+  { s:"We met _ week at the market.",   r:"last",  why:"«last» تسبق الزمن: last week / last month" },
+  { s:"He arrived _ March.",            r:"in",    why:"«in» مع الشهور والسنوات" },
+  { s:"She called me ten minutes _.",   r:"ago",   why:"«ago» تأتي بعد المدّة" },
+  { s:"They travelled _ year.",         r:"last",  why:"«last» تسبق الزمن" },
+  { s:"The school opened _ 2015.",      r:"in",    why:"«in» مع السنوات" },
+  { s:"I spoke to him two weeks _.",    r:"ago",   why:"«ago» تأتي بعد المدّة" },
+  { s:"The club opened _ January.",     r:"in",    why:"«in» مع الشهور" },
+  { s:"He left _ night.",               r:"last",  why:"«last» تسبق الزمن: last night" },
+  { s:"The letter came three days _.",  r:"ago",   why:"«ago» تأتي بعد المدّة" },
   { s:"They moved here three years _.",r:"ago",   why:"«ago» تأتي بعد المدّة وتعني «قبل»" },
   { s:"He called me _ night.",         r:"last",  why:"«last» تسبق الزمن: last night" }
 ];
@@ -850,6 +943,15 @@ var BECSO = [
   { s:"I stayed at home _ it was raining.",       r:"because", why:"ما بعدها <b>سبب</b>" },
   { s:"It was raining, _ I stayed at home.",      r:"so",      why:"ما بعدها <b>نتيجة</b>" },
   { s:"She was tired, _ she went to bed early.",  r:"so",      why:"ما بعدها <b>نتيجة</b>" },
+  { s:"I was hungry, _ I made a sandwich.",       r:"so",      why:"ما بعدها <b>نتيجة</b>" },
+  { s:"We left early _ the road was busy.",       r:"because", why:"ما بعدها <b>سبب</b>" },
+  { s:"It was cold, _ I wore a coat.",            r:"so",      why:"ما بعدها <b>نتيجة</b>" },
+  { s:"She studied hard _ she wanted to pass.",   r:"because", why:"ما بعدها <b>سبب</b>" },
+  { s:"The shop was closed, _ we went home.",     r:"so",      why:"ما بعدها <b>نتيجة</b>" },
+  { s:"He didn't come _ he was ill.",             r:"because", why:"ما بعدها <b>سبب</b>" },
+  { s:"I had no money, _ I didn't buy it.",       r:"so",      why:"ما بعدها <b>نتيجة</b>" },
+  { s:"They were late _ the bus broke down.",     r:"because", why:"ما بعدها <b>سبب</b>" },
+  { s:"The test was easy, _ everyone passed.",    r:"so",      why:"ما بعدها <b>نتيجة</b>" },
   { s:"He was happy _ he passed the exam.",       r:"because", why:"ما بعدها <b>سبب</b>" },
   { s:"We were hungry, _ we ordered a pizza.",    r:"so",      why:"ما بعدها <b>نتيجة</b>" }
 ];
@@ -904,7 +1006,10 @@ function u8Advice(){
 }
 
 function u8Should(){
-  var v = gp(["rest","drink water","see a doctor","go to bed early","eat vegetables"]);
+  var v = gp(["rest","drink water","see a doctor","go to bed early","eat vegetables",
+    "take a warm bath","call your friend","wear a coat","stay at home","wash your hands",
+    "open the window","ask your teacher","drink warm milk","walk every day","sleep more",
+    "eat fruit","take the medicine","keep the room clean","speak to your father","try again"]);
   var right = "You should "+v+".";
   var o = eOpts(right, ["You should to "+v+".", "You shoulds "+v+".", "You should "+v.split(" ")[0]+"ing."]);
   if(!o) return null;
@@ -918,7 +1023,20 @@ var WHEN8 = [
   { s:"_ I have a headache, I take some medicine.", r:"When" },
   { s:"I drink warm water _ I have a sore throat.", r:"when" },
   { s:"_ she feels tired, she goes to bed early.",  r:"When" },
-  { s:"He stays at home _ he has a fever.",         r:"when" }
+  { s:"He stays at home _ he has a fever.",         r:"when" },
+,
+  { s:"_ the weather is cold, I wear a coat.",      r:"When" },
+  { s:"I call the doctor _ the pain is bad.",       r:"when" },
+  { s:"_ he finishes his homework, he plays.",      r:"When" },
+  { s:"She drinks lemon _ she has a cough.",        r:"when" },
+  { s:"_ we are late, we take a taxi.",             r:"When" },
+  { s:"They stay inside _ it rains.",               r:"when" },
+  { s:"_ my brother is ill, my mother worries.",    r:"When" },
+  { s:"I rest _ I feel dizzy.",                     r:"when" },
+  { s:"_ you have a toothache, see a dentist.",     r:"When" },
+  { s:"He takes a tablet _ his head hurts.",        r:"when" },
+  { s:"_ the bus is full, we walk.",                r:"When" },
+  { s:"We open the window _ the room is hot.",      r:"when" }
 ];
 function u8When(){
   var x = gp(WHEN8);
@@ -1065,7 +1183,37 @@ function __genAr(g, lessonLabel){
   var L = String(lessonLabel||"").replace(/^إنجليزي م٢ — /, "");
   return L ? (L + " — غير مصنّف") : "غير محدّد";
 }
-function genN(gens, n){ var out=[], seen={}, t=0; while(out.length<n && t<n*20){ var f=gp(gens), q; try{ q=f(); }catch(e){ t++; continue; } t++; if(!q||seen[q[0]]) continue; seen[q[0]]=1; try{ q.__g=f.name||""; q.__gf=f; }catch(e){} out.push(q); } return out; }
+/* ═══ عدّادُ عرضٍ: لا يتكرّر سؤالٌ حتى يُستنفَدَ بنكُه — ٩ ديسمبرَ ٢٠٢٦ ══
+   شكا أسامةُ من تكرارِ الأسئلةِ والخيارات، فقِيست صفحاتُ إخوتِه معه فإذا
+   العطبُ فيها جميعًا: بنوكٌ ضيّقةٌ وسحبٌ عشوائيٌّ بلا ذاكرة. فوُسِّعت
+   البنوكُ، وصارَ السحبُ يُقدّم ما لم يُرَ — يُولَّد ضِعفُ المطلوبِ ثمّ
+   يُرتَّب بعددِ مرّاتِ العرض. ولا يُمنَع سؤالٌ ولا تُقصَّر ورقة، إنّما
+   يُؤخَّر المعروضُ حتى يُستنفَدَ الجديد. ويُقال للطفلِ إن أنهى بنكَه. */
+var SC_RESET = false;
+function genN(gens, n){
+  var out=[], seen={}, t=0, pool=[];
+  var want = Math.max(n, Math.min(n*3, 36));
+  while(pool.length<want && t<want*20){
+    var f=gp(gens), q; try{ q=f(); }catch(e){ t++; continue; }
+    t++; if(!q||seen[q[0]]) continue; seen[q[0]]=1;
+    try{ q.__g=f.name||""; q.__gf=f; }catch(e){}
+    pool.push(q);
+  }
+  if(!window.SeenCap || !pool.length) return pool.slice(0, n);
+  var byCount = {};
+  pool.forEach(function(q){
+    var c = 0; try{ c = SeenCap.count([q[0], q[1]]); }catch(e){ c = 0; }
+    (byCount[c] = byCount[c] || []).push(q);
+  });
+  var keys = Object.keys(byCount).map(Number).sort(function(a,b){ return a-b; });
+  keys.forEach(function(k){ shuffle(byCount[k]); });
+  var ordered = [];
+  keys.forEach(function(k){ ordered = ordered.concat(byCount[k]); });
+  out = ordered.slice(0, n);
+  SC_RESET = (keys[0] > 0);
+  try{ SeenCap.markShown(out.map(function(q){ return [q[0], q[1]]; }), null); }catch(e){}
+  return out;
+}
 
 var app = document.getElementById("app");
 if(!NAMES[who]){
@@ -1214,6 +1362,10 @@ if(!NAMES[who]){
          فالحسابُ ١٠ تُصلَح مقابلَ اثنتَين تَسوءان — فأُخذ. */
       html += '<div class="explain" dir="auto">'+q[3]+'</div></div>';
     });
+    /* ولا يُعادُ عليه في صمت: من أنهى بنكَ درسِه قيل له ليطلب توسيعَه */
+    if(SC_RESET) html += '<p class="hint" style="border:1.5px solid var(--warn);border-radius:12px;'+
+      'padding:9px 11px;font-weight:700;color:var(--warn)">🔁 خلّصت أسئلة هذا الدرس كلها — '+
+      'اللي يجيك الحين سبق وشفته. قل لوالدك يوسّع البنك.</p>';
     html += '<div class="scorebar"><span data-score dir="ltr">0 / '+items.length+'</span></div>'+
       '<button class="reset">أسئلة جديدة 🔄</button>';
     sec.innerHTML = html;

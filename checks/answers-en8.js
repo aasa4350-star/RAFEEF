@@ -121,13 +121,27 @@ check('u3Pres',(t,a,o,q)=>{
   const p=q[4].split(':'); const subj=p[1], v=p[2];
   const w = (subj==='They') ? v : S3(v);
   return w===a||'متوقّع '+w; });
+/* ═══ المفردُ الغائبُ يُعرَف بصيغتِه لا بقائمةٍ محفوظة — ٩ ديسمبرَ ٢٠٢٦ ══
+   كانت القوائمُ أربعةَ فاعلينَ محفوظين، فلمّا وُسِّعت بنوكُ رفيفَ صاحَ
+   الحارسُ على «your father» و«your sister» وهما مفردان صحيحان. */
+const SING3 = s => {
+  s = String(s).trim().toLowerCase();
+  if(/^(he|she|it)$/.test(s)) return true;
+  if(/^(i|you|we|they)$/.test(s)) return false;
+  if(/^(my|your|his|her|our|their|the)\s+/.test(s)){
+    const head = s.split(/\s+/).pop();
+    return !/s$/.test(head) && !/^(children|people|men|women)$/.test(head);
+  }
+  return !/s$/.test(s) && !/^(children|people|men|women)$/.test(s);
+};
 check('u3DoDoes',(t,a,o,q)=>{ const s=q[4].split('u3dd:')[1];
-  const w = /^(he|she|your brother|Sara)$/.test(s) ? 'does' : 'do';
+  const w = SING3(s) ? 'does' : 'do';
   return w===a||'متوقّع '+w; });
 check('u3Want',(t,a,o,q)=>{ const v=q[4].split(':')[1]; return a==='to '+v || 'متوقّع to '+v; });
 check('u3Rel',(t,a,o,q)=>{
   const s=q[4].slice('u3rel:'.length);
-  const person=/^The (man|woman|student)/.test(s);
+  /* والشخصُ يُعرَف بصنفِه لا باسمِه المحفوظ (توسعةُ ٩ ديسمبر) */
+  const person=/^The (man|woman|student|boy|girl|doctor|driver|teacher|friend|cousin|nurse|writer|player|child)\b/.test(s);
   const w=person?'who':'which';
   return w===a||'متوقّع '+w; });
 
@@ -144,7 +158,7 @@ check('u4FreqPos',(t,a,o,q)=>{
   return w===a||'متوقّع '+w; });
 check('u4FreqExpr',(t,a,o,q)=>{ const w=q[4].slice('u4fe:'.length); return w===a||'متوقّع '+w; });
 check('u4HowOften',(t,a,o,q)=>{ const p=q[4].split(':'), su=p[1], v=p[2];
-  const aux = /^(she|he|your brother|Sara)$/.test(su) ? 'does' : 'do';
+  const aux = SING3(su) ? 'does' : 'do';
   const w = 'How often '+aux+' '+su+' '+v+'?';
   return w===a||'متوقّع '+w; });
 check('u4KnowHow',(t,a,o,q)=>{ const v=q[4].slice('u4kh:'.length); return a==='knows how to '+v||'متوقّع knows how to '+v; });
@@ -173,7 +187,8 @@ check('u5Part',(t,a,o,q)=>{
 check('u5TooEnough',(t,a,o,q)=>{
   const s=q[4].slice('u5te:'.length);
   /* «enough» تأتي بعد الصفة، و«too» قبلها — نحكم من موضع الفراغ */
-  const w=/\b(old|big)\s+_/.test(s) ? 'enough' : 'too';
+  /* والموضعُ هو الفيصل: «صفة + enough + to» و«too + صفة» (توسعةُ ٩ ديسمبر) */
+  const w=/[a-z]\s+_\s+(to|for)\b/.test(s) ? 'enough' : 'too';
   return w===a||'متوقّع '+w; });
 check('u5WouldLike',(t,a,o,q)=>{ const p=q[4].split(':'), kind=p[1], x=p[2], ask=p[3]==='q';
   const core = kind==='n' ? x : ('to '+x);
@@ -187,7 +202,11 @@ check('u6PastBe',(t,a,o,q)=>{ const s=q[4].split(':')[1];
 const ED_OF = v => {
   if(/e$/.test(v)) return v+'d';
   if(/[^aeiou]y$/.test(v)) return v.slice(0,-1)+'ied';
-  if(/^(stop|plan)$/.test(v)) return v+v.slice(-1)+'ed';
+  /* ⚠️ القاعدةُ لا قائمةُ الأفعال: كان «stop|plan» محفوظَين فصاحَ على
+     «shopped» وهي صحيحة (٩ ديسمبرَ ٢٠٢٦). والقاعدةُ: مقطعٌ واحدٌ ينتهي
+     بساكنٍ قبله حركةٌ قصيرةٌ قبلها ساكن ⇐ يُضاعَف الساكنُ ثمّ ed،
+     ولا يُضاعَف w ولا x ولا y. */
+  if(/^[^aeiou]*[aeiou][^aeiouwxy]$/.test(v)) return v+v.slice(-1)+'ed';
   return v+'ed';
 };
 check('u6PastReg',(t,a,o,q)=>{ const v=q[4].split(':')[1]; const w=ED_OF(v); return w===a||'متوقّع '+w; });
@@ -201,11 +220,19 @@ check('u6Intens',(t,a,o,q)=>{ const adj=q[4].split(':')[1];
 
 say('### الوحدة 7 — What Happened?');
 check('u7There',(t,a,o,q)=>{ const n=q[4].slice('u7t:'.length);
-  const plural=/^(many people|two cars|some children|a lot of books)$/.test(n);
+  /* والجمعُ يُعرَف بصيغتِه لا بقائمةٍ محفوظة (توسعةُ ٩ ديسمبر):
+     عددٌ أو كمٌّ جمعيٌّ أو اسمٌ ينتهي بـs أو جمعٌ شاذٌّ معروف. */
+  const plural = /^(two|three|four|five|six|many|some|several|a lot of|a few)\b/.test(n)
+    ? !/^(a lot of (traffic|water|money|time|work|homework|bread|rice|milk))$/.test(n)
+    : /(s|children|people|men|women)$/.test(n);
   const w=plural?'There were':'There was';
   return w===a||'متوقّع '+w; });
+/* ⚠️ القاعدةُ لا قائمةُ الجمل: كان الحارسُ يَحفظ جملًا بعينِها فصاحَ
+   على جملٍ صحيحةٍ أُضيفت في ٩ ديسمبرَ ٢٠٢٦ («ten minutes ago»). */
 check('u7Ago',(t,a,o,q)=>{ const s=q[4].slice('u7a:'.length);
-  const w = /(days|years) _/.test(s) ? 'ago' : (/^She was born _/.test(s) ? 'in' : 'last');
+  const w = /\b(minutes?|hours?|days?|weeks?|months?|years?)\s+_/.test(s) ? 'ago'
+          : /_\s+(\d{4}|January|February|March|April|May|June|July|August|September|October|November|December)\b/.test(s) ? 'in'
+          : 'last';
   return w===a||'متوقّع '+w; });
 check('u7Indef',(t,a,o,q)=>{ const s=q[4].slice('u7i:'.length);
   const M={ "_ is at the door. I can hear him.":"Someone",
