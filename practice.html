@@ -83,7 +83,7 @@
 <!-- عزلُ العباراتِ الرياضيّةِ في نصٍّ عربيّ — نسخةٌ واحدةٌ للصفحتَين -->
 <script src="bidi-iso.js"></script>
 <script src="void-rows.js"></script>
-<script src="build-check.js?v=ae1ea2da90" defer></script>
+<script src="build-check.js?v=0018b9aaf9" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -368,14 +368,27 @@ function atJson(r){
     return (window.VoidRows ? VoidRows.strip(j) : j);
   }, function(){ return []; });
 }
-function saveScore(test, correct, total, wrongs, skills, pid, timing, seen){
+/* ═══ المقامُ هو الورقةُ لا ما أُجيب — ٩ ديسمبرَ ٢٠٢٦ ═══════════════
+   سأل الأبُ عن مستوى فهدٍ في آخرِ أربعةِ نماذج، فكان ثالثُها «٣٢ من
+   ٤٨ = ٦٧٪» وورقتُه ثمانون: خرج بعد ثمانٍ وأربعين، فقسمَ الحفظُ
+   الجزئيُّ على ما أجاب فارتفعت نسبتُه سبعًا وعشرين درجة. وهو العطبُ
+   نفسُه الذي أُصلِح في القراءةِ والإملاء، وبقي هنا — وهنا ستيبُ
+   والتحصيليُّ وموهبةُ، وأطوالُ أوراقِها ثابتةٌ بالدرجةِ فلا جلسةَ
+   قصيرةً مشروعة. فالدرجةُ على الورقةِ، والإيقاعُ على ما أُجيب،
+   والصفُّ يحمل answered وpartial فيُعرَف الناقصُ من التامّ. */
+function saveScore(test, correct, total, wrongs, skills, pid, timing, seen, answered){
   try{
     // التحصيلي (SAAT) وSTEP اختباران لمرحلة الثانوي — فوق مستوى الابتدائي/المتوسط.
     // نوسمهما stretch حتى يفصلهما تقرير المستوى ولا يحسبهما ضدّ الطالب.
     var stretch = !SENIOR && /تحصيلي|STEP/i.test(test);
     var T = timing || {};
-    var per = (T.dur && total) ? (T.dur/total) : null;
+    /* ونصيبُ الإيقاعِ ما أجابه لا ما في الورقة: من أجاب ثمانيًا وأربعين
+       في ألفٍ ومئةٍ وسبعٍ وأربعين ثانيةً أعطى كلَّ سؤالٍ أربعًا وعشرين،
+       لا أربعةَ عشر. والدرجةُ وحدَها على الورقة. */
+    var nAns = (answered == null) ? total : answered;
+    var per = (T.dur && nAns) ? (T.dur/nAns) : null;
     var meta = { kind:"practice", test:test, correct:correct, total:total, wrong:(wrongs||[]), skills:(skills||{}), stretch:stretch, pid:pid||null };
+    if(answered != null && answered < total){ meta.answered = answered; meta.partial = true; }
     /* ومفاتيحُ ما عُرِض في هذه الورقة: بها يندمج العدُّ من الخادمِ فلا
        يضيع بتبديلِ جهازٍ ولا بتفريغِ ذاكرة.
        ⚠️ ومفاتيحُ الورقةِ تأتي من راسمِها لا من آخرِ نداءٍ في الصفحة:
@@ -403,7 +416,7 @@ function saveScore(test, correct, total, wrongs, skills, pid, timing, seen){
       /* والأبوابُ في pace.js نسخةً واحدةً — انظر تعليقَ quickness هناك.
          وبابُ البطءِ هنا بلا شرطِ درجةٍ كما كان (طلبُ الأب في فهدٍ
          بعينه)، وبابُ النقرِ بشرطِها، والموقوتةُ بلا شرط. */
-      var Q = PACE.quickness({ dur:T.dur, total:total, fast:T.fast, correct:correct, minSec:T.minSec });
+      var Q = PACE.quickness({ dur:T.dur, total:nAns, fast:T.fast, correct:correct, minSec:T.minSec });
       if(paceOn(test) && Q.per != null && Q.any){
         meta.trusted = false; meta.why = Q.why;
       }
@@ -2473,7 +2486,9 @@ function renderSet(id, items, intro, regen, label){
     if(n<3 || !label || n<=savedN){ saveTrace(n); return; }
     savedN = n;
     ended = true; if(tId){ clearInterval(tId); tId=null; }
-    saveScore(label, correct, n, wrongs, skills, pid, __timing(), __seen);
+    /* المقامُ الورقةُ — وsavedN يبقى ما أُجيب لا الورقةَ، فإن عاد
+       وأكملَها حُفظ إكمالُه فوقَ الناقص (انظر finish). */
+    saveScore(label, correct, total, wrongs, skills, pid, __timing(), __seen, n);
   }
   sec._leave = savePartial;
   sec._reopen = function(){ if(ended) renderSet(id, regen?regen():items, intro, regen, label); };

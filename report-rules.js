@@ -117,9 +117,17 @@
       if(!m.pid){ order.push(r); return; }
       var prev = best[m.pid];
       if(!prev){ best[m.pid] = r; order.push({ __pid: m.pid }); return; }
-      var a = (m.total || 0), b = ((prev.meta && prev.meta.total) || 0);
+      var pm = (prev && prev.meta) || {};
+      var a = (m.total || 0), b = (pm.total || 0);
+      /* ═══ والأكملُ أكثرُ ما أُجيب، لا أكبرُ مقام ═══════════════════
+         صار الحفظُ الجزئيُّ يقسم على الورقةِ لا على ما أُجيب (٩ ديسمبرَ
+         ٢٠٢٦)، فصفُّ من خرج بعد ٤٨ وصفُّ من أكملَ الثمانين يحملان
+         المقامَ نفسَه. ولو بقي الحكمُ على المقامِ وحدَه لتساويا، ولرجّح
+         ترتيبُ الوصولِ — وهو ليس عهدًا. فالأكثرُ إجابةً يفوز. */
+      var an = (m.answered == null ? a : +m.answered || 0);
+      var bn = (pm.answered == null ? b : +pm.answered || 0);
       /* الأكمل يفوز؛ وعند التساوي الأحدث (الصفوف تصل الأحدثَ أوّلًا) */
-      if(a > b) best[m.pid] = r;
+      if(a > b || (a === b && an > bn)) best[m.pid] = r;
     });
     return order.map(function(x){ return (x && x.__pid) ? best[x.__pid] : x; });
   }

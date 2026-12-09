@@ -3613,7 +3613,7 @@ function quicknessPath(){
         try {
           vm.runInContext('var PACE_ON = (who === "fahad");' +
                           'function paceOn(test){' + mpo[1] + '\n}' +
-                          'function saveScore(test, correct, total, wrongs, skills, pid, timing, seen)' + body +
+                          'function saveScore(test, correct, total, wrongs, skills, pid, timing, seen, answered)' + body +
                           'saveScore(' + JSON.stringify(r.test) + ',' + r.c + ',' + r.t +
                           ',[],{}, "pid", ' + JSON.stringify(r.T) + ', []);', box, { timeout: 4000 });
         } catch(e){ E(PF, 'الحفظُ يرمي في «' + r.d + '»: ' + e.message); return; }
@@ -6158,6 +6158,105 @@ function partialDenom(){
   /* وأنّ الحفظَ الجزئيَّ باقٍ: حذفُه يُضيّع قراءةَ من غادرَ الصفحة */
   if (!/renderRead\._save = savePartial;/.test(r))
     E('الحفظُ الجزئيُّ للقراءةِ نُزِع — فتضيع قراءةُ من غادرَ الصفحة (بلاغُ الأبِ ٧ سبتمبر)');
+
+  out.push(...practiceDenom());
+  return out;
+}
+
+/* ═══ ومقامُ ستيبَ والتحصيليِّ وموهبةَ — ٩ ديسمبرَ ٢٠٢٦ ═════════════
+   الورقةُ هنا ثابتةُ الطولِ بالدرجةِ (sfLen) فلا جلسةَ قصيرةً مشروعة،
+   فمن خرجَ في منتصفِها قُسِمت درجتُه على الورقةِ لا على ما أجاب. وقيسَ
+   أثرُه: نموذجُ فهدٍ في ٩ ديسمبرَ ١٣:٣٤ ظهرَ ٣٢/٤٨ = ٦٧٪ وورقتُه
+   ثمانون، أي ٤٠٪. والفحصُ يُشغّل saveScore نفسَها لا يُحاكيها. */
+function practiceDenom(){
+  const out = [];
+  const F = 'practice.html';
+  const E = m => out.push({ sev:'خطأ', file:F, msg:m });
+  const fp = path.join(ROOT, F);
+  if (!fs.existsSync(fp)) return out;
+  const src = fs.readFileSync(fp, 'utf8');
+
+  const sp = /function savePartial\(\)\{[\s\S]{0,900}?\n  \}/.exec(src);
+  if (!sp){ E('حفظُ التدريبِ الجزئيُّ لا يُنتزَع — الفحصُ لا يفحص'); return out; }
+  if (!/saveScore\(label, correct, total, wrongs, skills, pid, __timing\(\), __seen, n\)/.test(sp[0]))
+    E('الحفظُ الجزئيُّ يقسم على ما أُجيب لا على الورقة — فمن خرجَ في منتصفِ نموذجِ ستيبَ خرجَ بنسبةٍ أعلى من حقِّه');
+  if (!/savedN = n;/.test(sp[0]))
+    E('savedN صار الورقةَ في الحفظِ الجزئيّ — فمن عادَ وأكملَ لا يُحفَظ إكمالُه');
+
+  const fn = /\nfunction saveScore\(([\s\S]*?)\n\}\n/.exec(src);
+  if (!fn){ E('saveScore لا تُنتزَع'); return out; }
+  const body = 'function saveScore(' + fn[1] + '\n}';
+  let sent = null;
+  const sandbox = {
+    SENIOR: true, name: 'فهد', who: 'fahad', GRADES: { fahad: 'ثالث ثانوي' },
+    SUPA_URL: 'http://x', SUPA_KEY: 'k', PACE: null,
+    paceOn: () => true, SF_LABEL: 'STEP — نموذج كامل ⏱️', SF_DIAG: null,
+    AQ: { post: (u, k, b) => { sent = b; } },
+    window: {}, fetch: () => {}, console
+  };
+  sandbox.window.AQ = sandbox.AQ;
+  {
+    /* pace.js يعلّق نفسَه على window — فيُقرأ منه، ولا يُستنسَخ هنا */
+    const w = {};
+    try{ new Function('window', fs.readFileSync(path.join(ROOT, 'pace.js'), 'utf8'))(w); }catch(e){}
+    sandbox.PACE = w.PACE;
+  }
+  if (!sandbox.PACE){ E('pace.js لا يُنتزَع — الفحصُ لا يفحص'); return out; }
+  sandbox.window.PACE = sandbox.PACE;
+  let run;
+  try{
+    run = new Function(...Object.keys(sandbox), body + '\nreturn saveScore;')(...Object.values(sandbox));
+  }catch(e){ E('saveScore لا تُشغَّل: ' + e.message); return out; }
+
+  /* ناقصةٌ: ٣٢ من ورقةِ ٨٠ أجابَ منها ٤٨ في ١١٤٧ ثانية */
+  run('STEP — نموذج كامل ⏱️', 32, 80, [], {}, 'p1', { dur:1147, fast:3, minSec:1693 }, [], 48);
+  if (!sent) E('الصفُّ الناقصُ لا يُرسَل');
+  else {
+    const m = sent.meta || {};
+    if (m.total !== 80) E('الصفُّ الناقصُ يحمل مقامًا غيرَ الورقة: ' + m.total);
+    if (m.correct !== 32) E('الصفُّ الناقصُ يحمل صوابًا غيرَ المُمرَّر');
+    if (m.answered !== 48) E('الصفُّ الناقصُ بلا عددِ ما أُجيب — فلا يُعرَف الناقصُ من التامّ');
+    if (m.partial !== true) E('الصفُّ الناقصُ لا يُوسَم ناقصًا');
+    if (Math.abs((m.secPerQ || 0) - 23.9) > 0.2)
+      E('إيقاعُ الناقصةِ يُقاس على الورقةِ لا على ما أُجيب (' + m.secPerQ + ' بدلًا من ٢٣٩/١٠) — فيُرمى المتأنّي بالنقر');
+  }
+
+  /* وتامّةٌ: لا وسمَ ولا عددَ، والإيقاعُ على الورقةِ نفسِها */
+  sent = null;
+  run('STEP — نموذج كامل ⏱️', 51, 80, [], {}, 'p2', { dur:1098, fast:16, minSec:1597 }, []);
+  if (!sent) E('الصفُّ التامُّ لا يُرسَل');
+  else {
+    const m = sent.meta || {};
+    if (m.total !== 80) E('الصفُّ التامُّ يحمل مقامًا غيرَ الورقة');
+    if ('answered' in m || 'partial' in m) E('الصفُّ التامُّ يُوسَم ناقصًا');
+    if (Math.abs((m.secPerQ || 0) - 13.7) > 0.2) E('إيقاعُ التامّةِ تغيّر: ' + m.secPerQ);
+  }
+
+  /* وأنّ التقريرَ يُرجّح الأكثرَ إجابةً عند تساوي المقام */
+  const rr = fs.readFileSync(path.join(ROOT, 'report-rules.js'), 'utf8');
+  const dd = /function dedupe\(rows\)\{[\s\S]*?\n  \}/.exec(rr);
+  if (!dd) out.push({ sev:'خطأ', file:'report-rules.js', msg:'dedupe لا تُنتزَع' });
+  else {
+    let pick;
+    try{
+      pick = new Function(dd[0] + '\nreturn dedupe;')();
+    }catch(e){ pick = null; }
+    if (!pick) out.push({ sev:'خطأ', file:'report-rules.js', msg:'dedupe لا تُشغَّل' });
+    else {
+      const rows = [
+        { meta:{ pid:'p1', total:80, correct:51 } },                        /* تامّة، وصلت أوّلًا */
+        { meta:{ pid:'p1', total:80, correct:32, answered:48, partial:true } }
+      ];
+      const got = pick(rows);
+      if (got.length !== 1 || got[0].meta.correct !== 51)
+        out.push({ sev:'خطأ', file:'report-rules.js',
+          msg:'التقريرُ يُبقي الناقصةَ على التامّةِ عند تساوي المقام — فتظهر درجةُ من خرجَ في منتصفِ ورقتِه' });
+      const got2 = pick([rows[1], rows[0]]);
+      if (got2.length !== 1 || got2[0].meta.correct !== 51)
+        out.push({ sev:'خطأ', file:'report-rules.js',
+          msg:'ترجيحُ التامّةِ يعتمد على ترتيبِ الوصول — وهو ليس عهدًا' });
+    }
+  }
   return out;
 }
 
@@ -13666,8 +13765,8 @@ function seenCapPath(){
     PR('الراسمُ لا يحفظ المفاتيحَ التي ردّها له العدّاد — فيُرسَل الصفُّ بمفاتيحِ لوحةٍ غيرِ لوحتِه');
   if ((ph.match(/__timing\(\), __seen\)/g) || []).length < 2)
     PR('مفاتيحُ الورقةِ لا تُمرَّر إلى الحفظِ في موضعَيه — والحفظُ موضعان: عند الإكمالِ وعند المغادرة');
-  if (!/function saveScore\(test, correct, total, wrongs, skills, pid, timing, seen\)/.test(ph))
-    PR('الحفظُ لا يقبل مفاتيحَ الورقة');
+  if (!/function saveScore\(test, correct, total, wrongs, skills, pid, timing, seen, answered\)/.test(ph))
+    PR('الحفظُ لا يقبل مفاتيحَ الورقةِ وعددَ ما أُجيب');
   /* ⚠️ والسقفُ يُقرأ من seen-cap لا يُكتَب رقمًا: كان ستّين مكتوبًا هنا
      وهناك، فلمّا رُفِع (٧ ديسمبر ٢٠٢٦) صاح الحارسُ ولا عطبَ فيه. */
   if (!/\(seen && seen\.length\) \? seen\.slice\(0, SeenCap\.MAX_KEYS \|\| \d+\) : SeenCap\.sessionKeys\(\)/.test(ph))
