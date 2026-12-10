@@ -84,7 +84,7 @@
 <!-- عزلُ العباراتِ الرياضيّةِ في نصٍّ عربيّ — نسخةٌ واحدةٌ للصفحتَين -->
 <script src="bidi-iso.js"></script>
 <script src="void-rows.js"></script>
-<script src="build-check.js?v=d99f354f08" defer></script>
+<script src="build-check.js?v=a9f02a62d0" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -1990,7 +1990,14 @@ var STEP_MIX_W = { read:6, struct:6, write:0 };   /* ٤٠·٤٠ بعد إسقا�
 var LONG_Q = 9;          /* أسئلةُ القطعةِ الطويلةِ كما في العيّنة */
 var LONG_MIN = 6;        /* ما دون هذا من أسئلةٍ باقيةٍ تحت السقفِ لا يُسحَب */
 function mkLong(pas, q, first){
-  if(!first) return '<b>فهم المقروء:</b><div style="color:var(--muted);font-size:.9rem;margin:6px 0">↑ ارجع إلى القطعة أعلاه · Refer to the passage above.</div>'+q[0];
+  /* ⚠️ ولا عربيَّ في هذا السطر — سؤالُ الأبِ (١٠ ديسمبرَ ٢٠٢٦) بعد أن
+     قال حسنٌ «هذي تساعدني». والسطرُ ليس بندًا من الاختبار، وإنّما دليلُ
+     موضعٍ يحتاجه عارِضُنا لأنّه بطاقةٌ لكلِّ سؤال، والقطعةُ الطويلةُ
+     تُعرَض مرّةً. وفي القاعةِ القطعةُ وأسئلتُها في موضعٍ واحدٍ فيُغني
+     التخطيطُ عن العبارة. فبقيت وظيفتُه وذهب نصفُه العربيُّ: ورقتُه
+     هناك إنجليزيّةٌ كلُّها، فلا يُسنده في التدريبِ سَنَدٌ يُنزَع منه
+     في الامتحان. */
+  if(!first) return '<b>فهم المقروء:</b><div style="color:var(--muted);font-size:.9rem;margin:6px 0;direction:ltr;text-align:left">↑ Refer to the passage above.</div>'+q[0];
   var paras = String(pas[0]).split("\n").map(function(t, i){
     return '<div style="margin:0 0 9px"><b style="color:var(--accent)">'+(i+1)+')</b> '+t+'</div>';
   }).join("");
