@@ -74,7 +74,7 @@
   @keyframes sp{to{transform:rotate(360deg)}}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
 </style>
-<script src="build-check.js?v=a9f02a62d0" defer></script>
+<script src="build-check.js?v=14086b6f74" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"><p class="empty"><span class="spin"></span> جارٍ التحميل...</p></div>
@@ -687,7 +687,7 @@ async function main(){
     if(!gramActs.length && hasStep){
       html+=`<div class="sec-title"><span class="dot"></span> ✏️ القواعد المركّزة</div><div class="card"><ul class="weak">`+
         `<li>🚪 <b>ما فتحته بعد</b> — وهو جاهز: يبني لك طابورًا من أخطائك أنت في ستيب ويعيدها بنصّها حتى تصحّحها.</li>`+
-        (window.GRAM_RULES?`<li style="font-weight:400">وفيه <b>${window.GRAM_RULES.length}</b> قاعدة، بنكُ كلٍّ منها <b>${window.GRAM_BANK_N||0}</b> سؤالًا.</li>`:'')+
+        (window.GRAM_RULES?`<li style="font-weight:400">وفيه <b>${window.GRAM_RULES.length}</b> قاعدة، وبنكُها كلُّه <b>${window.GRAM_BANK_N||0}</b> سؤالًا.</li>`:'')+
         `</ul><div style="margin-top:8px"><a href="practice.html?who=${who}&tab=gr" style="display:inline-block;text-decoration:none;background:var(--accent);color:#fff;padding:9px 15px;border-radius:11px;font-weight:800">✏️ افتح القواعد المركّزة</a></div></div>`;
     }
     /* ✏️ القواعدُ المركَّزة */

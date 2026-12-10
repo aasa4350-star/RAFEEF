@@ -14099,14 +14099,20 @@ function gdosePath(){
        ثمّ وُجِّهت في ٦ ديسمبرَ ٢٠٢٦: القائمةُ صارت ترتيبًا بالضعفِ
        المقيسِ لا دفعةً واحدة، والنافذةُ (GD_WINDOW) تأخذ منها اثنتَين
        فتبقى الخمسةُ أسئلةٍ للقاعدة. فالقائمةُ تضمُّ أبوابَه كلَّها —
-       ولا بابَ فوق الستّين عنده — ويُجوَّز ما فرغ رصيدُه الطازج. */
-    fahad: ['Reported Speech','Subject-Verb Agreement','Present Tenses',
-            'Relative Clauses','Modal Auxiliaries','Comparative / Superlative',
-            'Verb + to / ing / base','Time Connectors','Word Order / Error ID',
-            'Pronouns','Past Tenses','Adjectives and Adverbs',
-            'Prepositions / Articles','If Conditions','For / Since / Used to',
-            'Passive Voice','Capitalization / Punctuation',
-            'Countable / Uncountable'],
+       ولا بابَ فوق الستّين عنده — ويُجوَّز ما فرغ رصيدُه الطازج.
+       ثمّ أُعيد ترتيبُها في ١٠ ديسمبرَ ٢٠٢٦ على ٢١٠٩ أسئلةِ نحوٍ
+       (كانت ٨٧٦): صدرُها القديمُ صار أعلى أبوابِه — Subject-Verb ٩١٪
+       وReported ٥١٪ — وأضعفُها كان في ذيلِها. والترتيبُ الآن بالحدِّ
+       الأدنى لثقةِ ٩٥٪، وهو مسجَّلٌ بندًا بندًا في الشرحِ عند
+       GD_BY_CHILD، ويقابله حارسُ «الترتيبُ يتبع المقيس» أدناه. */
+    fahad: ['Adjectives and Adverbs','Passive Voice','Time Connectors',
+            'Word Order / Error ID','Relative Clauses','Past Tenses',
+            'Prepositions / Articles','Pronouns','Present Tenses',
+            'Countable / Uncountable','Modal Auxiliaries',
+            'Comparative / Superlative','If Conditions',
+            'Verb + to / ing / base','Reported Speech',
+            'Capitalization / Punctuation','For / Since / Used to',
+            'Subject-Verb Agreement'],
     hasan: ['Past Tenses','Countable / Uncountable','Passive Voice',
             'If Conditions','Relative Clauses']
   };
@@ -14123,6 +14129,19 @@ function gdosePath(){
       const extra = got.filter(g => WANT_BY[who].indexOf(g) < 0);
       if (miss.length) E('جرعةُ ' + who + ' لا تدرّب ما قِيس: ناقصٌ ' + miss.join(' · '));
       if (extra.length) E('جرعةُ ' + who + ' تدرّب ما لم يُقَس: زائدٌ ' + extra.join(' · ') + ' — فيُهدَر وقتُه في غيرِ ضعفِه');
+      /* ═══ والترتيبُ كلُّه لا صدرُه وحدَه — ١٠ ديسمبرَ ٢٠٢٦ ═══════════
+         حارسُ النافذةِ يقابل أوّلَ بابَين فقط، وحارسُ العضويّةِ يقابل
+         المجموعةَ بلا ترتيب. فمبادلةُ البابِ الخامسِ بالسادسِ كانت
+         تمرُّ صامتةً — وهي تُغيّر ما يُسقى بعد أسبوع، حين تتقدّم
+         النافذةُ بالإتقانِ أو بنفادِ الرصيد. فيُقابَل الترتيبُ موضعًا
+         موضعًا، والمقيسُ (WANT_BY) يقابله حارسُ «الترتيبُ يتبع المقيس». */
+      if (!miss.length && !extra.length && got.length === WANT_BY[who].length){
+        for (let i = 0; i < got.length; i++) if (got[i] !== WANT_BY[who][i]){
+          E('ترتيبُ جرعةِ ' + who + ' يخالف المقيسَ في الموضعِ ' + (i + 1) + ': فيه «' + got[i] +
+            '» والمقيسُ «' + WANT_BY[who][i] + '» — والنافذةُ تتقدّم في هذا الترتيبِ بالإتقانِ وبنفادِ الرصيد');
+          break;
+        }
+      }
       /* ⚠️ والفُرجةُ تُقاس بالموضعِ لا بالعدِّ بعد الترشيح: filter يتخطّى
          الفارغَ فيستوي العددان ولا يُرى شيء. */
       const parts = mw[1].split(',').map(x => x.trim());
@@ -14229,6 +14248,59 @@ function gdosePath(){
       }
     }
   }
+  /* ═══ الترتيبُ يتبع المقيس — ١٠ ديسمبرَ ٢٠٢٦ ═══════════════════════
+     قائمةُ فهدٍ ترتيبٌ بالضعف، والنافذةُ تأخذ صدرَها — فصدرٌ قديمٌ
+     يعني جلساتٍ تُسقى بابًا بَرِئ. ووقعَ ذلك فعلًا: بقي Subject-Verb
+     ثانيَ القائمةِ وهو ٩١٪، وReported أوّلَها وهو ٥١٪، وأضعفُ أبوابِه
+     الأربعةُ في ذيلِها — نصيبُها من الجرعةِ في تاريخِها كلِّه خمسةُ
+     أسئلةٍ والمجهولُ صِفر.
+
+     فلا يكفي أن يُقاس مرّةً: يُسجَّل المقيسُ بندًا بندًا عند
+     GD_BY_CHILD بسطورِ «قياس: الباب = صحيح/مجموع · حدّ٪»، ويعيد هذا
+     الحارسُ حسابَ الحدِّ الأدنى لثقةِ ٩٥٪ من الصحيحِ والمجموعِ
+     بنفسِه. فيصيح على ثلاثٍ: رقمٌ مكتوبٌ يخالف حسابَه، أو بابٌ في
+     القائمةِ بلا قياس، أو ترتيبٌ ينزل فيه الحدُّ بعد أن صعد. */
+  {
+    const wils = (c, n) => {               /* الحدُّ الأدنى لثقةِ ٩٥٪ */
+      if (!n) return 0;
+      const p = c / n, z = 1.96, d = 1 + z * z / n;
+      return 100 * (((p + z * z / (2 * n)) - z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))) / d);
+    };
+    const rows = [];
+    (src.match(/قياس:\s*([^=\n]+?)\s*=\s*(\d+)\/(\d+)\s*·\s*(\d+)٪/g) || []).forEach(line => {
+      const m = /قياس:\s*([^=\n]+?)\s*=\s*(\d+)\/(\d+)\s*·\s*(\d+)٪/.exec(line);
+      rows.push({ door: m[1].trim(), c: +m[2], t: +m[3], lb: +m[4] });
+    });
+    if (!rows.length) E('لا سطرَ «قياس:» في practice.html — فترتيبُ الجرعةِ بلا سندٍ مكتوبٍ يُراجَع');
+    else {
+      /* ١) الرقمُ المكتوبُ يُعاد حسابُه — ولا يُحرَّر بلا قياس */
+      rows.forEach(r => {
+        const got = Math.round(wils(r.c, r.t));
+        if (Math.abs(got - r.lb) > 1)
+          E('قياسُ «' + r.door + '» مكتوبٌ ' + r.lb + '٪ وحسابُه من ' + r.c + '/' + r.t
+            + ' يعطي ' + got + '٪ — رقمٌ حُرِّر بلا إعادةِ قياس');
+        if (r.c > r.t) E('قياسُ «' + r.door + '»: الصحيحُ ' + r.c + ' أكبرُ من المجموعِ ' + r.t);
+      });
+      /* ٢) ولكلِّ بابٍ في قائمةِ فهدٍ قياسٌ، ولا قياسَ لبابٍ ليس فيها */
+      const have = rows.map(r => r.door);
+      const noMeas = WANT_BY.fahad.filter(d => have.indexOf(d) < 0);
+      if (noMeas.length)
+        E('أبوابٌ في جرعةِ فهدٍ بلا سطرِ قياس: ' + noMeas.join(' · ') + ' — فموضعُها من الترتيبِ رأيٌ لا قياس');
+      const noList = have.filter(d => WANT_BY.fahad.indexOf(d) < 0);
+      if (noList.length)
+        E('سطرُ قياسٍ لبابٍ ليس في قائمةِ فهدٍ: ' + noList.join(' · ') + ' — اسمٌ لا يطابق البنك');
+      /* ٣) والترتيبُ غيرُ تنازليٍّ في الحدِّ الأدنى */
+      const lbOf = {}; rows.forEach(r => { lbOf[r.door] = r.lb; });
+      for (let i = 1; i < WANT_BY.fahad.length; i++){
+        const a = WANT_BY.fahad[i - 1], b = WANT_BY.fahad[i];
+        if (lbOf[a] === undefined || lbOf[b] === undefined) continue;
+        if (lbOf[a] > lbOf[b])
+          E('ترتيبُ جرعةِ فهدٍ ينزل: «' + a + '» (' + lbOf[a] + '٪) قبلَ «' + b + '» (' + lbOf[b]
+            + '٪) — والنافذةُ تأخذ الصدرَ، فتُسقى قاعدةٌ أقوى ويُترَك أضعفُ منها');
+      }
+    }
+  }
+
   /* ولكلِّ قاعدةٍ في كلِّ قائمةٍ شرحٌ مكتوبٌ في gram-rules.js */
   {
     const gr = fs.readFileSync(path.join(ROOT, 'gram-rules.js'), 'utf8');
@@ -14395,7 +14467,16 @@ function gdosePath(){
            قال الأب: «جزّئ الكلام المنقول». ولو خرج البابُ بإتقانِ
            مرحلتِه الأولى لأتقن تراجعَ الزمنِ ثمّ لم يرَ السؤالَ
            المنقولَ ولا الأمرَ والنهيَ أبدًا — وهو عينُ ما جُزِّئ له. */
-        const b7 = mkBox(who);
+        /* ⚠️ ويُزرَع البابُ المُجزَّأُ في صدرِ GD6 عمدًا، لا يُنتظَر أن
+           يكون موضعُه من الترتيبِ الحقيقيِّ داخلَ النافذة: كان
+           «Reported Speech» أوّلَ قائمةِ فهدٍ فكان الحارسُ يصادفه،
+           فلمّا أُعيد الترتيبُ في ١٠ ديسمبرَ ٢٠٢٦ وصار الخامسَ عشرَ
+           سقطَ هذان الحارسان — ولو أُسكِتا بشرطٍ لكفَّا عن الحراسةِ
+           كلَّما تحرّك الترتيب، وهو عينُ ما وُضِعا له. فالتجزئةُ
+           تُقاس في نفسِها، والترتيبُ له حارسُه. */
+        const mkRepBox = w => mkBox(w, 'if(REP && REP.door){ GD6 = [REP.door].concat(' +
+          'GD6.filter(function(d){ return d !== REP.door; })); _gdActive = null; }');
+        const b7 = mkRepBox(who);
         if (b7.REP && b7.GD6.indexOf(b7.REP.door) >= 0) {
           const mxr = {}; mxr[b7.REP.door] = { s:8, c:38, t:40 };   /* ٩٥٪ في ثماني جلسات */
           b7.localStorage.setItem('gd_mastery_' + who, JSON.stringify(mxr));
@@ -14403,7 +14484,7 @@ function gdosePath(){
           if (b7.gdActive().indexOf(b7.REP.door) < 0)
             E('البابُ المُجزَّأُ يخرج وهو في مرحلتِه الأولى — فيُتقِن تحويلًا ولا يرى الثلاثةَ الباقية');
           /* ثمّ تُشبَع مراحلُه كلُّها فيخرج */
-          const b8 = mkBox(who);
+          const b8 = mkRepBox(who);
           b8.localStorage.setItem('gd_mastery_' + who, JSON.stringify(mxr));
           const rb = b8.repBank();
           b8.REP.list.forEach(st => {
@@ -14419,7 +14500,9 @@ function gdosePath(){
          ثلاثةُ تخريباتٍ نجت قبل هذا كلُّها من جنسٍ واحد: الشِفرةُ
          تُحذَف فيعود البابُ كلُّه بلا صياح. فتُشغَّل هنا لا تُقرَأ. */
       {
-        const b9 = mkBox(who);
+        const mkRepBox2 = w => mkBox(w, 'if(REP && REP.door){ GD6 = [REP.door].concat(' +
+          'GD6.filter(function(d){ return d !== REP.door; })); _gdActive = null; }');
+        const b9 = mkRepBox2(who);
         const REPD = (b9.REP && b9.REP.door && b9.GD6.indexOf(b9.REP.door) >= 0) ? b9.REP.door : '';
         if (REPD) {
         const stPool = b9.repStage().pool;
@@ -14432,7 +14515,7 @@ function gdosePath(){
           E(outOfStage + ' بندًا في ورقةِ «' + REPD + '» من خارجِ مرحلتِه — فالتجزئةُ تُنقَض من حيث لا يُرى');
         /* والرصيدُ يُقاس على المرحلة: يُشبَع بنكُ البابِ كلُّه ويبقى
            المزيدُ طازجًا، فمن قاسه على البابِ قرأ صفرًا. */
-        const b10 = mkBox(who);
+        const b10 = mkRepBox2(who);
         for (let r = 0; r < b10.SeenCap.CAP; r++) b10.SeenCap.markShown(b10.repBank(), 'rf' + r);
         b10._repStage = null; b10._gdActive = null;
         if (b10.gdFresh(REPD) <= 0)

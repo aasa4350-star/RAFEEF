@@ -1078,5 +1078,185 @@ S("advb","The room was ___ quiet during the last ten minutes.",["unusually","unu
 S("advb","He felt ___ about forgetting the appointment.",["bad","badly","worse than","baddest"],"‏feel رابطٌ ⇒ صفة؛ وfeel badly تعني ضعفَ حاسّةِ اللمس.")
 );
 
+/* ═══ زيادةُ ١٠ ديسمبرَ ٢٠٢٦ — أبوابُ فهدٍ الستُّ الأضعفُ ═══════════
+   طلبَ الأبُ: «سوّها» — جرعةٌ على أبوابِه الضعيفةِ وتوسيعُ بنكِها.
+
+   ولِمَ التوسيعُ قبلَ الجرعة؟ لأنّ الجرعةَ لا تفتح بابًا رصيدُه
+   الطازجُ دون عشرين بندًا (GD_MIN_FRESH)، وفهدٌ أبلى البنكَ كلَّه:
+   poolDiag.n0 في نموذجِه بلغ **صفرًا** في ٩ ديسمبرَ، ثمّ ١٨٪ فـ٢٨٪
+   فـ٣٧٪ بعد أن فتحَ SeenCap دوراتٍ جديدة. فإعادةُ الترتيبِ وحدَها
+   كانت تُقدِّم أبوابًا لا رصيدَ فيها فتُتجاوَز صامتةً، ويعود إلى
+   الأبوابِ المستهلَكةِ نفسِها.
+
+   وقياسُ اليومِ على ٢١٠٩ أسئلةِ نحوٍ من جلساتِه الموثوقةِ وحدَها
+   (نموذجُه الكاملُ وأوراقُه القصيرةُ معًا) — وكلُّها داخلَ ثلاثين
+   يومًا، فلا نافذةَ «قبلَها» تُقارَن. مرتَّبةً بالحدِّ الأدنى لثقةِ
+   ٩٥٪ لا بالنسبةِ المجرّدة، لئلّا تتقدّم عيّنةٌ صغيرةٌ على عيّنةٍ
+   كبيرةٍ بالحظّ:
+
+     Adjectives/Adverbs ٣٦٪ (15/42 · حدُّه ٢٣٪)  ← أسوأُها، ولم يتحرّك
+     Passive Voice      ٤٠٪ (31/77 · ٣٠٪)
+     Time Connectors    ٤١٪ (29/70 · ٣١٪)
+     Word Order/Error   ٤٢٪ (30/72 · ٣١٪)
+     Relative Clauses   ٤٣٪ (32/74 · ٣٣٪)
+     Past Tenses        ٤١٪ (54/131 · ٣٣٪)
+
+   فهذه الستُّ أُضيف إلى كلٍّ منها عشرون بندًا جديدًا — ٤٧ ⇒ ٦٧ —
+   فيُفتَح البابُ بالرصيدِ الطازجِ وحدَه بلا انتظارِ دورةٍ جديدة.
+
+   ⚠️ والعشرون في كلِّ بابٍ أرضٌ لم تُمَسَّ في السبعةِ والأربعين
+   قبلَها، لا إعادةَ صياغةٍ لها: قرأتُ بنكَ كلِّ بابٍ كلَّه قبلَ
+   الكتابة. فالصفةُ مثلًا كان فيها good/well وhard/hardly
+   وlate/lately وthe -ing/-ed، وليس فيها less/the least ولا
+   «the more ... the faster» ولا enough + اسمٌ ولا such + جمعٌ ولا
+   further/farther ولا «the better of the two» — فهذه هي الزيادة.
+
+   والشكلُ كما هو: الصحيحُ أوّلًا، ومشوّشاتٌ صحيحةُ الصياغةِ خاطئةُ
+   الموضع — لا كلمةً غيرَ موجودةٍ في الإنجليزيّةِ تُشطَب من أوّلِ نظرة. */
+
+/* ═══ ١٨) الصفةُ والظرف — Adjectives and Adverbs (زيادة ٢) ═══ */
+B.push(
+S("advb","This section is ___ difficult than the previous one.",["less","lesser","least","fewer"],"المقارنةُ بالنقصان: less + صفةٌ + than؛ وlesser لا تُبنى هكذا، وfewer للمعدود."),
+S("advb","Of the three methods, that one was the ___ useful.",["least","less","lesser","littlest"],"أدنى التفضيلِ بالنقصان: the least + صفة."),
+S("advb","The more you practise, the ___ you become.",["faster","fast","fastest","more fast"],"بناءُ «the + مقارنة ... the + مقارنة»: the more ... the faster."),
+S("advb","We did not have ___ time to check the last page.",["enough","enough of","too","so"],"‏enough قبلَ الاسمِ وبعدَ الصفة: enough time لا time enough، وenough of تحتاج اسمًا معرَّفًا."),
+S("advb","They were ___ long passages that we skipped two of them.",["such","so","such a","very"],"‏such + جمعٌ بلا a، وso مع الصفةِ وحدَها."),
+S("advb","There were ___ options that I lost focus completely.",["so many","so much","such many","too many of"],"‏so many + معدودٍ جمعٍ + that؛ وso much لغيرِ المعدود."),
+S("advb","She needs ___ practice before the official test.",["further","farther","far","furthest"],"‏further للمزيدِ المعنويّ، وfarther للمسافةِ الماديّة."),
+S("advb","He is two years ___ than I am.",["older","elder","more old","oldest"],"‏elder صفةٌ لا تأتي مع than؛ والمقارنةُ older than."),
+S("advb","His score was ___ higher than last time — only two marks.",["slightly","slight","slighter","slightest"],"ظرفٌ يُضعِف المقارنة: slightly higher، وslight صفة."),
+S("advb","This method is ___ used in Saudi schools.",["widely","wide","wider","widest"],"‏widely للانتشار، وwide للعرضِ الماديّ."),
+S("advb","The official results will be announced ___.",["shortly","short","shorter","shortest"],"‏shortly = قريبًا زمنًا، وshort = قصيرًا."),
+S("advb","The examiner watched the candidates ___ during the last section.",["closely","close","closer","closest"],"‏closely = بدقّةٍ وانتباه، وclose ظرفُ مسافة."),
+S("advb","He has always been ___ in grammar rules more than in reading.",["interested","interesting","interest","interestingly"],"من يشعر يوصَف بـ-ed: interested in."),
+S("advb","The last part of the story was ___, so nobody left early.",["exciting","excited","excite","excitingly"],"القصّةُ مصدرُ الشعور ⇒ -ing."),
+S("advb","This version is ___ than the first draft.",["clearer","more clearer","most clear","clearest"],"لا تُجمَع ‎-er مع more، ولا تأتي صيغةُ التفضيلِ مع than."),
+S("advb","He did ___ in the second attempt than in the first.",["worse","bad","worst","more bad"],"ظرفُ badly تفضيلُه worse؛ وbad صفةٌ لا تصف did، وworst لا تأتي مع than."),
+S("advb","After two hours of grammar I needed something ___.",["easy","easily","more easily","easiest"],"الصفةُ تأتي بعدَ something وanything وnothing لا قبلَها."),
+S("advb","She ___ late for the morning session.",["is never","never is","is not never","never be"],"ظرفُ التكرارِ بعدَ be: is never late."),
+S("advb","The first section was ___ easy, but the second was hard.",["fairly","fair","fairer","fairest"],"‏fairly ظرفُ درجةٍ بمعنى إلى حدٍّ ما، وfair صفة."),
+S("advb","Of the two methods, this one is the ___.",["better","best","more better","gooder"],"مع اثنَين تُستعمَل المقارنةُ معرَّفةً: the better of the two، لا the best.")
+);
+
+/* ═══ ١٣) المبني للمجهول — Passive Voice (زيادة ٢) ═══ */
+B.push(
+S("pass","The window ___ broken during the match yesterday.",["got","getting","to get","gets"],"‏get + التصريفِ الثالثِ مجهولٌ دارجٌ للحدثِ المفاجئ، وبزمنٍ ماضٍ ⇒ got."),
+S("pass","This form needs ___ before Thursday.",["to be signed","to sign","be signed","signing to"],"‏need + to be + p.p. حين يكون الفاعلُ هو المفعولَ في المعنى."),
+S("pass","The second paragraph needs ___ completely.",["rewriting","to rewrite","rewrite","rewritten"],"‏need + v-ing تحمل معنى المجهول: needs rewriting = يحتاج أن يُعاد كتابتُه."),
+S("pass","He does not like ___ corrected in front of the whole class.",["being","to being","been","be"],"بعد like يأتي v-ing، ومجهولُه being + p.p."),
+S("pass","Candidates ___ to arrive thirty minutes before the test.",["are supposed","are supposing","suppose","are suppose"],"‏be supposed to + مصدرٌ = من المفترضِ أن، وهي صيغةُ مجهولٍ ثابتة."),
+S("pass","By Friday all the results ___ announced.",["will have been","will have","will be been","have been"],"مجهولُ المستقبلِ التامّ: will have been + p.p."),
+S("pass","It ___ that the test format will change next year.",["is said","says","is saying","said"],"‏it is said that = يُقال إنّ، مجهولٌ بفاعلٍ مجهول."),
+S("pass","The building ___ to be more than a hundred years old.",["is believed","believes","is believing","believed"],"‏be believed to + مصدرٌ = يُعتقَد أنّه."),
+S("pass","The meeting ___ off because of the weather.",["was called","called","was call","has call"],"الأفعالُ المركّبةُ تُبنى للمجهولِ كاملةً: was called off."),
+S("pass","We ___ to repeat the whole section after the interruption.",["were made","were make","made","were making"],"‏make في المجهولِ تأخذ to: were made to repeat، وفي المعلومِ بلا to."),
+S("pass","She ___ her essay checked by the teacher before she submitted it.",["had","was","has been","did"],"‏have + مفعولٌ + التصريفُ الثالثُ = يجعل الأمرَ يُفعَل له."),
+S("pass","The notes ___ by the teacher were much clearer than mine.",["written","wrote","writing","were written"],"اختصارُ جملةِ الوصلِ المجهولة: which were written ⇒ written."),
+S("pass","The questions ___ from the old booklet were the easiest.",["taken","took","taking","were taken"],"‏which were taken ⇒ taken، ولا يصحُّ فعلان مُسنَدان في جملةٍ واحدة."),
+S("pass","The examination hall ___ on the second floor.",["is located","locates","is locating","has located"],"‏be located وصفُ موضعٍ ثابتٍ بالمجهول."),
+S("pass","The timetable ___ changed from next term.",["is going to be","is going to","going to be","is gone to be"],"مجهولُ going to: is going to be + p.p."),
+S("pass","Before the renovation, this hall ___ as a library.",["was used","used","was using","is used"],"ماضٍ مجهولٌ: was used as؛ وwas used to معناها معتادٌ على."),
+S("pass","The old file ___ deleted; nobody had asked for that.",["should not have been","should not have","should not been","had not be"],"مجهولُ الناقصِ التامِّ المنفيّ: should not have been + p.p."),
+S("pass","___ corrected in front of others is unpleasant for any student.",["Being","To being","Been","Be"],"‏being + p.p. تصحُّ فاعلًا في أوّلِ الجملة."),
+S("pass","There ___ no changes made to the schedule this week.",["were","was","have","are being"],"الخبرُ جمعٌ ⇒ there were، وmade اختصارُ which were made."),
+S("pass","The form must be filled in ___ a black pen only.",["with","by","from","of"],"‏by للفاعل، وwith للأداة.")
+);
+
+/* ═══ ٤) روابط الزمن — Time Connectors (زيادة ٢) ═══ */
+B.push(
+S("time","___ had he sat down than the bell rang.",["No sooner","Hardly","As soon as","Immediately"],"‏no sooner ... than بناءٌ ثابت، وhardly تُقابَل بـwhen لا بـthan."),
+S("time","___ had we started the section when the power failed.",["Hardly","No sooner","As soon","Immediately after"],"‏hardly ... when بناءٌ ثابتٌ مع قلبِ الترتيب: hardly had we."),
+S("time","Please submit the form ___ Thursday at the latest.",["by","until","till","since"],"‏by لموعدٍ نهائيٍّ لحدثٍ واحد، وuntil لامتدادٍ حتى لحظة."),
+S("time","The evening session runs ___ four to six every Tuesday.",["from","since","between","at"],"‏from ... to للمدّةِ بين وقتَين."),
+S("time","___ he was leaving the hall, the examiner called his name.",["As","Until","By the time","Since"],"‏as = في أثناءِ أن، مثلُ while مع فعلٍ جارٍ."),
+S("time","___ I open this file, I find a mistake I had not noticed.",["Every time","By the time","Until","Since"],"‏every time = كلّما، لعادةٍ تتكرّر مع كلِّ مرّة."),
+S("time","___ you sit the test, start with the reading section.",["The next time","By the time","Until the time","Since the time"],"‏the next time = في المرّةِ القادمةِ التي."),
+S("time","We revised the whole unit and ___ took a short quiz.",["afterwards","after","until","since"],"‏afterwards ظرفٌ يقف وحدَه، وafter رابطٌ يحتاج ما بعدَه."),
+S("time","She marked the papers; ___, we prepared the hall.",["meanwhile","while","during","until"],"‏meanwhile ظرفٌ يقف وحدَه بين جملتَين، وwhile رابطٌ لا يُفصَل بفاصلة."),
+S("time","First read the whole question, ___ look at the options.",["then","than","that","when"],"‏then للترتيب، وthan للمقارنة — واللبسُ بينهما من أكثرِ ما يقع."),
+S("time","He sat the official test three months ___.",["ago","before","since","past"],"‏ago بعد المدّةِ للماضي من الآن، وbefore تحتاج نقطةً سابقة."),
+S("time","You may keep the book ___ you need it.",["as long as","as far as","as soon as","as much as"],"‏as long as = طُولَ ما، للمدّةِ المشروطة."),
+S("time","___ the announcement, the hall became completely silent.",["Following","Follow","Followed","To follow"],"‏following + اسمٌ = بعدَ، وهي صيغةٌ ظرفيّةٌ ثابتة."),
+S("time","___ finishing the first section, he checked the clock.",["On","At","In","With"],"‏on + v-ing = فورَ أن."),
+S("time","All answers must be uploaded ___ midnight.",["no later than","no later","not later","no sooner than"],"‏no later than = في موعدٍ لا يتجاوز؛ وno sooner than معناها لا قبل."),
+S("time","___, he has sat four full mock tests this month.",["So far","So long","By far","Until now that"],"‏so far = حتى الآن؛ وby far لتقويةِ المقارنة."),
+S("time","The official results usually arrive ___ two weeks.",["within","since","until","for"],"‏within + مدّةٌ = في غضون."),
+S("time","He stayed completely calm ___ the whole session.",["throughout","while","since","by"],"‏throughout + اسمٌ = طُولَ، وwhile تحتاج جملة."),
+S("time","The short break is ___ ten and half past ten.",["between","from","among","within"],"‏between A and B لنقطتَين، وamong لثلاثةٍ فأكثر."),
+S("time","He apologized at once, but ___ the examiner had already left.",["by then","by that","until then","since then"],"‏by then = مع ذلك الوقت، وتناسب الماضيَ التامَّ قبلَها.")
+);
+
+/* ═══ ١٥) ترتيب الجملة واكتشاف الخطأ — Word Order / Error ID (زيادة ٢) ═══ */
+B.push(
+S("order","Choose the best word order: is / could you tell me / the examination hall / where",["Could you tell me where the examination hall is?","Could you tell me where is the examination hall?","Could you tell me the examination hall where is?","Where could you tell me is the examination hall?"],"السؤالُ المضمَّنُ يأخذ ترتيبَ الخبر: where + فاعلٌ + فعل، لا ترتيبَ السؤالِ المباشر."),
+S("order","Choose the best word order: up / I / it / looked / in the dictionary",["I looked it up in the dictionary.","I looked up it in the dictionary.","I it looked up in the dictionary.","I looked up in the dictionary it."],"الضميرُ يقع بين الفعلِ وحرفِه في الأفعالِ المركّبةِ المنفصلة: looked it up."),
+S("order","Choose the best word order: such a clear explanation / never / I / have / seen",["Never have I seen such a clear explanation.","Never I have seen such a clear explanation.","Never seen I have such a clear explanation.","I never have seen such a clear explanation."],"إذا تقدّم ظرفُ النفيِ (never, rarely, seldom) انقلبَ الترتيب: never + مساعدٌ + فاعل."),
+S("order","She passed the first section, and ___.",["so did her brother","so her brother did","so does her brother","also did her brother"],"‏so + مساعدٌ + فاعلٌ للموافقةِ في الإيجاب، ويطابق زمنَ الجملةِ الأولى."),
+S("order","I did not finish the last page, and ___.",["neither did he","neither he did","nor he did","either did he"],"‏neither + مساعدٌ + فاعلٌ للموافقةِ في النفي."),
+S("order","You have checked all your answers, ___?",["haven't you","didn't you","don't you","aren't you"],"السؤالُ الذيليُّ يأخذ مساعدَ الجملةِ نفسَه منفيًّا: have ⇒ haven't you."),
+S("order","They ___ agreed to repeat the whole section.",["all","all of","every","each of"],"‏all تتبع الضميرَ مباشرةً: they all agreed؛ وall of تحتاج اسمًا معرَّفًا بعدَها."),
+S("order","Identify the incorrect part: Each of / the students / have / a separate booklet.",["have","Each of","the students","a separate booklet"],"‏each of + جمعٍ يأخذ فعلًا مفردًا: has."),
+S("order","Identify the incorrect part: Despite / he was tired, / he finished / the whole paper.",["Despite","he was tired,","he finished","the whole paper"],"‏despite + اسمٌ أو v-ing؛ ومع الجملةِ نقول although."),
+S("order","Identify the incorrect part: She has / much / friends / in that class.",["much","She has","friends","in that class"],"‏friends معدودٌ جمعٌ ⇒ many لا much."),
+S("order","Identify the incorrect part: I prefer / reading than / writing / in English.",["reading than","I prefer","writing","in English"],"‏prefer A to B لا prefer A than B."),
+S("order","Identify the incorrect part: He is / interesting / in grammar / rules.",["interesting","He is","in grammar","rules"],"من يشعر يوصَف بـ-ed: interested in."),
+S("order","Identify the incorrect part: The both / answers / were / acceptable.",["The both","answers","were","acceptable"],"‏both لا تُعرَّف بـthe قبلَها: both answers أو both of the answers."),
+S("order","Identify the incorrect part: It depends / of the / difficulty / of the passage.",["of the","It depends","difficulty","of the passage"],"‏depend on لا depend of."),
+S("order","Identify the incorrect part: He succeeded / to pass / the test / last month.",["to pass","He succeeded","the test","last month"],"‏succeed تأخذ in + v-ing لا المصدرَ بـto: succeeded in passing."),
+S("order","Identify the incorrect part: Let me / to check / the second / paragraph.",["to check","Let me","the second","paragraph"],"بعد let يأتي المصدرُ بلا to: let me check."),
+S("order","Identify the incorrect part: There is / five minutes / left before / the bell.",["There is","five minutes","left before","the bell"],"الخبرُ جمعٌ ⇒ there are five minutes."),
+S("order","Identify the incorrect part: One of / my friend / failed / the first section.",["my friend","One of","failed","the first section"],"‏one of + جمعٍ معرَّف: one of my friends."),
+S("order","Identify the incorrect part: I have / a good news / for you / this morning.",["a good news","I have","for you","this morning"],"‏news غيرُ معدودٍ فلا تدخلها a: good news."),
+S("order","Identify the incorrect part: He can / to answer / all the questions / in ten minutes.",["to answer","He can","all the questions","in ten minutes"],"بعد الفعلِ الناقصِ مصدرٌ بلا to: can answer.")
+);
+
+/* ═══ ٦) جمل الوصل — Relative Clauses (زيادة ٢) ═══ */
+B.push(
+S("rel","The committee, ___ meets once a month, approved the new timetable.",["which","who","whose","where"],"الهيئةُ شيءٌ لا شخص، وجملةُ الوصلِ غيرُ المحدِّدةِ بعد الفاصلةِ تأخذ which."),
+S("rel","My notes, ___ were in the bag, got wet in the rain.",["which","that","who","whose"],"بعد الفاصلةِ لا تصحُّ that في جملةِ الوصل ⇒ which."),
+S("rel","The teacher with ___ I studied last year has retired.",["whom","who","that","which"],"بعد حرفِ الجرِّ مباشرةً تأتي whom لا who ولا that."),
+S("rel","This is a method the details ___ have never been published.",["of which","of whom","whose","which"],"للأشياءِ نقول the details of which؛ وwhose تتقدّم على موصوفِها لا تتأخّر عنه."),
+S("rel","A room ___ windows face north stays cool all day.",["whose","which","that","of which"],"‏whose تصحُّ للأشياءِ أيضًا بمعنى «الذي نوافذُه»."),
+S("rel","I still do not understand ___ he meant by that answer.",["what","that","which","who"],"‏what = ما، وتحمل موصوفَها معها؛ وthat تحتاج اسمًا سابقًا."),
+S("rel","He finished the section ten minutes early, ___ surprised the examiner.",["which","that","what","who"],"‏which تعود على الجملةِ كلِّها بعد الفاصلة، وthat لا تفعل."),
+S("rel","The students ___ in the front row finished first.",["sitting","sat","who sitting","which sat"],"اختصارُ جملةِ الوصل: who were sitting ⇒ sitting."),
+S("rel","The questions ___ from the old booklet were much easier.",["taken","took","taking","that taking"],"اختصارُ المجهول: which were taken ⇒ taken."),
+S("rel","___ finishes the paper first may leave the hall quietly.",["Whoever","Whomever","Whatever","Whichever"],"‏whoever = من، وهي فاعلُ finishes فلا تصحُّ whomever."),
+S("rel","___ you write in the booklet must be in pen.",["Whatever","Whoever","Whichever","However"],"‏whatever = أيُّ شيءٍ، والمكتوبُ شيءٌ لا شخص."),
+S("rel","Choose ___ option seems clearest to you.",["whichever","whatever","whoever","whomever"],"‏whichever للاختيارِ من عددٍ محدودٍ معلومٍ (الخيارات)."),
+S("rel","He wrote ten essays, ___ were excellent.",["many of which","many of them","many which","which many"],"بعد الفاصلةِ: كمٌّ + of which؛ وof them تحتاج and أو فاصلةً منقوطة."),
+S("rel","Two students were absent, ___ had informed the teacher.",["neither of whom","neither of them","neither of which","none of whom"],"الأشخاصُ ⇒ whom، واثنان ⇒ neither لا none."),
+S("rel","He is one of the students who ___ hardest in the class.",["work","works","working","is working"],"الفعلُ في جملةِ الوصلِ يطابق students الجمعَ لا one."),
+S("rel","Anyone who ___ late will wait outside until the break.",["arrives","arrive","arriving","is arrive"],"‏anyone مفردٌ ⇒ arrives."),
+S("rel","This is the student ___ I helped with the passive yesterday.",["whom","who he","that him","which"],"المفعولُ ⇒ whom، ولا يُعاد الضميرُ بعدَها."),
+S("rel","The reason ___ he withdrew was never explained.",["for which","of which","in which","by which"],"‏the reason for which = السببُ الذي من أجلِه، وwhy تؤدّيها."),
+S("rel","The library, ___ I spent most of last term, has been closed.",["in which","which","where in","that"],"حرفُ الجرِّ + which للمكان: in which = where."),
+S("rel","Those ___ names appear on the list should come forward.",["whose","who","whom","which"],"‏whose للملكيّة: الذين أسماؤهم.")
+);
+
+/* ═══ ٢) أزمنة الماضي — Past Tenses (زيادة ٢) ═══ */
+B.push(
+S("past","Every summer we ___ visit our grandfather in Taif.",["would","will","are","have"],"‏would للعادةِ الماضيةِ المتكرّرة، مثلُ used to."),
+S("past","The answer was obvious, so I ___ to look it up.",["did not need","needed not","had not need","was not need"],"‏did not need to = لم أحتج أصلًا."),
+S("past","It was the first time he ___ a full model in one sitting.",["had sat","sat","has sat","was sitting"],"بعد it was the first time يأتي الماضي التامّ."),
+S("past","I wish I ___ the instructions before I started.",["had read","read","have read","would read"],"‏wish عن ماضٍ فائتٍ ⇒ الماضي التامّ."),
+S("past","If only he ___ revising a week earlier!",["had started","started","has started","would start"],"‏if only للتحسُّرِ على ماضٍ ⇒ had + p.p."),
+S("past","He ___ losing his pencil before every single test.",["was always","always was","has always been","always"],"‏was + always + v-ing للعادةِ المزعجةِ المتكرّرةِ في الماضي."),
+S("past","By then she ___ the whole unit twice.",["had revised","revised","has revised","was revising"],"‏by then نقطةٌ في الماضي سبقَها الحدث ⇒ الماضي التامّ."),
+S("past","He ___ down on the bench for a short rest.",["lay","laid","lied","lain"],"ماضي lie (يستلقي) هو lay؛ وlaid ماضي lay (يضع)، وlied ماضي lie (يكذب)."),
+S("past","She ___ her hand to ask about the second option.",["raised","rose","risen","raise"],"‏raise تأخذ مفعولًا وماضيها raised؛ وrose ماضي rise بلا مفعول."),
+S("past","The bell ___ before I had finished the last page.",["rang","rung","ringed","ring"],"ماضي ring هو rang، وrung تصريفٌ ثالث."),
+S("past","I ___ never ___ such a long passage before that day.",["had / seen","have / seen","did / see","was / seeing"],"‏before that day نقطةٌ في الماضي ⇒ الماضي التامُّ المنفيّ."),
+S("past","He ___ in Abha in 2008 and moved to Riyadh as a child.",["was born","born","is born","has born"],"‏be born مجهولٌ دائمًا، وبزمنٍ ماضٍ معلومٍ ⇒ was born."),
+S("past","___ you check your answers before you handed in the booklet?",["Did","Were","Have","Had"],"سؤالُ الماضي البسيط: Did + فاعلٌ + مصدر."),
+S("past","However hard he tried, he ___ not solve the last item.",["could","can","will","shall"],"ماضي can هو could."),
+S("past","We ___ leave the hall before the results were announced.",["had to","must","have to","must to"],"ماضي must هو had to."),
+S("past","He ___ two full hours revising the passive yesterday.",["spent","spend","was spending","has spent"],"‏spend + مدّةٌ + v-ing، وبزمنٍ ماضٍ منتهٍ ⇒ spent."),
+S("past","It ___ him almost an hour to finish the reading section.",["took","take","was taking","has taken"],"‏it took + شخصٌ + مدّةٌ + to + مصدر."),
+S("past","___ three spelling mistakes on the very first page.",["There were","There was","It were","There have"],"الخبرُ جمعٌ في زمنٍ ماضٍ ⇒ there were."),
+S("past","The session ___ at eight and ended at half past nine.",["began","begun","begin","was beginning"],"ماضي begin هو began، وbegun تصريفٌ ثالث."),
+S("past","He ___ to the centre yesterday to collect the certificate.",["went","has gone","was going","had gone"],"‏yesterday زمنٌ ماضٍ منتهٍ ⇒ الماضي البسيط.")
+);
+
 window.STEP_BANK = B;
 })();
