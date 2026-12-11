@@ -15,6 +15,7 @@
 <script src="seen-cap.js"></script>
 <script src="pace.js?v=20261009"></script>
 <script src="book-en9.js?v=20261009"></script>
+<script src="rev-en9.js?v=20261211"></script>
 <script src="study-en4.js?v=20261009"></script>
 <style>
   :root{
@@ -66,7 +67,7 @@
   .ftab th{background:var(--bg);color:var(--muted);font-size:.78rem;letter-spacing:.4px}
   .locked{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 18px;text-align:center;color:var(--muted)}
 </style>
-<script src="build-check.js?v=722084167a" defer></script>
+<script src="build-check.js?v=0472c0634f" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -4376,6 +4377,13 @@ function genN(gens, n){
    مولّدٍ نفسِه لا من اسمِه، فلا يوصف سؤالٌ بغيرِ ما يسأل عنه.
    (طلبُ الأب ٢٥ سبتمبر ٢٠٢٦: «سوّ تفصيل المهارات لصفحات المنهج».) */
 var GEN_AR = {
+  rv4Gram:  "مراجعة و٤: قواعد الورقة",
+  rv4Vocab: "مراجعة و٤: مفردات الورقة",
+  rv5Gram:  "مراجعة و٥: قواعد الورقة",
+  rv5Pass:  "مراجعة و٥: المبني للمجهول",
+  rv5Spell: "مراجعة و٥: الإملاء",
+  rv6Gram:  "مراجعة و٦: قواعد الورقة",
+  rv6Vocab: "مراجعة و٦: مفردات الورقة",
   u1Freq: "مفردات: ظروف التكرار ونسبتها",
   u1FreqCompare: "مفردات: مقارنة ظروف التكرار",
   u1Place: "قواعد: موضع ظرف التكرار في الجملة",
@@ -4455,7 +4463,51 @@ if(!NAMES[who]){
     '<div id="panels"></div>'+
     '<footer>الإنجليزي · ثالث متوسط · <span class=ltr>SuperGoal 3</span> · مطابق لكتاب الطالب</footer>';
 
+
+/* ═══ أوراقُ مراجعةِ المعلِّمة — ١١ ديسمبرَ ٢٠٢٦ ══════════════
+   بنودٌ ثابتةٌ لا مولَّدةٌ: نقلٌ حرفيٌّ من ثلاثِ أوراقٍ أرسلها الأبُ
+   (rev-en9.js وفيه شرحُ النقلِ وعيوبُ الأوراقِ الموجودةُ فيها).
+
+   والخلطُ هنا لا في البنك: الصوابُ يُحفظُ أوّلًا دائمًا (قاعدةُ بنوكِ
+   الموقع)، وrevPick يخلطُ الخيارات ويردُّ موضعَ الصواب — وgenN
+   يخلطُ ترتيبَ الأسئلةِ نفسها ويقدِّمُ الأقلَّ عرضًا. فطلبُ الأبِ
+   «لخبط في ترتيب الاسألة وترتيب الخيارات» مُستوفًى بالآلةِ نفسِها. */
+function revPick(key){
+  var B = (window.REV_EN9 || {})[key] || [];
+  if(!B.length) return null;
+  var it = B[Math.floor(Math.random() * B.length)];
+  var right = it[1][0], o = it[1].slice();
+  shuffle(o);
+  return [en(it[0]), o.map(en), o.indexOf(right), it[2]];
+}
+function rv4Gram(){  return revPick("u4gram");  }
+function rv4Vocab(){ return revPick("u4vocab"); }
+function rv5Gram(){  return revPick("u5gram");  }
+function rv5Pass(){  return revPick("u5pass");  }
+function rv5Spell(){ return revPick("u5spell"); }
+function rv6Gram(){  return revPick("u6gram");  }
+function rv6Vocab(){ return revPick("u6vocab"); }
+var RV4 = [rv4Gram, rv4Gram, rv4Vocab];
+var RV5 = [rv5Gram, rv5Gram, rv5Pass, rv5Spell];
+var RV6 = [rv6Gram, rv6Gram, rv6Gram, rv6Vocab];
+
   var CFG = {
+    rv4:{tab:"و٤ Revision", gens:RV4, n:12, label:"إنجليزي م٣ — مراجعة الوحدة 4",
+      intro:'<b>📝 ورقةُ المراجعة — <span class=ltr>Unit 4: What Do I Need to Buy?</span></b> '+
+        'نفسُ أسئلةِ ورقتِك حرفًا بحرفٍ — <b>٤٣ بندًا</b>، والترتيبُ والخياراتُ تُخلَط كلَّ مرّة.'+
+        '<div style="margin-top:8px;line-height:2">قواعدُها: <span class=ltr>How much / How many</span> · '+
+        '<span class=ltr>much / many / a few / a little</span> · <span class=ltr>something / anything / nothing</span> · '+
+        'الضمائرُ الانعكاسيّةُ · ومفرداتُ الطعام.</div>'},
+    rv5:{tab:"و٥ Revision", gens:RV5, n:12, label:"إنجليزي م٣ — مراجعة الوحدة 5",
+      intro:'<b>📝 ورقةُ المراجعة — <span class=ltr>Unit 5: Since When?</span></b> '+
+        'نفسُ أسئلةِ ورقتِك حرفًا بحرفٍ — <b>٥١ بندًا</b>، والترتيبُ والخياراتُ تُخلَط كلَّ مرّة.'+
+        '<div style="margin-top:8px;line-height:2">قواعدُها: الماضي البسيطُ مقابلَ الحاضرِ التامّ · '+
+        '<span class=ltr>for / since</span> · المبنيُّ للمجهول · والإملاءُ (<span class=ltr>Orthography</span>).</div>'},
+    rv6:{tab:"و٦ Revision", gens:RV6, n:12, label:"إنجليزي م٣ — مراجعة الوحدة 6",
+      intro:'<b>📝 ورقةُ المراجعة — <span class=ltr>Unit 6: Do You Know Where It Is?</span></b> '+
+        'نفسُ أسئلةِ ورقتِك حرفًا بحرفٍ — <b>٥١ بندًا</b>، والترتيبُ والخياراتُ تُخلَط كلَّ مرّة.'+
+        '<div style="margin-top:8px;line-height:2">قواعدُها: المقارنةُ والتفضيلُ · <span class=ltr>as … as</span> · '+
+        'أداةُ التعريفِ <span class=ltr>the</span> ومتى تُحذَف · ومفرداتُ المدينةِ والمواصلات.</div>'},
     allu:{tab:"اختبار شامل 📝", gens:ALLU, n:12, intro:"<b>اختبار شامل</b> على الوحدات <span class=ltr>1–3</span> من كتابك.", label:"إنجليزي م٣ — شامل و1-3"},
     u1: {tab:"1 Lifestyles", gens:U1, n:10, intro:"<b><span class=ltr>Unit 1 — Lifestyles</span> (ص <span class=ltr>2–11</span>):</b> المضارع البسيط للعادات، وظروف التكرار ومواضعها، وأسئلة <span class=ltr>How often / How much / How long</span>، و<span class=ltr>All / Both / Neither / None</span>، والترابط بالضمائر.", label:"إنجليزي م٣ — Unit 1"},
     u2: {tab:"2 Life Stories", gens:U2, n:10, intro:"<b><span class=ltr>Unit 2 — Life Stories</span> (ص <span class=ltr>12–21</span>):</b> الماضي البسيط وأسئلته، و<span class=ltr>be + born</span> والمبني للمجهول، و<span class=ltr>used to</span>، وجمل <span class=ltr>when</span>، وحروف الجرّ، و<span class=ltr>used to</span> بصيغها الثلاث، وأفعال الماضي، وقطعة <span class=ltr>The King of Saudi Arabia</span>.", label:"إنجليزي م٣ — Unit 2"},
@@ -4517,8 +4569,15 @@ if(!NAMES[who]){
      اختبارًا، وهو قد جرَّب هذي الأسئلةَ وأخطأها فلا يُفيده تكرارُ
      التجربةِ وحدَها. ومقابلةُ الخطأِ بالصوابِ صريحةً هي ما ينقصه:
      فجدولُ «لا تقل / قل» يقابل ما اختاره فعلًا بما يصحّ. */
-  CHAPS = Object.assign({ dose:{ name:"💊 الجرعة", ids:["doseq","dosef"],
-    unit:'💊 <b>الجرعة المركَّزة</b> — بابان من قياسِ أخطائك أنت، لا من ترتيبِ الكتاب' } }, CHAPS);
+  /* ═══ أوراقُ المراجعةِ الثلاثُ — ١١ ديسمبرَ ٢٠٢٦ ══════════════════
+     أرسل الأبُ أوراقَ معلّمتِه الثلاثَ قبلَ اختبارِه بيومَين. وموضعُها
+     صدرُ الشريطِ لا ذيلُه: هي أقربُ ما يحتاجه اليومَ، وبعد الاختبارِ
+     تبقى في موضعِها فلا تُحذَف — أسئلةُ الكتابِ نفسِها لا تُفسِدها. */
+  CHAPS = Object.assign({ rev:{ name:"📝 أوراق المراجعة", ids:["rv4","rv5","rv6"],
+    unit:'📝 <b>أوراقُ مراجعةِ معلّمتك</b> — <span class="ltr">SG3 Revision</span> الوحدات '+
+         '<span class="ltr">4 · 5 · 6</span> · ١٤٥ بندًا منقولةً حرفًا بحرف' } },
+    Object.assign({ dose:{ name:"💊 الجرعة", ids:["doseq","dosef"],
+    unit:'💊 <b>الجرعة المركَّزة</b> — بابان من قياسِ أخطائك أنت، لا من ترتيبِ الكتاب' } }, CHAPS));
 
   CFG.doseq = { tab:"صياغة السؤال ❓", gens:DOSE_Q, n:12,
     label:"إنجليزي م٣ — جرعة: صياغة السؤال",
@@ -4544,7 +4603,16 @@ if(!NAMES[who]){
 
   /* وتُفتح الجرعةُ أوّلًا: هي أوّلُ بابٍ في الشريطِ وهي من قياسِ أخطائِه
      هو. وكان يُفتح الفتريُّ قبلَها، ونُزع في ١٩ أكتوبر ٢٠٢٦. */
-  var curCh = "dose", curId = "doseq";
+  /* ═══ وأوراقُ المراجعةِ هي المفتوحةُ حتّى يمضيَ الاختبار ═══════════
+     أرسلها الأبُ في ١١ ديسمبرَ وقال إنّ الاختبارَ بعد يومَين. فهي ما
+     يحتاجه حسنٌ اليومَ، لا الجرعة. ⚠️ والمدّةُ تنتهي بنفسِها في ١٥
+     ديسمبرَ فتعود الجرعةُ هي المفتوحة — لأنّ تحويلًا يدويًّا يُنسى،
+     فيبقى يُفتَح له على ورقةٍ مضى اختبارُها شهرًا. والتبويبُ يبقى في
+     الشريطِ بعدَها فلا يضيع، إنّما لا يتصدّر. */
+  var REV_UNTIL = Date.parse("2026-12-15T00:00:00+03:00");
+  var REV_ON = (Date.now() < REV_UNTIL) && !!(window.REV_EN9);
+  var curCh = REV_ON ? "rev" : "dose",
+      curId = REV_ON ? "rv4" : "doseq";
 
   function panelOf(id){
     var pan = document.getElementById("p_"+id);
