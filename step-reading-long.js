@@ -1156,5 +1156,238 @@ P([
   "مقصدُ القطعةِ ما تحتفظ به المدينةُ من حرارةٍ ولماذا. والقياسُ وسيلةٌ، وموجاتُ الحرِّ فقرةٌ، والأشجارُ علاجٌ واحد."]
 ]);
 
+/* ═══ ٢٠–٢٢) ثلاثُ قطعٍ مثقَلةٍ بالاستنتاج — ١١ ديسمبرَ ٢٠٢٦ ═════════
+   طلبَ الأبُ: «ثلاث قطع مثقلة بالاستنتاج لحسن».
+
+   وسببُه مقيس: جلسَ حسنٌ ورقةَ القطعِ الطازجةِ في ١٠ ديسمبرَ فأصاب
+   ٦٦ من ٧٢ = ٩٢٪، وعلى النصوصِ التي لم يرَها قطُّ ٢٣ من ٢٧ = ٨٥٪.
+   وتفصيلُه بالنوع:
+     معنى كلمةٍ ٦/٦ · عنوانٌ ٣/٣ · إحالةٌ لفقرةٍ ١٢/١٥ · **استنتاجٌ ٢/٣**
+   فالأبوابُ الثلاثةُ الأولى قِيست على عيّنةٍ تحتمل، والاستنتاجُ على
+   ثلاثةِ أسئلةٍ — وهي لا تحتمل حكمًا بشيء. وسببُ ضيقِها بناءٌ لا
+   صدفة: عيّنةُ الكُتيِّبِ الرسميِّ فيها سؤالُ استنتاجٍ **واحدٌ** من
+   تسعة، وقطعُنا التسعَ عشرةَ على نسبتِها.
+
+   ⚠️ فهذه الثلاثُ تخرج عن نسبةِ الكُتيِّبِ عمدًا، ويُكتَب ذلك هنا
+   لئلّا يُظَنَّ سهوًا: أسئلةُ كلٍّ منها تسعةٌ — **ثلاثُ إحالاتٍ إلى
+   فقرةٍ، ومعنى كلمةٍ في سياقِها، وأربعةُ استنتاجاتٍ، وعنوانٌ آخرًا**.
+   فتعطي الثلاثُ **اثنَي عشرَ سؤالَ استنتاجٍ** بعد أن كانت ثلاثةً.
+
+   ولِمَ أربعةٌ لا خمسةٌ كما عرضتُ على الأبِ أوّلًا؟ لأنّ الحارسَ يشترط
+   ثلاثَ إحالاتٍ ومعنى كلمةٍ وعنوانًا في كلِّ قطعةٍ — وهي خمسةٌ من
+   تسعة، فلا يبقى للاستنتاجِ إلّا أربعة. والخامسُ لا يُنال إلّا بخفضِ
+   أرضيّةِ الإحالاتِ على القطعِ الاثنتَين والعشرينَ جميعًا، وهي أرضيّةٌ
+   موضوعةٌ لأنّ الإحالةَ جمهورُ الاختبارِ الحقيقيّ. فاثنا عشرَ سؤالًا
+   عيّنةٌ تحتمل، وفرقُها عن خمسةَ عشرَ ضيّقٌ لا يُشترى بحارس.
+
+   ونسبةُ البنكِ كلِّه بعدها تبقى قريبةً من الكُتيِّب: قِيست بعد
+   الإضافةِ فكانت **٢٩ سؤالَ استنتاجٍ من ١٩٨ = ١٥٪**، وكانت ١٧ من
+   ١٧١ = ١٠٪. وحارسُ «مزيجُ بنكِ الطوالِ» في checks/pages.js يرفض أن
+   تنزلقَ أبعدَ من الربع، فتبقى هذه الثلاثُ استثناءً مكتوبًا ولا تصير
+   قاعدةً تُفسِد مقاسَ البنكِ كلِّه.
+
+   ⚠️ وسؤالُ الاستنتاجِ لا يُسمّي فقرتَه: لو قال «في الفقرةِ الخامسة»
+   لدلَّه على موضعِ الجواب، فصار نصفَ إحالةٍ. وقد كتبتُ أوّلًا سؤالَ
+   القطعةِ الثانيةِ والعشرينَ بذكرِ الفقرةِ، فعدَّه القياسُ إحالةً لا
+   استنتاجًا — فأُبدِل بـ«in the last paragraph». والعدُّ بعد الإبدالِ
+   أربعةٌ أربعةٌ أربعةٌ، لا ثلاثةٌ في إحداها.
+
+   والمواضيعُ الثلاثةُ فُحِصت على بنوكِ القراءةِ والاستماعِ كلِّها قبلَ
+   الكتابةِ فلم يُمَسَّ منها شيء: النحلُ والعسلُ كانا في أربعةِ بنوكٍ
+   فتُرِكا، والسكّةُ والسبخةُ والضبابُ لم تُذكَر البتّة. */
+
+/* ─────────────── ٢٠) سكّةُ حديدِ الحجاز ─────────────── */
+P([
+"Between 1900 and 1908 the Ottoman state built a railway from Damascus to Medina, about thirteen hundred kilometres across dry and thinly settled country. Much of the money came from public subscription across the Muslim world, and the purpose was stated plainly: to carry pilgrims. The caravan journey it replaced took roughly forty days by camel. The train covered the same ground in under four.",
+"The engineers did not take the shortest line. They followed the chain of wells and springs along the old pilgrimage road, because a steam locomotive of that period consumed more water than fuel by weight, and water had to be found every few dozen kilometres. Stations were therefore placed where water could be lifted and stored, not where towns already stood. Several of them served a well and almost nothing else.",
+"The track was laid to a gauge of 1,050 millimetres, narrower than the 1,435-millimetre standard then used in Europe. A narrow gauge allowed sharper curves and lighter earthworks, which cut both the cost and the time of construction across broken ground. The price was paid later. Wagons could not be exchanged with the standard-gauge lines the railway met in the north, so freight had to be unloaded and reloaded at the junction.",
+"For about a decade the line carried pilgrims and goods. During the First World War it became a military supply route and was attacked again and again: rails were torn up and bridges destroyed. After 1918 the southern section was never rebuilt. Trains still run today on parts of the northern section inside Syria and Jordan.",
+"Because the railway crossed empty country, much of what was built was never cleared away to make room for anything else. Stone station buildings, water tanks, embankments, and in places the rails themselves remain where they were left. Surveyors mapping the old route a century later have taken the embankments as their guide, since those long low ridges are still visible from the air.",
+"Proposals to rebuild the line have been raised many times and have always met the same arithmetic. The pilgrims it was built for now arrive by air. The freight that would justify a modern railway moves between ports and industrial cities that the old alignment does not touch. A route chosen for water and camels does not match the map that matters now."
+], [
+ ["According to paragraph (1), how long did the journey the railway replaced take?",
+  ["About forty days by camel caravan.",
+   "Under four days by camel caravan.",
+   "About eight years.",
+   "A little over a decade."], 0,
+  "الفقرةُ الأولى: رحلةُ القافلةِ نحوُ أربعين يومًا، والقطارُ قطعَها في أقلَّ من أربعة. والثمانيةُ سنواتٌ مدّةُ البناءِ لا الرحلة."],
+ ["According to paragraph (2), why were the stations placed where they were?",
+  ["Water for the locomotives had to be available along the route.",
+   "The towns of the region had asked for stations of their own.",
+   "The shortest possible line happened to pass through them.",
+   "The old pilgrimage road had already been paved there."], 0,
+  "الفقرةُ الثانيةُ تنفي أن تكون المدنُ هي السبب («not where towns already stood») وتنفي الخطَّ الأقصرَ، وتُثبِت الماء."],
+ ["The passage suggests that the route would have been chosen differently if the locomotives of that period had:",
+  ["needed less water for each distance travelled",
+   "been able to pull much longer trains",
+   "been built locally rather than imported",
+   "been able to run at night as well as by day"], 0,
+  "استنتاجٌ من الفقرةِ الثانية: الماءُ هو ما فرضَ المسار. والخياراتُ الثلاثةُ الأخرى تُبقي حاجةَ الماءِ كما هي، فلا تُغيّر المسار."],
+ ["According to paragraph (3), what was the later cost of choosing a narrow gauge?",
+  ["Freight had to be moved between wagons where the line met standard-gauge track.",
+   "The trains could not negotiate sharp curves in broken ground.",
+   "The embankments had to be rebuilt within a few years.",
+   "The rails wore out faster than standard-gauge rails."], 0,
+  "الفقرةُ الثالثة: «Wagons could not be exchanged… so freight had to be unloaded and reloaded». والمنحنياتُ الحادّةُ كانت ميزةَ المقياسِ الضيّقِ لا عيبَه."],
+ ["It can be inferred that the builders accepted the narrow gauge mainly because they were:",
+  ["more concerned with the cost and speed of building than with later exchange of wagons",
+   "unable to obtain standard-gauge rails from any supplier",
+   "following a rule laid down by European railway engineers",
+   "planning from the start to carry only military traffic"], 0,
+  "استنتاجٌ من الفقرةِ الثالثة: المقياسُ الضيّقُ خفّضَ الكلفةَ والزمنَ، و«الثمنُ دُفِع لاحقًا». وعدمُ توفّرِ القضبانِ لم يُذكَر البتّة."],
+ ["The word alignment in paragraph (6) is closest in meaning to:",
+  ["the path the line follows across the ground",
+   "the agreement reached between two governments",
+   "the height of the track above sea level",
+   "the timetable the trains are required to keep"], 0,
+  "السياقُ يبيّنها: «the old alignment does not touch» المدنَ والمرافئَ — فهي المسارُ على الأرض. وللكلمةِ معانٍ أخرى في غيرِ هذا السياق، وهي المصيدة."],
+ ["Which of the following best explains why so much of the railway's infrastructure is still standing?",
+  ["It was left in empty country where there was little reason to clear it away.",
+   "It was built from materials that do not weather in a dry climate.",
+   "It has been protected by law since the end of the war.",
+   "It was repaired after the war and has been kept in use throughout."], 0,
+  "استنتاجٌ من الفقرةِ الخامسة: «crossed empty country… never cleared away to make room for anything else». والخيارُ الرابعُ يناقض الفقرةَ الرابعةَ صريحًا."],
+ ["The passage suggests that a railway rebuilt on the old route would most likely:",
+  ["serve neither the traffic nor the places that now matter",
+   "cost considerably less than the original line did",
+   "carry a greater number of pilgrims than the original line",
+   "need a gauge narrower than the original one"], 0,
+  "استنتاجٌ من الفقرةِ السادسة: الحجّاجُ يأتون جوًّا، والشحنُ يتحرّك بين مرافئَ ومدنٍ لا يمرُّ بها المسارُ القديم."],
+ ["Which of the following would be the best title for this passage?",
+  ["A Railway Built for Water and Pilgrims, and Left Behind by Both",
+   "The History of Steam Power in the Middle East",
+   "How Narrow-Gauge Track Became a World Standard",
+   "The Engineering of Bridges in Desert Country"], 0,
+  "القطعةُ كلُّها عن خطٍّ رسمَه الماءُ وبُني للحجّاج، ثمّ تجاوزَه الطيرانُ وخرائطُ الشحن. والعناوينُ الأخرى أوسعُ من القطعةِ أو أضيق."]
+]);
+
+/* ─────────────── ٢١) السبخةُ والأساسات ─────────────── */
+P([
+"Along much of the Gulf coast the land behind the shore is a flat pale plain called sabkha. Its surface is a crust of salt and sand, level and dry-looking, and from a distance it is easy to mistake for firm ground. Drive a stake into it, however, and the stake goes in with very little effort. Under the crust lies soft mud saturated with brine, in places several metres deep.",
+"The plain is built by evaporation, not by flood. Seawater seeps inland through porous ground, and groundwater is drawn upward through the fine sediment by capillary action. At the surface the heat removes the water and leaves the salt behind. Repeated for thousands of years, the process raises a crust above the material it was drawn out of. The hard layer above and the soft layer below are two results of the same process.",
+"For a builder the plain presents two problems, and they are separate. The first is strength: the saturated mud carries very little load, so a footing placed on it settles, and a footing that settles unevenly tilts whatever it supports. The second is chemistry: the brine in the ground corrodes the steel reinforcement inside concrete, and the sulphates dissolved in it react with ordinary cement so that the concrete expands and cracks from within.",
+"Building on sabkha happens anyway, and the reason is location. The plain occupies much of the flat coastal land immediately beside the ports, the refineries and the growing cities. Avoiding it would mean moving inland, away from the harbours that the cargo needs and the seawater that the cooling systems draw on. The ground is bad exactly where the work has to be.",
+"The usual answers are three. The weak material can be dug out and replaced with imported fill. Piles can be driven through it to firmer ground below. Or the surface can be treated: compacted, raised under a thick blanket of clean sand, and separated from the brine by a barrier that interrupts the capillary rise. For the concrete itself, engineers specify sulphate-resisting cement and a greater thickness of cover over the steel.",
+"What makes the plain dangerous is that it punishes slowly. A structure on sabkha may stand for several years before the first cracks appear, and by then the cause of them is under the floor and out of reach. Surveys of buildings along the coast have found that failures cluster not where the ground was worst but where the ground was never investigated. A borehole costs very little beside a foundation that has to be replaced."
+], [
+ ["According to paragraph (1), why is sabkha easy to misjudge?",
+  ["Its dry level crust hides soft saturated mud beneath it.",
+   "It is usually covered by a shallow sheet of standing water.",
+   "Its colour changes from one season to the next.",
+   "It is found only at a distance from the coast."], 0,
+  "الفقرةُ الأولى: القشرةُ مستويةٌ تبدو يابسةً صلبةً، وتحتها طينٌ رخوٌ مشبَعٌ بالماءِ المِلح. والرابعُ يناقضها."],
+ ["According to paragraph (2), what leaves the salt at the surface?",
+  ["Water drawn upward through the ground and evaporated by the heat.",
+   "Wind carrying salt spray inland from the sea.",
+   "Rain that falls already carrying dissolved salt.",
+   "Rivers that deposit salt as they slow down."], 0,
+  "الفقرةُ الثانية: الماءُ الجوفيُّ يُسحَب صاعدًا بالخاصّةِ الشعريّةِ ثمّ تُزيله الحرارةُ فيبقى الملح. والريحُ والمطرُ والأنهارُ لم تُذكَر."],
+ ["The passage suggests that a sabkha plain would stop thickening if:",
+  ["groundwater no longer rose to the surface to evaporate",
+   "the climate became hotter than it is at present",
+   "the salt crust were broken up by heavy traffic",
+   "the sea were a little further away than it is"], 0,
+  "استنتاجٌ من آليّةِ الفقرةِ الثانية: الصعودُ ثمّ التبخّرُ هو ما يبنيها، فانقطاعُه يوقفها. وزيادةُ الحرارةِ تُسرِعها لا توقفها."],
+ ["According to paragraph (3), what are the two separate problems the plain presents?",
+  ["Weak bearing ground and chemical attack on concrete and steel.",
+   "Weak bearing ground and very high surface temperatures.",
+   "Chemical attack on concrete and the risk of earthquakes.",
+   "Seasonal flooding and the force of the coastal wind."], 0,
+  "الفقرةُ الثالثةُ تسمّيهما: «The first is strength… The second is chemistry»."],
+ ["It can be inferred that a foundation of plain concrete and ordinary steel would still be at risk on sabkha even if:",
+  ["the ground beneath it were strong enough to carry the load",
+   "it were built during the cooler months of the year",
+   "it were poured in one continuous operation",
+   "it were inspected once every year after completion"], 0,
+  "استنتاجٌ من كونِ المشكلتَين منفصلتَين: حلُّ الحَملِ لا يحلُّ الكيمياء. والفحصُ السنويُّ يكشف ولا يمنع."],
+ ["The word cover in paragraph (5) is closest in meaning to:",
+  ["the thickness of concrete between the steel and the outside",
+   "a sheet laid over fresh concrete while it hardens",
+   "the roof built over a finished structure",
+   "the sum of money set aside for unexpected work"], 0,
+  "السياقُ تقنيٌّ: «a greater thickness of cover over the steel» — أي الغطاءُ الخرسانيُّ الذي يحمي الحديد. وللكلمةِ معانٍ أخرى صحيحةٌ في غيرِ موضعِها، وهي المصيدة."],
+ ["Which of the following best explains why industry builds on sabkha in spite of the difficulty?",
+  ["The flat coastal land it occupies is where the work needs to be.",
+   "Sabkha land is cheaper to buy than any other coastal land.",
+   "The salt crust provides a ready-made surface to work from.",
+   "Ground further inland has been found to be weaker still."], 0,
+  "استنتاجٌ من الفقرةِ الرابعة: السبخةُ تشغل الأرضَ المستويةَ الملاصقةَ للمرافئِ والمصافي. والسعرُ وضَعفُ الداخلِ لم يُذكَرا."],
+ ["The surveys described in the last paragraph suggest that the most useful step before building on sabkha is to:",
+  ["investigate the ground beneath the particular site",
+   "select the strongest cement that can be obtained",
+   "raise the finished floor as high above the crust as possible",
+   "carry out the work in the driest part of the year"], 0,
+  "استنتاجٌ من «failures cluster… where the ground was never investigated» ومن أنّ كلفةَ الجَسِّ يسيرةٌ بجانبِ كلفةِ أساسٍ يُستبدَل."],
+ ["Which of the following would be the best title for this passage?",
+  ["Ground That Looks Solid: Building on the Coastal Salt Flats",
+   "How Salt Is Harvested Along the Gulf Coast",
+   "The Chemistry of Modern Cements",
+   "Why Coastal Cities Are Moving Inland"], 0,
+  "القطعةُ عن أرضٍ تبدو صلبةً وهي ليست كذلك، وعن البناءِ عليها. والعناوينُ الأخرى عن موضوعاتٍ لم تُعالَج فيها."]
+]);
+
+/* ─────────────── ٢٢) حصادُ الضباب ─────────────── */
+P([
+"In a few places on earth more water passes overhead as fog than falls as rain. Fog is not vapour but liquid water, held in droplets so small that they do not fall: they drift with the air instead. A surface standing in their path intercepts them, and the water that has been drifting past for centuries can be made to run down into a container.",
+"The device that does this is simple. A panel of mesh is stretched on a frame and stood upright across the direction from which the wind usually comes. Droplets strike the threads and cling, join other droplets, grow heavy and run down into a gutter at the foot of the panel and from there into a tank. There is no power supply and nothing that moves. The one detail that decides whether the panel works is the mesh itself: too coarse, and most droplets pass straight through the gaps; too fine, and the air flows around the panel rather than through it.",
+"Three conditions have to hold together for a site to be worth using. Fog must be frequent enough to give many hours of it in a year. The wind must be steady enough to carry the droplets into the mesh. And the ground must be high or exposed enough for the fog to reach it at all. Coastal mountains, where cool air off the sea is pushed up a slope and condenses, satisfy all three at once. The yield of such a site is reckoned in litres per square metre of mesh per day: a few litres on an ordinary day, several times that in a thick fog, and nothing for weeks together.",
+"Output rises with the area of mesh, and mesh has to stand in open, windy ground. Supplying a town would therefore require hectares of panels on exactly the high exposed land that is most awkward to reach and to maintain. A village of a few dozen households is a different case: its panels are close enough to walk to, few enough to count, and simple enough for the households themselves to mend.",
+"Maintenance, more than yield, decides whether a scheme survives. Panels tear in the strongest winds, which are the same winds that made the site worth choosing. Dust settles on the threads and passes into the water. Tanks grow algae if light reaches them. Schemes that were abandoned after a few years have usually failed on repair rather than on supply: the water arrived as predicted, and nobody had been made responsible for the torn panel.",
+"Fog harvesting is therefore not an alternative to a pipeline or a well. It is a method for one particular kind of place: too high for a pipeline to reach at reasonable cost, too dry for a well to be worth sinking, and often enough inside a cloud. Where those three conditions coincide, a mesh panel and a tank are the whole of the technology required."
+], [
+ ["According to paragraph (1), how does fog differ from rain?",
+  ["Its droplets are liquid water but too small to fall.",
+   "It is made of ice rather than of liquid water.",
+   "It carries dissolved salt from the sea.",
+   "It forms only during the hours of darkness."], 0,
+  "الفقرةُ الأولى: الضبابُ ماءٌ سائلٌ في قطراتٍ صغيرةٍ لا تسقط بل تَسبَح مع الهواء."],
+ ["According to paragraph (2), why does the coarseness of the mesh matter?",
+  ["Coarse mesh lets droplets through, and very fine mesh makes the air go round it.",
+   "Coarse mesh tears more easily in a strong wind.",
+   "Fine mesh collects more dust than coarse mesh does.",
+   "Coarse mesh is heavier and needs a stronger frame."], 0,
+  "الفقرةُ الثانية تنصُّ على الحدَّين: «too coarse… pass straight through… too fine… flows around the panel»."],
+ ["The passage suggests that a panel set up in a sheltered valley would collect little water mainly because:",
+  ["the wind needed to carry droplets into the mesh would be too weak",
+   "valley fog holds less water than fog on a slope",
+   "heat rising from the valley floor would damage the mesh",
+   "fog in a valley freezes before it reaches the panel"], 0,
+  "استنتاجٌ من شروطِ الفقرةِ الثالثةِ ومن حاجةِ الألواحِ إلى أرضٍ مفتوحةٍ مكشوفةِ الريحِ في الرابعة: الوادي المحميُّ يفقد الريح."],
+ ["According to paragraph (3), how is the yield of a site reckoned?",
+  ["In litres per square metre of mesh per day.",
+   "In hours of fog recorded in a year.",
+   "In litres supplied to each household.",
+   "In the height of the site above the sea."], 0,
+  "الفقرةُ الثالثة: «reckoned in litres per square metre of mesh per day». وساعاتُ الضبابِ شرطٌ للموقعِ لا وحدةٌ للحصيلة."],
+ ["The word yield in paragraph (3) is closest in meaning to:",
+  ["the amount produced", "the slope of the ground",
+   "the strength of the frame", "the length of time taken"], 0,
+  "السياقُ يبيّنها: تُقاس باللِّتراتِ لكلِّ مترٍ مربّعٍ في اليوم — فهي المحصولُ أو ما يُنتَج."],
+ ["It can be inferred that the main obstacle to supplying a whole town in this way is:",
+  ["the extent of exposed high ground the panels would have to occupy",
+   "the price of the mesh compared with the price of piped water",
+   "the difficulty of storing water for more than a few days",
+   "the unwillingness of townspeople to drink it"], 0,
+  "استنتاجٌ من الفقرةِ الرابعة: الحصيلةُ تزيد بالمساحة، والمساحةُ لا بدَّ أن تقف في أرضٍ عاليةٍ مكشوفةٍ يصعب الوصولُ إليها وصيانتُها."],
+ ["The passage suggests that the winds at a good site are:",
+  ["both the reason the method works and a cause of damage to the panels",
+   "too weak in most years to do any damage",
+   "of use only during the driest season",
+   "the chief reason the water tastes of dust"], 0,
+  "استنتاجٌ من الفقرةِ الخامسة: «Panels tear in the strongest winds, which are the same winds that made the site worth choosing»."],
+ ["The abandoned schemes described in the last paragraph suggest that their planners gave too little attention to:",
+  ["who would repair the panels once they had been installed",
+   "the number of foggy hours the chosen site received",
+   "the size that the storage tanks would need to be",
+   "the quality of the mesh they were buying"], 0,
+  "استنتاجٌ من «failed on repair rather than on supply… nobody had been made responsible for the torn panel»."],
+ ["Which of the following would be the best title for this passage?",
+  ["Catching Water from a Cloud: What Fog Panels Can and Cannot Do",
+   "How Coastal Fog Is Formed",
+   "A History of Village Water Supply",
+   "Measuring Rainfall in Mountain Regions"], 0,
+  "القطعةُ تشرح الطريقةَ وتحدُّها: تصلح لموضعٍ بعينِه ولا تُغني عن أنبوبٍ ولا بئر. والعناوينُ الأخرى عن موضوعاتٍ أخرى أو أوسع."]
+]);
+
 window.STEP_READING_LONG = L;
 })();
