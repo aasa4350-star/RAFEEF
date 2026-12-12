@@ -292,7 +292,7 @@ window.REV_EN9 = {
      ["(s)", "(z)", "(x)", "(t)"],
      "‏consumers المستهلكون — بالسين."],
     ["Choose the correct letters: He lives in a br__ck house.",
-     ["(i)", "(e)", "(o)", "(a)"],
+     ["(i)", "(e)", "(o)", "(a )"],
      "‏brick الطوب."],
     ["Choose the correct letters: There's a p__rtable CD player in the kitchen.",
      ["(o)", "(a)", "(i)", "(e)"],
