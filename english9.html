@@ -66,8 +66,34 @@
   .ftab th,.ftab td{border:1px solid var(--line);padding:4px 8px;text-align:left}
   .ftab th{background:var(--bg);color:var(--muted);font-size:.78rem;letter-spacing:.4px}
   .locked{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 18px;text-align:center;color:var(--muted)}
+  /* ═══ أوراقُ المراجعةِ بخطِّ الورقةِ نفسِه — ١٥ ديسمبرَ ٢٠٢٦ ═══════════
+     قال الأب: «يمكن شكل الخط يلخبطه». واستُخرِجت خطوطُ ملفِّ المعلّمِ
+     فإذا الإنجليزيُّ فيها **Comic Sans MS** (ومعها Calibri وArial
+     للعربيّ)، وحسنٌ يتدرّب بخطِّ الجهازِ لا بخطِّ ورقتِه.
+
+     فهذه الثلاثُ وحدَها تُلبَس خطَّ الورقة — لا الصفحةُ كلُّها: بقيّةُ
+     التبويباتِ أسئلةٌ من الكتابِ لا من ورقةِ اختبارٍ بعينِها.
+
+     ⚠️ وComic Sans MS خطُّ مايكروسوفت، وقد لا يكون في جهازِ الابن.
+     فالقائمةُ تنزل إلى بدائلَ متقاربةِ الشكل: Chalkboard SE في
+     أجهزةِ آبل، وComic Neue حيثُ وُجِد، ثمّ cursive. ولا يُطلَب خطٌّ
+     من الشبكةِ: الموقعُ يعمل بلا اتّصالٍ ولا يُضاف إليه ما يكسره. */
+  /* والخطُّ مُرفَقٌ مع الموقعِ لا مطلوبٌ من الشبكة: Comic Neue بترخيصِ
+     SIL OFL (fonts/comic-neue-OFL.txt). فمن جهازِه فيه Comic Sans MS
+     رآه، ومن فيه Chalkboard SE (آبل) رأى أقربَ شيءٍ إليه، ومن لا هذا
+     ولا ذاك — وهو حالُ أندرويد — رأى Comic Neue المُرفَق. فلا يبقى
+     جهازٌ يعرض الورقةَ بخطٍّ لا يشبهها. */
+  @font-face{ font-family:"Comic Neue"; font-style:normal; font-weight:400;
+    src:url("fonts/comic-neue-400.woff2") format("woff2"); font-display:swap; }
+  @font-face{ font-family:"Comic Neue"; font-style:normal; font-weight:700;
+    src:url("fonts/comic-neue-700.woff2") format("woff2"); font-display:swap; }
+  #p_rv4 .stem, #p_rv4 .opts button, #p_rv4 .explain,
+  #p_rv5 .stem, #p_rv5 .opts button, #p_rv5 .explain,
+  #p_rv6 .stem, #p_rv6 .opts button, #p_rv6 .explain{
+    font-family:"Comic Sans MS","Chalkboard SE","Comic Neue",cursive;
+  }
 </style>
-<script src="build-check.js?v=702a8adf52" defer></script>
+<script src="build-check.js?v=eb8984d036" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
