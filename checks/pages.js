@@ -13683,9 +13683,19 @@ function buildVerPath(){
     if (!/document\.currentScript/.test(c) || !/\[?&\]v=/.test(c))
       out.push({ sev:'خطأ', file:'build-check.js',
         msg:'الفاحصُ لا يقرأ رقمَه من رابطِه — فيلزم وسمٌ داخليٌّ في كلِّ صفحةٍ يُزاحِم ما فيها' });
-    if (!/function tried\(v\)[\s\S]{0,160}sessionStorage/.test(c) || !/tried\(v\)\)\s*return/.test(c))
+    if (!/function tries\(v\)[\s\S]{0,200}sessionStorage/.test(c) || !/tries\(v\) >= MAX_TRY/.test(c))
       out.push({ sev:'خطأ', file:'build-check.js',
         msg:'لا قيدَ يمنع إعادةَ التحميلِ لرقمٍ جُرِّب — فصفحةٌ لا يتطابق رقمُها تدور بلا نهاية' });
+    /* ═══ والعجزُ يُقال لا يُسكَت عنه — ١٦ ديسمبرَ ٢٠٢٦ ══════════════
+       كان القيدُ محاولةً واحدةً ثمّ صمتًا، وsessionStorage يبقى عبر F5:
+       فبقيت شاشةُ حسنٍ على نسخةِ أمسِ ساعةً، والأبُ يضغط «تحديث» ولا
+       شيءَ يقول لماذا. فالقيدُ يبقى — ويُشترَط معه أن يُرى. */
+    if (!/function stuckBanner\(/.test(c) || !/stuckBanner\(v\);\s*return/.test(c))
+      out.push({ sev:'خطأ', file:'build-check.js',
+        msg:'يعجز عن التحديثِ ويسكت — فالصفحةُ القديمةُ تبقى بلا خبر، ويُصلَح ما هو مُصلَحٌ أصلًا' });
+    if (!/Ctrl\+Shift\+R/.test(c))
+      out.push({ sev:'خطأ', file:'build-check.js',
+        msg:'اللافتةُ لا تقول ما العمل — وإخبارٌ بلا مخرجٍ لا ينفع الأب' });
     if (!/if\(typing\(\)\)/.test(c))
       out.push({ sev:'خطأ', file:'build-check.js',
         msg:'يُعاد التحميلُ والطفلُ يكتب — فتُمحى إجابتُه' });

@@ -15,8 +15,8 @@
    الجديد — ورابطٌ جديدٌ يعني طلبًا جديدًا من الشبكةِ لا من المخزن.
 
    وثلاثةُ قيودٍ تمنع الدوران:
-     · لا يُعاد التحميلُ لرقمٍ جُرِّب في هذا التبويبِ من قبل
-       (sessionStorage) — فإن بقي الاختلافُ بعد محاولةٍ تُرِك.
+     · لا يُعاد التحميلُ لرقمٍ جُرِّب مرّتين في هذا التبويب
+       (sessionStorage) — وبعدهما لافتةٌ ظاهرةٌ لا صمت.
      · ولا يُفعَل شيءٌ إن تعذّر الطلبُ أو غاب الملفُّ أو غاب الرقم.
      · ولا يُفعَل شيءٌ والطفلُ يكتب: إن كان في الصفحةِ حقلٌ فيه نصٌّ،
        أُجِّل حتى يخرج منها — فإعادةُ التحميلِ تمحو إجابتَه.
@@ -48,10 +48,34 @@
     return false;
   }
 
-  function tried(v){
-    try{ return sessionStorage.getItem("rafeef_build_try") === v; }catch(e){ return true; }
+  /* ⚠️ وكان القيدُ «لا يُعاد التحميلُ لرقمٍ جُرِّب» يفشل مغلقًا وصامتًا:
+     محاولةٌ واحدةٌ لم تُثمر تُسمِّم التبويبَ ما دام مفتوحًا، وsessionStorage
+     يبقى عبر F5 — فالأبُ يضغط «تحديث» عشرًا ولا شيء يتغيَّر ولا شيء يقول
+     لماذا. وقع ذلك في ١٦ ديسمبرَ ٢٠٢٦: نُشر حجزُ القطعِ ووسمُ النسخةِ،
+     وبقيت شاشةُ حسنٍ ترفض ورقةَ القياسِ بنسخةِ أمسِ ساعةً كاملة.
+
+     فصار: محاولتان لا واحدة (فالأولى قد تقع في فجوةِ نشرِ الخادم)، ثمّ
+     لافتةٌ ظاهرةٌ تقول للأبِ ما العطبُ وما الحلُّ — لا صمت. */
+  var MAX_TRY = 2;
+  function tryKey(v){ return "rafeef_build_try_" + v; }
+  function tries(v){
+    try{ return +(sessionStorage.getItem(tryKey(v)) || 0) || 0; }catch(e){ return MAX_TRY; }
   }
-  function markTried(v){ try{ sessionStorage.setItem("rafeef_build_try", v); }catch(e){} }
+  function markTried(v){
+    try{ sessionStorage.setItem(tryKey(v), String(tries(v) + 1)); }catch(e){}
+  }
+  function stuckBanner(v){
+    try{
+      if(document.getElementById("rafeef_stale")) return;
+      var d = document.createElement("div");
+      d.id = "rafeef_stale";
+      d.setAttribute("style","position:fixed;inset:auto 0 0 0;z-index:99999;background:#7f1d1d;color:#fff;" +
+        "padding:14px 16px;font:600 15px/1.7 system-ui,sans-serif;text-align:center;direction:rtl");
+      d.textContent = "هذه نسخةٌ قديمةٌ من الصفحة (" + MINE + ") والمنشورُ الآن (" + v + ") — " +
+        "أغلِق التبويبَ وافتحه من جديد، أو اضغط Ctrl+Shift+R. وما تراه الآن قد لا يكون آخرَ ما أُصلِح.";
+      (document.body || document.documentElement).appendChild(d);
+    }catch(e){}
+  }
 
   function go(v){
     markTried(v);
@@ -69,7 +93,8 @@
       .then(function(r){ return r.ok ? r.json() : null; })
       .then(function(j){
         var v = j && j.v;
-        if(!v || v === MINE || tried(v)) return;
+        if(!v || v === MINE) return;
+        if(tries(v) >= MAX_TRY){ stuckBanner(v); return; }  /* لا نصمت على العجز */
         if(typing()){                                 /* لا نمحو ما كتبه */
           window.addEventListener("pagehide", function(){ markTried(v); }, { once:true });
           return;
