@@ -84,7 +84,7 @@
 <!-- عزلُ العباراتِ الرياضيّةِ في نصٍّ عربيّ — نسخةٌ واحدةٌ للصفحتَين -->
 <script src="bidi-iso.js"></script>
 <script src="void-rows.js"></script>
-<script src="build-check.js?v=eb8984d036" defer></script>
+<script src="build-check.js?v=2c2ac6f1b4" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -1919,6 +1919,17 @@ var MW3 = !!MW_BANK;
 /* التبويباتُ تُبنى من قائمةٍ لا بنصٍّ ثابت: كان «لفظي» مفتوحًا دائمًا
    بالنصّ (class="panel active")، فحذفُه وحدَه يترك الصفحة بلا تبويبٍ
    مفتوح. والآن أوّلُ متاحٍ هو المفتوح، أيًّا كان. */
+/* ═══ ورقةُ القياسِ النظيفة (cl) — ١٦ ديسمبرَ ٢٠٢٦ ═════════════════
+   لحسنٍ وحدَه اليوم: هو الذي طُلِب قياسُه، ولا تُفرَض على من لم يُطلَب.
+   وشرطُها الثاني أن يكون عنده بنكُ ستيبَ وقطعُه الطوال. */
+var CLEAN_LABEL = "STEP — ورقةُ قياسٍ 🔬";
+var CLEAN_FOR = { hasan:1 };
+var CLEAN_OK = !!(CLEAN_FOR[who] && window.STEP_BANK && window.STEP_READING_LONG);
+/* طولُها ثابتٌ لا يتصاعد: ورقةُ قياسٍ تُقارَن بنفسِها، فلو تغيّر طولُها
+   لم يُقارَن رقمٌ برقم. وأربعون: قطعتانِ (١٨) واثنان وعشرون تركيبًا —
+   وهو أصغرُ ما يحتمل القسمَين معًا بعيّنةٍ تُقرأ. */
+var CLEAN_N = 40, CLEAN_READ_PAS = 2;
+
 var TABS = [];
 if(!NO_GAT) TABS.push(["v","قدرات — لفظي 📖"]);
 /* وجرعتُه اللفظيّةُ تلي بابَها مباشرةً: ما جاء بعد التبويبِ الخامسِ لا
@@ -1967,6 +1978,18 @@ if(!VERBAL_ONLY){
   /* نموذجُ ستيبَ الكاملُ لمن يتدرّب بأوزانِ الاختبار — وهو موضعُ قياسِ
      الجَلَدِ والسرعة، وقِيس أنّهما لم يُقاسا عنده قطُّ. */
   if(STEP_WEIGHTED) TABS.push(["sf","ستيب — نموذج كامل ⏱️"]);
+  /* ═══ ورقةُ القياسِ النظيفة — ١٦ ديسمبرَ ٢٠٢٦ ═══════════════════════
+     قال الأب: «شف مستوى حسن في ستيب» ثمّ «سوّها». والذي وجدتُه أنّ
+     رقمَه (٩٥٪) لم يعد يقيس إنجليزيّتَه: ثمانٍ من إحدى عشرةَ ورقةً
+     موسومةٌ burst، وآخرُها ثمانون سؤالًا في ٣٩٩ ثانيةً = خمسُ ثوانٍ
+     للسؤال، وفيها ١٨٠٠ كلمةِ قراءةٍ تحتاج وحدَها ٢٥٥ ثانيةً بسرعتِه
+     المقيسة. وفي الوقتِ نفسِه: ورقةُ مدرستِه في الحاضرِ التامِّ ١٠/٢٠.
+
+     فهذه ورقةٌ غرضُها القياسُ لا التدريب، وتختلف عن النموذجِ الكاملِ
+     في ثلاثةٍ: لا تسحب إلّا ما لم يرَه قطُّ (عدُّ العرضِ صفرٌ، لا
+     «تحتَ الحدِّ»)، وتقفل خياراتِ كلِّ سؤالٍ حتّى يمضيَ أدنى زمنٍ
+     لقراءتِه، وتُحفَظ باسمٍ مستقلٍّ فلا تخلط معدَّلَه. */
+  if(CLEAN_OK) TABS.push(["cl","ورقة قياس 🔬"]);
   if(window.STEP_BANK) TABS.push(["gr","قواعد مركّزة ✏️"]);
   if(WRITING) TABS.push(["w","تعبير ✍️"]);
   /* سأل الأب (٣٠ سبتمبر ٢٠٢٦): «متى نعطي فهد اختبارًا حقيقيًّا في
@@ -2422,15 +2445,50 @@ function renderSet(id, items, intro, regen, label){
   if(__minSec) html += '<div class="timer" data-minsec style="opacity:.85;font-size:.92rem">'+
     '📖 ومحتوى الورقة — قطعها وأسئلتها — يحتاج <b dir="ltr" style="unicode-bidi:isolate">'+
     Math.round(__minSec/60)+'</b> دقيقة على الأقل قراءةً بتأنٍّ. والساعة أطول لأن قطعَ الاختبار الحقيقي أطول.</div>';
+  /* ═══ بوّابةُ القراءةِ في ورقةِ القياسِ وحدَها ════════════════════
+     خياراتُ السؤالِ مقفلةٌ حتّى يمضيَ أدنى زمنٍ لقراءتِه، وساعتُه تبدأ
+     حين يظهر السؤالُ على الشاشةِ لا حين تُبنى الورقة — فمن لم يصل
+     إليه بعدُ لا يُحسَب له انتظار. وهو الفرقُ بين ورقةٍ تقيس وورقةٍ
+     تُنقَر: قِيس أنّ ٣١ من ثمانينَ إجابةً جاءت دون ثلاثِ ثوانٍ. */
+  var GATE = (id === "cl") ? cleanGates(items) : null;
   items.forEach(function(q,i){
-    html += '<div class="q" data-i="'+i+'"><div class="num">سؤال '+(i+1)+'</div>'+
+    html += '<div class="q" data-i="'+i+'"'+(GATE?(' data-gate="'+GATE[i]+'"'):'')+'><div class="num">سؤال '+(i+1)+'</div>'+
       '<div class="stem" dir="auto">'+frx(q[0])+'</div><div class="opts">';
-    q[1].forEach(function(o,j){ html += '<button data-j="'+j+'" dir="auto">'+frx(o)+'</button>'; });
-    html += '</div><div class="explain">'+frx(q[3])+'</div></div>';
+    q[1].forEach(function(o,j){ html += '<button data-j="'+j+'" dir="auto"'+(GATE?' disabled':'')+'>'+frx(o)+'</button>'; });
+    html += '</div>'+(GATE?'<div class="gatemsg" data-gatemsg style="color:var(--warn);font-weight:700;margin-top:6px"></div>':'')+
+      '<div class="explain">'+frx(q[3])+'</div></div>';
   });
   html += '<div class="scorebar"><span data-score dir="ltr">0 / '+items.length+'</span></div>';
   if(regen) html += '<button class="reset">أسئلة جديدة 🔄</button>';
   sec.innerHTML = html;
+  /* وتُفتَح كلُّ بوّابةٍ بساعتِها: المراقبُ يبدأ العدَّ حين يظهر السؤال */
+  if(GATE) (function(){
+    var started = {};
+    var tick = function(el, left){
+      var msg = el.querySelector("[data-gatemsg]");
+      if(left > 0){
+        if(msg) msg.textContent = "📖 اقرأ — تُفتح الخيارات بعد " + left + " ثانية";
+        setTimeout(function(){ tick(el, left - 1); }, 1000);
+      }else{
+        if(msg) msg.textContent = "";
+        el.querySelectorAll(".opts button").forEach(function(b){ b.disabled = false; });
+      }
+    };
+    var open = function(el){
+      var i = el.dataset.i; if(started[i]) return; started[i] = 1;
+      tick(el, +el.dataset.gate || 0);
+    };
+    var qs = sec.querySelectorAll(".q");
+    if(window.IntersectionObserver){
+      var io = new IntersectionObserver(function(es){
+        es.forEach(function(e){ if(e.isIntersecting) open(e.target); });
+      }, { threshold:0.35 });
+      qs.forEach(function(el){ io.observe(el); });
+    }else{
+      /* ولا يُترَك بلا بوّابةٍ إن غاب المراقب: تُفتَح بالترتيب */
+      qs.forEach(function(el){ open(el); });
+    }
+  })();
   var answered = {}, correct = 0, total = items.length, wrongs = [];
   /* زمنُ الجلسةِ وعددُ الإجاباتِ المتسرّعة — انظر FAST_SEC أعلاه */
   /* ═══ ساعةُ القسمِ تبدأ عند فتحِه لا عند بناءِ الصفحة ═══════════════
@@ -3281,6 +3339,87 @@ function sfBalanced(pool, ns, key){
   _lastReset[key] = reset;
   return shuffle(out).slice(0, ns);
 }
+/* ═══ سحبُ ورقةِ القياس: ما لم يُعرَض قطُّ لا غير ═══════════════════
+   النموذجُ الكاملُ يسحب ما كان تحتَ حدِّ العرضَين — أي يقبل ما رآه مرّةً.
+   وهذا يصلح للتدريبِ ولا يصلح للقياس: من رأى البندَ مرّةً قد يتذكّره.
+   فهنا الشرطُ SeenCap.count(q) === 0 بلا استثناء.
+
+   ⚠️ وإن لم يكفِ الطازجُ لم تُبنَ ورقةٌ ناقصةٌ ولم يُكمَّل من المرئيّ:
+   تُردُّ null ويُقال للأبِ كم وجدنا وكم يلزم. وورقةٌ تكذب أسوأُ من
+   ورقةٍ لا تكون. */
+function cleanFreshLong(){
+  var out = [];
+  (window.STEP_READING_LONG || []).forEach(function(p, i){
+    var qs = p[1] || [];
+    if(!qs.length) return;
+    var allFresh = qs.every(function(q){
+      if(!window.SeenCap) return true;
+      return SeenCap.count([mkLong(p, q, true), q[1], q[2], q[3]]) === 0 &&
+             SeenCap.count([mkLong(p, q, false), q[1], q[2], q[3]]) === 0;
+    });
+    if(allFresh) out.push(i);
+  });
+  return out;
+}
+function cleanFreshGram(){
+  return (window.STEP_BANK || []).filter(function(q){
+    return !window.SeenCap || SeenCap.count(q) === 0;
+  });
+}
+/* آخرُ تشخيصٍ لبناءِ ورقةِ القياس — يُعرَض في الواجهةِ عند التعذّر */
+var CLEAN_DIAG = null;
+function cleanMix(){
+  var pas = cleanFreshLong(), gram = cleanFreshGram();
+  var needG = CLEAN_N - CLEAN_READ_PAS * 9;
+  CLEAN_DIAG = { pas:pas.length, gram:gram.length, needPas:CLEAN_READ_PAS, needGram:needG };
+  if(pas.length < CLEAN_READ_PAS || gram.length < needG) return null;
+  /* القطعُ: تُؤخَذ بالترتيبِ لا بالقرعة — فورقةُ القياسِ تُعاد بالضبطِ
+     إن لزم، ولا يدخل الحظُّ في أيِّ قطعةٍ وقعت. */
+  var read = [];
+  pas.slice(0, CLEAN_READ_PAS).forEach(function(i){
+    var p = STEP_READING_LONG[i];
+    p[1].forEach(function(q, j){
+      read.push([mkLong(p, q, j === 0), q[1].slice(), q[2],
+                 q[3] || 'الجواب من نصّ القطعة نفسها.']);
+    });
+  });
+  /* التراكيب: موزّعةٌ على الأبوابِ بالتساوي من الطازجِ وحدَه */
+  var byDoor = {};
+  gram.forEach(function(q){
+    var d = sfDoorOf(q) || "?";
+    (byDoor[d] = byDoor[d] || []).push(q);
+  });
+  var doors = Object.keys(byDoor); shuffle(doors);
+  doors.forEach(function(d){ shuffle(byDoor[d]); });
+  var struct = [], gi = 0, guard = 0;
+  while(struct.length < needG && guard++ < needG * 40){
+    var took = 0;
+    for(var i = 0; i < doors.length && struct.length < needG; i++){
+      var L = byDoor[doors[i]];
+      if(L && L.length){ struct.push(L.shift().slice()); took++; }
+    }
+    if(!took) break;
+  }
+  if(struct.length < needG) return null;
+  return read.concat(struct);
+}
+/* ═══ أدنى زمنٍ لكلِّ سؤالٍ على حدة — بنموذجِ paperMinSec نفسِه ═══════
+   القطعةُ تُحسَب على السؤالِ الذي يحملها (أوّلِ أسئلتِها) لا على كلِّ
+   سؤالٍ من التسعة، وإلّا طُولِب بقراءتِها تسعَ مرّات. */
+function cleanGates(items){
+  var wd = function(t){
+    return String(t == null ? "" : t).replace(/<[^>]*>/g, " ").split(/\s+/).filter(Boolean).length;
+  };
+  return (items || []).map(function(q){
+    var stem = String((q && q[0]) || ""), sec = 0;
+    var m = /<div[^>]*>([\s\S]*?)<\/div>/.exec(stem);
+    if(m){ sec += wd(m[1]) / MIN_WPM * 60; stem = stem.slice(0, m.index) + stem.slice(m.index + m[0].length); }
+    sec += wd(stem) / MIN_WPM * 60;
+    ((q && q[1]) || []).forEach(function(o){ sec += wd(o) / MIN_WPM * 60; });
+    return Math.max(3, Math.round(sec + MIN_ANS));
+  });
+}
+
 function stepFullMix(n){
   var c = sfCounts(n);
   var read = stepReadItems(c.read), write = stepWriteItems(c.write);
@@ -3653,6 +3792,47 @@ if(typeof STEP_WEIGHTED !== "undefined" && STEP_WEIGHTED){
       renderSet("sf", stepFullMix(SF_LEN_CUR), sfIntro, null, SF_LABEL);
     };
   })();
+}
+
+/* ═══ ورقةُ القياسِ النظيفة — تُبنى مرّةً عند فتحِ تبويبِها ═══════ */
+if(CLEAN_OK && document.getElementById("cl")) (function(){
+  var built = false;
+  window.renderClean = function(){
+    if(built) return; built = true;
+    var items = cleanMix();
+    var w = document.getElementById("cl");
+    if(!items){
+      var d = CLEAN_DIAG || {};
+      w.innerHTML = '<div style="background:var(--bg);border:1.5px solid var(--warn);border-radius:12px;'+
+        'padding:14px;line-height:2.05">⛔ <b>لا تكفي المادّةُ الطازجةُ لورقةِ قياس.</b><br>'+
+        'هذه الورقةُ لا تسحب إلّا ما لم تَرَه قطُّ — ولو مرّةً واحدة.<br>'+
+        'الموجودُ الآن: <b>'+(d.pas||0)+'</b> قطعةً لم تُمَسّ (يلزم '+(d.needPas||0)+')، '+
+        'و<b>'+(d.gram||0)+'</b> بندَ تراكيبَ لم يُعرَض (يلزم '+(d.needGram||0)+').<br>'+
+        'قل لوالدك يُوسِّع البنكَ، ثمّ ارجع.</div>';
+      return;
+    }
+    renderSet("cl", items, clIntro, null, CLEAN_LABEL);
+  };
+  /* ولا تُبنى إلّا عند فتحِ التبويب: بناؤها يَسِم موادَّها معروضةً،
+     فلو بُنيت مع الصفحةِ أحرقت أطزجَ ما عنده بلا أن يجلسها. */
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest('[data-tab="cl"]');
+    if(b) setTimeout(window.renderClean, 0);
+  });
+})();
+
+function clIntro(){
+  var d = CLEAN_DIAG || {};
+  return '<b>🔬 ورقةُ قياس — لا تدريب</b>'+
+    '<div style="margin-top:9px;line-height:2.05">'+
+    'كلُّ سؤالٍ فيها <b>لم يمرَّ عليك قطُّ</b> — لا مرّةً ولا نصفَ مرّة. '+
+    'وخياراتُ كلِّ سؤالٍ <b>مقفلةٌ حتّى تقرأه</b>، فتُفتَح وحدَها بعد أدنى '+
+    'زمنٍ تحتاجه قراءتُه.'+
+    '<div style="margin-top:8px;background:var(--bg);border-radius:12px;padding:10px 12px">'+
+    '📖 <b>اقرأ — لا تتذكّر.</b> هذه الورقةُ لا تُحسَب في معدّلِك ولا تُصعِّد طولَ نموذجِك؛ '+
+    'غرضُها أن نعرف أين أنت حقًّا، فإجابةٌ صادقةٌ خاطئةٌ أنفعُ من صحيحةٍ مستعجلة.</div>'+
+    '<div style="margin-top:8px;color:var(--muted)">سُحِبت من '+(d.pas||0)+' قطعةٍ و'+
+    (d.gram||0)+' بندَ تراكيبَ لم تُعرَض عليك.</div></div>';
 }
 
 // نماذج رسمية من هيئة تقويم التعليم والتدريب (قياس)

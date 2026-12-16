@@ -1389,5 +1389,216 @@ P([
   "القطعةُ تشرح الطريقةَ وتحدُّها: تصلح لموضعٍ بعينِه ولا تُغني عن أنبوبٍ ولا بئر. والعناوينُ الأخرى عن موضوعاتٍ أخرى أو أوسع."]
 ]);
 
+/* ═══ ٢٣–٢٥) ثلاثُ قطعٍ لورقةِ القياسِ النظيفة — ١٦ ديسمبرَ ٢٠٢٦ ═════
+   قال الأب: «سوّها» بعد أن تبيّن أنّ رقمَ حسنٍ في ستيبَ (٩٥٪) صار
+   يقيس ذاكرتَه لبنكِنا: ثمانٍ من إحدى عشرةَ ورقةً موسومةٌ burst،
+   وآخرُها ثمانون سؤالًا في ٣٩٩ ثانيةً، وفيها ١٨٠٠ كلمةِ قراءةٍ تحتاج
+   وحدَها ٢٥٥ ثانيةً بسرعتِه المقيسة.
+
+   فبُنيت ورقةُ قياسٍ لا تسحب إلّا ما لم يُعرَض عليه قطُّ — ثمّ رفضت
+   أن تُبنى، وهي محقّة: لم يبقَ من الاثنتَين والعشرين قطعةً إلّا
+   **واحدةٌ** لم تُمَسّ، والورقةُ تحتاج اثنتَين.
+
+   فهذه ثلاثٌ: اثنتانِ لها، وواحدةٌ فضلٌ لإعادةِ القياسِ بعد شهرٍ —
+   فلا نقف من جديدٍ عند حافّةِ البنك.
+
+   ومزيجُها هو مزيجُ الكُتيِّبِ الرسميِّ لا مزيجُ الثلاثِ المثقَلةِ
+   بالاستنتاج: خمسُ إحالاتٍ ومعنيا كلمةٍ واستنتاجٌ وعنوانٌ آخرًا.
+   والمواضيعُ فُحِصت على بنوكِ القراءةِ الأربعةِ فلم يُمَسَّ منها شيء:
+   «قلمُ القصب» و«الصدى» و«سلسلةُ التبريد» صفرٌ في كلِّها. */
+
+/* ─────────────── ٢٣) قلمُ القصبِ والخطُّ العربيّ ─────────────── */
+P([
+"Arabic script is written with a pen cut from a length of hollow reed. The detail that matters is at the tip: the nib is not cut straight across but at a slant. That slant is the whole instrument. With the hand held at one angle, a stroke drawn downward comes out thick and a stroke drawn across comes out thin, and the writer changes neither grip nor pressure to get the difference.",
+"This is the reason Arabic letters have the contrast of thick and thin that they do. The modulation is not a decoration added by later calligraphers; it is what the tool produces when it is used correctly. A pen cut straight across the tip gives a line of even width wherever it travels, and a script written with one loses the very differences that tell its letters apart.",
+"In the tenth century the proportions of the letters were tied to a unit of measurement, a step usually credited to the vizier Ibn Muqla. The unit is the small rhombic mark left by pressing the nib once onto the page. The alif is defined as a fixed number of those marks in height, and every other letter is then measured against the alif. A script built this way can be taught by instruction and judged by measurement rather than by taste.",
+"The consequence was wider than it looks. A scribe trained in one city produced work that a reader in another recognised as correct, because both were working to the same proportions. Manuscripts copied centuries apart and a thousand kilometres away from each other sit close enough in their letterforms that a reader moves between them without stumbling.",
+"Printing did not fit. Movable type assumes that letters are separate objects of fixed width, each sitting in its own box. Arabic letters change shape according to their position in the word and join to their neighbours, so early presses either cut hundreds of extra sorts to cover the variations or accepted shapes that no trained reader considered correct. For a long period hand copying produced better Arabic than print did, which is part of the reason the press spread more slowly here than in Europe.",
+"The constraint has now gone. A digital font can hold thousands of forms and choose between them as the writer types, so the joins and the position-shapes cost nothing. What survives from the reed is therefore not a limitation but a standard: the proportions fixed by a tenth-century measurement are still what a well-made Arabic font is judged against."
+], [
+ ["According to paragraph (1), how is the nib of the reed pen cut?",
+  ["At a slant rather than straight across.",
+   "Straight across, to give an even line.",
+   "Into two halves that hold the ink.",
+   "Into a rounded point like a brush."], 0,
+  "الفقرةُ الأولى: «not cut straight across but at a slant»، وعليه يقوم الفرقُ بين الخطِّ الغليظِ والدقيق."],
+ ["According to paragraph (2), the contrast of thick and thin strokes is:",
+  ["what the tool produces when it is used correctly",
+   "a decoration added by later calligraphers",
+   "the result of changing the pressure of the hand",
+   "a feature borrowed from printed letterforms"], 0,
+  "الفقرةُ الثانيةُ تنفي الزخرفةَ صريحًا: «not a decoration added by later calligraphers; it is what the tool produces»."],
+ ["The word modulation in paragraph (2) is closest in meaning to:",
+  ["variation in the width of the line",
+   "the speed at which the pen moves",
+   "the particular ink that is used",
+   "the slope of the writing on the page"], 0,
+  "السياقُ يبيّنها: الكلامُ على تفاوتِ الغِلَظِ والدقّةِ في الخطّ."],
+ ["According to paragraph (3), what unit were the letter proportions measured against?",
+  ["The rhombic mark left by pressing the nib once.",
+   "The width of the reed before it is cut.",
+   "The height of the smallest letter in the alphabet.",
+   "A standard length agreed between cities."], 0,
+  "الفقرةُ الثالثة: «the small rhombic mark left by pressing the nib once»، والألفُ عددٌ ثابتٌ منها."],
+ ["According to paragraph (4), what did the standard make possible?",
+  ["Work made in one city was recognised as correct in another.",
+   "Scribes could copy manuscripts far more quickly.",
+   "Ink and paper became cheaper to obtain.",
+   "Readers no longer needed to be taught the script."], 0,
+  "الفقرةُ الرابعة: الناسخُ في مدينةٍ يُنتِج ما يعرفه قارئٌ في أخرى صحيحًا، لأنّ النسبةَ واحدة."],
+ ["According to paragraph (5), why was movable type ill-suited to Arabic?",
+  ["Arabic letters change shape by position and join to their neighbours.",
+   "Arabic paper was too thin for the presses of the time.",
+   "Arabic has far fewer letters than the European alphabets.",
+   "Arabic was written only by scribes who refused to use presses."], 0,
+  "الفقرةُ الخامسة: الحروفُ تتغيّر بموضعِها وتتّصل، والحرفُ المتحرّكُ يفترض حروفًا منفصلةً ثابتةَ العرض."],
+ ["The word sorts in paragraph (5) is closest in meaning to:",
+  ["pieces of type, one for each letter shape",
+   "kinds of paper used in printing",
+   "groups of readers in different regions",
+   "styles of handwriting taught in schools"], 0,
+  "السياقُ تقنيٌّ: «cut hundreds of extra sorts» — أي قِطَعَ الحرفِ المعدنيّة، لكلِّ شكلٍ قطعة."],
+ ["It can be inferred that the tenth-century proportions survive today because:",
+  ["they set a standard that is still used to judge letterforms",
+   "no one has ever proposed a different system",
+   "digital fonts are unable to produce any other proportions",
+   "printers were required by law to reproduce them"], 0,
+  "استنتاجٌ من آخرِ الفقرةِ السادسة: القيدُ زال والنسبةُ بقيت معيارًا يُحاكَم إليه الخطُّ الرقميّ."],
+ ["Which of the following would be the best title for this passage?",
+  ["A Pen Cut at a Slant: How a Tool Shaped a Script",
+   "The History of Paper in the Islamic World",
+   "Why Movable Type Was Invented",
+   "How to Choose a Digital Arabic Font"], 0,
+  "القطعةُ كلُّها عن أثرِ قطعةِ القلمِ في شكلِ الخطِّ وفي معيارِه الباقي. والعناوينُ الأخرى عن موضوعاتٍ لم تُعالَج."]
+]);
+
+/* ─────────────── ٢٤) الصدى وقياسُ عمقِ البحر ─────────────── */
+P([
+"Until the 1920s the depth of the sea was measured with a weighted rope. A sailor let the weight down until the line went slack, then counted the marks he had paid out. In shallow water this is quick and accurate. In deep water it is neither: the ship has to be held almost still, the line drifts, and a single sounding can take the better part of an hour. A line of such measurements across an ocean was simply not possible.",
+"The method that replaced it uses sound. A short burst is sent downward from the hull; it travels through the water, reflects off the bottom, and comes back. The instrument itself measures only one thing, the time between sending and receiving. The depth is that time multiplied by the speed of sound in water and then divided by two — divided, because the sound covered the distance twice.",
+"The speed is not a single number, and this is where the care lies. Sound travels faster through water that is warmer, saltier or under greater pressure, and all three of those change as you go down. A survey that assumes one fixed speed will be wrong by an amount that can be calculated, so ships measure the temperature and the salt content of the water and correct the reading rather than ignoring the problem.",
+"What the new method changed was not the accuracy of any single depth but the number of them. A ship can sound continuously while it steams, so instead of a few scattered points there is an unbroken line of depths along its whole track. Lay enough tracks beside one another and the shape of the sea floor appears, not as a guess but as a drawing.",
+"The shape was not the one expected. The floor had been imagined as a broad plain, interrupted here and there. What the surveys showed in the Atlantic was a chain of mountains running down the middle of the ocean, with a long valley along its crest. The same feature was then found in other oceans, and it became one of the observations that the theory of moving plates had to explain.",
+"The instrument answers a narrow question: how far is it to the bottom, here, at this moment. Asked a million times along a thousand tracks, it answered a far larger one that nobody had set out to ask."
+], [
+ ["According to paragraph (1), why was the weighted rope impractical in deep water?",
+  ["A single sounding took close to an hour and the ship had to stay almost still.",
+   "The rope was not long enough to reach the bottom.",
+   "The weight was too heavy for a sailor to lift.",
+   "The marks on the line could not be read at night."], 0,
+  "الفقرةُ الأولى تذكر الوقتَ ووجوبَ سكونِ السفينةِ وانحرافَ الحبل."],
+ ["According to paragraph (2), what does the instrument itself measure?",
+  ["The time between sending the sound and receiving it.",
+   "The depth of the water directly.",
+   "The temperature of the water at the bottom.",
+   "The strength of the returning sound."], 0,
+  "الفقرةُ الثانية: «measures only one thing, the time between sending and receiving»، والعمقُ يُحسَب منه."],
+ ["The word burst in paragraph (2) is closest in meaning to:",
+  ["a short pulse of sound", "a sudden crack in the hull",
+   "a rush of water", "a flash of light"], 0,
+  "السياقُ يبيّنها: صوتٌ قصيرٌ يُرسَل إلى الأسفلِ فيرتدّ."],
+ ["According to paragraph (3), why is the speed of sound in water not a single number?",
+  ["It changes with temperature, saltiness and pressure.",
+   "It changes with the size of the ship.",
+   "It is different in every ocean of the world.",
+   "It has never been measured precisely."], 0,
+  "الفقرةُ الثالثةُ تسمّي الثلاثةَ صريحًا، وكلُّها تتغيّر مع العمق."],
+ ["According to paragraph (4), what did the new method mainly change?",
+  ["The number of soundings that could be taken, not their accuracy.",
+   "The accuracy of each single sounding.",
+   "The speed at which ships could travel.",
+   "The depth that could be reached at all."], 0,
+  "الفقرةُ الرابعة: «not the accuracy of any single depth but the number of them»."],
+ ["According to paragraph (5), what did the Atlantic surveys reveal?",
+  ["A chain of mountains down the middle of the ocean with a valley along its crest.",
+   "A flat plain broken only near the coasts.",
+   "A deep trench along the edge of the continents.",
+   "A floor made entirely of soft sediment."], 0,
+  "الفقرةُ الخامسةُ تصفه صريحًا، وكان المتوقَّعُ سهلًا واسعًا."],
+ ["The word crest in paragraph (5) is closest in meaning to:",
+  ["the highest line running along the ridge",
+   "the outer edge of the ocean floor",
+   "the coast where the water begins",
+   "the surface of the sea above it"], 0,
+  "السياقُ يبيّنها: وادٍ يمتدُّ على أعلى سلسلةِ الجبال."],
+ ["The last paragraph suggests that the value of the instrument lay in:",
+  ["the large question that many small answers together revealed",
+   "the precision of each individual measurement",
+   "the low cost of building and operating it",
+   "the speed with which it could be installed on any ship"], 0,
+  "استنتاجٌ من الفقرةِ السادسة: سؤالٌ ضيّقٌ كُرِّر مليونَ مرّةٍ فأجاب عمّا لم يُسأل."],
+ ["Which of the following would be the best title for this passage?",
+  ["Listening to the Sea Floor: How Echoes Redrew the Map",
+   "The Dangers of Deep-Water Sailing",
+   "How Sound Travels Through Different Materials",
+   "The History of Rope Making at Sea"], 0,
+  "القطعةُ عن طريقةِ الصدى وما كشفته من شكلِ قاعِ المحيط. والعناوينُ الأخرى أوسعُ أو أضيق."]
+]);
+
+/* ─────────────── ٢٥) سلسلةُ التبريد ─────────────── */
+P([
+"Some medicines and some foods are safe only if they are kept cold from the moment they are made until the moment they are used. The unbroken run of refrigerated steps between those two moments is called the cold chain. The word chain is exact: its strength is the strength of its weakest link, and one warm hour in the middle can undo weeks of careful handling at both ends.",
+"What makes this hard is that the damage is usually invisible. A vaccine that has been allowed to get too warm looks exactly like one that has not. There is no smell, no change of colour, nothing that a person can detect by examining the vial. The chain is therefore managed not by inspecting the product at the end but by recording the temperature it has travelled at along the way.",
+"Freezing can be as destructive as heat, which surprises people. Several common vaccines are ruined by a single episode of freezing, and surveys in cold countries have found accidental freezing in transit to be the more frequent fault of the two. A box packed with more ice than it needs can therefore spoil exactly what the ice was put there to protect.",
+"The monitoring devices are small and cheap. An indicator fixed to the outside of the box changes irreversibly once a stated limit has been crossed, so a health worker opening it sees at once whether the contents may be used. The point of making the change permanent is that a brief excursion above the limit cannot be hidden later by the container simply cooling down again.",
+"The hardest part of the chain is its end. A refrigerated ship or a refrigerated lorry is a solved engineering problem. A small clinic at the end of an unpaved road, with a power supply that fails for part of most days, is not. Studies of where the chain actually breaks put most recorded failures in that final stage rather than in long-distance transport.",
+"So the cold chain is less a technology than a discipline. No single part of it is complicated, and that is exactly the difficulty: it depends on a great many ordinary people doing an unglamorous thing correctly every single time, and when one of them does not, it fails without making any noise."
+], [
+ ["According to paragraph (1), why is the word chain used for this system?",
+  ["Its strength is only the strength of its weakest link.",
+   "It links many countries to one another.",
+   "The boxes are joined together during transport.",
+   "It was first used for chains of refrigerated shops."], 0,
+  "الفقرةُ الأولى تنصُّ عليه: «its strength is the strength of its weakest link»."],
+ ["According to paragraph (2), why is the chain managed by recording temperature?",
+  ["Because the damage cannot be seen in the product itself.",
+   "Because recording is cheaper than refrigeration.",
+   "Because the law requires a written record.",
+   "Because the product changes colour too slowly."], 0,
+  "الفقرةُ الثانية: لا رائحةَ ولا تغيُّرَ لون، فلا سبيلَ إلى الفحصِ بالنظر."],
+ ["According to paragraph (3), what is said about freezing?",
+  ["It can ruin vaccines, and in cold countries it is the more frequent fault.",
+   "It is harmless to vaccines but damages food.",
+   "It is the only reliable way to store a vaccine.",
+   "It happens mainly in hot countries during transport."], 0,
+  "الفقرةُ الثالثة: عدّةُ لقاحاتٍ تُفسِدها تجمّدةٌ واحدة، والمسوحُ في البلادِ الباردةِ وجدته الأكثرَ وقوعًا."],
+ ["The word irreversibly in paragraph (4) is closest in meaning to:",
+  ["in a way that cannot be undone",
+   "very slowly over several days",
+   "without anyone noticing",
+   "at a cost that is hard to meet"], 0,
+  "السياقُ يبيّنها: التغيُّرُ يبقى فلا يُخفيه بردٌ لاحق."],
+ ["According to paragraph (4), why is the change made permanent?",
+  ["So that a brief warming cannot be hidden by later cooling.",
+   "So that the indicator can be used more than once.",
+   "So that the box can be sold at a higher price.",
+   "So that the worker need not open the box at all."], 0,
+  "الفقرةُ الرابعةُ تُعلّله صريحًا: الخروجُ القصيرُ عن الحدِّ لا يُخفيه أن يبرد الصندوقُ ثانيةً."],
+ ["According to paragraph (5), where do most recorded failures happen?",
+  ["In the final stage, at the small clinic.",
+   "On refrigerated ships crossing the sea.",
+   "In the factory where the vaccine is made.",
+   "In refrigerated lorries on long journeys."], 0,
+  "الفقرةُ الخامسة: أكثرُ ما سُجِّل من الأعطالِ في المرحلةِ الأخيرةِ لا في النقلِ الطويل."],
+ ["The word unglamorous in paragraph (6) is closest in meaning to:",
+  ["ordinary and not impressive",
+   "difficult and dangerous",
+   "expensive and wasteful",
+   "slow and badly organised"], 0,
+  "السياقُ يبيّنها: عملٌ عاديٌّ لا بريقَ فيه، يُطلَب أداؤه على وجهِه كلَّ مرّة."],
+ ["The passage suggests that the main obstacle to keeping the chain intact is:",
+  ["the need for many ordinary people to be reliable every time",
+   "the cost of building refrigerated vehicles",
+   "the shortage of indicators that can be attached to boxes",
+   "the difficulty of inventing better vaccines"], 0,
+  "استنتاجٌ من الفقرةِ السادسة: لا شيءَ فيها معقّد، وصعوبتُها أنّها انضباطٌ يعتمد على أناسٍ كثيرين."],
+ ["Which of the following would be the best title for this passage?",
+  ["As Strong as Its Weakest Link: Keeping Medicine Cold",
+   "How Vaccines Are Made and Tested",
+   "The Engineering of Refrigerated Ships",
+   "Why Freezing Preserves Food"], 0,
+  "القطعةُ عن سلسلةِ التبريدِ وأين تنكسر. والعناوينُ الأخرى عن موضوعاتٍ لم تُعالَج فيها."]
+]);
+
 window.STEP_READING_LONG = L;
 })();
