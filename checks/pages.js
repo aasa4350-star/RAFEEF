@@ -14446,8 +14446,12 @@ function gdosePath(){
             'Verb + to / ing / base','Reported Speech',
             'Capitalization / Punctuation','For / Since / Used to',
             'Subject-Verb Agreement'],
-    hasan: ['Past Tenses','Countable / Uncountable','Passive Voice',
-            'If Conditions','Relative Clauses']
+    /* وأُعيد توجيهُها في ١٦ ديسمبرَ ٢٠٢٦ بعد أوّلِ ورقةِ قياسٍ نظيفة
+       (٣ من ٢٢ في التراكيب): الترتيبُ على ٥٥٧ بندًا بالحدِّ الأدنى
+       لثقةِ ٩٥٪، ومسجَّلٌ بندًا بندًا بسطورِ «قياس حسن:» عند
+       GD_BY_CHILD — انظر الشرحَ هناك وحدَّه المكتوب. */
+    hasan: ['Relative Clauses','Past Tenses','Capitalization / Punctuation',
+            'Reported Speech','Countable / Uncountable']
   };
   /* ومن له نافذةٌ يُقاس توزيعُه بها لا بطولِ قائمتِه */
   const WIN_BY = { fahad: 2, hasan: 0 };
@@ -14599,11 +14603,19 @@ function gdosePath(){
       const p = c / n, z = 1.96, d = 1 + z * z / n;
       return 100 * (((p + z * z / (2 * n)) - z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))) / d);
     };
+    /* ⚠️ والسطرُ يحمل اسمَ صاحبِه — ١٦ ديسمبرَ ٢٠٢٦: كان الحارسُ
+       لفهدٍ وحدَه، فلمّا قِيس حسنٌ وكُتِبت سطورُه صاحَ عليها «بابٌ ليس
+       في قائمةِ فهد». فصارَ لكلِّ ابنٍ سطورُه: «قياس حسن: …»، وما جاء
+       بلا اسمٍ فهو لفهدٍ كما كان. */
+    const NAME2SLUG = { 'حسن':'hasan', 'فهد':'fahad' };
     const rows = [];
-    (src.match(/قياس:\s*([^=\n]+?)\s*=\s*(\d+)\/(\d+)\s*·\s*(\d+)٪/g) || []).forEach(line => {
-      const m = /قياس:\s*([^=\n]+?)\s*=\s*(\d+)\/(\d+)\s*·\s*(\d+)٪/.exec(line);
-      rows.push({ door: m[1].trim(), c: +m[2], t: +m[3], lb: +m[4] });
-    });
+    const RE = /قياس(?:\s+(\S+))?:\s*([^=\n]+?)\s*=\s*(\d+)\/(\d+)\s*·\s*(\d+)٪/g;
+    let mm;
+    while ((mm = RE.exec(src))){
+      const who = mm[1] ? NAME2SLUG[mm[1]] : 'fahad';
+      if (!who) { E('سطرُ قياسٍ باسمٍ لا يُعرَف: «' + mm[1] + '»'); continue; }
+      rows.push({ who: who, door: mm[2].trim(), c: +mm[3], t: +mm[4], lb: +mm[5] });
+    }
     if (!rows.length) E('لا سطرَ «قياس:» في practice.html — فترتيبُ الجرعةِ بلا سندٍ مكتوبٍ يُراجَع');
     else {
       /* ١) الرقمُ المكتوبُ يُعاد حسابُه — ولا يُحرَّر بلا قياس */
@@ -14614,23 +14626,26 @@ function gdosePath(){
             + ' يعطي ' + got + '٪ — رقمٌ حُرِّر بلا إعادةِ قياس');
         if (r.c > r.t) E('قياسُ «' + r.door + '»: الصحيحُ ' + r.c + ' أكبرُ من المجموعِ ' + r.t);
       });
-      /* ٢) ولكلِّ بابٍ في قائمةِ فهدٍ قياسٌ، ولا قياسَ لبابٍ ليس فيها */
-      const have = rows.map(r => r.door);
-      const noMeas = WANT_BY.fahad.filter(d => have.indexOf(d) < 0);
-      if (noMeas.length)
-        E('أبوابٌ في جرعةِ فهدٍ بلا سطرِ قياس: ' + noMeas.join(' · ') + ' — فموضعُها من الترتيبِ رأيٌ لا قياس');
-      const noList = have.filter(d => WANT_BY.fahad.indexOf(d) < 0);
-      if (noList.length)
-        E('سطرُ قياسٍ لبابٍ ليس في قائمةِ فهدٍ: ' + noList.join(' · ') + ' — اسمٌ لا يطابق البنك');
-      /* ٣) والترتيبُ غيرُ تنازليٍّ في الحدِّ الأدنى */
-      const lbOf = {}; rows.forEach(r => { lbOf[r.door] = r.lb; });
-      for (let i = 1; i < WANT_BY.fahad.length; i++){
-        const a = WANT_BY.fahad[i - 1], b = WANT_BY.fahad[i];
-        if (lbOf[a] === undefined || lbOf[b] === undefined) continue;
-        if (lbOf[a] > lbOf[b])
-          E('ترتيبُ جرعةِ فهدٍ ينزل: «' + a + '» (' + lbOf[a] + '٪) قبلَ «' + b + '» (' + lbOf[b]
-            + '٪) — والنافذةُ تأخذ الصدرَ، فتُسقى قاعدةٌ أقوى ويُترَك أضعفُ منها');
-      }
+      /* ٢) ولكلِّ بابٍ في كلِّ قائمةٍ قياسٌ، ولا قياسَ لبابٍ ليس فيها */
+      Object.keys(WANT_BY).forEach(who => {
+        const mine = rows.filter(r => r.who === who);
+        const have = mine.map(r => r.door);
+        const noMeas = WANT_BY[who].filter(d => have.indexOf(d) < 0);
+        if (noMeas.length)
+          E('أبوابٌ في جرعةِ ' + who + ' بلا سطرِ قياس: ' + noMeas.join(' · ') + ' — فموضعُها من الترتيبِ رأيٌ لا قياس');
+        const noList = have.filter(d => WANT_BY[who].indexOf(d) < 0);
+        if (noList.length)
+          E('سطرُ قياسٍ لبابٍ ليس في قائمةِ ' + who + ': ' + noList.join(' · ') + ' — اسمٌ لا يطابق البنك');
+        /* ٣) والترتيبُ غيرُ تنازليٍّ في الحدِّ الأدنى */
+        const lbOf = {}; mine.forEach(r => { lbOf[r.door] = r.lb; });
+        for (let i = 1; i < WANT_BY[who].length; i++){
+          const a = WANT_BY[who][i - 1], b = WANT_BY[who][i];
+          if (lbOf[a] === undefined || lbOf[b] === undefined) continue;
+          if (lbOf[a] > lbOf[b])
+            E('ترتيبُ جرعةِ ' + who + ' ينزل: «' + a + '» (' + lbOf[a] + '٪) قبلَ «' + b + '» (' + lbOf[b]
+              + '٪) — فتُسقى قاعدةٌ أقوى ويُترَك أضعفُ منها');
+        }
+      });
     }
   }
 
