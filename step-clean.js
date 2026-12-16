@@ -113,5 +113,37 @@ S("advb","The milk tasted ___ after two days in the heat.",["sour","sourly","mor
 S("advb","She speaks English ___ enough to follow the lecture.",["well","good","better","best"],"‏well حالٌ تصف speaks، وgood صفةٌ لا تصف فعلًا.")
 );
 
+/* ═══ دفعةٌ ثانيةٌ — ١٦ ديسمبرَ ٢٠٢٦ مساءً ═════════════════════════
+   فتحَ حسنٌ ورقةَ القياسِ وحدَه فبُنيت فأنفقت قطعتينِ واثنين وعشرين
+   بندًا بلا قياس. فصار بينها وبين البناءِ زرٌّ، وزِيدَ المحجوزُ حتّى
+   يحتمل أكثرَ من ورقةٍ: بندٌ رابعٌ لكلِّ بابٍ من الثمانيةَ عشرَ، وستّةٌ
+   للأبوابِ التي أخطأ فيها حسنٌ في ورقةِ مدرستِه. */
+C.push(
+S("pres","___ the results been sent to the school yet?",["Have","Has","Did","Are"],"‏results جمعٌ ⇐ have، وyet تُلزِم الحاضرَ التامّ."),
+S("pres","___ your brother finished the application form?",["Has","Have","Did","Is"],"‏your brother مفرَدٌ ⇐ has + تصريفٌ ثالث."),
+S("pres","The workers ___ the pipe since early morning.",["have been repairing","repair","repaired","are repaired"],"‏since + بدايةٌ وفعلٌ مستمرٌّ ⇐ have been + v-ing."),
+S("past","The gate ___ shut before the last lorry arrived.",["had been","was been","has been","were"],"حدثٌ سبق حدثًا ماضيًا ⇐ had been."),
+S("since","They have known each other ___ they were at school.",["since","for","from","while"],"‏since + جملةٌ تُحدِّد نقطةَ البداية."),
+S("time","___ finishing the first draft, he put it aside for a week.",["After","Afterwards","Later","Then"],"‏after + v-ing، وما سواها ظروفٌ لا تدخل على المصدرِ هكذا."),
+S("cond","Unless the pump ___ repaired, the tank will stay empty.",["is","will be","was","would be"],"‏unless شرطٌ من النوعِ الأوّل ⇐ مضارعٌ بعدها، لا will."),
+S("rel","The engineer ___ we met at the port has sent the report.",["whom","which","whose","what"],"مفعولٌ عاقلٌ في جملةٍ وصفيّة ⇐ whom (أو that)."),
+S("pron","Someone left ___ bag on the back seat.",["their","his or her own","they","theirs"],"‏someone مبهمٌ، والشائعُ المقبولُ ضميرُ الجمعِ their للملكيّة."),
+S("count","We bought two ___ of bread and a jar of honey.",["loaves","loafs","breads","pieces of loaf"],"جمعُ loaf هو loaves، وbread غيرُ معدود."),
+S("comp","This road is ___ than the coastal one, though both are long.",["narrower","narrow","more narrow","narrowest"],"مقارنةٌ بين اثنين بصفةٍ قصيرة ⇐ -er، لا more."),
+S("vform","He suggested ___ the meeting until Sunday.",["postponing","to postpone","postpone","postponed"],"‏suggest يتبعه v-ing."),
+S("modal","She ___ have taken the earlier bus; her car is still here.",["must","should","can","would"],"استنتاجٌ شبهُ مؤكَّدٍ عن الماضي ⇐ must have + p.p."),
+S("prep","The letter was written ___ pencil, not in ink.",["in","by","with","on"],"‏in pencil / in ink للأداةِ الكاتبةِ بهذا المعنى."),
+S("pass","The fence ___ every spring by the farm workers.",["is repainted","repaints","is repainting","has repainted"],"فعلٌ متكرّرٌ واقعٌ على السور ⇐ is + p.p."),
+S("punct","Which sentence is written correctly?",["On Monday we travelled to Abha with Khalid.","on monday we travelled to abha with khalid.","On monday We travelled to Abha with khalid.","on Monday we Travelled to abha with Khalid."],"اليومُ والمدينةُ والاسمُ وأوّلُ الجملةِ بحرفٍ كبير."),
+S("order","___ he explained the rule, the class understood it at once.",["Once","Once that","After than","Since that"],"‏once تربط جملتين مباشرةً بلا that."),
+S("order","Which sentence has no error?",["Never have I seen such a crowded hall.","Never I have seen such a crowded hall.","Never have I saw such a crowded hall.","Never did I have seen such a crowded hall."],"‏never في الصدرِ تقلب الترتيب: have + فاعلٌ + تصريفٌ ثالث."),
+S("order","___ has the machine been out of service?",["How long","How much","How far","How often"],"السؤالُ عن مدّةٍ مستمرّةٍ ⇐ how long مع الحاضرِ التامّ."),
+S("rep","He asked me what time ___ .",["the train left","did the train leave","does the train leave","left the train"],"السؤالُ المنقولُ يأخذ ترتيبَ الخبرِ بلا do/does."),
+S("sva","There ___ a broken tile and two loose nails on the step.",["is","are","were","have"],"مع there يتبع الفعلُ أقربَ اسمٍ، وهو a broken tile مفرَد."),
+S("sva","Mathematics ___ the subject he finds easiest.",["is","are","were","have been"],"‏mathematics مفرَدٌ وإن انتهى بـs."),
+S("advb","He drives more ___ than his brother does.",["carefully","careful","carefuller","care"],"مقارنةُ حالٍ طويل ⇐ more + حالٌ منتهٍ بـly."),
+S("advb","The room felt ___ after the window was opened.",["fresh","freshly","fresher than","freshest"],"بعد فعلِ الحالةِ (felt) تأتي صفةٌ لا حال.")
+);
+
 window.STEP_CLEAN = C;
 })();
