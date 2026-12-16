@@ -56,11 +56,52 @@ function gramCounts(){
   return { rules:hit, total:total, miss:miss };
 }
 
-module.exports={ sig, files, gramCounts };
+/* ═══ وسمُ النسخةِ على كلِّ سكربتٍ محلّيّ ═══════════════════════════
+   في ١٦ ديسمبرَ ٢٠٢٦ وسَّعتُ بنكَ القطعِ وحجزتُ منه لورقةِ القياس،
+   ودفعتُ. ثمّ فتحَ حسنٌ الورقةَ بعد الدفعِ بساعةٍ فرفضَت: «0 قطعةً لم
+   تُمَسّ». والملفُّ الحيُّ صحيحٌ — لكنَّ <script src="step-reading-long.js">
+   بلا وسمِ نسخةٍ، وGitHub Pages يُرسل max-age=600، فجهازُه يقرأ نسخةً
+   قديمةً لا حجزَ فيها. فكان في الصفحاتِ ١٦٨ سكربتًا بلا وسمٍ أصلًا،
+   و١٠٤ بوسمِ تاريخٍ مكتوبٍ بيدٍ يبلى — بل pace.js نفسُه بثلاثةِ أوسمةٍ
+   مختلفةٍ في ثلاثِ صفحات، فنسخةٌ واحدةٌ تُخزَّن ثلاثَ مرّاتٍ ولا تتجدَّد.
+
+   فالوسمُ الآن بصمةُ محتوى الملفِّ نفسِه، تُكتَب مع كلِّ بناء: تغيَّرَ
+   الملفُّ تغيَّرَ الوسمُ فسقطَ المخزون، وما لم يتغيَّر لا يُحمَّل ثانيةً.
+   ويُستثنى build-check.js وحدَه لأنّ وسمَه بصمةُ البناءِ كلِّه. */
+function stampScripts(){
+  const cache={};
+  function vOf(f){
+    if(cache[f]!==undefined) return cache[f];
+    const p=path.join(ROOT,f);
+    cache[f]= fs.existsSync(p)
+      ? crypto.createHash('sha1').update(fs.readFileSync(p)).digest('hex').slice(0,8)
+      : null;
+    return cache[f];
+  }
+  let n=0, miss=[];
+  for(const f of fs.readdirSync(ROOT).filter(x=>/\.html$/.test(x))){
+    const p=path.join(ROOT,f);
+    const s=fs.readFileSync(p,'utf8');
+    const t=s.replace(/(<script\b[^>]*\bsrc=")([A-Za-z0-9._-]+\.js)(?:\?v=[^"]*)?(")/g,
+      (all,head,file,tail)=>{
+        if(file==='build-check.js') return all;
+        const v=vOf(file);
+        if(v===null){ if(miss.indexOf(file)<0) miss.push(file); return all; }
+        return head+file+'?v='+v+tail;
+      });
+    if(t!==s){ fs.writeFileSync(p,t); n++; }
+  }
+  return { pages:n, miss:miss };
+}
+
+module.exports={ sig, files, gramCounts, stampScripts };
 if(require.main===module){
   const gc=gramCounts();
   if(gc.miss.length) console.log('⚠️  أبوابٌ في الجدولِ وليست في البنك: '+gc.miss.join(' · '));
   console.log('عددُ بنكِ القواعد: '+gc.rules+' بابًا · '+gc.total+' سؤالًا');
+  const st=stampScripts();
+  if(st.miss.length) console.log('⚠️  سكربتاتٌ مطلوبةٌ وليست في الجذر: '+st.miss.join(' · '));
+  console.log('وسمُ النسخةِ على السكربتات: صفحاتٌ وُسِمت '+st.pages);
   const v=sig();
   let n=0;
   for(const f of fs.readdirSync(ROOT).filter(x=>/\.html$/.test(x))){

@@ -20,6 +20,17 @@ const EXTRACT = require('../tools/lib-extract.js');
 const RULES = require('../tools/lib-rules.js');
 const ROOT = path.join(__dirname, '..');
 
+/* الصفحةُ تُحمّل الملفَّ — بوسمِ نسخةٍ أو بغيرِه. ومنذ ١٦ ديسمبرَ ٢٠٢٦
+   يُوسَم كلُّ سكربتٍ محلّيٍّ ببصمةِ محتواه (انظر scriptStampPath أدناه)،
+   فطلبُ «src="x.js"» حرفًا صار يكذب: الصفحةُ تُحمّله وهو يقول لا.
+   فيُسأل عن الملفِّ لا عن نصِّ الوسم. ويُرجَع الموضعُ لا نعم/لا لأنّ
+   بعضَ الحرّاسِ يقارن ترتيبَ وسمَين. */
+function srcAt(html, file){
+  const m = new RegExp('src="' + file.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') +
+    '(?:\\?v=[^"]*)?"').exec(String(html || ''));
+  return m ? m.index : -1;
+}
+
 const LOW_CAPACITY = 12;      /* أقلّ من هذا يُعدّ قابلًا للحفظ */
 /* صفحاتٌ عددُ خياراتها مقصودٌ ثابت — انظر موضعَ استعمالِها أدناه */
 /* ورقةُ مدرسةِ حسنٍ أربعةُ خيارات، وصفحتُه كانت ثلاثةً — فاختارَ «أ» في
@@ -417,6 +428,7 @@ function run(){
   issues.push(...pastePath());
   issues.push(...mathDosePath());
   issues.push(...chapNumPath());
+  issues.push(...scriptStampPath());
   issues.push(...gdosePath());
   issues.push(...stepWeightedPath());
   issues.push(...stepFullPath());
@@ -1782,7 +1794,7 @@ function bidiIsoPath(){
     const fp = path.join(ROOT, f);
     if (!fs.existsSync(fp)) return;
     const fsrc = fs.readFileSync(fp, 'utf8');
-    if (!/<script src="bidi-iso\.js"><\/script>/.test(fsrc))
+    if (!/<script src="bidi-iso\.js(?:\?v=[0-9a-f]+)?"><\/script>/.test(fsrc))
       E(f, 'لا تحمّل bidi-iso.js — فالعباراتُ الرياضيّةُ تنقلب في هذه الصفحةِ وحدَها، ويختلف ما يراه الابنُ من بابٍ إلى باب');
     if (!/bidiIso\(/.test(fsrc))
       E(f, 'تحمّل العازلَ ولا تنادِيه — فهو حرفٌ لا عمل');
@@ -2578,7 +2590,9 @@ function en4DosePath(){
   const c = makeCtx();
   c.location.search = '?who=saud';
   [...src.matchAll(/<script[^>]*\bsrc="([^"]+)"/g)].forEach(m => {
-    const p = path.join(ROOT, m[1]);
+    /* الوسمُ يحمل بصمةَ النسخةِ منذ ١٦ ديسمبر: تُقطَع قبل ربطِ المسار،
+       وإلّا لم يوجد الملفُّ فلم يُشغَّل البنكُ وسكتَ الحارسُ عن عمله */
+    const p = path.join(ROOT, m[1].split("?")[0]);
     if (fs.existsSync(p)) { try { vm.runInContext(fs.readFileSync(p, 'utf8'), c, { timeout:8000 }); } catch(e){} }
   });
   [...src.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].forEach(m => {
@@ -2844,8 +2858,8 @@ function bookletSpecPath(){
       const fp = path.join(ROOT, f);
       if (!fs.existsSync(fp)) return;
       const fsrc = fs.readFileSync(fp, 'utf8');
-      const iSk = fsrc.indexOf('src="step-reading-skills.js"');
-      const iSt = fsrc.indexOf('src="step-reading-story.js"');
+      const iSk = srcAt(fsrc, "step-reading-skills.js");
+      const iSt = srcAt(fsrc, "step-reading-story.js");
       if (iSk < 0)
         E(f, 'لا تحمّل step-reading-skills.js — فلا سؤالَ معنًى ولا عنوانٍ في هذه الصفحة، وتختلف ورقةٌ عن ورقة');
       else if (iSt >= 0 && iSk < iSt)
@@ -3276,7 +3290,7 @@ function voidRowsPath(){
     const fp = path.join(ROOT, f);
     if (!fs.existsSync(fp)) return;
     const fsrc = fs.readFileSync(fp, 'utf8');
-    if (!/<script src="void-rows\.js"><\/script>/.test(fsrc))
+    if (!/<script src="void-rows\.js(?:\?v=[0-9a-f]+)?"><\/script>/.test(fsrc))
       E(f, 'لا تحمّل void-rows.js — فالصفُّ المبطَلُ يُقرأ هنا ويُسقَط هناك، ويختلف ما يراه الأبُ عمّا يراه الولد');
   });
   {
@@ -3445,7 +3459,7 @@ function quicknessPath(){
   const PF = 'practice.html', pp = path.join(ROOT, PF);
   if (!fs.existsSync(pp)) { E(PF, 'صفحةُ التدرّبِ غائبة'); return out; }
   const psrc = fs.readFileSync(pp, 'utf8');
-  if (!/<script src="pace\.js">/.test(psrc))
+  if (!/<script src="pace\.js(?:\?v=[0-9a-f]+)?">/.test(psrc))
     E(PF, 'الصفحةُ لا تحمّل pace.js — فالقاعدةُ تُكتَب فيها نسخةً ثانيةً وتتفرّق كما تفرّقت');
   const qargs = psrc.match(/PACE\.quickness\(\{[^}]*\}\)/g) || [];
   if (qargs.length < 2)
@@ -3908,7 +3922,7 @@ function mawhibaWiring(){
   if (fs.existsSync(pp)){
     const src = fs.readFileSync(pp, 'utf8');
     for (const bk of ['mawhiba2', 'mawhiba3'])
-      if (!new RegExp('<script src="' + bk + '\\.js"><\\/script>').test(src))
+      if (!new RegExp('<script src="' + bk + '\\.js(?:\\?v=[0-9a-f]+)?"><\\/script>').test(src))
         out.push({ sev:'خطأ', file:'practice.html', msg:'بنكُ ' + bk + ' غيرُ محمَّل' });
     if (!/MW_GRADES/.test(src))
       out.push({ sev:'خطأ', file:'practice.html', msg:'خريطةُ صفوفِ مستويات موهبة مفقودة' });
@@ -6078,7 +6092,7 @@ function enSeenCap(){
     if (!fs.existsSync(fp)) return;
     const h = fs.readFileSync(fp, 'utf8');
     const E = m => out.push({ sev:'خطأ', file:F, msg:m });
-    if (!/<script src="seen-cap\.js"><\/script>/.test(h))
+    if (!/<script src="seen-cap\.js(?:\?v=[0-9a-f]+)?"><\/script>/.test(h))
       E('عدّادُ العرضِ غيرُ محمَّل — فتُسحَب الأسئلةُ عشوائيًّا بلا ذاكرةٍ كما كانت');
     if (!/if\(window\.SeenCap\) SeenCap\.init\(who\)/.test(h))
       E('عدّادُ العرضِ لا يُهيَّأ باسمِ الولد');
@@ -6100,7 +6114,7 @@ function en5Banks(){
   if (!fs.existsSync(fp)) return out;
   const html = fs.readFileSync(fp, 'utf8');
 
-  if (!/<script src="seen-cap\.js"><\/script>/.test(html))
+  if (!/<script src="seen-cap\.js(?:\?v=[0-9a-f]+)?"><\/script>/.test(html))
     E('عدّادُ العرضِ غيرُ محمَّل — فتُسحَب الأسئلةُ عشوائيًّا بلا ذاكرةٍ كما كانت');
   if (!/if\(window\.SeenCap\) SeenCap\.init\(who\)/.test(html))
     E('عدّادُ العرضِ لا يُهيَّأ باسمِ الولد — فلا يُعَدّ له شيء');
@@ -6367,7 +6381,7 @@ function readingPoolPath(){
   for (const b of BANKS){
     const bp = path.join(ROOT, b);
     if (!fs.existsSync(bp)){ E(b, 'مفقود'); continue; }
-    if (src.indexOf('src="' + b + '"') < 0) E(F, 'لا تُحمّل ' + b + ' — فبنكُه لا يصل الطفل');
+    if (srcAt(src, b) < 0) E(F, 'لا تُحمّل ' + b + ' — فبنكُه لا يصل الطفل');
     try { vm.runInContext(fs.readFileSync(bp, 'utf8'), sb); }
     catch(e){ E(b, 'لا يُقوَّم: ' + String(e.message).slice(0,70)); }
   }
@@ -8389,7 +8403,7 @@ function vocabEn4Path(){
 
   /* الصفحةُ تُحمّله، وإلّا حفظ سعودٌ من القائمةِ العامّةِ وحدَها */
   const rp = path.join(ROOT, 'reading.html');
-  if (fs.existsSync(rp) && fs.readFileSync(rp,'utf8').indexOf('src="' + f + '"') < 0)
+  if (fs.existsSync(rp) && srcAt(fs.readFileSync(rp,"utf8"), f) < 0)
     E('reading.html لا تُحمّله — فيعود سعودٌ يحفظ ما ليس في كتابِه');
 
   /* الصيغةُ: ["english", ["العربيّة"]] — وخللُها يُعطّل بطاقةً بلا خبر */
@@ -9436,7 +9450,7 @@ function listenDosePath(){
        يحتسبها تقريرُ الأب، فيختلف ما يراه عمّا يراه الولد. */
     if (!/RR\.rowTrusted\(x\)/.test(src))
       E('إغلاقُ جرعةِ المسموعِ يحكم بوَسمِ trusted الخامِّ لا بقاعدةِ التقريرِ المصحَّحة — فجلسةٌ يحتسبها الأبُ تسقط عند الولد');
-    if (!/<script src="report-rules\.js"><\/script>/.test(src))
+    if (!/<script src="report-rules\.js(?:\?v=[0-9a-f]+)?"><\/script>/.test(src))
       E('قاعدةُ التقريرِ غيرُ محمَّلةٍ في الصفحة — فالحكمُ يرتدُّ إلى الوَسمِ الخامِّ في صمت');
     if (!/data-ldose-banner/.test(src) || !/if\(dose\) ldFetch\(\);/.test(src))
       E('لافتةُ تقدّمِ الجرعةِ لا تُركَّب ولا تُجلَب — فلا يعرف أين صار ولا متى تنتهي');
@@ -9523,7 +9537,7 @@ function quranTilawaPath(){
   const qp = path.join(ROOT, 'quran-50.js');
   if (!fs.existsSync(qp)) { EQ('نصُّ السورةِ مفقود'); return out; }
   const qsrc = fs.readFileSync(qp, 'utf8');
-  if (!/<script src="quran-50\.js"><\/script>/.test(src))
+  if (!/<script src="quran-50\.js(?:\?v=[0-9a-f]+)?"><\/script>/.test(src))
     E('نصُّ السورةِ غيرُ محمَّلٍ في الصفحة');
   if (!/لا يُحرَّر باليد/.test(qsrc))
     EQ('سقطت من الترويسةِ أنّه مولَّدٌ لا يُحرَّر باليد — فيُنقَل يومًا بالعين');
@@ -9619,7 +9633,7 @@ function quranTilawaPath(){
     E('قائمةُ السورِ مكتوبةٌ في الصفحةِ لا مقروءةٌ من ملفِّها — فتفترق عن صفحةِ القرآن');
   ['reading.html','quran.html'].forEach(function(f){
     const fp = path.join(ROOT, f);
-    if (fs.existsSync(fp) && !/<script src="quran-who\.js"><\/script>/.test(fs.readFileSync(fp,'utf8')))
+    if (fs.existsSync(fp) && !/<script src="quran-who\.js(?:\?v=[0-9a-f]+)?"><\/script>/.test(fs.readFileSync(fp,'utf8')))
       out.push({ sev:'خطأ', file:f, msg:'قائمةُ سورِ الأبناءِ غيرُ محمَّلةٍ في الصفحة' });
   });
   /* ═══ وبابُ التلاوةِ من صفحةِ القرآن ═══
@@ -11625,7 +11639,7 @@ function osamaReadPath(){
   const rp = path.join(ROOT, 'reading.html');
   if (fs.existsSync(rp)){
     const rs = fs.readFileSync(rp, 'utf8');
-    if (rs.indexOf('src="' + BF + '"') < 0) E('reading.html', 'لا تُحمّل ' + BF);
+    if (srcAt(rs, BF) < 0) E('reading.html', 'لا تُحمّل ' + BF);
     if (!/window\.READING_OSAMA/.test(rs))  E('reading.html', 'بنكُ أسامةَ لا يُدمَج في DATA');
     if (!/_MKB\[_w5\] > 0/.test(rs))        E('reading.html', 'الصمّامُ لا يُقرأ بالابن — فيرجع القصيرُ إلى أسامة');
   }
@@ -12309,7 +12323,7 @@ function tajweedPath(){
   if (fs.existsSync(rp)){
     const rs = fs.readFileSync(rp, 'utf8');
     const RE = m => out.push({ sev:'خطأ', file:'reading.html', msg:m });
-    if (!/<script src="tajweed\.js"><\/script>/.test(rs)) RE('محرِّكُ التجويدِ غيرُ محمَّل');
+    if (!/<script src="tajweed\.js(?:\?v=[0-9a-f]+)?"><\/script>/.test(rs)) RE('محرِّكُ التجويدِ غيرُ محمَّل');
     if (!/window\.TAJWEED \? TAJWEED\.html\(S\.ayat\[k\], tjOn\(\)\) : S\.ayat\[k\]/.test(rs))
       RE('النصُّ لا يُلوَّن بالمحرِّك، أو الشدّةُ لا تُعلَّم حين تُطفأ الألوان');
     if (!/الحروف المشددة/.test(rs.replace(/[\u064B-\u0652\u0670]/g, '')))
@@ -12369,6 +12383,54 @@ function chapNumPath(){
   }
   return out;
 }
+/* ═══ وسمُ النسخةِ على كلِّ سكربتٍ محلّيّ — ١٦ ديسمبرَ ٢٠٢٦ ══════════
+   دفعتُ بنكَ القطعِ موسومًا بالحجزِ صباحًا، وفتحَ حسنٌ ورقةَ القياسِ بعد
+   ساعةٍ فرفضَت: «الموجودُ الآن: 0 قطعةً لم تُمَسّ». والملفُّ على الخادمِ
+   صحيحٌ، والفحصُ كلُّه أخضر — لكنَّ وسمَ <script src="step-reading-long.js">
+   بلا نسخةٍ، وGitHub Pages يُرسل max-age=600، فمتصفّحُه يقرأ نسخةَ أمسِ.
+   فالعطبُ لم يكن في الشيفرةِ بل في طريقِها إليه، ولا يمسكه فحصُ شيفرة.
+
+   وكان في الصفحاتِ ١٦٨ سكربتًا بلا وسمٍ، و١٠٤ بوسمِ تاريخٍ مكتوبٍ بيدٍ
+   يبلى — بل pace.js بثلاثةِ أوسمةٍ مختلفةٍ في ثلاثِ صفحات. فصار الوسمُ
+   بصمةَ محتوى الملفِّ يكتبها tools/gen-build.js، وهذا الحارسُ يتحقَّق
+   أنّها جرَت: لا سكربتَ بلا وسمٍ، ولا وسمَ يكذب على محتواه.
+
+   ويُستثنى build-check.js وحدَه: وسمُه بصمةُ البناءِ كلِّه عمدًا. */
+function scriptStampPath(){
+  const out = [];
+  const E = (f, m) => out.push({ sev: 'خطأ', file: f, msg: m });
+  const cache = {};
+  const vOf = f => {
+    if (cache[f] !== undefined) return cache[f];
+    const p = path.join(ROOT, f);
+    cache[f] = fs.existsSync(p)
+      ? nodeCrypto.createHash('sha1').update(fs.readFileSync(p)).digest('hex').slice(0, 8)
+      : null;
+    return cache[f];
+  };
+  let bare = 0, stale = 0, gone = 0, firstBare = '', firstStale = '';
+  fs.readdirSync(ROOT).filter(f => /\.html$/.test(f)).sort().forEach(f => {
+    const src = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    const re = /<script\b[^>]*\bsrc="([A-Za-z0-9._-]+\.js)(\?v=([^"]*))?"/g;
+    let m;
+    while ((m = re.exec(src))){
+      const file = m[1], tag = m[3];
+      if (file === 'build-check.js') continue;
+      const v = vOf(file);
+      if (v === null){ gone++; E(f, 'يحمّل «' + file + '» وليس في الجذر — سكربتٌ لا يأتي، وما بعده في الصفحةِ يسقط صامتًا'); continue; }
+      if (!tag){ bare++; if (!firstBare) firstBare = f + ' → ' + file; continue; }
+      if (tag !== v){ stale++; if (!firstStale) firstStale = f + ' → ' + file + ' (مكتوبٌ ' + tag + ' ومحتواه ' + v + ')'; }
+    }
+  });
+  if (bare)
+    E('tools/gen-build.js', bare + ' وسمَ سكربتٍ بلا نسخةٍ (مثلًا ' + firstBare +
+      ') — فجهازُ الابنِ يبقى على نسخةِ أمسِ عشرَ دقائقَ أو أكثرَ بعد الدفعِ، وكلُّ إصلاحٍ ترفضه شاشتُه وهو على الخادمِ صحيح. شغّل node tools/gen-build.js');
+  if (stale)
+    E('tools/gen-build.js', stale + ' وسمًا يكذب على محتواه (مثلًا ' + firstStale +
+      ') — الملفُّ تغيَّرَ والوسمُ لم يتغيَّر، فالمخزونُ القديمُ يبقى. شغّل node tools/gen-build.js');
+  return out;
+}
+
 module.exports = run;
 if (require.main === module){
   const r = run();
@@ -14103,7 +14165,7 @@ function seenCapPath(){
   /* ٥) وصفحةُ التدريبِ تستعمله في الأبوابِ كلِّها */
   const ph = fs.readFileSync(path.join(ROOT, 'practice.html'), 'utf8');
   const PR = m => out.push({ sev:'خطأ', file:'practice.html', msg:m });
-  if (!/<script src="seen-cap\.js"/.test(ph)) PR('وحدةُ العدّادِ غيرُ محمَّلة');
+  if (!/<script src="seen-cap\.js(?:\?v=[0-9a-f]+)?"/.test(ph)) PR('وحدةُ العدّادِ غيرُ محمَّلة');
   if (!/SeenCap\.init\(who\)/.test(ph)) PR('العدّادُ لا يُهيَّأ باسمِ الابن — فيختلط عدُّ الإخوة');
   if (!/SeenCap\.markShown\(items, null\)/.test(ph)) PR('العرضُ لا يُسجَّل في renderSet — وهو الموضعُ الذي تمرُّ به الجولاتُ كلُّها');
   if (!/meta\.seenKeys = sk/.test(ph)) PR('مفاتيحُ الجلسةِ لا تُحفَظ في الصفّ — فلا يندمج العدُّ بين الأجهزة');
@@ -14951,7 +15013,7 @@ function stepWeightedPath(){
   /* ٦) وبنوكُ الموزونِ تُحمَّل بلا شرط ══════════════════════════════
      stepMix يسقط إلى السحبِ العامِّ إن غاب أحدُ البنكَين، ويسقط صامتًا. */
   ['step-reading.js','step-reading-story.js','writing-en.js','step-bank.js'].forEach(f => {
-    if (!new RegExp('<script src="' + f.replace('.', '\\.') + '"').test(src))
+    if (!new RegExp('<script src="' + f.replace('.', '\\.') + '(?:\\?v=[0-9a-f]+)?"').test(src))
       E('بنكُ ' + f + ' غيرُ محمَّلٍ في الصفحة — فيسقط النموذجُ الموزونُ إلى السحبِ العامِّ في صمت');
   });
   if (!/if\(!R \|\| !W\) return freshPick\(STEP, n, "s"\);/.test(src))
