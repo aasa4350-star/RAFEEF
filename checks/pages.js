@@ -429,6 +429,7 @@ function run(){
   issues.push(...mathDosePath());
   issues.push(...chapNumPath());
   issues.push(...scriptStampPath());
+  issues.push(...cleanBankPath());
   issues.push(...gdosePath());
   issues.push(...stepWeightedPath());
   issues.push(...stepFullPath());
@@ -12428,6 +12429,102 @@ function scriptStampPath(){
   if (stale)
     E('tools/gen-build.js', stale + ' وسمًا يكذب على محتواه (مثلًا ' + firstStale +
       ') — الملفُّ تغيَّرَ والوسمُ لم يتغيَّر، فالمخزونُ القديمُ يبقى. شغّل node tools/gen-build.js');
+  return out;
+}
+
+/* ═══ البنكُ المحجوزُ لورقةِ القياس — ١٦ ديسمبرَ ٢٠٢٦ ═══════════════
+   حُجِزت قطعُ القراءةِ بوسمٍ داخلَ بنكِها، وبقيَ نصفُ الورقةِ مكشوفًا:
+   اثنان وعشرون بندَ تراكيبَ تُسحَب من البنكِ العامِّ بشرطِ «لم يُعرَض
+   قطُّ» — والتدريبُ يأكل ذلك الشرطَ ورقةً بعد ورقة (١٢٢ ⇐ ٥٦ في عشرين
+   دقيقةً على جهازِ حسن). فصار المحجوزُ ملفًّا مفصولًا لا وسمًا.
+
+   وهذا الحارسُ يحرس أربعةً، وأخطرُها الثاني والرابع:
+     ١) أن يكفيَ المحجوزُ ورقةً كاملة، وإلّا فالتبويبُ يرفض أبدًا.
+     ٢) ألّا يشترك بندٌ محجوزٌ مع بندٍ عامٍّ في جذعِه وخياراتِه: مفتاحُ
+        SeenCap جذعٌ وخيارات، فالمشترَكُ يُحسَب «مرئيًّا» وهو لم يُعرَض،
+        فينقص المحجوزُ في صمتٍ حتّى تموت الورقة. ووقع ذلك فعلًا عند
+        كتابةِ البنكِ: بندُ «the number of applicants» كان في الاثنين.
+     ٣) الشكل: أربعةُ خياراتٍ متمايزةٍ وشرحٌ بالعربيّةِ وصوابٌ أوّلًا.
+     ٤) ألّا يتسرَّب المحجوزُ إلى التدريب: لا يُضَمُّ إلى STEP ولا إلى
+        أيِّ سحبٍ — فالفصلُ هو الحجزُ كلُّه، وضمّةٌ واحدةٌ تُبطله. */
+function cleanBankPath(){
+  const out = [];
+  const LF = 'step-clean.js';
+  const E = (f, m) => out.push({ sev: 'خطأ', file: f, msg: m });
+  const p = path.join(ROOT, LF);
+  if (!fs.existsSync(p)){ E(LF, 'غائبٌ — وورقةُ القياسِ تسحب تراكيبَها منه'); return out; }
+
+  const box = { window:{} }; box.window.window = box.window;
+  vm.createContext(box);
+  try {
+    vm.runInContext(fs.readFileSync(path.join(ROOT, 'step-bank.js'), 'utf8'), box);
+    vm.runInContext(fs.readFileSync(p, 'utf8'), box, { timeout: 8000 });
+  } catch(e){ E(LF, 'لا يُقوَّم: ' + String(e.message).slice(0, 80)); return out; }
+  const B = box.window.STEP_BANK || [], C = box.window.STEP_CLEAN;
+  if (!Array.isArray(C) || !C.length){ E(LF, 'لا يُصدِّر window.STEP_CLEAN — فالورقةُ بلا تراكيب'); return out; }
+
+  /* ١) الكفاية: الورقةُ أربعون، قطعتانِ تسعَ عشرةَ… أي ٢٢ تركيبًا */
+  const NEED = 22;
+  if (C.length < NEED)
+    E(LF, 'المحجوزُ ' + C.length + ' بندًا وورقةٌ واحدةٌ تحتاج ' + NEED +
+      ' — فتبويبُ «ورقة قياس» يرفض البناءَ أبدًا');
+
+  const nrm = s => String(s).replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+  const key = q => nrm(q[0]) + '\u0000' + (q[1] || []).map(nrm).slice().sort().join('|');
+
+  /* ٢) ولا يشترك المحجوزُ والعامُّ في بندٍ — مفتاحُ SeenCap جذعٌ وخيارات */
+  const bk = new Set(B.map(key));
+  const shared = C.filter(q => bk.has(key(q)));
+  if (shared.length)
+    E(LF, shared.length + ' بندًا محجوزًا هو نفسُه في البنكِ العامِّ (مثلًا «' +
+      nrm(shared[0][0]).slice(0, 60) + '») — فيُحسَب مرئيًّا عند الابنِ وهو لم يُعرَض، وينقص المحجوزُ في صمت');
+  const seen = new Set(); let self = 0;
+  C.forEach(q => { const k = key(q); if (seen.has(k)) self++; seen.add(k); });
+  if (self) E(LF, self + ' بندًا مكرَّرًا داخلَ المحجوز — يُعَدُّ بندَين وهو بندٌ');
+
+  /* ٣) الشكل */
+  let bad = 0, noAr = 0, notFirst = 0, longest = 0, noTag = 0;
+  const cnt = {};
+  C.forEach(q => {
+    const o = Array.isArray(q[1]) ? q[1].map(x => String(x).trim()) : [];
+    if (o.length !== 4 || new Set(o).size !== 4 || o.some(x => !x)) bad++;
+    else {
+      const L = o.map(x => x.length), mx = Math.max.apply(null, L);
+      if (L[0] === mx && L.filter(x => x === mx).length === 1) longest++;
+    }
+    if (q[2] !== 0) notFirst++;
+    if (!/[؀-ۿ]/.test(String(q[3] || ''))) noAr++;
+    const m = /^<b>Grammar — ([^:<]+):<\/b>/.exec(String(q[0] || ''));
+    if (m) cnt[m[1].trim()] = (cnt[m[1].trim()] || 0) + 1; else noTag++;
+  });
+  if (bad) E(LF, bad + ' بندًا خياراتُه ليست أربعةً متمايزةً — فحظُّ التخمينِ غيرُ حظِّ الاختبار');
+  if (notFirst) E(LF, notFirst + ' بندًا صوابُه ليس في الموضعِ الأوّل — والخلطُ يقع عند العرضِ لا في الملفّ');
+  if (noAr) E(LF, noAr + ' شرحًا بلا عربيّة — والطفلُ يقرأ الشرحَ لا الصيغة');
+  if (noTag) E(LF, noTag + ' بندًا بلا وسمِ بابٍ — فلا يُسمَّى في التقرير');
+  if (C.length && (longest / C.length) > 0.4)
+    E(LF, 'الصوابُ هو الخيارُ الأطولُ في ' + Math.round(100 * longest / C.length) +
+      '٪ من البنودِ (المصادفةُ ٢٥٪) — فيُدرَّب على عدِّ الحروفِ لا على القاعدة');
+  /* والتغطيةُ متّزنةٌ: ورقةُ قياسٍ تسحب ٢٢ من ١٨ بابًا، فبابٌ غائبٌ لا يُقاس */
+  const doors = Object.keys(cnt).length;
+  if (doors < 18)
+    E(LF, 'المحجوزُ يغطّي ' + doors + ' بابًا من ١٨ — فأبوابٌ لا تُقاس في ورقةِ القياسِ أصلًا');
+
+  /* ٤) ولا يتسرَّب إلى التدريب */
+  const PF = 'practice.html';
+  const ph = fs.readFileSync(path.join(ROOT, PF), 'utf8');
+  if (srcAt(ph, LF) < 0) E(PF, 'لا تُحمّل ' + LF + ' — فورقةُ القياسِ بلا تراكيب');
+  const refs = (ph.match(/STEP_CLEAN/g) || []).length;
+  const okRefs = /var CLEAN_OK = !!\(CLEAN_FOR\[who\] && window\.STEP_CLEAN/.test(ph) &&
+                 /return \(window\.STEP_CLEAN \|\| \[\]\)\.filter/.test(ph);
+  if (!okRefs) E(PF, 'مواضعُ STEP_CLEAN ليست موضعَي الحجزِ المعروفَين — فراجِع إلى أين ذهب');
+  if (refs > 2)
+    E(PF, 'STEP_CLEAN مذكورٌ ' + refs + ' مرّاتٍ لا مرّتين — والمحجوزُ يُحجَز بالفصلِ، فذِكرٌ ثالثٌ قد يكون تسرُّبًا إلى التدريب');
+  if (/STEP\s*=\s*STEP\.concat\(window\.STEP_CLEAN|concat\(STEP_CLEAN/.test(ph))
+    E(PF, 'المحجوزُ يُضَمُّ إلى بنكِ التدريبِ — فيأكله التدريبُ كما أكلَ القطعَ، والحجزُ لفظٌ بلا معنًى');
+  fs.readdirSync(ROOT).filter(f => /\.html$/.test(f) && f !== PF).forEach(f => {
+    if (srcAt(fs.readFileSync(path.join(ROOT, f), 'utf8'), LF) >= 0)
+      E(f, 'تُحمّل ' + LF + ' وليست صفحةَ ورقةِ القياسِ — والمحجوزُ لا يُعرَض في غيرِها');
+  });
   return out;
 }
 
