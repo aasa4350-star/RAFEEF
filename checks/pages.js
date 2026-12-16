@@ -430,6 +430,7 @@ function run(){
   issues.push(...chapNumPath());
   issues.push(...scriptStampPath());
   issues.push(...cleanBankPath());
+  issues.push(...longKeyPath());
   issues.push(...gdosePath());
   issues.push(...stepWeightedPath());
   issues.push(...stepFullPath());
@@ -12525,6 +12526,36 @@ function cleanBankPath(){
     if (srcAt(fs.readFileSync(path.join(ROOT, f), 'utf8'), LF) >= 0)
       E(f, 'تُحمّل ' + LF + ' وليست صفحةَ ورقةِ القياسِ — والمحجوزُ لا يُعرَض في غيرِها');
   });
+  return out;
+}
+
+/* ═══ مفتاحُ القطعةِ الطويلةِ مفتاحان — ١٦ ديسمبرَ ٢٠٢٦ ══════════════
+   بطاقةُ القطعةِ تُلصِق نصَّها بجذعِ أوّلِ سؤالٍ وحدَه، ومفتاحُ SeenCap
+   جذعٌ وخيارات. فالمعروضُ يُسجَّل بمفتاحَين: الأوّلُ «مع النصّ»،
+   والثمانيةُ الباقيةُ «بلا نصّ». وكان عدُّ الطزاجةِ يسأل عن «مع النصّ»
+   وحدَه، فثمانيةٌ من تسعةٍ لا أثرَ لها: قِيسَ ذلك في متصفّحٍ فإذا ورقةٌ
+   من ٣٦ سؤالًا تُسجَّل أربعةً فقط. فالقطعةُ تبقى «طازجةً» بعد عرضِها
+   وتعود على الابنِ وهو يحسبها جديدة — وهو تفسيرُ رجوعِ قطعةِ السبخة.
+
+   ولا يُصلَح بتبديلِ المفتاح: التبديلُ يُلغي سجلَّ ثمانيةٍ من تسعةٍ
+   فيعود البنكُ كلُّه «طازجًا» كذبًا. فالعلاجُ سؤالُ المفتاحَين. */
+function longKeyPath(){
+  const out = [];
+  const F = 'practice.html';
+  const E = m => out.push({ sev:'خطأ', file:F, msg:m });
+  const src = fs.readFileSync(path.join(ROOT, F), 'utf8');
+  const m = /function stepReadLong\(n\)\{([\s\S]*?)\n\}/.exec(src);
+  if (!m){ E('stepReadLong غيرُ موجودةٍ — وسحبُ القطعِ الطوالِ يقوم عليها'); return out; }
+  const body = m[1];
+  if (!/var keysOf = function\(p, q\)\{[\s\S]{0,200}mkLong\(p, q, true\)[\s\S]{0,200}mkLong\(p, q, false\)/.test(body))
+    E('سحبُ القطعِ الطوالِ لا يبني المفتاحَين (مع النصِّ وبلا نصّ) — فعرضُ ثمانيةٍ من تسعةٍ لا يُسجَّل');
+  if (!/Math\.max\(SeenCap\.count\(k\[0\]\), SeenCap\.count\(k\[1\]\)\)/.test(body))
+    E('عدُّ الطزاجةِ لا يأخذ أكبرَ المفتاحَين — فالقطعةُ تبقى طازجةً بعد عرضِها وتعود على الابنِ');
+  /* وألّا يرجع عدٌّ بمفتاحٍ واحدٍ من بابٍ خلفيّ */
+  if (/SeenCap\.count\(keyOf\((p|pas), q\)\)/.test(body))
+    E('بقيَ عدٌّ بمفتاحٍ واحدٍ في سحبِ القطعِ الطوال — وهو العطبُ نفسُه عائدًا');
+  if (!/keysOf\(p, q\)\.forEach\(SeenCap\.forget\)/.test(body))
+    E('دورةُ النسيانِ تنسى مفتاحًا واحدًا — فيبقى الآخرُ ويُقصي القطعةَ بعد التصفير');
   return out;
 }
 
