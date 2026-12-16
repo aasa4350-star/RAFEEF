@@ -84,7 +84,7 @@
 <!-- عزلُ العباراتِ الرياضيّةِ في نصٍّ عربيّ — نسخةٌ واحدةٌ للصفحتَين -->
 <script src="bidi-iso.js"></script>
 <script src="void-rows.js"></script>
-<script src="build-check.js?v=2c2ac6f1b4" defer></script>
+<script src="build-check.js?v=c49fcdaf50" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -2083,7 +2083,9 @@ function mkLong(pas, q, first){
   return '<b>فهم المقروء:</b><div style="background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;direction:ltr;text-align:left;font-size:.95rem;line-height:1.85">'+paras+'</div>'+q[0];
 }
 function stepReadLong(n){
-  var L = window.STEP_READING_LONG || [];
+  /* ⚠️ والمحجوزُ لورقةِ القياسِ لا يُسحَب هنا — انظر شرحَ الحجزِ في
+     صدرِ step-reading-long.js عند P(). */
+  var L = (window.STEP_READING_LONG || []).filter(function(p){ return !p[2]; });
   stepReadLong.reset = false;
   if(!L.length || n < LONG_MIN) return [];
   var keyOf = function(p, q){ return [mkLong(p, q, true), q[1], q[2], q[3]]; };
@@ -3352,6 +3354,7 @@ function cleanFreshLong(){
   (window.STEP_READING_LONG || []).forEach(function(p, i){
     var qs = p[1] || [];
     if(!qs.length) return;
+    if(p[2] !== "clean") return;      /* المحجوزُ وحدَه — لا ما يراه التدريب */
     var allFresh = qs.every(function(q){
       if(!window.SeenCap) return true;
       return SeenCap.count([mkLong(p, q, true), q[1], q[2], q[3]]) === 0 &&

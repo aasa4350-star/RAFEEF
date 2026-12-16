@@ -30,8 +30,20 @@
    ══════════════════════════════════════════════════════════════════ */
 (function(){
 var L = [];
-/* P(الفقرات, الأسئلة) — والجوابُ الصحيحُ أوّلُ الخيارات، ويُخلَط عند العرض */
-function P(paras, qs){ L.push([paras.join("\n"), qs]); }
+/* P(الفقرات, الأسئلة, الحجز) — والجوابُ الصحيحُ أوّلُ الخيارات، ويُخلَط عند العرض.
+   ═══ والحجزُ ("clean") أُضيف في ١٦ ديسمبرَ ٢٠٢٦ ═══════════════════
+   بُنيت ورقةُ القياسِ النظيفةِ صباحَ اليوم، فرفضت أن تُبنى لقلّةِ
+   الطازج، فكُتِبت لها ثلاثُ قطعٍ جديدة. ثمّ فتح حسنٌ «النموذجَ
+   الكاملَ» بعد ساعةٍ — وسحبُه يرتّب بالأكثرِ بقاءً، فأخذ القطعَ
+   الثلاثَ الجديدةَ والرابعةَ معها في ورقةٍ واحدة. وعدُّ العرضِ يقع
+   عند **الرسم** لا عند الحفظ، فاحترقت الأربعُ بفتحِ التبويبِ لا
+   بحلِّ الورقة.
+
+   فالمادّةُ التي تُكتَب للقياسِ تُحجَز عنه: ما حُجِز لا يسحبه
+   stepReadLong أبدًا، ولا تراه إلّا ورقةُ القياس. وإلّا فكلُّ قطعةٍ
+   تُكتَب للقياسِ يأكلها التدريبُ قبل أن تُستعمَل، ولا تُبنى ورقةُ
+   قياسٍ أبدًا. */
+function P(paras, qs, hold){ L.push([paras.join("\n"), qs, hold || null]); }
 
 /* ─────────────── ١) تحلية الماء ─────────────── */
 P([
@@ -1470,7 +1482,7 @@ P([
    "Why Movable Type Was Invented",
    "How to Choose a Digital Arabic Font"], 0,
   "القطعةُ كلُّها عن أثرِ قطعةِ القلمِ في شكلِ الخطِّ وفي معيارِه الباقي. والعناوينُ الأخرى عن موضوعاتٍ لم تُعالَج."]
-]);
+ ], "clean");
 
 /* ─────────────── ٢٤) الصدى وقياسُ عمقِ البحر ─────────────── */
 P([
@@ -1533,7 +1545,7 @@ P([
    "How Sound Travels Through Different Materials",
    "The History of Rope Making at Sea"], 0,
   "القطعةُ عن طريقةِ الصدى وما كشفته من شكلِ قاعِ المحيط. والعناوينُ الأخرى أوسعُ أو أضيق."]
-]);
+ ], "clean");
 
 /* ─────────────── ٢٥) سلسلةُ التبريد ─────────────── */
 P([
@@ -1598,7 +1610,273 @@ P([
    "The Engineering of Refrigerated Ships",
    "Why Freezing Preserves Food"], 0,
   "القطعةُ عن سلسلةِ التبريدِ وأين تنكسر. والعناوينُ الأخرى عن موضوعاتٍ لم تُعالَج فيها."]
-]);
+ ], "clean");
+
+/* ═══ ٢٦–٢٩) أربعُ قطعٍ محجوزةٍ — ١٦ ديسمبرَ ٢٠٢٦ ═══════════════════
+   القطعُ ٢٣–٢٥ كُتِبت للقياسِ صباحَ اليوم، ثمّ فتح حسنٌ «النموذجَ
+   الكاملَ» بعد ساعةٍ فسحبها كلَّها — وعدُّ العرضِ يقع عند الرسمِ لا
+   عند الحفظ، فاحترقت عنده بفتحِ التبويب. فصار الحجزُ آليّةً (انظر
+   P() في الصدر)، وهذه أربعٌ بديلة: ورقتا قياسٍ لا واحدة، فلا نقف
+   عند الحافّةِ مرّةً ثالثة.
+
+   والمواضيعُ فُحِصت على بنوكِ القراءةِ والاستماعِ فلم يُمَسَّ منها
+   شيء: الملقفُ واللؤلؤُ والخميرةُ والزجاج — صفرٌ في كلِّها. */
+
+/* ─────────────── ٢٦) برجُ الهواء ─────────────── */
+P([
+"Before electricity reached the Gulf, the hottest houses in it were cooled by a shaft of brick standing above the roof. The wind tower is open at the top on one or more sides, and its work is to catch moving air where it is worth catching. Near the ground a wall or a neighbour breaks the wind and the dust sits heavy; ten metres up the air moves faster and carries less of the street with it. The tower takes that air and drops it down the shaft into the room below.",
+"On a day with no wind at all the tower does not stop working; it runs backwards. Air inside the shaft warms against the brick and rises by buoyancy, and as it leaves the top it pulls room air after it, which in turn pulls cooler air in from the shaded courtyard. The tower is therefore two machines in one casing, and the second needs no weather at all.",
+"The walls matter as much as the shaft. Mudbrick half a metre thick takes most of a day to carry the afternoon's heat through to the inside, by which time the afternoon is over and the night air is cool. The house is not insulated in the modern sense; it is slow. The thickness does not stop the heat, it delays it until the delay is useful.",
+"Where water could be spared a shallow basin was set at the foot of the shaft, or wet matting hung across it. Air drawn past water gives up heat to evaporate it and arrives in the room several degrees cooler than it left the roof. The cost is water in a place with little, which is why the arrangement was common in some towns and rare in others.",
+"The towers emptied out within a generation. A sealed room with a split unit is cooler than any tower on the worst day of the year, and it does not need a mason every few seasons, and it does not stop working when the neighbour builds higher than you. Against those three the tower had no answer, and roofs across the region lost them.",
+"They are being built again, in airports and museums and a few housing schemes. The reason is not nostalgia. The physics that made a tower work in 1850 is unchanged; what changed is the price of running a machine against it every hour of every summer."
+], [
+ ["According to paragraph (1), why is the shaft built high above the roof?",
+  ["Higher air moves faster and carries less dust.",
+   "Higher air is always much colder than air at street level.",
+   "A tall tower is easier for a mason to repair.",
+   "The height keeps rain out of the opening."], 0,
+  "الفقرةُ الأولى: قرب الأرضِ ينكسر الهواءُ ويثقل الغبار، وعلى ارتفاعٍ يسرع ويقلُّ ما يحمله."],
+ ["According to paragraph (2), what happens on a day with no wind?",
+  ["Air in the shaft warms, rises and draws cooler courtyard air in behind it.",
+   "The tower is closed with a wooden cover until the wind returns.",
+   "The tower stops working entirely until evening.",
+   "Water is poured down the shaft to start the flow."], 0,
+  "الفقرةُ الثانيةُ تصف الآلةَ الثانية: الهواءُ يسخن فيصعد فيجرُّ خلفَه هواءَ الفناءِ المظلّل."],
+ ["The word buoyancy in paragraph (2) is closest in meaning to:",
+  ["the tendency of warm air to rise",
+   "the force of the wind against a wall",
+   "the weight of dust carried in the air",
+   "the pressure of water in a basin"], 0,
+  "السياقُ يبيّنها: الهواءُ يسخن فيصعد — وهي خاصّةُ الطفوِ الحراريّ."],
+ ["According to paragraph (3), what does the thickness of the walls achieve?",
+  ["It delays the afternoon heat until the night air is cool.",
+   "It prevents heat from entering the house at all.",
+   "It keeps the walls cool enough to touch at noon.",
+   "It allows the house to be built without a roof."], 0,
+  "الفقرةُ الثالثة: «it delays it until the delay is useful» — البيتُ بطيءٌ لا معزول."],
+ ["According to paragraph (4), why was a water basin set at the foot of the shaft?",
+  ["Evaporation cools the air that passes over the water.",
+   "The water kept dust from entering the room.",
+   "The basin made the tower heavier and more stable.",
+   "Standing water was needed for the mudbrick walls."], 0,
+  "الفقرةُ الرابعة: الهواءُ يُعطي حرارتَه لتبخيرِ الماءِ فيصل أبردَ بدرجات."],
+ ["According to paragraph (5), what defeated the wind tower?",
+  ["A sealed room with a machine, needing no mason and no open sky.",
+   "A change in the direction of the prevailing wind.",
+   "A shortage of the mudbrick the towers were built from.",
+   "A law that limited the height of roofs in towns."], 0,
+  "الفقرةُ الخامسةُ تذكر ثلاثةً: المكيّفُ أبرد، ولا يحتاج صيانةً، ولا يتعطّل ببناءِ الجار."],
+ ["The word nostalgia in paragraph (6) is closest in meaning to:",
+  ["fondness for the way things used to be",
+   "a shortage of modern building materials",
+   "pride in the skill of local masons",
+   "fear of the cost of electricity"], 0,
+  "السياقُ ينفيها: السببُ ليس حنينًا إلى الماضي وإنّما ثمنُ التشغيل."],
+ ["It can be inferred that wind towers are being built again mainly because:",
+  ["the cost of cooling by machine has risen while the physics has not changed",
+   "modern builders can no longer make sealed rooms",
+   "the climate of the region has become milder",
+   "governments have banned the use of split units"], 0,
+  "استنتاجٌ من آخرِ الفقرةِ السادسة: الفيزياءُ كما هي، والذي تغيّر ثمنُ تشغيلِ آلةٍ كلَّ ساعة."],
+ ["Which of the following would be the best title for this passage?",
+  ["Two Machines in One Tower: Cooling a House Without Power",
+   "The History of Brickmaking in the Gulf",
+   "How Air Conditioning Was Invented",
+   "Why Courtyards Are Built in Hot Countries"], 0,
+  "القطعةُ عن عملِ البرجِ بالريحِ وبلا ريح، وعن زوالِه وعودتِه. والعناوينُ الأخرى عن غيرِ ذلك."]
+], "clean");
+
+/* ─────────────── ٢٧) الغوصُ على اللؤلؤ ─────────────── */
+P([
+"For two centuries the main export of the Gulf was not oil but pearls. The fleets left in early summer and stayed out for months. A diver went down on a rope weighted with a stone, holding his breath, wearing a clip on his nose and leather guards on his fingers; a man on deck, the hauler, pulled him up when he tugged the line. A good diver made that descent dozens of times a day through a season of about four months.",
+"He was not paid a wage. The season's catch was sold as a whole and divided into shares, with fixed portions going to the captain, the boat's owner, the haulers and the divers. Against his share stood his debt, because most divers borrowed from the captain before the season to feed their families while they were away. A poor season left the debt larger than the share, and it carried into the next year, and often to the diver's sons.",
+"The end came from a laboratory, not from the sea. In the 1920s a Japanese method of inserting a small bead into an oyster and leaving it to coat the bead with the same material it uses on any irritant reached the market in quantity. The result is not an imitation: it is a pearl, grown by an oyster, distinguishable from a natural one only under examination. It sold for a small fraction of the price.",
+"The timing made it worse. The cultured pearl arrived in the same years as a worldwide collapse in trade, so the price fell twice over. And the Gulf had no second industry standing ready to take the men: the towns had been built around one trade, and when it went there was, for a period of years, very little else.",
+"What is often missed in the telling is that the oyster beds were not exhausted. No one fished them out. They lay where they had always lain, holding what they had always held. The thing that ended was not the supply but the price a buyer would pay, and no amount of diving could answer that.",
+"A few men still dive for heritage festivals, and the ropes and nose clips sit in museum cases. The useful lesson is not about the sea at all: an industry can be destroyed while the material it depends on remains exactly where it was."
+], [
+ ["According to paragraph (1), how did a diver reach the bottom?",
+  ["On a rope weighted with a stone, holding his breath.",
+   "By swimming down without any equipment.",
+   "In a sealed barrel lowered from the deck.",
+   "Using air pumped to him from the boat."], 0,
+  "الفقرةُ الأولى تصفه: حبلٌ مثقَّلٌ بحجرٍ وحبسُ النَّفَس، ومِشبكٌ على الأنفِ وجلدٌ على الأصابع."],
+ ["According to paragraph (2), how was a diver paid?",
+  ["By a share of the season's catch, set against a debt to the captain.",
+   "By a fixed wage paid at the end of each month.",
+   "By keeping every pearl that he brought up himself.",
+   "By a payment from the buyer at the market."], 0,
+  "الفقرةُ الثانية: الحصيلةُ تُباع جملةً وتُقسَم أنصبةً، ويقابل نصيبَه دَينُه للنوخذة."],
+ ["According to paragraph (3), what is a cultured pearl?",
+  ["A real pearl, grown by an oyster around an inserted bead.",
+   "A glass bead polished to look like a pearl.",
+   "A natural pearl taken from a protected bed.",
+   "A pearl assembled from fragments of smaller ones."], 0,
+  "الفقرةُ الثالثةُ تنصُّ على أنّها ليست تقليدًا: لؤلؤةٌ حقيقيّةٌ ربّاها المحارُ حول خرزة."],
+ ["The word irritant in paragraph (3) is closest in meaning to:",
+  ["something foreign that disturbs the oyster",
+   "a tool used to open the shell",
+   "a disease that weakens the oyster",
+   "a current that disturbs the bed"], 0,
+  "السياقُ يبيّنها: المحارُ يُغلّف ما يدخله من جسمٍ غريبٍ بالمادّةِ نفسِها."],
+ ["According to paragraph (4), what made the collapse worse?",
+  ["It came during a worldwide fall in trade, and there was no other industry.",
+   "The divers refused to work for the new price.",
+   "The boats had been sold before the season began.",
+   "The buyers moved to a different part of the Gulf."], 0,
+  "الفقرةُ الرابعة: التوقيتُ مع الكسادِ العالميّ، وغيابُ صناعةٍ ثانيةٍ تستوعب الرجال."],
+ ["According to paragraph (5), what is often missed in accounts of the collapse?",
+  ["The oyster beds were never fished out; the price was what ended.",
+   "The divers had already moved to other countries.",
+   "The pearls of the Gulf were of poor quality.",
+   "The captains had stopped lending before the season."], 0,
+  "الفقرةُ الخامسة: المَغاصاتُ باقيةٌ كما كانت، والذي انتهى هو الثمنُ لا العرض."],
+ ["The word exhausted in paragraph (5) is closest in meaning to:",
+  ["used up completely", "made very tired",
+   "closed by an order", "hidden from view"], 0,
+  "السياقُ يبيّنها: لم يستنفدها أحدٌ بالصيدِ وبقيت كما كانت."],
+ ["The passage suggests that the main lesson of the pearl trade is that:",
+  ["an industry can end while the resource it used remains untouched",
+   "divers should have been paid wages instead of shares",
+   "natural pearls are better than cultured ones",
+   "the Gulf should have protected its oyster beds sooner"], 0,
+  "استنتاجٌ من آخرِ الفقرةِ السادسة: الدرسُ في السوقِ لا في البحر."],
+ ["Which of the following would be the best title for this passage?",
+  ["The Beds Were Still Full: How a Trade Ended Without Running Out",
+   "How Pearls Are Formed Inside an Oyster",
+   "The History of Shipbuilding in the Gulf",
+   "Why Diving Is a Dangerous Occupation"], 0,
+  "القطعةُ كلُّها عن تجارةٍ انتهت ومادّتُها باقية. والعناوينُ الأخرى عن موضوعاتٍ لم تُعالَج."]
+], "clean");
+
+/* ─────────────── ٢٨) الخميرةُ والخبز ─────────────── */
+P([
+"Bread rises because something inside it is alive. Yeast is a single-celled fungus, and when flour and water are mixed and left in warmth it feeds on the sugars present and gives off carbon dioxide as a by-product. The whole of what follows is the management of that gas: making it, holding it, and stopping at the right moment.",
+"Gas alone lifts nothing, because it escapes. What holds it is a net. Wheat flour carries two proteins which, once wetted and worked, link into a sheet that stretches without tearing; the sheet is called gluten and the working is kneading. Bubbles of gas are caught in it as air is caught in a balloon, and the dough swells rather than fizzing away.",
+"Time and temperature are the two controls, and they pull against each other. Dough left somewhere warm rises quickly, but its taste stays thin, because flavour comes from slower reactions that need hours rather than minutes. Many bakers therefore put the dough in a cold room overnight, deliberately slowing the rise in order to lengthen the time.",
+"There is a point past which waiting ruins everything. If the dough is left too long the net is stretched further than it can hold, small bubbles join into large ones, and the loaf that looked magnificent on the bench collapses in the oven. The same dough that was ready an hour ago cannot be recovered, which is why an experienced baker judges by pressing the dough rather than by reading a clock.",
+"The oven does the last of it. In the first minutes the trapped gas expands with the heat and the yeast, in the warmth it has been waiting for, gives one final burst before the temperature kills it. Bakers call that rise the oven spring. After it the starch sets into a structure that no longer needs the net, and the crust browns.",
+"None of this is modern knowledge; bread of this kind is thousands of years old. What is modern is that the variables have names and can be measured, so a baker whose loaf failed can ask which one went wrong instead of repeating the whole ritual and hoping."
+], [
+ ["According to paragraph (1), what does yeast give off as it feeds?",
+  ["Carbon dioxide.", "Water vapour only.",
+   "Sugar that sweetens the dough.", "Heat that warms the dough."], 0,
+  "الفقرةُ الأولى: تتغذّى على السكّرِ وتُطلِق ثاني أكسيدِ الكربون."],
+ ["According to paragraph (2), what does kneading do?",
+  ["It links the proteins into a stretchy sheet that traps the gas.",
+   "It pushes the gas out of the dough evenly.",
+   "It warms the dough so the yeast works faster.",
+   "It removes the water the flour does not need."], 0,
+  "الفقرةُ الثانية: البروتينانِ يترابطان بالعَجنِ فيصيران شبكةً تمسك الفقاعات."],
+ ["The word net in paragraph (2) is closest in meaning to:",
+  ["the gluten formed by working the flour and water",
+   "a cloth laid over the bowl while it rises",
+   "the pattern cut into the top of the loaf",
+   "the wire rack the bread cools on"], 0,
+  "السياقُ يبيّنها: «the sheet is called gluten» — فالشبكةُ هي الغلوتين."],
+ ["According to paragraph (3), why do bakers put dough in a cold room overnight?",
+  ["To slow the rise so that flavour has time to develop.",
+   "To stop the yeast from dying before baking.",
+   "To make the dough easier to shape by hand.",
+   "To save the fuel that a warm room would need."], 0,
+  "الفقرةُ الثالثة: الطعمُ من تفاعلاتٍ بطيئةٍ تحتاج ساعات، فيُبطَأ الانتفاخُ ليطول الزمن."],
+ ["According to paragraph (4), what happens if dough is left too long?",
+  ["The net is overstretched, bubbles join, and the loaf collapses in the oven.",
+   "The yeast dies and the dough never rises at all.",
+   "The crust browns before the inside is cooked.",
+   "The dough dries out and cracks on the surface."], 0,
+  "الفقرةُ الرابعةُ تصفه صريحًا، وتذكر أنّه لا يُستدرَك."],
+ ["According to paragraph (5), what is oven spring?",
+  ["The first minutes in which the gas expands and the yeast makes a final burst.",
+   "The moment the crust begins to turn brown.",
+   "The settling of the loaf as it cools on a rack.",
+   "The cut made in the dough before it is baked."], 0,
+  "الفقرةُ الخامسةُ تسمّيه: الارتفاعُ في الدقائقِ الأولى قبل أن تقتل الحرارةُ الخميرة."],
+ ["The word ritual in paragraph (6) is closest in meaning to:",
+  ["a fixed routine followed without understanding why",
+   "a religious ceremony held before baking",
+   "a recipe written down for others to use",
+   "a competition between bakers in a town"], 0,
+  "السياقُ يبيّنها: إعادةُ الخطواتِ كلِّها رجاءَ النجاحِ بدلَ معرفةِ ما اختلّ."],
+ ["It can be inferred that naming and measuring the variables mainly allows a baker to:",
+  ["find which step failed instead of repeating everything",
+   "bake bread in a much shorter time",
+   "use less flour for the same size of loaf",
+   "keep bread fresh for several extra days"], 0,
+  "استنتاجٌ من آخرِ الفقرةِ السادسة: يسأل أيُّ متغيّرٍ اختلّ بدلَ أن يُعيد الطقسَ كلَّه."],
+ ["Which of the following would be the best title for this passage?",
+  ["Making Gas and Holding It: What Happens Inside a Loaf",
+   "The History of Wheat Farming",
+   "How to Choose Flour for Baking",
+   "Why Some Bread Keeps Longer Than Other Bread"], 0,
+  "القطعةُ كلُّها عن صنعِ الغازِ وإمساكِه والتوقّفِ في حينِه. والعناوينُ الأخرى عن غيرِه."]
+], "clean");
+
+/* ─────────────── ٢٩) إعادةُ تدويرِ الزجاج ─────────────── */
+P([
+"Glass sits apart from most materials we try to recycle. Paper fibres grow shorter every time they are pulped, so paper descends through grades until it is fit only for packing. Most plastics lose strength with each cycle. Glass does neither. It can be melted and formed again without any loss of quality, and there is no number of times after which it stops working.",
+"The saving, however, is not in raw material. The sand that glass is made from is one of the few genuinely abundant things on earth. The saving is energy: broken glass, which the trade calls cullet, melts at a lower temperature than a fresh mixture of sand and soda and lime, so a furnace fed with a high proportion of cullet burns measurably less fuel to produce the same tonnage.",
+"The first difficulty is colour. Clear, green and brown glass cannot simply be combined if clear glass is wanted at the other end, because the colour is not a coating on the surface but a property of the material itself. A load of mixed colours can be turned into green or brown bottles and into nothing lighter, so its value is fixed before it reaches the furnace.",
+"The second difficulty is contamination, and it is sharper. A single ceramic mug or heatproof dish thrown in with the bottles will not melt at the furnace's temperature. It survives the heat as a hard lump, and fragments of it weaken every container made from that batch. One wrong item can therefore spoil a quantity far larger than itself.",
+"This is why the design of collection decides the result more than any machinery does. A system that asks households to separate glass by colour, and keeps ceramics out, yields cullet a furnace can use. A system that gathers everything into one container yields a mixed, contaminated material whose best use is crushed filling under a road.",
+"So asking whether glass is recyclable is asking the wrong question. In principle it is endlessly recyclable; in practice it often is not, and the difference between the two is decided not by chemistry but by a few seconds of attention at the moment someone lets go of a bottle."
+], [
+ ["According to paragraph (1), how does glass differ from paper and plastic?",
+  ["It can be remelted without losing quality, however many times.",
+   "It is far cheaper to collect from households.",
+   "It can be reused without being melted at all.",
+   "It breaks down safely if it is buried."], 0,
+  "الفقرةُ الأولى: ألياف الورقِ تقصر، والبلاستيكُ يضعف، والزجاجُ لا يفعل واحدًا منهما."],
+ ["According to paragraph (2), where does the saving come from?",
+  ["From energy, because cullet melts at a lower temperature.",
+   "From the sand, which is scarce and expensive.",
+   "From the lower cost of transporting glass.",
+   "From the smaller number of workers needed."], 0,
+  "الفقرةُ الثانية: الرملُ وفيرٌ، والتوفيرُ في الوقودِ لأنّ الكُسارةَ تنصهر بحرارةٍ أدنى."],
+ ["The word cullet in paragraph (2) is closest in meaning to:",
+  ["broken glass collected for remelting",
+   "the furnace used to melt the mixture",
+   "the sand from which glass is made",
+   "the colouring added to bottles"], 0,
+  "النصُّ يُعرّفها: «broken glass, which the trade calls cullet»."],
+ ["According to paragraph (3), why can colours not simply be mixed?",
+  ["The colour is a property of the material, not a coating.",
+   "The different colours melt at very different temperatures.",
+   "Coloured glass is weaker than clear glass.",
+   "Buyers will not accept bottles of more than one colour."], 0,
+  "الفقرةُ الثالثة: اللونُ في الزجاجِ نفسِه، فالخليطُ لا يُنتِج أفتحَ من الأخضرِ أو البنّيّ."],
+ ["According to paragraph (4), what does a ceramic mug do to a batch?",
+  ["It survives as a hard lump whose fragments weaken every container made.",
+   "It melts faster than the glass and burns the mixture.",
+   "It changes the colour of the whole load.",
+   "It blocks the opening of the furnace."], 0,
+  "الفقرةُ الرابعة: لا ينصهر، فيبقى كتلةً صلبةً تُضعِف كلَّ عبوةٍ من تلك الدفعة."],
+ ["According to paragraph (5), what decides the result more than machinery?",
+  ["How the collection system is designed.",
+   "The size of the furnace used.",
+   "The distance the glass must travel.",
+   "The season in which the glass is collected."], 0,
+  "الفقرةُ الخامسة: نظامُ الجمعِ هو الفاصل — بالفرزِ يُنتِج كُسارةً صالحة، وبالخلطِ رَدمًا للطريق."],
+ ["The phrase in principle in paragraph (6) is closest in meaning to:",
+  ["in theory, if the conditions are right",
+   "according to an official rule",
+   "for the most important reason",
+   "at the beginning of the process"], 0,
+  "السياقُ يقابلها بـ«in practice» — أي نظريًّا لو تحقّقت الشروط."],
+ ["The last paragraph suggests that the real limit on recycling glass is:",
+  ["what happens in the moment a bottle is thrown away",
+   "the chemistry of the glass itself",
+   "the cost of building new furnaces",
+   "the shortage of sand in some countries"], 0,
+  "استنتاجٌ من آخرِ الفقرة: الفرقُ بين النظريِّ والعمليِّ تحسمه ثوانٍ عند سلّةِ المهملات."],
+ ["Which of the following would be the best title for this passage?",
+  ["Endlessly Recyclable in Theory: What Decides Whether Glass Really Is",
+   "How Glass Is Made from Sand",
+   "The Dangers of Broken Glass",
+   "Why Plastic Should Replace Glass Bottles"], 0,
+  "القطعةُ عن الفرقِ بين إمكانِ التدويرِ ووقوعِه، وما يحسمه. والعناوينُ الأخرى عن غيرِه."]
+], "clean");
 
 window.STEP_READING_LONG = L;
 })();
