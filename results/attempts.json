@@ -1,5 +1,985 @@
 [
     {
+        "id": "ee43b32f-681a-4196-a2db-9e6baa862979",
+        "created_at": "2026-12-17T18:08:12.176053+00:00",
+        "student": "\u0641\u0647\u062f",
+        "grade": "\u062b\u0627\u0644\u062b \u062b\u0627\u0646\u0648\u064a",
+        "en_correct": 0,
+        "en_total": 0,
+        "ma_correct": 0,
+        "ma_total": 0,
+        "wrong": [],
+        "meta": {
+            "at": "2026-12-17T18:08:11.636Z",
+            "cid": "1797530891636_18i98h2cz4kj",
+            "dur": 64,
+            "pid": "mxrvcw1z5y1v2",
+            "away": 0,
+            "kind": "practice",
+            "lang": "en",
+            "test": "\u0641\u0647\u0645 \u0627\u0644\u0645\u0633\u0645\u0648\u0639 \ud83c\udfa7",
+            "clips": 3,
+            "exits": 0,
+            "needQ": 45,
+            "qRead": 0,
+            "total": 13,
+            "skills": {
+                "\u0627\u0644\u0633\u0628\u0628": {
+                    "c": 0,
+                    "t": 1
+                },
+                "\u0627\u0644\u0646\u0635\u064a\u062d\u0629": {
+                    "c": 3,
+                    "t": 3
+                },
+                "\u062a\u0641\u0635\u064a\u0644\u064c \u0622\u062e\u0631": {
+                    "c": 1,
+                    "t": 2
+                },
+                "\u0631\u0642\u0645\u064c \u0623\u0648 \u0648\u0642\u062a": {
+                    "c": 2,
+                    "t": 2
+                },
+                "\u064a\u0648\u0645\u064c \u0623\u0648 \u0645\u0648\u0639\u062f": {
+                    "c": 1,
+                    "t": 2
+                },
+                "\u0627\u0644\u062d\u0627\u0644\u064f \u0623\u0648 \u0627\u0644\u0645\u0634\u0643\u0644\u0629": {
+                    "c": 0,
+                    "t": 1
+                },
+                "\u0631\u0623\u064a\u064f \u0627\u0644\u0645\u062a\u0643\u0644\u0651\u0645\u0650 \u0623\u0648 \u0645\u0627 \u0627\u0646\u062a\u0647\u0649 \u0625\u0644\u064a\u0647": {
+                    "c": 1,
+                    "t": 2
+                }
+            },
+            "correct": 8,
+            "needDlg": 151,
+            "needSec": 173,
+            "replays": 0,
+            "trusted": true,
+            "clipKeys": [
+                "The temperature will reach forty-thr",
+                "The battery lasts about six hours if",
+                "Doctor: Come in, Faisal. I have your"
+            ],
+            "examCond": true,
+            "needHeard": 173,
+            "underAudio": false
+        }
+    },
+    {
+        "id": "65a2b6e7-ed10-4bfb-849b-60e6831d5440",
+        "created_at": "2026-12-17T18:08:10.619082+00:00",
+        "student": "\u0641\u0647\u062f",
+        "grade": "\u062b\u0627\u0644\u062b \u062b\u0627\u0646\u0648\u064a",
+        "en_correct": 0,
+        "en_total": 0,
+        "ma_correct": 0,
+        "ma_total": 0,
+        "wrong": [],
+        "meta": {
+            "at": "2026-12-17T18:08:10.074Z",
+            "cid": "1797530890073_2nypklvyxrc",
+            "dur": 63,
+            "pid": "mxrvcw1z5y1v2",
+            "away": 0,
+            "kind": "practice",
+            "lang": "en",
+            "test": "\u0641\u0647\u0645 \u0627\u0644\u0645\u0633\u0645\u0648\u0639 \ud83c\udfa7",
+            "clips": 3,
+            "exits": 0,
+            "needQ": 41,
+            "qRead": 0,
+            "total": 12,
+            "skills": {
+                "\u0627\u0644\u0633\u0628\u0628": {
+                    "c": 0,
+                    "t": 1
+                },
+                "\u0627\u0644\u0646\u0635\u064a\u062d\u0629": {
+                    "c": 3,
+                    "t": 3
+                },
+                "\u062a\u0641\u0635\u064a\u0644\u064c \u0622\u062e\u0631": {
+                    "c": 1,
+                    "t": 2
+                },
+                "\u0631\u0642\u0645\u064c \u0623\u0648 \u0648\u0642\u062a": {
+                    "c": 2,
+                    "t": 2
+                },
+                "\u064a\u0648\u0645\u064c \u0623\u0648 \u0645\u0648\u0639\u062f": {
+                    "c": 1,
+                    "t": 2
+                },
+                "\u0631\u0623\u064a\u064f \u0627\u0644\u0645\u062a\u0643\u0644\u0651\u0645\u0650 \u0623\u0648 \u0645\u0627 \u0627\u0646\u062a\u0647\u0649 \u0625\u0644\u064a\u0647": {
+                    "c": 1,
+                    "t": 2
+                }
+            },
+            "correct": 8,
+            "needDlg": 151,
+            "needSec": 171,
+            "replays": 0,
+            "trusted": true,
+            "clipKeys": [
+                "The temperature will reach forty-thr",
+                "The battery lasts about six hours if",
+                "Doctor: Come in, Faisal. I have your"
+            ],
+            "examCond": true,
+            "needHeard": 171,
+            "underAudio": false
+        }
+    },
+    {
+        "id": "2bed5a21-4e75-4db2-a590-1f05e71978df",
+        "created_at": "2026-12-17T18:08:08.794613+00:00",
+        "student": "\u0641\u0647\u062f",
+        "grade": "\u062b\u0627\u0644\u062b \u062b\u0627\u0646\u0648\u064a",
+        "en_correct": 0,
+        "en_total": 0,
+        "ma_correct": 0,
+        "ma_total": 0,
+        "wrong": [],
+        "meta": {
+            "at": "2026-12-17T18:08:08.250Z",
+            "cid": "1797530888250_c32ft89awd",
+            "dur": 61,
+            "pid": "mxrvcw1z5y1v2",
+            "away": 0,
+            "kind": "practice",
+            "lang": "en",
+            "test": "\u0641\u0647\u0645 \u0627\u0644\u0645\u0633\u0645\u0648\u0639 \ud83c\udfa7",
+            "clips": 3,
+            "exits": 0,
+            "needQ": 37,
+            "qRead": 0,
+            "total": 11,
+            "skills": {
+                "\u0627\u0644\u0633\u0628\u0628": {
+                    "c": 0,
+                    "t": 1
+                },
+                "\u0627\u0644\u0646\u0635\u064a\u062d\u0629": {
+                    "c": 2,
+                    "t": 2
+                },
+                "\u062a\u0641\u0635\u064a\u0644\u064c \u0622\u062e\u0631": {
+                    "c": 1,
+                    "t": 2
+                },
+                "\u0631\u0642\u0645\u064c \u0623\u0648 \u0648\u0642\u062a": {
+                    "c": 2,
+                    "t": 2
+                },
+                "\u064a\u0648\u0645\u064c \u0623\u0648 \u0645\u0648\u0639\u062f": {
+                    "c": 1,
+                    "t": 2
+                },
+                "\u0631\u0623\u064a\u064f \u0627\u0644\u0645\u062a\u0643\u0644\u0651\u0645\u0650 \u0623\u0648 \u0645\u0627 \u0627\u0646\u062a\u0647\u0649 \u0625\u0644\u064a\u0647": {
+                    "c": 1,
+                    "t": 2
+                }
+            },
+            "correct": 7,
+            "needDlg": 151,
+            "needSec": 169,
+            "replays": 0,
+            "trusted": true,
+            "clipKeys": [
+                "The temperature will reach forty-thr",
+                "The battery lasts about six hours if",
+                "Doctor: Come in, Faisal. I have your"
+            ],
+            "examCond": true,
+            "needHeard": 169,
+            "underAudio": false
+        }
+    },
+    {
+        "id": "f2a27269-c66a-4457-92b9-0ca181a4181e",
+        "created_at": "2026-12-17T18:08:07.170239+00:00",
+        "student": "\u0641\u0647\u062f",
+        "grade": "\u062b\u0627\u0644\u062b \u062b\u0627\u0646\u0648\u064a",
+        "en_correct": 0,
+        "en_total": 0,
+        "ma_correct": 0,
+        "ma_total": 0,
+        "wrong": [],
+        "meta": {
+            "at": "2026-12-17T18:08:06.628Z",
+            "cid": "1797530886628_rrdzqbe8o1q",
+            "dur": 59,
+            "pid": "mxrvcw1z5y1v2",
+            "away": 0,
+            "kind": "practice",
+            "lang": "en",
+            "test": "\u0641\u0647\u0645 \u0627\u0644\u0645\u0633\u0645\u0648\u0639 \ud83c\udfa7",
+            "clips": 3,
+            "exits": 0,
+            "needQ": 34,
+            "qRead": 0,
+            "total": 10,
+            "skills": {
+                "\u0627\u0644\u0633\u0628\u0628": {
+                    "c": 0,
+                    "t": 1
+                },
+                "\u0627\u0644\u0646\u0635\u064a\u062d\u0629": {
+                    "c": 2,
+                    "t": 2
+                },
+                "\u062a\u0641\u0635\u064a\u0644\u064c \u0622\u062e\u0631": {
+                    "c": 1,
+                    "t": 2
+                },
+                "\u0631\u0642\u0645\u064c \u0623\u0648 \u0648\u0642\u062a": {
+                    "c": 2,
+                    "t": 2
+                },
+                "\u064a\u0648\u0645\u064c \u0623\u0648 \u0645\u0648\u0639\u062f": {
+                    "c": 0,
+                    "t": 1
+                },
+                "\u0631\u0623\u064a\u064f \u0627\u0644\u0645\u062a\u0643\u0644\u0651\u0645\u0650 \u0623\u0648 \u0645\u0627 \u0627\u0646\u062a\u0647\u0649 \u0625\u0644\u064a\u0647": {
+                    "c": 1,
+                    "t": 2
+                }
+            },
+            "correct": 6,
+            "needDlg": 151,
+            "needSec": 168,
+            "replays": 0,
+            "trusted": true,
+            "clipKeys": [
+                "The temperature will reach forty-thr",
+                "The battery lasts about six hours if",
+                "Doctor: Come in, Faisal. I have your"
+            ],
+            "examCond": true,
+            "needHeard": 168,
+            "underAudio": false
+        }
+    },
+    {
+        "id": "0f5cc582-a03c-44cd-a28a-dad2b041a57f",
+        "created_at": "2026-12-17T18:08:05.315574+00:00",
+        "student": "\u0641\u0647\u062f",
+        "grade": "\u062b\u0627\u0644\u062b \u062b\u0627\u0646\u0648\u064a",
+        "en_correct": 0,
+        "en_total": 0,
+        "ma_correct": 0,
+        "ma_total": 0,
+        "wrong": [],
+        "meta": {
+            "at": "2026-12-17T18:08:04.758Z",
+            "cid": "1797530884758_kylgamzg2t",
+            "dur": 57,
+            "pid": "mxrvcw1z5y1v2",
+            "away": 0,
+            "kind": "practice",
+            "lang": "en",
+            "test": "\u0641\u0647\u0645 \u0627\u0644\u0645\u0633\u0645\u0648\u0639 \ud83c\udfa7",
+            "clips": 3,
+            "exits": 0,
+            "needQ": 30,
+            "qRead": 0,
+            "total": 9,
+            "skills": {
+                "\u0627\u0644\u0633\u0628\u0628": {
+                    "c": 0,
+                    "t": 1
+                },
+                "\u0627\u0644\u0646\u0635\u064a\u062d\u0629": {
+                    "c": 2,
+                    "t": 2
+                },
+                "\u062a\u0641\u0635\u064a\u0644\u064c \u0622\u062e\u0631": {
+                    "c": 1,
+                    "t": 2
+                },
+                "\u0631\u0642\u0645\u064c \u0623\u0648 \u0648\u0642\u062a": {
+                    "c": 2,
+                    "t": 2
+                },
+                "\u064a\u0648\u0645\u064c \u0623\u0648 \u0645\u0648\u0639\u062f": {
+                    "c": 0,
+                    "t": 1
+                },
+                "\u0631\u0623\u064a\u064f \u0627\u0644\u0645\u062a\u0643\u0644\u0651\u0645\u0650 \u0623\u0648 \u0645\u0627 \u0627\u0646\u062a\u0647\u0649 \u0625\u0644\u064a\u0647": {
+                    "c": 0,
+                    "t": 1
+                }
+            },
+            "correct": 5,
+            "needDlg": 151,
+            "needSec": 166,
+            "replays": 0,
+            "trusted": true,
+            "clipKeys": [
+                "The temperature will reach forty-thr",
+                "The battery lasts about six hours if",
+                "Doctor: Come in, Faisal. I have your"
+            ],
+            "examCond": true,
+            "needHeard": 166,
+            "underAudio": false
+        }
+    },
+    {
+        "id": "51fd660d-8545-4022-92ec-13809d12d939",
+        "created_at": "2026-12-17T18:08:02.691081+00:00",
+        "student": "\u0641\u0647\u062f",
+        "grade": "\u062b\u0627\u0644\u062b \u062b\u0627\u0646\u0648\u064a",
+        "en_correct": 0,
+        "en_total": 0,
+        "ma_correct": 0,
+        "ma_total": 0,
+        "wrong": [],
+        "meta": {
+            "at": "2026-12-17T18:08:02.144Z",
+            "cid": "1797530882144_gr95od50ofn",
+            "dur": 55,
+            "pid": "mxrvcw1z5y1v2",
+            "away": 0,
+            "kind": "practice",
+            "lang": "en",
+            "test": "\u0641\u0647\u0645 \u0627\u0644\u0645\u0633\u0645\u0648\u0639 \ud83c\udfa7",
+            "clips": 3,
+            "exits": 0,
+            "needQ": 26,
+            "qRead": 0,
+            "total": 8,
+            "skills": {
+                "\u0627\u0644\u0633\u0628\u0628": {
+                    "c": 0,
+                    "t": 1
+                },
+                "\u0627\u0644\u0646\u0635\u064a\u062d\u0629": {
+                    "c": 2,
+                    "t": 2
+                },
+                "\u062a\u0641\u0635\u064a\u0644\u064c \u0622\u062e\u0631": {
+                    "c": 1,
+                    "t": 2
+                },
+                "\u0631\u0642\u0645\u064c \u0623\u0648 \u0648\u0642\u062a": {
+                    "c": 1,
+                    "t": 1
+                },
+                "\u064a\u0648\u0645\u064c \u0623\u0648 \u0645\u0648\u0639\u062f": {
+                    "c": 0,
+                    "t": 1
+                },
+                "\u0631\u0623\u064a\u064f \u0627\u0644\u0645\u062a\u0643\u0644\u0651\u0645\u0650 \u0623\u0648 \u0645\u0627 \u0627\u0646\u062a\u0647\u0649 \u0625\u0644\u064a\u0647": {
+                    "c": 0,
+                    "t": 1
+                }
+            },
+            "correct": 4,
+            "needDlg": 151,
+            "needSec": 164,
+            "replays": 0,
+            "trusted": true,
+            "clipKeys": [
+                "The temperature will reach forty-thr",
+                "The battery lasts about six hours if",
+                "Doctor: Come in, Faisal. I have your"
+            ],
+            "examCond": true,
+            "needHeard": 164,
+            "underAudio": false
+        }
+    },
+    {
+        "id": "82dd5e0f-cd96-476f-a098-29968129debe",
+        "created_at": "2026-12-17T18:08:01.190605+00:00",
+        "student": "\u0641\u0647\u062f",
+        "grade": "\u062b\u0627\u0644\u062b \u062b\u0627\u0646\u0648\u064a",
+        "en_correct": 0,
+        "en_total": 0,
+        "ma_correct": 0,
+        "ma_total": 0,
+        "wrong": [],
+        "meta": {
+            "at": "2026-12-17T18:08:00.635Z",
+            "cid": "1797530880635_qwyhtsxm398",
+            "dur": 53,
+            "pid": "mxrvcw1z5y1v2",
+            "away": 0,
+            "kind": "practice",
+            "lang": "en",
+            "test": "\u0641\u0647\u0645 \u0627\u0644\u0645\u0633\u0645\u0648\u0639 \ud83c\udfa7",
+            "clips": 3,
+            "exits": 0,
+            "needQ": 22,
+            "qRead": 0,
+            "total": 7,
+            "skills": {
+                "\u0627\u0644\u0646\u0635\u064a\u062d\u0629": {
+                    "c": 2,
+                    "t": 2
+                },
+                "\u062a\u0641\u0635\u064a\u0644\u064c \u0622\u062e\u0631": {
+                    "c": 1,
+                    "t": 2
+                },
+                "\u0631\u0642\u0645\u064c \u0623\u0648 \u0648\u0642\u062a": {
+                    "c": 1,
+                    "t": 1
+                },
+                "\u064a\u0648\u0645\u064c \u0623\u0648 \u0645\u0648\u0639\u062f": {
+                    "c": 0,
+                    "t": 1
+                },
+                "\u0631\u0623\u064a\u064f \u0627\u0644\u0645\u062a\u0643\u0644\u0651\u0645\u0650 \u0623\u0648 \u0645\u0627 \u0627\u0646\u062a\u0647\u0649 \u0625\u0644\u064a\u0647": {
+                    "c": 0,
+                    "t": 1
+                }
+            },
+            "correct": 4,
+            "needDlg": 151,
+            "needSec": 162,
+            "replays": 0,
+            "trusted": true,
+            "clipKeys": [
+                "The temperature will reach forty-thr",
+                "The battery lasts about six hours if",
+                "Doctor: Come in, Faisal. I have your"
+            ],
+            "examCond": true,
+            "needHeard": 162,
+            "underAudio": false
+        }
+    },
+    {
+        "id": "36bb9b0e-aaf5-45fa-aa79-40649fc5f377",
+        "created_at": "2026-12-17T18:07:59.582576+00:00",
+        "student": "\u0641\u0647\u062f",
+        "grade": "\u062b\u0627\u0644\u062b \u062b\u0627\u0646\u0648\u064a",
+        "en_correct": 0,
+        "en_total": 0,
+        "ma_correct": 0,
+        "ma_total": 0,
+        "wrong": [],
+        "meta": {
+            "at": "2026-12-17T18:07:59.028Z",
+            "cid": "1797530879028_fzb7t94ht8u",
+            "dur": 51,
+            "pid": "mxrvcw1z5y1v2",
+            "away": 0,
+            "kind": "practice",
+            "lang": "en",
+            "test": "\u0641\u0647\u0645 \u0627\u0644\u0645\u0633\u0645\u0648\u0639 \ud83c\udfa7",
+            "clips": 3,
+            "exits": 0,
+            "needQ": 19,
+            "qRead": 0,
+            "total": 6,
+            "skills": {
+                "\u0627\u0644\u0646\u0635\u064a\u062d\u0629": {
+                    "c": 1,
+                    "t": 1
+                },
+                "\u062a\u0641\u0635\u064a\u0644\u064c \u0622\u062e\u0631": {
+                    "c": 1,
+                    "t": 2
+                },
+                "\u0631\u0642\u0645\u064c \u0623\u0648 \u0648\u0642\u062a": {
+                    "c": 1,
+                    "t": 1
+                },
+                "\u064a\u0648\u0645\u064c \u0623\u0648 \u0645\u0648\u0639\u062f": {
+                    "c": 0,
+                    "t": 1
+                },
+                "\u0631\u0623\u064a\u064f \u0627\u0644\u0645\u062a\u0643\u0644\u0651\u0645\u0650 \u0623\u0648 \u0645\u0627 \u0627\u0646\u062a\u0647\u0649 \u0625\u0644\u064a\u0647": {
+                    "c": 0,
+                    "t": 1
+                }
+            },
+            "correct": 3,
+            "needDlg": 151,
+            "needSec": 160,
+            "replays": 0,
+            "trusted": true,
+            "clipKeys": [
+                "The temperature will reach forty-thr",
+                "The battery lasts about six hours if",
+                "Doctor: Come in, Faisal. I have your"
+            ],
+            "examCond": true,
+            "needHeard": 160,
+            "underAudio": false
+        }
+    },
+    {
+        "id": "5f64015e-10a7-44fc-b0ab-7b32d1350242",
+        "created_at": "2026-12-17T18:07:57.936621+00:00",
+        "student": "\u0641\u0647\u062f",
+        "grade": "\u062b\u0627\u0644\u062b \u062b\u0627\u0646\u0648\u064a",
+        "en_correct": 0,
+        "en_total": 0,
+        "ma_correct": 0,
+        "ma_total": 0,
+        "wrong": [],
+        "meta": {
+            "at": "2026-12-17T18:07:56.853Z",
+            "cid": "1797530876853_u7hq73h4h5",
+            "dur": 49,
+            "pid": "mxrvcw1z5y1v2",
+            "away": 0,
+            "kind": "practice",
+            "lang": "en",
+            "test": "\u0641\u0647\u0645 \u0627\u0644\u0645\u0633\u0645\u0648\u0639 \ud83c\udfa7",
+            "clips": 3,
+            "exits": 0,
+            "needQ": 16,
+            "qRead": 0,
+            "total": 5,
+            "skills": {
+                "\u0627\u0644\u0646\u0635\u064a\u062d\u0629": {
+                    "c": 1,
+                    "t": 1
+                },
+                "\u062a\u0641\u0635\u064a\u0644\u064c \u0622\u062e\u0631": {
+                    "c": 1,
+                    "t": 2
+                },
+                "\u0631\u0642\u0645\u064c \u0623\u0648 \u0648\u0642\u062a": {
+                    "c": 1,
+                    "t": 1
+                },
+                "\u064a\u0648\u0645\u064c \u0623\u0648 \u0645\u0648\u0639\u062f": {
+                    "c": 0,
+                    "t": 1
+                }
+            },
+            "correct": 3,
+            "needDlg": 151,
+            "needSec": 158,
+            "replays": 0,
+            "trusted": true,
+            "clipKeys": [
+                "The temperature will reach forty-thr",
+                "The battery lasts about six hours if",
+                "Doctor: Come in, Faisal. I have your"
+            ],
+            "examCond": true,
+            "needHeard": 158,
+            "underAudio": false
+        }
+    },
+    {
+        "id": "4f01b886-8e2f-4e56-bc12-bf1773dbbed9",
+        "created_at": "2026-12-17T18:07:47.010653+00:00",
+        "student": "\u0641\u0647\u062f",
+        "grade": "\u062b\u0627\u0644\u062b \u062b\u0627\u0646\u0648\u064a",
+        "en_correct": 0,
+        "en_total": 0,
+        "ma_correct": 0,
+        "ma_total": 0,
+        "wrong": [],
+        "meta": {
+            "at": "2026-12-17T18:07:46.447Z",
+            "cid": "1797530866447_ji6zz46stu",
+            "dur": 39,
+            "pid": "mxrvcw1z5y1v2",
+            "away": 0,
+            "kind": "practice",
+            "lang": "en",
+            "test": "\u0641\u0647\u0645 \u0627\u0644\u0645\u0633\u0645\u0648\u0639 \ud83c\udfa7",
+            "clips": 3,
+            "exits": 0,
+            "needQ": 13,
+            "qRead": 0,
+            "total": 4,
+            "skills": {
+                "\u0627\u0644\u0646\u0635\u064a\u062d\u0629": {
+                    "c": 1,
+                    "t": 1
+                },
+                "\u062a\u0641\u0635\u064a\u0644\u064c \u0622\u062e\u0631": {
+                    "c": 1,
+                    "t": 1
+                },
+                "\u0631\u0642\u0645\u064c \u0623\u0648 \u0648\u0642\u062a": {
+                    "c": 1,
+                    "t": 1
+                },
+                "\u064a\u0648\u0645\u064c \u0623\u0648 \u0645\u0648\u0639\u062f": {
+                    "c": 0,
+                    "t": 1
+                }
+            },
+            "correct": 3,
+            "needDlg": 151,
+            "needSec": 157,
+            "replays": 0,
+            "trusted": true,
+            "clipKeys": [
+                "The temperature will reach forty-thr",
+                "The battery lasts about six hours if"
+            ],
+            "examCond": true,
+            "needHeard": 34,
+            "underAudio": false
+        }
+    },
+    {
+        "id": "50fcc893-15e9-4e90-9035-e3b4d4a59518",
+        "created_at": "2026-12-17T18:07:40.602583+00:00",
+        "student": "\u0641\u0647\u062f",
+        "grade": "\u062b\u0627\u0644\u062b \u062b\u0627\u0646\u0648\u064a",
+        "en_correct": 0,
+        "en_total": 0,
+        "ma_correct": 0,
+        "ma_total": 0,
+        "wrong": [],
+        "meta": {
+            "at": "2026-12-17T18:07:39.704Z",
+            "cid": "1797530859704_1xixwf48o5wi",
+            "dur": 32,
+            "pid": "mxrvcw1z5y1v2",
+            "away": 0,
+            "kind": "practice",
+            "lang": "en",
+            "test": "\u0641\u0647\u0645 \u0627\u0644\u0645\u0633\u0645\u0648\u0639 \ud83c\udfa7",
+            "clips": 3,
+            "exits": 0,
+            "needQ": 10,
+            "qRead": 0,
+            "total": 3,
+            "skills": {
+                "\u0627\u0644\u0646\u0635\u064a\u062d\u0629": {
+                    "c": 1,
+                    "t": 1
+                },
+                "\u0631\u0642\u0645\u064c \u0623\u0648 \u0648\u0642\u062a": {
+                    "c": 1,
+                    "t": 1
+                },
+                "\u064a\u0648\u0645\u064c \u0623\u0648 \u0645\u0648\u0639\u062f": {
+                    "c": 0,
+                    "t": 1
+                }
+            },
+            "correct": 2,
+            "needDlg": 151,
+            "needSec": 155,
+            "replays": 0,
+            "trusted": true,
+            "clipKeys": [
+                "The temperature will reach forty-thr",
+                "The battery lasts about six hours if"
+            ],
+            "examCond": true,
+            "needHeard": 33,
+            "underAudio": false
+        }
+    },
+    {
+        "id": "e90d0758-b1bc-4ab5-b267-5adc1c2634fc",
+        "created_at": "2026-12-17T18:07:29.452433+00:00",
+        "student": "\u0641\u0647\u062f",
+        "grade": "\u062b\u0627\u0644\u062b \u062b\u0627\u0646\u0648\u064a",
+        "en_correct": 0,
+        "en_total": 0,
+        "ma_correct": 0,
+        "ma_total": 0,
+        "wrong": [],
+        "meta": {
+            "at": "2026-12-17T18:07:28.524Z",
+            "cid": "1797530848524_esmcimgsgp",
+            "dur": 21,
+            "pid": "mxrvcw1z5y1v2",
+            "away": 0,
+            "kind": "practice",
+            "lang": "en",
+            "test": "\u0641\u0647\u0645 \u0627\u0644\u0645\u0633\u0645\u0648\u0639 \ud83c\udfa7",
+            "clips": 3,
+            "exits": 0,
+            "needQ": 6,
+            "qRead": 0,
+            "total": 2,
+            "skills": {
+                "\u0627\u0644\u0646\u0635\u064a\u062d\u0629": {
+                    "c": 1,
+                    "t": 1
+                },
+                "\u064a\u0648\u0645\u064c \u0623\u0648 \u0645\u0648\u0639\u062f": {
+                    "c": 0,
+                    "t": 1
+                }
+            },
+            "correct": 1,
+            "needDlg": 151,
+            "needSec": 153,
+            "replays": 0,
+            "trusted": true,
+            "clipKeys": [
+                "The temperature will reach forty-thr"
+            ],
+            "examCond": true,
+            "needHeard": 17,
+            "underAudio": false
+        }
+    },
+    {
+        "id": "518f78f6-9f4d-4a50-9f8b-28e0dcb762bf",
+        "created_at": "2026-12-17T17:51:58.224949+00:00",
+        "student": "\u0641\u0647\u062f",
+        "grade": "\u062b\u0627\u0644\u062b \u062b\u0627\u0646\u0648\u064a",
+        "en_correct": 0,
+        "en_total": 0,
+        "ma_correct": 0,
+        "ma_total": 0,
+        "wrong": [],
+        "meta": {
+            "at": "2026-12-17T17:51:56.329Z",
+            "cid": "1797529916329_ejn54mwyla4",
+            "dur": 1463,
+            "pid": "mxru13jo_4szzvw",
+            "why": "burst",
+            "fast": 29,
+            "kind": "practice",
+            "test": "STEP \u2014 \u0646\u0645\u0648\u0630\u062c \u0643\u0627\u0645\u0644 \u23f1\ufe0f",
+            "allot": 8640,
+            "total": 80,
+            "wrong": [
+                "<b>\u0641\u0647\u0645 \u0627\u0644\u0645\u0642\u0631\u0648\u0621:</b><div style=\"color:var(--muted);font-size:.9rem;margin:6px 0;direction:ltr;text-align:left\">\u2191 Refer to the passage above.</div>According to paragraph (3), which area receives no warning?",
+                "<b>\u0641\u0647\u0645 \u0627\u0644\u0645\u0642\u0631\u0648\u0621:</b><div style=\"color:var(--muted);font-size:.9rem;margin:6px 0;direction:ltr;text-align:left\">\u2191 Refer to the passage above.</div>According to paragraph (4), what kind of response works best?",
+                "<b>\u0641\u0647\u0645 \u0627\u0644\u0645\u0642\u0631\u0648\u0621:</b><div style=\"color:var(--muted);font-size:.9rem;margin:6px 0;direction:ltr;text-align:left\">\u2191 Refer to the passage above.</div>The word it in paragraph (5) refers to:",
+                "<b>\u0641\u0647\u0645 \u0627\u0644\u0645\u0642\u0631\u0648\u0621:</b><div style=\"background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;direction:ltr;text-align:left;font-size:.95rem;line-height:1.85\"><div style=\"margin:0 0 9px\"><b style=\"color:var(--accent)\">1)</b> Frankincense is not a fruit and it is not sap in the ordinary sense. It is a resin, and the tree produces it only when it is wounded. A harvester cuts a shallow strip of bark from the trunk of a Boswellia tree, and the tree answers the injury by pushing out a sticky fluid that seals the cut. Left in the sun for about two weeks, that fluid hardens into pale lumps, and it is those lumps that are collected.</div><div style=\"margin:0 0 9px\"><b style=\"color:var(--accent)\">2)</b> The method therefore rests on an uncomfortable fact: the crop is a defence, and the only way to increase it is to injure the tree more often. Harvesters who cut the same trunk many times in a season do get more resin in that season. The trees treated this way, however, produce fewer seeds, and the seeds they do produce are markedly less likely to sprout.</div><div style=\"margin:0 0 9px\"><b style=\"color:var(--accent)\">3)</b> That delay is what makes the damage hard to notice. A Boswellia tree lives for decades, so a grove that is being tapped too hard looks healthy for a long time. The mature trees stand, they go on yielding, and nothing on the surface suggests a problem. What is missing is the next generation, and an absence of young trees is far less visible than the death of old ones.</div><div style=\"margin:0 0 9px\"><b style=\"color:var(--accent)\">4)</b> Surveys in several growing areas have found exactly that shape: groves in which almost every tree is old, with scarcely a sapling among them. Such a grove is not a population but a remainder. Its output will hold steady until the old trees begin to fail together, and then it will fall quickly, because there is nothing behind them.</div><div style=\"margin:0 0 9px\"><b style=\"color:var(--accent)\">5)</b> Growers who manage the matter well do something that looks, in any single season, like losing money. They cut fewer strips, they rest a tree entirely for a year or more, and they accept a smaller harvest from each trunk. The practice is old, and in places where it has been kept the groves still contain trees of every age.</div><div style=\"margin:0 0 9px\"><b style=\"color:var(--accent)\">6)</b> The resin itself has changed hands for three thousand years, and the trade has survived every shift in what it was wanted for. What has proved harder to sustain is the restraint on which it depends, because the cost of restraint is paid now and the cost of its absence is paid by somebody else.</div></div>According to paragraph (1), why does the tree produce resin?",
+                "<b>\u0641\u0647\u0645 \u0627\u0644\u0645\u0642\u0631\u0648\u0621:</b><div style=\"background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:8px 0;direction:ltr;text-align:left;font-size:.95rem;line-height:1.85\">Children acquire a first language without instruction and almost without error of a certain kind: they produce sentences they have never heard but almost never produce sentences in the wrong order for their language. Adults learning a second language make exactly the mistakes children avoid, which suggests the two processes are not the same thing at different ages.</div>The word almost in the passage is closest in meaning to:",
+                "<b>Grammar \u2014 Present Tenses:</b> I ___ of changing my study plan next month.",
+                "<b>Grammar \u2014 Time Connectors:</b> He was taking notes ___ the teacher was speaking.",
+                "<b>Grammar \u2014 For / Since / Used to:</b> We used to ___ paper dictionaries before apps became common.",
+                "<b>Grammar \u2014 Countable / Uncountable:</b> The manager asked for ___ on the new design before Friday.",
+                "<b>Grammar \u2014 Modal Auxiliaries:</b> You ___ not tell anyone the questions; it is forbidden.",
+                "<b>Grammar \u2014 Reported Speech:</b> He asked what time ___.",
+                "<b>Grammar \u2014 Prepositions / Articles:</b> ___ Nile is one of the world's most famous rivers.",
+                "<b>Grammar \u2014 Relative Clauses:</b> The point ___ you raised in class deserves more time.",
+                "<b>Grammar \u2014 Verb + to / ing / base:</b> They agreed ___ after Maghrib for revision."
+            ],
+            "minSec": 1607,
+            "skills": {
+                "Grammar \u2014 Pronouns": {
+                    "c": 3,
+                    "t": 3
+                },
+                "\u0641\u0647\u0645 \u0627\u0644\u0645\u0642\u0631\u0648\u0621": {
+                    "c": 35,
+                    "t": 40
+                },
+                "Grammar \u2014 Past Tenses": {
+                    "c": 2,
+                    "t": 2
+                },
+                "Grammar \u2014 If Conditions": {
+                    "c": 2,
+                    "t": 2
+                },
+                "Grammar \u2014 Passive Voice": {
+                    "c": 2,
+                    "t": 2
+                },
+                "Grammar \u2014 Present Tenses": {
+                    "c": 2,
+                    "t": 3
+                },
+                "Grammar \u2014 Reported Speech": {
+                    "c": 1,
+                    "t": 2
+                },
+                "Grammar \u2014 Time Connectors": {
+                    "c": 2,
+                    "t": 3
+                },
+                "Grammar \u2014 Relative Clauses": {
+                    "c": 1,
+                    "t": 2
+                },
+                "Grammar \u2014 Modal Auxiliaries": {
+                    "c": 2,
+                    "t": 3
+                },
+                "Grammar \u2014 For / Since / Used to": {
+                    "c": 1,
+                    "t": 2
+                },
+                "Grammar \u2014 Word Order / Error ID": {
+                    "c": 2,
+                    "t": 2
+                },
+                "Grammar \u2014 Adjectives and Adverbs": {
+                    "c": 2,
+                    "t": 2
+                },
+                "Grammar \u2014 Subject-Verb Agreement": {
+                    "c": 2,
+                    "t": 2
+                },
+                "Grammar \u2014 Verb + to / ing / base": {
+                    "c": 1,
+                    "t": 2
+                },
+                "Grammar \u2014 Countable / Uncountable": {
+                    "c": 1,
+                    "t": 2
+                },
+                "Grammar \u2014 Prepositions / Articles": {
+                    "c": 1,
+                    "t": 2
+                },
+                "Grammar \u2014 Comparative / Superlative": {
+                    "c": 2,
+                    "t": 2
+                },
+                "Grammar \u2014 Capitalization / Punctuation": {
+                    "c": 2,
+                    "t": 2
+                }
+            },
+            "correct": 66,
+            "secPerQ": 18.3,
+            "stretch": false,
+            "trusted": false,
+            "poolDiag": {
+                "n0": {
+                    "Pronouns": 0,
+                    "Past Tenses": 0,
+                    "If Conditions": 3,
+                    "Passive Voice": 0,
+                    "Present Tenses": 1,
+                    "Reported Speech": 0,
+                    "Time Connectors": 0,
+                    "Relative Clauses": 0,
+                    "Modal Auxiliaries": 13,
+                    "For / Since / Used to": 0,
+                    "Word Order / Error ID": 0,
+                    "Adjectives and Adverbs": 0,
+                    "Subject-Verb Agreement": 0,
+                    "Verb + to / ing / base": 2,
+                    "Countable / Uncountable": 0,
+                    "Prepositions / Articles": 0,
+                    "Comparative / Superlative": 0,
+                    "Capitalization / Punctuation": 0
+                },
+                "bal": true,
+                "bank": 966,
+                "pool": 966,
+                "wide": true,
+                "drawn": {
+                    "Pronouns": 3,
+                    "Past Tenses": 2,
+                    "If Conditions": 2,
+                    "Passive Voice": 2,
+                    "Present Tenses": 3,
+                    "Reported Speech": 2,
+                    "Time Connectors": 3,
+                    "Relative Clauses": 2,
+                    "Modal Auxiliaries": 3,
+                    "For / Since / Used to": 2,
+                    "Word Order / Error ID": 2,
+                    "Adjectives and Adverbs": 2,
+                    "Subject-Verb Agreement": 2,
+                    "Verb + to / ing / base": 2,
+                    "Countable / Uncountable": 2,
+                    "Prepositions / Articles": 2,
+                    "Comparative / Superlative": 2,
+                    "Capitalization / Punctuation": 2
+                },
+                "reset": true,
+                "merged": 0
+            },
+            "seenKeys": [
+                "10y40wm",
+                "xg85qa",
+                "1cp2t7d",
+                "jes1so",
+                "kwl84y",
+                "466q0a",
+                "cejyes",
+                "holbkm",
+                "1jo7fd8",
+                "17qpopc",
+                "tmy9k",
+                "k9qynw",
+                "18z90be",
+                "1wz43ba",
+                "1bymcj6",
+                "5q003k",
+                "11281yg",
+                "1m5z5kc",
+                "ebrrfu",
+                "1m6w9fk",
+                "14de0na",
+                "17q8ht8",
+                "112uqkg",
+                "12dx69s",
+                "wohlz0",
+                "1e5cl20",
+                "15k2wqw",
+                "1s8yye2",
+                "1v4ijg8",
+                "ajhfvs",
+                "ycg1ye",
+                "vh9r8i",
+                "1j66sno",
+                "mkgq7g",
+                "187oqr0",
+                "nrg1c4",
+                "1vah87o",
+                "94mzwo",
+                "198jy6w",
+                "f9qf8y",
+                "hc6h5g",
+                "71xxqc",
+                "149a7ic",
+                "h6k2o0",
+                "16ogjkg",
+                "1nsjzct",
+                "15oluag",
+                "ivro3s",
+                "n826z0",
+                "qx8mn4",
+                "2ypww",
+                "van36k",
+                "1819fo8",
+                "pyhccw",
+                "7jvq52",
+                "10hxy54",
+                "aukq4w",
+                "1fnm2wg",
+                "1xgv1xf",
+                "sqmdds",
+                "h3bcq0",
+                "spu9ks",
+                "ikn2l0",
+                "15sb5ck",
+                "1r2m6ys",
+                "yyutkg",
+                "1skodsr",
+                "1uwtdof",
+                "madxco",
+                "1i3negk",
+                "1jvb4oc",
+                "w2cqzw",
+                "9xiulm",
+                "1dksmps",
+                "nde3ls",
+                "kjpaa4",
+                "1cm193o",
+                "5pi7fr",
+                "5e8zzk",
+                "1iodavc"
+            ]
+        }
+    },
+    {
         "id": "0d24550c-efd5-40e9-ad06-4151e5e8b99d",
         "created_at": "2026-12-17T10:13:44.93899+00:00",
         "student": "\u0641\u0647\u062f",
@@ -137591,910 +138571,6 @@
             ],
             "examCond": true,
             "needHeard": 34,
-            "underAudio": false
-        }
-    },
-    {
-        "id": "b112ed52-6432-4bf6-90ac-028f8dd88308",
-        "created_at": "2026-12-11T12:03:31.060607+00:00",
-        "student": "\u0631\u0641\u064a\u0641",
-        "grade": "\u062b\u0627\u0646\u064a \u0645\u062a\u0648\u0633\u0637",
-        "en_correct": 0,
-        "en_total": 0,
-        "ma_correct": 0,
-        "ma_total": 0,
-        "wrong": [],
-        "meta": {
-            "at": "2026-12-11T12:03:30.794Z",
-            "cid": "1796990610794_mko9blix9et",
-            "dur": 22,
-            "pid": "mxixg3qilr02y",
-            "away": 0,
-            "kind": "practice",
-            "lang": "en",
-            "test": "\u0641\u0647\u0645 \u0627\u0644\u0645\u0633\u0645\u0648\u0639 \ud83c\udfa7",
-            "clips": 3,
-            "exits": 0,
-            "needQ": 6,
-            "qRead": 0,
-            "total": 2,
-            "skills": {
-                "\u0627\u0644\u0645\u0632\u064a\u0651\u0629\u064f \u0623\u0648 \u0627\u0644\u0639\u064a\u0628": {
-                    "c": 1,
-                    "t": 1
-                },
-                "\u0631\u0623\u064a\u064f \u0627\u0644\u0645\u062a\u0643\u0644\u0651\u0645\u0650 \u0623\u0648 \u0645\u0627 \u0627\u0646\u062a\u0647\u0649 \u0625\u0644\u064a\u0647": {
-                    "c": 1,
-                    "t": 1
-                }
-            },
-            "correct": 2,
-            "needDlg": 142,
-            "needSec": 144,
-            "replays": 0,
-            "trusted": true,
-            "clipKeys": [
-                "Excuse me, is this seat taken? I hav"
-            ],
-            "examCond": true,
-            "needHeard": 18,
-            "underAudio": false
-        }
-    },
-    {
-        "id": "e52135ad-5cf5-4e9e-b30c-756e7f7c1ca9",
-        "created_at": "2026-12-11T12:02:04.131648+00:00",
-        "student": "\u0631\u0641\u064a\u0641",
-        "grade": "\u062b\u0627\u0646\u064a \u0645\u062a\u0648\u0633\u0637",
-        "en_correct": 0,
-        "en_total": 0,
-        "ma_correct": 0,
-        "ma_total": 0,
-        "wrong": [],
-        "meta": {
-            "at": "2026-12-11T12:02:03.970Z",
-            "ph": null,
-            "wk": [
-                [
-                    "Years",
-                    0
-                ],
-                [
-                    "empty",
-                    51
-                ],
-                [
-                    "later,",
-                    53
-                ],
-                [
-                    "the",
-                    67
-                ]
-            ],
-            "acc": 93,
-            "cid": "1796990523970_7xhoqafh9si",
-            "flu": 85,
-            "wpm": 103,
-            "comp": 71,
-            "kind": "practice",
-            "part": 3,
-            "pron": 87,
-            "rsid": "mxixg3qe_3tsjqx",
-            "test": "\u0646\u0637\u0642 \u0625\u0646\u062c\u0644\u064a\u0632\u064a \ud83d\udde3\ufe0f",
-            "parts": 3,
-            "pmode": "passage",
-            "total": 1,
-            "words": 36,
-            "cycles": 1,
-            "correct": 1,
-            "audioSec": 21,
-            "kindPron": true,
-            "refWords": 51
-        }
-    },
-    {
-        "id": "c46e6277-bc60-44e3-b2b5-eb6fb0466beb",
-        "created_at": "2026-12-11T12:01:16.735205+00:00",
-        "student": "\u0631\u0641\u064a\u0641",
-        "grade": "\u062b\u0627\u0646\u064a \u0645\u062a\u0648\u0633\u0637",
-        "en_correct": 0,
-        "en_total": 0,
-        "ma_correct": 0,
-        "ma_total": 0,
-        "wrong": [],
-        "meta": {
-            "at": "2026-12-11T12:01:16.409Z",
-            "ph": null,
-            "wk": [
-                [
-                    "empty",
-                    42
-                ],
-                [
-                    "then",
-                    46
-                ],
-                [
-                    "nearly",
-                    49
-                ],
-                [
-                    "the",
-                    52
-                ],
-                [
-                    "across",
-                    60
-                ]
-            ],
-            "acc": 94,
-            "cid": "1796990476409_tu25msi5zt9",
-            "flu": 88,
-            "wpm": 113,
-            "comp": 100,
-            "kind": "practice",
-            "part": 2,
-            "pron": 94,
-            "rsid": "mxixg3qe_3tsjqx",
-            "test": "\u0646\u0637\u0642 \u0625\u0646\u062c\u0644\u064a\u0632\u064a \ud83d\udde3\ufe0f",
-            "parts": 3,
-            "pmode": "passage",
-            "total": 1,
-            "words": 45,
-            "cycles": 1,
-            "correct": 1,
-            "audioSec": 24,
-            "kindPron": true,
-            "refWords": 45
-        }
-    },
-    {
-        "id": "f76ebaf1-c8d5-4cbd-90ef-a8ebe82b0489",
-        "created_at": "2026-12-11T12:00:38.608054+00:00",
-        "student": "\u0631\u0641\u064a\u0641",
-        "grade": "\u062b\u0627\u0646\u064a \u0645\u062a\u0648\u0633\u0637",
-        "en_correct": 0,
-        "en_total": 0,
-        "ma_correct": 0,
-        "ma_total": 0,
-        "wrong": [],
-        "meta": {
-            "at": "2026-12-11T12:00:38.079Z",
-            "ph": null,
-            "wk": [
-                [
-                    "took",
-                    12
-                ],
-                [
-                    "realised",
-                    39
-                ],
-                [
-                    "first",
-                    44
-                ],
-                [
-                    "familiar.",
-                    44
-                ],
-                [
-                    "later,",
-                    51
-                ],
-                [
-                    "stopped",
-                    51
-                ]
-            ],
-            "acc": 87,
-            "cid": "1796990438079_j2v1v0qgu1",
-            "flu": 93,
-            "wpm": 120,
-            "comp": 100,
-            "kind": "practice",
-            "part": 1,
-            "pron": 91,
-            "rsid": "mxixg3qe_3tsjqx",
-            "test": "\u0646\u0637\u0642 \u0625\u0646\u062c\u0644\u064a\u0632\u064a \ud83d\udde3\ufe0f",
-            "parts": 3,
-            "pmode": "passage",
-            "total": 1,
-            "words": 28,
-            "cycles": 1,
-            "correct": 1,
-            "audioSec": 14,
-            "kindPron": true,
-            "refWords": 28
-        }
-    },
-    {
-        "id": "56043d38-beb5-4d04-b384-b0c4055fe5dc",
-        "created_at": "2026-12-11T12:00:05.402712+00:00",
-        "student": "\u0631\u0641\u064a\u0641",
-        "grade": "\u062b\u0627\u0646\u064a \u0645\u062a\u0648\u0633\u0637",
-        "en_correct": 0,
-        "en_total": 0,
-        "ma_correct": 0,
-        "ma_total": 0,
-        "wrong": [],
-        "meta": {
-            "at": "2026-12-11T12:00:04.755Z",
-            "br": "safari",
-            "cx": null,
-            "pa": null,
-            "rz": 0,
-            "sd": null,
-            "ss": null,
-            "cid": "1796990404755_81mhpmovo45",
-            "cxd": null,
-            "cxr": null,
-            "ios": true,
-            "osv": null,
-            "res": null,
-            "run": {
-                "lvl": 0,
-                "dead": 2,
-                "lvlN": 0,
-                "refW": 28,
-                "secs": 39,
-                "heard": false,
-                "trail": [
-                    {
-                        "i": 1,
-                        "t": 9
-                    },
-                    {
-                        "i": 2,
-                        "t": 24
-                    }
-                ],
-                "capped": false,
-                "cycles": 2,
-                "lvlErr": null,
-                "deadMic": false,
-                "stopped": false,
-                "partOnly": 0,
-                "weakWarn": false,
-                "deadAudio": 0
-            },
-            "rz1": null,
-            "txt": null,
-            "why": "nosession",
-            "code": "no-session",
-            "kind": "micfail",
-            "part": null,
-            "sect": "passage",
-            "test": "\u062a\u0639\u0630\u0651\u0631 \u0627\u0644\u062a\u0633\u062c\u064a\u0644 \u26a0\ufe0f",
-            "build": "20260906-2",
-            "inApp": false,
-            "stage": "no-session",
-            "total": 0,
-            "detail": null,
-            "online": true,
-            "correct": 0
-        }
-    },
-    {
-        "id": "050a78bf-5986-4adc-8830-b54744fe16d2",
-        "created_at": "2026-12-11T11:58:38.978986+00:00",
-        "student": "\u0623\u0633\u0627\u0645\u0629",
-        "grade": "\u062e\u0627\u0645\u0633 \u0627\u0628\u062a\u062f\u0627\u0626\u064a",
-        "en_correct": 0,
-        "en_total": 0,
-        "ma_correct": 0,
-        "ma_total": 0,
-        "wrong": [],
-        "meta": {
-            "at": "2026-12-11T11:58:38.908Z",
-            "cid": "1796990318908_h9xhzpxniv",
-            "dur": 76,
-            "pid": "mxixldnn_3cn4yk",
-            "fast": 0,
-            "kind": "practice",
-            "rgMs": 2000,
-            "test": "\u0631\u064a\u0627\u0636\u064a\u0627\u062a \u06411 \u2014 \u0627\u0644\u0643\u0633\u0648\u0631 \u0627\u0644\u0639\u0634\u0631\u064a\u0629",
-            "items": [
-                {
-                    "a": 0,
-                    "g": "gDecOrder",
-                    "j": 0,
-                    "ms": 4514,
-                    "ok": 1
-                },
-                {
-                    "a": 2,
-                    "g": "gDecPlace",
-                    "j": 2,
-                    "ms": 5224,
-                    "ok": 1
-                },
-                {
-                    "a": 1,
-                    "g": "gDecPlace",
-                    "j": -1,
-                    "ms": 13291,
-                    "ok": 1
-                },
-                {
-                    "a": 1,
-                    "g": "gDecPlace",
-                    "j": 1,
-                    "ms": 8835,
-                    "ok": 1
-                },
-                {
-                    "a": 0,
-                    "g": "gFracToDec",
-                    "j": 0,
-                    "ms": 3169,
-                    "ok": 1
-                },
-                {
-                    "a": 0,
-                    "g": "gDecPlaceName",
-                    "j": 0,
-                    "ms": 8142,
-                    "ok": 1
-                },
-                {
-                    "a": 0,
-                    "g": "gDecPlace",
-                    "j": -1,
-                    "ms": 12899,
-                    "ok": 1
-                },
-                {
-                    "a": 2,
-                    "g": "gDecPlace",
-                    "j": 2,
-                    "ms": 6150,
-                    "ok": 1
-                },
-                {
-                    "a": 1,
-                    "g": "gDecWords",
-                    "j": 1,
-                    "ms": 9321,
-                    "ok": 1
-                },
-                {
-                    "a": 1,
-                    "g": "gDecCompare",
-                    "j": 1,
-                    "ms": 4191,
-                    "ok": 1
-                }
-            ],
-            "total": 10,
-            "skills": {
-                "\u0645\u0642\u0627\u0631\u0646\u0629 \u0643\u0633\u0631\u064a\u0646 \u0639\u0634\u0631\u064a\u0651\u064a\u0646": {
-                    "c": 1,
-                    "t": 1
-                },
-                "\u062a\u0631\u062a\u064a\u0628 \u0627\u0644\u0643\u0633\u0648\u0631 \u0627\u0644\u0639\u0634\u0631\u064a\u0651\u0629": {
-                    "c": 1,
-                    "t": 1
-                },
-                "\u062a\u0633\u0645\u064a\u0629 \u0645\u0646\u0632\u0644\u0629 \u0627\u0644\u0631\u0642\u0645 \u0627\u0644\u0639\u0634\u0631\u064a\u0651": {
-                    "c": 1,
-                    "t": 1
-                },
-                "\u062a\u062d\u0648\u064a\u0644 \u0627\u0644\u0643\u0633\u0631 \u0625\u0644\u0649 \u0643\u0633\u0631\u064d \u0639\u0634\u0631\u064a\u0651": {
-                    "c": 1,
-                    "t": 1
-                },
-                "\u0627\u0644\u0642\u064a\u0645\u0629 \u0627\u0644\u0645\u0646\u0632\u0644\u064a\u0629 \u0644\u0631\u0642\u0645\u064d \u0639\u0634\u0631\u064a\u0651": {
-                    "c": 5,
-                    "t": 5
-                },
-                "\u0642\u0631\u0627\u0621\u0629 \u0627\u0644\u0643\u0633\u0631 \u0627\u0644\u0639\u0634\u0631\u064a\u0651 \u0628\u0627\u0644\u062d\u0631\u0648\u0641": {
-                    "c": 1,
-                    "t": 1
-                }
-            },
-            "correct": 10,
-            "trusted": true
-        }
-    },
-    {
-        "id": "e93bb9cc-cc67-43d3-a2ff-c776b2dfc52e",
-        "created_at": "2026-12-11T11:58:13.157039+00:00",
-        "student": "\u0631\u0641\u064a\u0641",
-        "grade": "\u062b\u0627\u0646\u064a \u0645\u062a\u0648\u0633\u0637",
-        "en_correct": 0,
-        "en_total": 0,
-        "ma_correct": 0,
-        "ma_total": 0,
-        "wrong": [],
-        "meta": {
-            "at": "2026-12-11T11:58:12.759Z",
-            "cid": "1796990292759_qisfpyxi6ai",
-            "dur": 296,
-            "pid": "mxixg3qe_1ugkq3",
-            "away": 0,
-            "dose": 0,
-            "hard": 0,
-            "kind": "practice",
-            "lang": "en",
-            "test": "\u0625\u0645\u0644\u0627\u0621 \u0625\u0646\u062c\u0644\u064a\u0632\u064a \u270d\ufe0f",
-            "exits": 0,
-            "heard": null,
-            "total": 8,
-            "missed": [
-                {
-                    "t": "we visited our grandpernts last weekend",
-                    "w": "We visited our grandparents last weekend",
-                    "seen": false
-                },
-                {
-                    "t": "the students are studying in the librrar",
-                    "w": "The students are studying in the library",
-                    "seen": false
-                },
-                {
-                    "t": "my sister plays the paino very well",
-                    "w": "My sister plays the piano very well.",
-                    "seen": false
-                }
-            ],
-            "correct": 5,
-            "trusted": true
-        }
-    },
-    {
-        "id": "c25f1d88-3ac8-4485-8ebc-b9e161807896",
-        "created_at": "2026-12-11T11:57:21.499556+00:00",
-        "student": "\u0623\u0633\u0627\u0645\u0629",
-        "grade": "\u062e\u0627\u0645\u0633 \u0627\u0628\u062a\u062f\u0627\u0626\u064a",
-        "en_correct": 0,
-        "en_total": 0,
-        "ma_correct": 0,
-        "ma_total": 0,
-        "wrong": [],
-        "meta": {
-            "at": "2026-12-11T11:57:21.226Z",
-            "cid": "1796990241226_u8w0hrl8kmq",
-            "dur": 152,
-            "pid": "mxixi2wq_2v4tre",
-            "fast": 0,
-            "kind": "practice",
-            "rgMs": 2000,
-            "test": "\u0631\u064a\u0627\u0636\u064a\u0627\u062a \u06411 \u2014 \u0627\u0644\u0643\u0633\u0648\u0631 \u0627\u0644\u0639\u0634\u0631\u064a\u0629",
-            "items": [
-                {
-                    "a": 1,
-                    "g": "gFracToDec",
-                    "j": 1,
-                    "ms": 4947,
-                    "ok": 1
-                },
-                {
-                    "a": 1,
-                    "g": "gDecPlace",
-                    "j": -1,
-                    "ms": 18343,
-                    "ok": 1
-                },
-                {
-                    "a": 0,
-                    "g": "gDecCompare",
-                    "j": 0,
-                    "ms": 5357,
-                    "ok": 1
-                },
-                {
-                    "a": 1,
-                    "g": "gDecPlace",
-                    "j": 1,
-                    "ms": 21958,
-                    "ok": 1
-                },
-                {
-                    "a": 2,
-                    "g": "gDecPlace",
-                    "j": -1,
-                    "ms": 17316,
-                    "ok": 0
-                },
-                {
-                    "a": 0,
-                    "g": "gDecWords",
-                    "j": 0,
-                    "ms": 6647,
-                    "ok": 1
-                },
-                {
-                    "a": 0,
-                    "g": "gDecPlaceName",
-                    "j": 0,
-                    "ms": 42342,
-                    "ok": 1
-                },
-                {
-                    "a": 2,
-                    "g": "gDecWords",
-                    "j": 2,
-                    "ms": 28529,
-                    "ok": 1
-                },
-                {
-                    "a": 2,
-                    "g": "gDecWords",
-                    "j": 2,
-                    "ms": 4128,
-                    "ok": 1
-                },
-                {
-                    "a": 0,
-                    "g": "gDecWords",
-                    "j": 0,
-                    "ms": 2385,
-                    "ok": 1
-                }
-            ],
-            "total": 10,
-            "skills": {
-                "\u0645\u0642\u0627\u0631\u0646\u0629 \u0643\u0633\u0631\u064a\u0646 \u0639\u0634\u0631\u064a\u0651\u064a\u0646": {
-                    "c": 1,
-                    "t": 1
-                },
-                "\u062a\u0633\u0645\u064a\u0629 \u0645\u0646\u0632\u0644\u0629 \u0627\u0644\u0631\u0642\u0645 \u0627\u0644\u0639\u0634\u0631\u064a\u0651": {
-                    "c": 1,
-                    "t": 1
-                },
-                "\u062a\u062d\u0648\u064a\u0644 \u0627\u0644\u0643\u0633\u0631 \u0625\u0644\u0649 \u0643\u0633\u0631\u064d \u0639\u0634\u0631\u064a\u0651": {
-                    "c": 1,
-                    "t": 1
-                },
-                "\u0627\u0644\u0642\u064a\u0645\u0629 \u0627\u0644\u0645\u0646\u0632\u0644\u064a\u0629 \u0644\u0631\u0642\u0645\u064d \u0639\u0634\u0631\u064a\u0651": {
-                    "c": 2,
-                    "t": 3
-                },
-                "\u0642\u0631\u0627\u0621\u0629 \u0627\u0644\u0643\u0633\u0631 \u0627\u0644\u0639\u0634\u0631\u064a\u0651 \u0628\u0627\u0644\u062d\u0631\u0648\u0641": {
-                    "c": 4,
-                    "t": 4
-                }
-            },
-            "correct": 9,
-            "trusted": true
-        }
-    },
-    {
-        "id": "bdf78f76-c853-4fe5-adb1-cb497feab992",
-        "created_at": "2026-12-11T11:55:15.95646+00:00",
-        "student": "\u062d\u0633\u0646",
-        "grade": "\u062b\u0627\u0644\u062b \u0645\u062a\u0648\u0633\u0637",
-        "en_correct": 0,
-        "en_total": 0,
-        "ma_correct": 0,
-        "ma_total": 0,
-        "wrong": [],
-        "meta": {
-            "at": "2026-12-11T11:55:15.726Z",
-            "cid": "1796990115726_bsjq389h1jj",
-            "dur": 90,
-            "pid": "mxixg3ien5k8k",
-            "away": 0,
-            "kind": "practice",
-            "lang": "en",
-            "test": "\u0641\u0647\u0645 \u0627\u0644\u0645\u0633\u0645\u0648\u0639 \ud83c\udfa7",
-            "clips": 3,
-            "exits": 0,
-            "needQ": 34,
-            "qRead": 0,
-            "total": 11,
-            "skills": {
-                "\u0634\u062e\u0635": {
-                    "c": 0,
-                    "t": 1
-                },
-                "\u0645\u0643\u0627\u0646": {
-                    "c": 1,
-                    "t": 1
-                },
-                "\u0627\u0644\u0633\u0628\u0628": {
-                    "c": 2,
-                    "t": 2
-                },
-                "\u062a\u0641\u0635\u064a\u0644\u064c \u0622\u062e\u0631": {
-                    "c": 1,
-                    "t": 3
-                },
-                "\u0627\u0644\u0637\u0644\u0628\u064f \u0623\u0648 \u0627\u0644\u0645\u0642\u0635\u0648\u062f": {
-                    "c": 0,
-                    "t": 1
-                },
-                "\u0627\u0644\u0645\u0632\u064a\u0651\u0629\u064f \u0623\u0648 \u0627\u0644\u0639\u064a\u0628": {
-                    "c": 1,
-                    "t": 1
-                },
-                "\u0627\u0644\u0646\u062a\u064a\u062c\u0629\u064f \u0623\u0648 \u0645\u0627 \u062d\u062f\u062b": {
-                    "c": 1,
-                    "t": 1
-                },
-                "\u0631\u0623\u064a\u064f \u0627\u0644\u0645\u062a\u0643\u0644\u0651\u0645\u0650 \u0623\u0648 \u0645\u0627 \u0627\u0646\u062a\u0647\u0649 \u0625\u0644\u064a\u0647": {
-                    "c": 0,
-                    "t": 1
-                }
-            },
-            "correct": 6,
-            "needDlg": 137,
-            "needSec": 154,
-            "replays": 0,
-            "trusted": true,
-            "clipKeys": [
-                "The address is the same but the entr",
-                "Please note that the car park behind",
-                "Manager: Thank you for coming. You a"
-            ],
-            "examCond": true,
-            "needHeard": 154,
-            "underAudio": false
-        }
-    },
-    {
-        "id": "543025d0-9c2f-4c41-a9b9-ae2482e127d3",
-        "created_at": "2026-12-11T11:55:14.364153+00:00",
-        "student": "\u062d\u0633\u0646",
-        "grade": "\u062b\u0627\u0644\u062b \u0645\u062a\u0648\u0633\u0637",
-        "en_correct": 0,
-        "en_total": 0,
-        "ma_correct": 0,
-        "ma_total": 0,
-        "wrong": [],
-        "meta": {
-            "at": "2026-12-11T11:55:14.177Z",
-            "cid": "1796990114177_n7wgtha3o2e",
-            "dur": 88,
-            "pid": "mxixg3ien5k8k",
-            "away": 0,
-            "kind": "practice",
-            "lang": "en",
-            "test": "\u0641\u0647\u0645 \u0627\u0644\u0645\u0633\u0645\u0648\u0639 \ud83c\udfa7",
-            "clips": 3,
-            "exits": 0,
-            "needQ": 31,
-            "qRead": 0,
-            "total": 10,
-            "skills": {
-                "\u0634\u062e\u0635": {
-                    "c": 0,
-                    "t": 1
-                },
-                "\u0645\u0643\u0627\u0646": {
-                    "c": 1,
-                    "t": 1
-                },
-                "\u0627\u0644\u0633\u0628\u0628": {
-                    "c": 2,
-                    "t": 2
-                },
-                "\u062a\u0641\u0635\u064a\u0644\u064c \u0622\u062e\u0631": {
-                    "c": 1,
-                    "t": 3
-                },
-                "\u0627\u0644\u0637\u0644\u0628\u064f \u0623\u0648 \u0627\u0644\u0645\u0642\u0635\u0648\u062f": {
-                    "c": 0,
-                    "t": 1
-                },
-                "\u0627\u0644\u0646\u062a\u064a\u062c\u0629\u064f \u0623\u0648 \u0645\u0627 \u062d\u062f\u062b": {
-                    "c": 1,
-                    "t": 1
-                },
-                "\u0631\u0623\u064a\u064f \u0627\u0644\u0645\u062a\u0643\u0644\u0651\u0645\u0650 \u0623\u0648 \u0645\u0627 \u0627\u0646\u062a\u0647\u0649 \u0625\u0644\u064a\u0647": {
-                    "c": 0,
-                    "t": 1
-                }
-            },
-            "correct": 5,
-            "needDlg": 137,
-            "needSec": 153,
-            "replays": 0,
-            "trusted": true,
-            "clipKeys": [
-                "The address is the same but the entr",
-                "Please note that the car park behind",
-                "Manager: Thank you for coming. You a"
-            ],
-            "examCond": true,
-            "needHeard": 153,
-            "underAudio": false
-        }
-    },
-    {
-        "id": "f97782a8-11f6-4ac9-a859-dd9a80cec564",
-        "created_at": "2026-12-11T11:55:09.840015+00:00",
-        "student": "\u062d\u0633\u0646",
-        "grade": "\u062b\u0627\u0644\u062b \u0645\u062a\u0648\u0633\u0637",
-        "en_correct": 0,
-        "en_total": 0,
-        "ma_correct": 0,
-        "ma_total": 0,
-        "wrong": [],
-        "meta": {
-            "at": "2026-12-11T11:55:09.563Z",
-            "cid": "1796990109563_4mc583ja2zc",
-            "dur": 83,
-            "pid": "mxixg3ien5k8k",
-            "away": 0,
-            "kind": "practice",
-            "lang": "en",
-            "test": "\u0641\u0647\u0645 \u0627\u0644\u0645\u0633\u0645\u0648\u0639 \ud83c\udfa7",
-            "clips": 3,
-            "exits": 0,
-            "needQ": 28,
-            "qRead": 0,
-            "total": 9,
-            "skills": {
-                "\u0634\u062e\u0635": {
-                    "c": 0,
-                    "t": 1
-                },
-                "\u0645\u0643\u0627\u0646": {
-                    "c": 1,
-                    "t": 1
-                },
-                "\u0627\u0644\u0633\u0628\u0628": {
-                    "c": 2,
-                    "t": 2
-                },
-                "\u062a\u0641\u0635\u064a\u0644\u064c \u0622\u062e\u0631": {
-                    "c": 1,
-                    "t": 2
-                },
-                "\u0627\u0644\u0637\u0644\u0628\u064f \u0623\u0648 \u0627\u0644\u0645\u0642\u0635\u0648\u062f": {
-                    "c": 0,
-                    "t": 1
-                },
-                "\u0627\u0644\u0646\u062a\u064a\u062c\u0629\u064f \u0623\u0648 \u0645\u0627 \u062d\u062f\u062b": {
-                    "c": 1,
-                    "t": 1
-                },
-                "\u0631\u0623\u064a\u064f \u0627\u0644\u0645\u062a\u0643\u0644\u0651\u0645\u0650 \u0623\u0648 \u0645\u0627 \u0627\u0646\u062a\u0647\u0649 \u0625\u0644\u064a\u0647": {
-                    "c": 0,
-                    "t": 1
-                }
-            },
-            "correct": 5,
-            "needDlg": 137,
-            "needSec": 151,
-            "replays": 0,
-            "trusted": true,
-            "clipKeys": [
-                "The address is the same but the entr",
-                "Please note that the car park behind",
-                "Manager: Thank you for coming. You a"
-            ],
-            "examCond": true,
-            "needHeard": 151,
-            "underAudio": false
-        }
-    },
-    {
-        "id": "1cfc0cf2-4ffe-4c5d-8c05-af2652aca306",
-        "created_at": "2026-12-11T11:55:06.935858+00:00",
-        "student": "\u062d\u0633\u0646",
-        "grade": "\u062b\u0627\u0644\u062b \u0645\u062a\u0648\u0633\u0637",
-        "en_correct": 0,
-        "en_total": 0,
-        "ma_correct": 0,
-        "ma_total": 0,
-        "wrong": [],
-        "meta": {
-            "at": "2026-12-11T11:55:06.698Z",
-            "cid": "1796990106698_8o2qtfotki",
-            "dur": 81,
-            "pid": "mxixg3ien5k8k",
-            "away": 0,
-            "kind": "practice",
-            "lang": "en",
-            "test": "\u0641\u0647\u0645 \u0627\u0644\u0645\u0633\u0645\u0648\u0639 \ud83c\udfa7",
-            "clips": 3,
-            "exits": 0,
-            "needQ": 24,
-            "qRead": 0,
-            "total": 8,
-            "skills": {
-                "\u0634\u062e\u0635": {
-                    "c": 0,
-                    "t": 1
-                },
-                "\u0645\u0643\u0627\u0646": {
-                    "c": 1,
-                    "t": 1
-                },
-                "\u0627\u0644\u0633\u0628\u0628": {
-                    "c": 2,
-                    "t": 2
-                },
-                "\u062a\u0641\u0635\u064a\u0644\u064c \u0622\u062e\u0631": {
-                    "c": 1,
-                    "t": 2
-                },
-                "\u0627\u0644\u0637\u0644\u0628\u064f \u0623\u0648 \u0627\u0644\u0645\u0642\u0635\u0648\u062f": {
-                    "c": 0,
-                    "t": 1
-                },
-                "\u0627\u0644\u0646\u062a\u064a\u062c\u0629\u064f \u0623\u0648 \u0645\u0627 \u062d\u062f\u062b": {
-                    "c": 1,
-                    "t": 1
-                }
-            },
-            "correct": 5,
-            "needDlg": 137,
-            "needSec": 149,
-            "replays": 0,
-            "trusted": true,
-            "clipKeys": [
-                "The address is the same but the entr",
-                "Please note that the car park behind",
-                "Manager: Thank you for coming. You a"
-            ],
-            "examCond": true,
-            "needHeard": 149,
-            "underAudio": false
-        }
-    },
-    {
-        "id": "9983a13a-66af-47ac-95b1-b53ab6d69f1d",
-        "created_at": "2026-12-11T11:55:00.733554+00:00",
-        "student": "\u062d\u0633\u0646",
-        "grade": "\u062b\u0627\u0644\u062b \u0645\u062a\u0648\u0633\u0637",
-        "en_correct": 0,
-        "en_total": 0,
-        "ma_correct": 0,
-        "ma_total": 0,
-        "wrong": [],
-        "meta": {
-            "at": "2026-12-11T11:55:00.535Z",
-            "cid": "1796990100535_bihm182pv6p",
-            "dur": 74,
-            "pid": "mxixg3ien5k8k",
-            "away": 0,
-            "kind": "practice",
-            "lang": "en",
-            "test": "\u0641\u0647\u0645 \u0627\u0644\u0645\u0633\u0645\u0648\u0639 \ud83c\udfa7",
-            "clips": 3,
-            "exits": 0,
-            "needQ": 21,
-            "qRead": 0,
-            "total": 7,
-            "skills": {
-                "\u0634\u062e\u0635": {
-                    "c": 0,
-                    "t": 1
-                },
-                "\u0645\u0643\u0627\u0646": {
-                    "c": 1,
-                    "t": 1
-                },
-                "\u0627\u0644\u0633\u0628\u0628": {
-                    "c": 2,
-                    "t": 2
-                },
-                "\u062a\u0641\u0635\u064a\u0644\u064c \u0622\u062e\u0631": {
-                    "c": 1,
-                    "t": 2
-                },
-                "\u0627\u0644\u0646\u062a\u064a\u062c\u0629\u064f \u0623\u0648 \u0645\u0627 \u062d\u062f\u062b": {
-                    "c": 1,
-                    "t": 1
-                }
-            },
-            "correct": 5,
-            "needDlg": 137,
-            "needSec": 148,
-            "replays": 0,
-            "trusted": true,
-            "clipKeys": [
-                "The address is the same but the entr",
-                "Please note that the car park behind",
-                "Manager: Thank you for coming. You a"
-            ],
-            "examCond": true,
-            "needHeard": 148,
             "underAudio": false
         }
     }
