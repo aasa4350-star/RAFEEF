@@ -145,5 +145,21 @@ S("advb","He drives more ___ than his brother does.",["carefully","careful","car
 S("advb","The room felt ___ after the window was opened.",["fresh","freshly","fresher than","freshest"],"بعد فعلِ الحالةِ (felt) تأتي صفةٌ لا حال.")
 );
 
+/* ═══ دفعةٌ ثالثةٌ — ١٨ ديسمبرَ ٢٠٢٦ ═══════════════════════════════
+   بنودٌ محجوزةٌ بصيغةِ السؤالِ وبتوو/إناف: ورقةُ القياسِ لم تكن تقيس
+   الشكلَ الذي يسقط فيه حسنٌ أصلًا، فلا يُعرَف أصلَح أم لا. */
+C.push(
+S("pres","___ the committee seen the second draft?",["Has","Have","Did","Was"],"‏the committee مفرَدٌ في المعنى هنا ⇐ Has + تصريفٌ ثالث."),
+S("pres","___ the neighbours complained about the noise?",["Have","Has","Did","Are"],"‏the neighbours جمعٌ ⇐ Have + تصريفٌ ثالث."),
+S("pres","Has the parcel ___ since Tuesday?",["been waiting","waiting","wait","waited for"],"الحاضرُ التامُّ المستمرُّ في سؤال: has been + v-ing."),
+S("past","___ the guard noticed the open window before midnight?",["Had","Did","Has","Was"],"سابقٌ على وقتٍ ماضٍ محدَّد ⇐ Had + تصريفٌ ثالث."),
+S("order","Which question is correctly formed?",["Have you ever written a report?","Have you ever wrote a report?","Did you ever written a report?","You have ever written a report?"],"بعد have يأتي التصريفُ الثالثُ written، والسؤالُ يبدأ بالمساعد."),
+S("order","Could you explain why ___ ?",["the machine stopped","did the machine stop","stopped the machine","the machine did stop"],"السؤالُ المضمَّنُ يأخذ ترتيبَ الخبر."),
+S("order","They have signed it, ___ ?",["haven't they","didn't they","don't they","aren't they"],"الذيلُ يأخذ مساعدَ الجملةِ منفيًّا: haven't they."),
+S("advb","The gap was ___ narrow for the pipe to pass.",["too","enough","so","very"],"‏too + صفةٌ + for + مفعولٌ + to."),
+S("count","We did not take ___ rope for the whole descent.",["enough","too","many","a few"],"‏rope غيرُ معدودٍ هنا، وenough قبل الاسم."),
+S("count","There were ___ volunteers, so the work stopped early.",["too few","too little","too much","enough"],"‏volunteers معدودٌ والنقصُ too few.")
+);
+
 window.STEP_CLEAN = C;
 })();

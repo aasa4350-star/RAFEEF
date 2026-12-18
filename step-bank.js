@@ -1258,5 +1258,132 @@ S("past","The session ___ at eight and ended at half past nine.",["began","begun
 S("past","He ___ to the centre yesterday to collect the certificate.",["went","has gone","was going","had gone"],"‏yesterday زمنٌ ماضٍ منتهٍ ⇒ الماضي البسيط.")
 );
 
+/* ═══ صيغةُ السؤالِ — زِيدت في ١٨ ديسمبرَ ٢٠٢٦ ══════════════════════
+   ورقةُ مدرسةِ حسنٍ كان فيها ثلاثةُ بنودٍ بصيغةِ السؤال (١٤ · ١٦ · ١٨)
+   فاختارَ «none» في الثلاثةِ كلِّها — وهو أوضحُ ما في تشخيصِه: العطبُ
+   في صدرِ السؤالِ بـhave/has لا في التصريفِ الثالث.
+
+   ثمّ قِيس البنكُ على ذلك فإذا ٤٢ بندًا من ١٠٤٤ جذعُها سؤالٌ = ٤٪،
+   وورقةُ مدرستِه ثلاثةٌ من عشرين = ١٥٪. فنحن ندرّبه في ٩٦٪ من بنودِنا
+   على الصيغةِ الخبريّةِ، ونتركه يسقط في الشكلِ الذي يسقط فيه.
+
+   فزِيدت هنا أربعةٌ وأربعون بندًا جذعُها سؤالٌ: صدرُ المساعدِ
+   (Have/Has · Do/Does · Did · Had · Was/Were · Will)، والسؤالُ
+   المضمَّن، والسؤالُ الذيليّ، وقلبُ الترتيبِ بعد النفي. ومعها ستّةَ
+   عشرَ بندًا في too/enough — وهو البابُ الأوّلُ في دليلِ قياسٍ الشائعِ
+   وعندنا منه اثنا عشرَ بندًا في البنكِ كلِّه. */
+B.push(
+/* ── صدرُ السؤالِ: الحاضرُ التامّ ── */
+S("pres","___ the technician repaired the lift yet?",["Has","Have","Did","Is"],"‏the technician مفرَدٌ ⇐ Has + فاعلٌ + تصريفٌ ثالث، وyet تُلزِم الحاضرَ التامّ."),
+S("pres","___ your parents arrived from Jeddah?",["Have","Has","Did","Are"],"‏your parents جمعٌ ⇐ Have + فاعلٌ + تصريفٌ ثالث."),
+S("pres","___ anyone seen my notebook this morning?",["Has","Have","Did","Does"],"‏anyone يُعامَل معاملةَ المفرَد ⇐ Has + تصريفٌ ثالث."),
+S("pres","Has the committee ___ its decision?",["announced","announce","announcing","announces"],"بعد has يأتي التصريفُ الثالثُ لا المصدرُ ولا المضارع."),
+S("pres","Have the results ___ out yet?",["come","came","coming","comes"],"بعد have يأتي التصريفُ الثالث، وتصريفُ come الثالثُ come نفسُه."),
+S("pres","How long ___ she worked at the clinic?",["has","does","is","did"],"‏?how long عن مدّةٍ ما زالت جاريةً ⇐ has + تصريفٌ ثالث."),
+S("pres","___ you ever been to Abha?",["Have","Did","Are","Do"],"‏ever مع تجربةِ العمر ⇐ Have you ever been."),
+S("pres","Why ___ the engineer not signed the form?",["has","did","is","does"],"الصيغةُ حاضرٌ تامٌّ منفيٌّ في سؤال: why has … not signed."),
+S("pres","___ it stopped raining outside?",["Has","Have","Did","Is"],"‏it مفرَدٌ ⇐ Has + تصريفٌ ثالث."),
+S("pres","___ your brother finished his assignment?",["Has","Have","Did","Does"],"‏your brother مفرَدٌ ⇐ Has، وبعدها التصريفُ الثالث."),
+/* ── صدرُ السؤالِ: مساعداتٌ أخرى ── */
+S("past","___ the delivery arrive before noon?",["Did","Does","Has","Was"],"سؤالُ الماضي البسيط: Did + فاعلٌ + مصدرٌ مجرَّد."),
+S("past","___ they already left when you called?",["Had","Did","Have","Were"],"سؤالُ الماضي التامّ: Had + فاعلٌ + تصريفٌ ثالث."),
+S("past","What ___ you doing when the power went off?",["were","did","have","are"],"الماضي المستمرُّ في سؤال: were + فاعلٌ + v-ing."),
+S("past","Did the committee ___ the report last week?",["review","reviewed","reviews","reviewing"],"بعد did يأتي المصدرُ المجرَّدُ لا الماضي."),
+S("past","Where ___ the keys when you last saw them?",["were","was","did","have"],"‏the keys جمعٌ ⇐ were."),
+S("pres","___ this machine need oil every month?",["Does","Do","Is","Has"],"‏this machine مفرَدٌ في المضارعِ البسيط ⇐ Does + مصدرٌ مجرَّد."),
+S("pres","___ the workers use the side entrance?",["Do","Does","Is","Has"],"‏the workers جمعٌ ⇐ Do + مصدرٌ مجرَّد."),
+S("pres","Does the library ___ on Fridays?",["open","opens","opened","opening"],"بعد does يأتي المصدرُ المجرَّدُ بلا s."),
+S("modal","___ I borrow your calculator for a minute?",["May","Do","Am","Have"],"طلبُ الإذنِ بأدبٍ ⇐ May I + مصدر."),
+S("modal","___ you mind closing the door?",["Would","Do you would","Are","Have"],"طلبٌ مهذَّبٌ ثابتُ الصيغة: Would you mind + v-ing."),
+S("modal","___ we have to bring our own tools?",["Do","Are","Have","Must"],"‏have to في السؤالِ تأخذ do/does/did."),
+S("pass","___ the results announced on the website?",["Were","Did","Have","Was"],"‏the results جمعٌ، والمجهولُ في الماضي ⇐ Were + تصريفٌ ثالث."),
+S("pass","___ the room cleaned every evening?",["Is","Does","Has","Did"],"مجهولٌ في المضارعِ البسيط ⇐ Is + تصريفٌ ثالث."),
+S("pass","Has the bridge ___ since the flood?",["been repaired","repaired","being repaired","be repaired"],"المجهولُ في الحاضرِ التامّ: has been + تصريفٌ ثالث."),
+S("count","How ___ luggage are you taking with you?",["much","many","few","a few"],"‏luggage غيرُ معدودٍ ⇐ how much."),
+S("count","How ___ attempts did he make before it worked?",["many","much","little","a little"],"‏attempts معدودٌ جمعٌ ⇐ how many."),
+S("sva","___ either of the printers working today?",["Is","Are","Do","Have"],"‏either of يُعامَل معاملةَ المفرَد ⇐ Is."),
+S("sva","___ there any chairs left in the hall?",["Are","Is","Have","Does"],"‏chairs جمعٌ ⇐ Are there."),
+/* ── السؤالُ المضمَّنُ: ترتيبُ الخبرِ لا السؤال ── */
+S("order","Could you tell me where ___ ?",["the office is","is the office","does the office","is office"],"السؤالُ المضمَّنُ يأخذ ترتيبَ الخبر: فاعلٌ ثمّ فعل."),
+S("order","I wonder why ___ so early.",["he left","did he leave","he did leave","left he"],"السؤالُ المضمَّنُ بلا do/did وبترتيبِ الخبر."),
+S("order","Do you know when ___ ?",["the bus arrives","does the bus arrive","the bus does arrive","arrives the bus"],"بعد when المضمَّنةِ يأتي الفاعلُ ثمّ الفعلُ بلا مساعد."),
+S("order","She asked me how much ___ .",["the repair cost","did the repair cost","cost the repair","the repair did cost"],"سؤالٌ مضمَّنٌ منقول ⇐ ترتيبُ الخبر."),
+/* ── السؤالُ الذيليُّ ── */
+S("order","You have finished the form, ___ ?",["haven't you","didn't you","don't you","aren't you"],"الذيلُ يأخذ مساعدَ الجملةِ نفسَه منفيًّا: have ⇐ haven't you."),
+S("order","He didn't call you yesterday, ___ ?",["did he","didn't he","does he","has he"],"الجملةُ منفيّةٌ فالذيلُ مثبَتٌ بالمساعدِ نفسِه: did he."),
+S("order","They are waiting outside, ___ ?",["aren't they","don't they","isn't it","haven't they"],"المساعدُ are ⇐ الذيلُ aren't they."),
+S("order","Let's start now, ___ ?",["shall we","will we","don't we","shan't we"],"ذيلُ let's ثابت: shall we."),
+/* ── قلبُ الترتيبِ بعد النفيِ وما شابهه ── */
+S("order","Rarely ___ such a careful piece of work.",["have I seen","I have seen","I saw","did I saw"],"‏rarely في الصدرِ تقلب الترتيب: مساعدٌ + فاعلٌ + تصريفٌ ثالث."),
+S("order","Not only ___ the form, but he also signed it.",["did he read","he read","he did read","read he"],"‏not only في الصدرِ تقلب الترتيب: did + فاعلٌ + مصدر."),
+S("order","No sooner ___ than the lights went out.",["had we sat down","we had sat down","we sat down","did we sat down"],"‏no sooner … than تقلب الترتيبَ بالماضي التامّ."),
+S("order","So ___ the queue that we left.",["long was","was long","long it was","it was long"],"‏so + صفةٌ في الصدرِ تقلب الترتيب: so long was the queue."),
+S("order","Which sentence is a correct question?",["Where did you put the receipt?","Where you did put the receipt?","Where did you put the receipt.","Where you put the receipt?"],"سؤالُ الماضي: أداةٌ + did + فاعلٌ + مصدرٌ + علامةُ استفهام."),
+S("order","Which sentence is written correctly?",["Has she ever flown to Cairo?","Has she ever flew to Cairo?","Did she ever flown to Cairo?","She has ever flown to Cairo?"],"بعد has يأتي التصريفُ الثالثُ flown، والسؤالُ يبدأ بالمساعد."),
+S("rep","He asked whether ___ the documents.",["I had received","did I receive","had I received","I did receive"],"السؤالُ المنقولُ يأخذ ترتيبَ الخبرِ ويتراجع زمنُه."),
+S("rep","She wanted to know what time ___ .",["the session started","did the session start","started the session","the session did start"],"منقولٌ مضمَّنٌ ⇐ ترتيبُ الخبرِ بلا do/did."),
+S("time","___ you press the switch, the fan starts.",["As soon as","As soon","So soon as","Soon as that"],"‏as soon as تربط جملتين كاملتين."),
+/* ── too / enough ── */
+S("advb","The sand was ___ hot to walk on barefoot.",["too","very much","enough","so much"],"‏too + صفةٌ + to تدلّ على مانعٍ: حارٌّ لدرجةِ المنع."),
+S("advb","The rope was not strong ___ to hold the load.",["enough","too","very","much"],"‏enough تأتي بعد الصفةِ: strong enough."),
+S("advb","He spoke ___ quietly for us to hear him.",["too","enough","very","so"],"‏too + ظرفٌ + for + مفعولٌ + to: بهدوءٍ يمنع السماع."),
+S("advb","Which sentence is correct?",["She is old enough to drive.","She is enough old to drive.","She is too old enough to drive.","She is enough to old drive."],"‏enough بعد الصفةِ لا قبلَها."),
+S("advb","The box was light ___ for a child to lift.",["enough","too","so","much"],"‏enough بعد الصفةِ، و‏for + مفعولٌ + to."),
+S("advb","It was ___ late to change the booking.",["too","enough","very much","many"],"‏too + صفةٌ + to للمانع، وvery لا تُفيد المنع."),
+S("count","There were ___ chairs, so some guests stood.",["too few","too little","too much","enough"],"‏chairs معدودٌ والنقصُ يُقال too few."),
+S("count","We added ___ salt to the soup and spoiled it.",["too much","too many","enough","a few"],"‏salt غيرُ معدودٍ والزيادةُ تُقال too much."),
+S("count","There are ___ applicants for only three places.",["too many","too much","enough","a little"],"‏applicants معدودٌ جمعٌ والزيادةُ too many."),
+S("count","We don't have ___ time to finish today.",["enough","too","many","a few"],"‏enough قبل الاسمِ: enough time."),
+S("count","Which sentence is correct?",["There is too much traffic today.","There are too much traffic today.","There is too many traffic today.","There is enough much traffic today."],"‏traffic غيرُ معدودٍ ⇐ is + too much."),
+S("count","He bought ___ bread for the whole week.",["enough","too many","a few","several"],"‏bread غيرُ معدودٍ، وenough تأتي قبل الاسم."),
+S("advb","The question was ___ difficult that nobody answered.",["so","too","enough","very"],"‏so + صفةٌ + that للنتيجة، وtoo تُتبَع بـto لا بـthat."),
+S("advb","Which sentence is correct?",["The tea is too hot to drink.","The tea is too hot to drink it.","The tea is too much hot to drink.","The tea is hot too to drink."],"في بناءِ too … to لا يُعاد المفعولُ بعد الفعل."),
+S("count","Are there ___ copies for everyone?",["enough","too","much","a little"],"‏enough قبل الاسمِ المعدودِ الجمع."),
+S("advb","She did not run fast ___ to catch the bus.",["enough","too","so","very"],"‏enough بعد الظرفِ: fast enough.")
+);
+
+B.push(
+S("pres","___ the new timetable been posted on the board?",["Has","Have","Did","Was"],"‏the timetable مفرَدٌ ⇐ Has been (مجهولٌ في الحاضرِ التامّ)."),
+S("pres","___ the children had their lunch?",["Have","Has","Did","Are"],"‏children جمعٌ شاذٌّ ⇐ Have + تصريفٌ ثالث."),
+S("pres","How many pages ___ you written so far?",["have","did","are","do"],"‏so far تُلزِم الحاضرَ التامّ ⇐ have you written."),
+S("pres","___ he been waiting long?",["Has","Have","Did","Was"],"‏he مفرَدٌ ⇐ Has been + v-ing."),
+S("pres","Who ___ taken my pen?",["has","have","did","does"],"‏who فاعلٌ مفرَدُ المعنى هنا ⇐ has taken."),
+S("pres","___ the shop opened yet, or is it still closed?",["Has","Have","Did","Is"],"‏yet مع الحاضرِ التامّ، وthe shop مفرَدٌ ⇐ Has."),
+S("pres","What ___ happened to the second copy?",["has","have","did","is"],"‏what مفرَدٌ في المعنى هنا ⇐ has happened."),
+S("pres","___ you finished, or do you need more time?",["Have","Has","Did","Are"],"‏you تأخذ have دائمًا في الحاضرِ التامّ."),
+S("pres","___ the driver taken the parcel already?",["Has","Have","Did","Was"],"‏already مع الحاضرِ التامّ، والفاعلُ مفرَدٌ ⇐ Has."),
+S("pres","___ it rained here since Monday?",["Has","Have","Did","Was"],"‏since مع الحاضرِ التامّ، وit مفرَدٌ ⇐ Has."),
+S("past","___ you see who closed the gate?",["Did","Have","Were","Do"],"حدثٌ ماضٍ منتهٍ ⇐ Did + مصدرٌ مجرَّد."),
+S("past","Where ___ the meeting held last Thursday?",["was","did","has","were"],"مجهولٌ في الماضي والفاعلُ مفرَدٌ ⇐ was held."),
+S("past","___ anyone told him before the meeting started?",["Had","Did","Has","Was"],"سابقٌ على حدثٍ ماضٍ ⇐ Had + تصريفٌ ثالث."),
+S("past","How ___ the fire start?",["did","was","has","does"],"سؤالُ الماضي البسيط ⇐ did + مصدرٌ مجرَّد."),
+S("past","___ the two of you working together then?",["Were","Was","Did","Have"],"‏the two of you جمعٌ ⇐ Were + v-ing."),
+S("modal","___ the door be locked at night?",["Should","Does","Has","Is should"],"ناقصٌ في السؤالِ: Should + فاعلٌ + be + تصريفٌ ثالث."),
+S("modal","___ he able to finish before sunset?",["Was","Did","Has","Could he was"],"‏be able to في الماضي ⇐ Was he able to."),
+S("modal","___ I have to repeat the whole unit?",["Do","Am","Have","Must"],"‏have to في سؤالِ المضارع ⇐ Do I have to."),
+S("pass","When ___ the results be announced?",["will","are","have","did"],"المجهولُ في المستقبل ⇐ will be + تصريفٌ ثالث."),
+S("pass","___ these forms signed by the manager?",["Are","Is","Does","Has"],"‏these forms جمعٌ ⇐ Are + تصريفٌ ثالث."),
+S("pass","Was the sample ___ before it was sent?",["tested","test","testing","tests"],"بعد was في المجهولِ يأتي التصريفُ الثالث."),
+S("count","How much ___ is left in the tank?",["fuel","fuels","a fuel","many fuel"],"‏fuel غيرُ معدودٍ فلا يُجمَع ولا يأخذ a."),
+S("count","How many ___ did the shop receive?",["orders","order","ordering","an order"],"‏how many تُتبَع بجمعٍ معدود."),
+S("sva","___ each of the files been checked?",["Has","Have","Did","Are"],"‏each of يُعامَل معاملةَ المفرَد ⇐ Has been."),
+S("sva","___ the news been confirmed?",["Has","Have","Did","Were"],"‏news غيرُ معدودٍ ويأخذ مفرَدًا ⇐ Has."),
+S("rel","Do you know the man ___ repaired the pump?",["who","which","whose","where"],"الموصوفُ عاقلٌ وفاعلٌ ⇐ who."),
+S("order","Which question is correctly formed?",["How long has he been here?","How long he has been here?","How long has been he here?","How long he been here?"],"الترتيب: أداةٌ + مساعدٌ + فاعلٌ + تصريفٌ ثالث."),
+S("order","Which question is correctly formed?",["Why didn't they answer?","Why they didn't answer?","Why didn't answered they?","Why not they answered?"],"‏why + مساعدٌ منفيٌّ + فاعلٌ + مصدرٌ مجرَّد."),
+S("order","Which sentence is correct?",["I don't know what he wants.","I don't know what does he want.","I don't know what wants he.","I don't know what he does want."],"السؤالُ المضمَّنُ بترتيبِ الخبرِ بلا do/does."),
+S("order","Tell me when ___ .",["the session ends","does the session end","ends the session","the session does end"],"مضمَّنٌ ⇐ فاعلٌ ثمّ فعلٌ بلا مساعد."),
+S("order","She hasn't replied yet, ___ ?",["has she","hasn't she","did she","does she"],"الجملةُ منفيّةٌ فالذيلُ مثبَتٌ بالمساعدِ نفسِه: has she."),
+S("order","There is a spare key, ___ ?",["isn't there","isn't it","doesn't it","aren't there"],"ذيلُ there is هو isn't there."),
+S("order","Seldom ___ a mistake like that.",["does he make","he makes","he does make","makes he"],"‏seldom في الصدرِ تقلب الترتيب: does + فاعلٌ + مصدر."),
+S("order","Only after the exam ___ his error.",["did he notice","he noticed","he did notice","noticed he"],"‏only after في الصدرِ تقلب الترتيب."),
+S("rep","I asked him whether ___ the key.",["he had taken","had he taken","did he take","he did take"],"المنقولُ بترتيبِ الخبرِ وبتراجعِ الزمن."),
+S("time","___ the alarm sounded, everyone stood up.",["The moment","At the moment of","In moment","The moment that was"],"‏the moment تعمل عمل as soon as فتربط جملتين."),
+S("advb","Is the hall large ___ for sixty people?",["enough","too","so","very"],"‏enough بعد الصفةِ: large enough."),
+S("advb","The print was ___ small for me to read.",["too","enough","so","very"],"‏too + صفةٌ + for + مفعولٌ + to."),
+S("count","Did you bring ___ water for the trip?",["enough","too","many","a few"],"‏water غيرُ معدودٍ، وenough قبل الاسم."),
+S("count","Were there ___ seats for all of them?",["enough","too","much","a little"],"‏enough قبل الاسمِ المعدودِ الجمع.")
+);
+
 window.STEP_BANK = B;
 })();
