@@ -120,7 +120,7 @@
   .hint{color:var(--muted);font-size:.85rem;margin:2px 4px 0}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
 </style>
-<script src="build-check.js?v=2832e0a472" defer></script>
+<script src="build-check.js?v=c4af43714c" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -3262,6 +3262,25 @@ if(!META[who] || !DATA[who]){
        الكلمة الصحيحة وما كتبه الابنُ فعلًا، عشرًا على الأكثر. */
     var missed=[];
     function missedList(){ return missed.slice(0,10); }
+    /* ═══ ودرجةٌ بالكلمةِ بجانبِ درجةِ الجملة — ١٩ ديسمبرَ ٢٠٢٦ ═══════
+       سأل الأبُ عن مستوى رفيف، فإذا إملاؤها ٤٠٪ وهو أضعفُ أرقامِها
+       كلِّها. والتصحيحُ بالجملةِ كاملة: كلمةٌ ناقصةٌ تُسقِط السطرَ كلَّه.
+       فحُسِبت أوراقُها بالكلمةِ من سجلِّ missed فإذا هي ١٢٤٠ من ١٦٤٥
+       = ٧٥٪. والرقمُ الظاهرُ لا يفرّق بين من ينقصها حرفُ a ومن لم تسمع
+       الجملةَ أصلًا — وهما حالانِ مختلفتانِ علاجًا.
+       فالدرجةُ بالجملةِ تبقى كما هي (لئلّا ينكسر سجلُّ التقريرِ عبر
+       الشهور)، وتُحفَظ بجانبِها درجةٌ بالكلمة. ويُنسَب للكلمةِ صوابُها
+       ولو سقطَ السطر، فيُرى أينَ يقف فعلًا. */
+    var wOk=0, wTot=0;
+    function wordScore(want, got){
+      var nz = function(x){ return String(x||"").toLowerCase()
+        .replace(/[.,!?;:\u060C\u061B\u061F]/g," ").replace(/\s+/g," ").trim(); };
+      var A = nz(want).split(" ").filter(Boolean);
+      var B = nz(got).split(" ").filter(Boolean);
+      var hit = 0;
+      A.forEach(function(t){ var i = B.indexOf(t); if(i >= 0){ hit++; B.splice(i,1); } });
+      return { ok:hit, tot:A.length };
+    }
     /* ═══ السمعُ يُحفَظ منفصلًا عن الهجاء ══════════════════════════
        فهدٌ صفرٌ من واحدٍ وثلاثين في الهجاء، وقِيس سمعُه على بنودِه
        نفسِها فإذا هو ٤٥٪. فلو حُفظ رقمٌ واحدٌ ضاع الفرقُ ولم يُعرف
@@ -3285,14 +3304,14 @@ if(!META[who] || !DATA[who]){
       saveScore(ar?"إملاء عربي ✍️":"إملاء إنجليزي ✍️", correct, total, { dur:Math.round((Date.now()-t0)/1000),
         missed:missedList(), lang:(ar?"ar":"en"), pid:attId, dose:dose, hard:dose,
         away:aw.away, exits:aw.exits, trusted:(aw.exits===0),
-        answered:savedN, partial:(savedN<total),
+        answered:savedN, partial:(savedN<total), wOk:wOk, wTot:wTot,
         heard:{ c:h.c, t:h.t, n:h.n } });
     }
     var t0=Date.now(), aw0=awaySnap(); wireExitWarn(sec);
-    function maybeSave(){ if(savedN<total && Object.keys(tried).length===total){ savedN=total; saved=true; var dur=Math.round((Date.now()-t0)/1000); var aw=awaySince(aw0); saveScore(ar?"إملاء عربي ✍️":"إملاء إنجليزي ✍️", correct, total, {dur:dur, away:aw.away, exits:aw.exits, trusted:(aw.exits===0), missed:missedList(), lang:(ar?"ar":"en"), pid:attId, dose:dose, hard:dose, heard:heardSum()}); /* الجرعةُ تُضبَط بالجلسةِ التامّةِ وحدَها: الجزئيّةُ قد تكون سطرًا واحدًا فتُحرّكها بلا دليل */ dictDoseAfter(curLang, correct, total); } }
+    function maybeSave(){ if(savedN<total && Object.keys(tried).length===total){ savedN=total; saved=true; var dur=Math.round((Date.now()-t0)/1000); var aw=awaySince(aw0); saveScore(ar?"إملاء عربي ✍️":"إملاء إنجليزي ✍️", correct, total, {dur:dur, away:aw.away, exits:aw.exits, trusted:(aw.exits===0), missed:missedList(), lang:(ar?"ar":"en"), pid:attId, dose:dose, hard:dose, heard:heardSum(), wOk:wOk, wTot:wTot}); /* الجرعةُ تُضبَط بالجلسةِ التامّةِ وحدَها: الجزئيّةُ قد تكون سطرًا واحدًا فتُحرّكها بلا دليل */ dictDoseAfter(curLang, correct, total); } }
     /* والقسمةُ على طولِ الورقةِ لا على ما أجاب — نفسُ علّةِ القراءةِ
        وتعليلُها عند savePartial هناك (بلاغُ الأبِ ٩ ديسمبرَ ٢٠٢٦). */
-    function savePartial(){ var n=Object.keys(tried).length; if(n<1||n<=savedN) return;   /* كان ثلاثةً: فدرسٌ أجاب فيه سؤالَين لا يظهر في التقرير أصلًا — بلاغُ الأب «حلّ ٣ دروس وما طلع إلا درسان» */ savedN=n; saved=true; var dur=Math.round((Date.now()-t0)/1000); var aw=awaySince(aw0); saveScore(ar?"إملاء عربي ✍️":"إملاء إنجليزي ✍️", correct, total, {dur:dur, away:aw.away, exits:aw.exits, trusted:(aw.exits===0), missed:missedList(), lang:(ar?"ar":"en"), pid:attId, dose:dose, heard:heardSum(), answered:n, partial:(n<total)}); }
+    function savePartial(){ var n=Object.keys(tried).length; if(n<1||n<=savedN) return;   /* كان ثلاثةً: فدرسٌ أجاب فيه سؤالَين لا يظهر في التقرير أصلًا — بلاغُ الأب «حلّ ٣ دروس وما طلع إلا درسان» */ savedN=n; saved=true; var dur=Math.round((Date.now()-t0)/1000); var aw=awaySince(aw0); saveScore(ar?"إملاء عربي ✍️":"إملاء إنجليزي ✍️", correct, total, {dur:dur, away:aw.away, exits:aw.exits, trusted:(aw.exits===0), missed:missedList(), lang:(ar?"ar":"en"), pid:attId, dose:dose, heard:heardSum(), wOk:wOk, wTot:wTot, answered:n, partial:(n<total)}); }
     /* ═══ بلاغ الأب (٧ سبتمبر ٢٠٢٦): «حسن دخل قراءة إنجليزي وإملاء
        إنجليزي قبل شوي، بس ما طلع لي» — وكان محقًّا ═══════════════════
 
@@ -3386,6 +3405,10 @@ if(!META[who] || !DATA[who]){
         if(first){
           var scored = ok && !revealed[i];
           tried[i]=1;
+          /* بالكلمةِ أوّلًا: تُحسَب للمكشوفةِ أيضًا؟ لا — قاعدةُ «أوّلُ
+             محاولةٍ ولا كشف» واحدةٌ للعدَّين، وإلّا قاس أحدُهما النسخ. */
+          { var ws = revealed[i] ? { ok:0, tot:wordScore(text,text).tot } : wordScore(text, inp.value);
+            wOk += ws.ok; wTot += ws.tot; }
           if(scored){ done[i]=1; correct++; }
           /* لا تُحسب صحيحةً ⇐ تُقيَّد: الكلمة، وما كتبه، وهل كشفها قبلها */
           else if(missed.length<10){ missed.push({ w:String(text).slice(0,40),
