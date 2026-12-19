@@ -161,5 +161,37 @@ S("count","We did not take ___ rope for the whole descent.",["enough","too","man
 S("count","There were ___ volunteers, so the work stopped early.",["too few","too little","too much","enough"],"‏volunteers معدودٌ والنقصُ too few.")
 );
 
+/* ═══ دفعةٌ رابعةٌ — ١٩ ديسمبرَ ٢٠٢٦ ═════════════════════════════════
+   كلُّ ورقةِ قياسٍ تُنفِق اثنين وعشرين بندًا، وجهازُ حسنٍ عليه اثنان
+   وعشرون بالضبط: ورقةٌ واحدةٌ ثمّ يجفّ المحجوز. فزِيدت أربعةٌ وعشرون
+   لتكفيَ ورقتَين بعد القادمة، ونصيبُ صدرِ السؤالِ فيها مرفوعٌ عمدًا
+   لأنّه موضعُ سقوطِه المقيس. */
+C.push(
+S("pres","___ the supervisor approved the change yet?",["Has","Have","Did","Was"],"‏the supervisor مفرَدٌ وyet تُلزِم الحاضرَ التامّ ⇐ Has."),
+S("pres","___ the files been copied to the second drive?",["Have","Has","Did","Was"],"‏the files جمعٌ ⇐ Have been (مجهولٌ في الحاضرِ التامّ)."),
+S("pres","How many times ___ he repeated the test?",["has","did","is","does"],"سؤالٌ عن عددِ مرّاتٍ حتّى الآن ⇐ has + تصريفٌ ثالث."),
+S("past","___ the alarm rung before you noticed the smoke?",["Had","Did","Has","Was"],"سابقٌ على حدثٍ ماضٍ ⇐ Had + تصريفٌ ثالث."),
+S("past","Who ___ the window open last night?",["left","did leave","has left","was leaving"],"‏who فاعلٌ فلا يُستعمَل did، والزمنُ ماضٍ منتهٍ ⇐ left."),
+S("order","Which question is correctly formed?",["Where has she been working?","Where she has been working?","Where has been she working?","Where she been working?"],"أداةٌ + مساعدٌ + فاعلٌ + been + v-ing."),
+S("order","Do you remember where ___ ?",["you left the folder","did you leave the folder","left you the folder","you did leave the folder"],"سؤالٌ مضمَّنٌ ⇐ ترتيبُ الخبرِ بلا did."),
+S("order","She has already paid, ___ ?",["hasn't she","didn't she","doesn't she","isn't she"],"الذيلُ بالمساعدِ نفسِه منفيًّا: hasn't she."),
+S("order","Hardly ___ the room when the bell rang.",["had he entered","he had entered","did he entered","he entered"],"‏hardly في الصدرِ تقلب الترتيب بالماضي التامّ."),
+S("modal","___ the samples be kept cold?",["Should","Does","Has","Are should"],"ناقصٌ في سؤالٍ مجهول: Should + فاعلٌ + be + تصريفٌ ثالث."),
+S("modal","You ___ not have paid twice; the first receipt was valid.",["should","must","can","would"],"لومٌ على فعلٍ ماضٍ ⇐ should not have + تصريفٌ ثالث."),
+S("pass","___ the announcement made before or after the meeting?",["Was","Did","Has","Were"],"‏the announcement مفرَدٌ ومجهولٌ ماضٍ ⇐ Was + تصريفٌ ثالث."),
+S("pass","The road ___ while we were away.",["was being widened","was widening","is widened","had widening"],"مجهولٌ مستمرٌّ في الماضي: was being + تصريفٌ ثالث."),
+S("rel","The village ___ we stopped had no fuel station.",["where","which","that","whose"],"ظرفُ مكانٍ بعد اسمِ مكانٍ وجملةٌ تامّةٌ بعده ⇐ where."),
+S("rel","The clerk ___ we spoke to was helpful.",["whom","which","whose","where"],"مفعولٌ عاقلٌ بعد حرفِ جرٍّ متأخّر ⇐ whom."),
+S("pron","Each of the candidates must bring ___ own documents.",["his or her","their","its","they"],"‏each of يُعامَل معاملةَ المفرَد، والصيغةُ القياسيّةُ his or her."),
+S("count","How ___ progress has the team made?",["much","many","few","a few"],"‏progress غيرُ معدودٍ ⇐ how much."),
+S("count","There wasn't ___ space for the extra chairs.",["enough","too","many","a few"],"‏space غيرُ معدودٍ، وenough قبل الاسم."),
+S("comp","This route is ___ the old one, though both take an hour.",["as long as","longer as","so long as","as longer as"],"التساوي: as + صفةٌ + as."),
+S("vform","They postponed ___ the decision until Sunday.",["making","to make","make","made"],"‏postpone يتبعه v-ing."),
+S("sva","___ the rest of the forms been collected?",["Have","Has","Did","Was"],"‏the rest of + جمعٍ يأخذ جمعًا ⇐ Have been."),
+S("sva","Neither of the two answers ___ acceptable.",["is","are","were","have"],"‏neither of يُعامَل معاملةَ المفرَدِ في الاستعمالِ القياسيّ."),
+S("advb","The handle was not firm ___ to take the weight.",["enough","too","so","very"],"‏enough بعد الصفةِ: firm enough."),
+S("punct","Which sentence is written correctly?",["In March, Dr. Salem visited the new lab.","in march, dr. salem visited the new lab.","In march, Dr. Salem Visited the new lab.","in March, dr Salem visited the new lab."],"أوّلُ الجملةِ واسمُ الشهرِ واللقبُ والاسمُ بحرفٍ كبير.")
+);
+
 window.STEP_CLEAN = C;
 })();

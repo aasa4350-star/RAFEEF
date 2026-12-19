@@ -84,7 +84,7 @@
 <!-- عزلُ العباراتِ الرياضيّةِ في نصٍّ عربيّ — نسخةٌ واحدةٌ للصفحتَين -->
 <script src="bidi-iso.js?v=8e5a5879"></script>
 <script src="void-rows.js?v=6bd67f44"></script>
-<script src="build-check.js?v=17b7109ecf" defer></script>
+<script src="build-check.js?v=40d2c8c8b2" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -94,7 +94,7 @@
 <script src="step-bank.js?v=78b07337"></script>
 <!-- بنكُ التراكيبِ المحجوزُ لورقةِ القياس: مفصولٌ عن STEP_BANK عمدًا
      فلا يصل إليه سحبُ التدريبِ من أيِّ بابٍ — انظر صدرَ step-clean.js -->
-<script src="step-clean.js?v=b5803cdd"></script>
+<script src="step-clean.js?v=19040dea"></script>
 <script src="rep-stages.js?v=03842c7f"></script>
 <script src="gram-rules.js?v=82ded959"></script>
 <script src="gram-passive.js?v=bc78f317"></script>
@@ -106,7 +106,7 @@
 <!-- قصصُ فهدٍ التاريخيّةُ والعلميّة — تُدمَج في STEP_READING (ملاحظةُ فهد ٢ نوفمبر ٢٠٢٦) -->
 <script src="step-reading-story.js?v=ff779e58"></script>
 <!-- الطبقةُ الطويلةُ على مقاسِ كُتيِّبِ قياس: ٤٠٠ كلمةٍ · ٦ فقراتٍ مرقّمةٍ · ٩ أسئلة -->
-<script src="step-reading-long.js?v=0a0b6677"></script>
+<script src="step-reading-long.js?v=c30bfa1c"></script>
 <!-- مهارتا «معنى الكلمةِ في سياقِها» و«أفضلُ عنوان» — يوجبهما كُتيِّبُ قياسٍ ولم تكونا في البنك -->
 <script src="step-reading-skills.js?v=209b6150"></script>
 <script src="mawhiba2.js?v=638bcae4"></script>
@@ -2454,7 +2454,22 @@ function renderSet(id, items, intro, regen, label){
      من رأى السؤالَ فقد رآه، أجاب أو ترك. والعدُّ هنا موضعٌ واحدٌ تمرُّ
      به الجولاتُ كلُّها (ستيبُ والتحصيليُّ والنماذجُ)، فلا يُنسى بابٌ. */
   var __seen = [];
-  try{ if(window.SeenCap) __seen = SeenCap.markShown(items, null) || []; }catch(e){}
+  /* ⚠️ وورقةُ القياسِ وحدَها تُستثنى — ١٩ ديسمبرَ ٢٠٢٦ ══════════════
+     القاعدةُ أعلاه صحيحةٌ في التدريب: بنكُه ألفٌ، فعرضٌ ضائعٌ لا يضرّ.
+     وورقةُ القياسِ تسحب من محجوزٍ ضيّقٍ (إحدى عشرةَ قطعةً لا غير)،
+     فبناءٌ يُترَك بلا إجابةٍ يُنفِق قطعتَين واثنين وعشرين بندًا بلا
+     قياس. ووقع ذلك مرّتَين: بين ١٦ و١٩ ديسمبرَ ذهبت أربعُ قطعٍ محجوزةٍ
+     ولا صفَّ واحدٌ في الخادمِ لورقةِ قياس — بُنيت وتُركت.
+     وسحبُها مرتَّبٌ لا مقروع (انظر cleanMix)، فما لم يُحفَظ شيءٌ عادت
+     الورقةُ نفسُها بعينِها. فالعدُّ يُؤجَّل إلى الحفظ: من أجاب فقد رأى،
+     ومن فتحَ وتركَ تنتظره الورقةُ كما هي. */
+  var __late = (id === "cl");
+  try{ if(window.SeenCap && !__late) __seen = SeenCap.markShown(items, null) || []; }catch(e){}
+  var __markNow = function(){
+    if(!__late) return;
+    __late = false;                                  /* مرّةً واحدةً لا غير */
+    try{ if(window.SeenCap) __seen = SeenCap.markShown(items, null) || []; }catch(e){}
+  };
   /* النموذجُ الكاملُ مؤقَّتٌ دائمًا ولو أطفأ المفتاحَ — فنموذجٌ بلا وقتٍ
      لا يقيس ما جاء لقياسه، وسؤالُ الأبِ إنّما هو عن الجهوزيّة. */
   /* ═══ موهبةُ موقوتةٌ دائمًا — طلبُ الأب (١٦ أكتوبر ٢٠٢٦) ═══════════
@@ -2637,7 +2652,7 @@ function renderSet(id, items, intro, regen, label){
        ولا يمنع حفظ نتيجةٍ أكمل ممّا حُفظ. */
     if(ended && savedN >= total) return;
     if(tId){ clearInterval(tId); tId = null; }
-    if(ended){ if(label && savedN < total){ savedN = total; saveScore(label, correct, total, wrongs, skills, pid, __timing(), __seen); } return; }
+    if(ended){ if(label && savedN < total){ savedN = total; __markNow(); saveScore(label, correct, total, wrongs, skills, pid, __timing(), __seen); } return; }
     ended = true;
     if(auto){
       sec.querySelectorAll(".q").forEach(function(qEl){
@@ -2652,7 +2667,7 @@ function renderSet(id, items, intro, regen, label){
       scoreEl.textContent = correct+" / "+total;
     }
     if(tb){ tb.classList.remove("low"); tb.classList.add("done"); tb.textContent = auto ? "⏱️ انتهى الوقت — النتيجة "+correct+"/"+total : "✅ خلّصت — النتيجة "+correct+"/"+total; }
-    if(label && savedN < total){ savedN = total; saveScore(label, correct, total, wrongs, skills, pid, __timing(), __seen); }
+    if(label && savedN < total){ savedN = total; __markNow(); saveScore(label, correct, total, wrongs, skills, pid, __timing(), __seen); }
     /* ═══ يُقال له في وجهه، لا في تقريرِ أبيه وحدَه ═══════════════════
        لو استُبعدت جلستُه بصمتٍ لظنّ أنّه يعمل ويتقدّم، ولفوجئ أبوه
        برقمٍ لا يفهم من أين جاء. فيُعرَض السببُ والرقمُ ساعةَ وقوعِه،
@@ -2759,7 +2774,7 @@ function renderSet(id, items, intro, regen, label){
     ended = true; if(tId){ clearInterval(tId); tId=null; }
     /* المقامُ الورقةُ — وsavedN يبقى ما أُجيب لا الورقةَ، فإن عاد
        وأكملَها حُفظ إكمالُه فوقَ الناقص (انظر finish). */
-    saveScore(label, correct, total, wrongs, skills, pid, __timing(), __seen, n);
+    __markNow(); saveScore(label, correct, total, wrongs, skills, pid, __timing(), __seen, n);
   }
   sec._leave = savePartial;
   sec._reopen = function(){ if(ended) renderSet(id, regen?regen():items, intro, regen, label); };
