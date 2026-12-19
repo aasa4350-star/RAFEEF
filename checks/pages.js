@@ -14537,13 +14537,17 @@ function gdosePath(){
        وReported ٥١٪ — وأضعفُها كان في ذيلِها. والترتيبُ الآن بالحدِّ
        الأدنى لثقةِ ٩٥٪، وهو مسجَّلٌ بندًا بندًا في الشرحِ عند
        GD_BY_CHILD، ويقابله حارسُ «الترتيبُ يتبع المقيس» أدناه. */
-    fahad: ['Adjectives and Adverbs','Passive Voice','Time Connectors',
-            'Word Order / Error ID','Relative Clauses','Past Tenses',
-            'Prepositions / Articles','Pronouns','Present Tenses',
-            'Countable / Uncountable','Modal Auxiliaries',
-            'Comparative / Superlative','If Conditions',
-            'Verb + to / ing / base','Reported Speech',
-            'Capitalization / Punctuation','For / Since / Used to',
+    /* وأُعيد ترتيبُها في ١٩ ديسمبرَ ٢٠٢٦ على ٣٤٥٢ بندًا (كانت ٢١٠٩،
+       والاستعلامُ السابقُ كان مقطوعًا عند ألفِ صفٍّ وسجلُّه ٤٨٩٧):
+       صدرُها القديمُ «الصفةُ والظرف» صار العاشرَ و«المجهولُ» الرابعَ
+       عشرَ — وهما اللتان كانت النافذةُ تسقيهما. انظر سطورَ «قياس:»
+       عند GD_BY_CHILD. */
+    fahad: ['Relative Clauses','Time Connectors','Countable / Uncountable',
+            'Present Tenses','Modal Auxiliaries','Word Order / Error ID',
+            'Prepositions / Articles','Verb + to / ing / base','Past Tenses',
+            'Adjectives and Adverbs','Pronouns','Comparative / Superlative',
+            'Reported Speech','Passive Voice','If Conditions',
+            'For / Since / Used to','Capitalization / Punctuation',
             'Subject-Verb Agreement'],
     /* وأُعيد توجيهُها في ١٦ ديسمبرَ ٢٠٢٦ بعد أوّلِ ورقةِ قياسٍ نظيفة
        (٣ من ٢٢ في التراكيب): الترتيبُ على ٥٥٧ بندًا بالحدِّ الأدنى
