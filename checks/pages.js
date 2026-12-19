@@ -430,6 +430,7 @@ function run(){
   issues.push(...chapNumPath());
   issues.push(...scriptStampPath());
   issues.push(...examDatePath());
+  issues.push(...en9GenPath());
   issues.push(...cleanBankPath());
   issues.push(...longKeyPath());
   issues.push(...vocShownPath());
@@ -12407,6 +12408,42 @@ function chapNumPath(){
    مرّتَين وسؤالٌ مكتوب) وهي ما لا يجده في القاعة. فالتاريخُ أصلٌ
    والشهورُ تُشتَقّ، ويُحرَس أمران: ألّا يعود عددُ الشهورِ مكتوبًا،
    وألّا يبقى تاريخٌ مضى — فالماضي يُعيد الحسابَ إلى «بعيد» في صمت. */
+/* ═══ جرعتا حسنٍ العالقتانِ تُولَّدان لا تُنسَخان — ١٩ ديسمبرَ ٢٠٢٦ ══
+   «الجوابُ القصيرُ في الماضي» و«جملةُ الزمنِ» وحدَهما لم تتحرّكا في
+   شهرَين (٦٢⇐٦٣ و٦٦⇐٦٣) وكلُّ ما حولَهما صعِد. وسحبَ حسنٌ من جرعتَيهما
+   ٣١٥ و٢٩٠ بندًا وقائمتاهما سبعَ عشرةَ جملةً وستَّ عشرة — فرأى كلَّ
+   جملةٍ نحوَ ستِّ مرّات، و٨٤٪ في الجرعةِ ذاكرةُ تلك الجملِ لا القاعدة.
+   فصارتا تُبنيان من أجزاءٍ (٢٧٤ و٤٥٨ جملةً مختلفةً في سحبٍ واحد).
+
+   ويُحرَس أمران: ألّا تعودا قائمتَين ثابتتَين، وأن يبقى فاعلُ جملةِ
+   الزمنِ مقرونًا بفعلِه — فأوّلُ ما كتبتُها خلطَ القائمتَين فخرجَ
+   «the rain finishes the homework»، وجملةٌ لا معنى لها لا تُعلّم
+   قاعدةً ولو صحَّ جوابُها. */
+function en9GenPath(){
+  const out = [];
+  const F = 'english9.html';
+  const E = m => out.push({ sev: 'خطأ', file: F, msg: m });
+  const src = fs.readFileSync(path.join(ROOT, F), 'utf8');
+  [['u2PastQ', 'الجوابُ القصيرُ والسؤالُ في الماضي'],
+   ['u3TimeClause', 'جملةُ الزمن']].forEach(([fn, ar]) => {
+    const m = new RegExp('function ' + fn + '\\(\\)\\{([\\s\\S]*?)\\n\\}').exec(src);
+    if (!m) { E(fn + ' غيرُ موجودة — وهي جرعةُ «' + ar + '»'); return; }
+    const body = m[1];
+    if (!/function build\(\)/.test(body))
+      E('جرعةُ «' + ar + '» عادت قائمةً ثابتةً بلا بناء — فتُحفَظ مواضعُ الجوابِ ولا تُتعلَّم القاعدة');
+    if (!/Math\.random\(\) < 0\.75\) \? build\(\)/.test(body))
+      E('جرعةُ «' + ar + '» لا تسحب أكثرَها من المبنيّ — والقائمةُ الثابتةُ تُحفَظ في ستِّ مرّات');
+  });
+  const tc = new RegExp('function u3TimeClause\\(\\)\\{([\\s\\S]*?)\\n\\}').exec(src);
+  if (tc){
+    if (!/var CL=\[/.test(tc[1]))
+      E('جملةُ الزمنِ بلا جدولِ الجملِ المقرونة — فيُخلَط فاعلٌ بفعلٍ لا يناسبه («the rain finishes the homework»)');
+    if (/var S=\[[\s\S]{0,400}var V=\[/.test(tc[1]))
+      E('جملةُ الزمنِ عادت تخلط قائمةَ فاعلينَ بقائمةِ أفعالٍ — وهي التي أخرجت الجملَ التي لا معنى لها');
+  }
+  return out;
+}
+
 function examDatePath(){
   const out = [];
   const F = 'step-months.js';

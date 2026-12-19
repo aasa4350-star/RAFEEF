@@ -893,7 +893,13 @@ check('u2PastQ',(t,a,opts)=>{
      صيغةٍ ماضيةٍ أو اسمِ فاعلٍ خطأ (توسعةُ ٩ ديسمبرَ ٢٠٢٦). */
   if(/did \w+(\s+\w+)? ___/.test(s)){
     const PAST=/^(went|saw|ate|wore|worn|heard|met|bought|took|came|made|found|left|told|got|put|read|wrote|drove|sang|slept)$/;
-    return (!/(ed|ing)$/.test(a) && !PAST.test(a))||('متوقّع مصدر، جاء '+a);
+    /* ⚠️ ومصادرُ تنتهي بـing أو ed ليست صيغًا مشتقّة — ١٩ ديسمبرَ ٢٠٢٦:
+       لمّا صار u2PastQ يبني الجملةَ من أجزاءٍ خرجَ «How did Ali ___ the
+       papers?» وصوابُه bring، فصاحَ الحارسُ «متوقّع مصدر، جاء bring» —
+       لأنّ /(ed|ing)$/ تُطابِق آخرَ bring. والقائمةُ الثابتةُ القديمةُ
+       لم يكن فيها فعلٌ كهذا فلم يظهر العطبُ ستّةَ أشهر. */
+    const BASE=/^(bring|sing|ring|cling|fling|sting|swing|spring|string|need|feed|speed|bleed|breed|succeed|proceed|exceed)$/;
+    return ((BASE.test(a) || !/(ed|ing)$/.test(a)) && !PAST.test(a))||('متوقّع مصدر، جاء '+a);
   }
   if(/They ___ work/.test(s))            return a==="didn't"||"متوقّع didn't";
   if(/He ___ formal/.test(s))            return a==='wore'||'متوقّع wore';

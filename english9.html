@@ -93,7 +93,7 @@
     font-family:"Comic Sans MS","Chalkboard SE","Comic Neue",cursive;
   }
 </style>
-<script src="build-check.js?v=39e56aa7d3" defer></script>
+<script src="build-check.js?v=1f7aa4225d" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -899,8 +899,11 @@ function u3Intensifier(){
 }
 
 /* الجمل الزمنية — لا نستعمل صيغة المستقبل داخلها (ص ٣١) */
+/* ═══ ومثلُها جملةُ الزمنِ — انظر تعليلَ u2PastQ أعلاه ═══════════════
+   وهذه أعندُ من أختِها: القاعدةُ مضادّةٌ للحدس (مضارعٌ والمعنى مستقبل)،
+   فالتكرارُ على ستَّ عشرةَ جملةً يُعلّم مواضعَها لا القاعدة. */
 function u3TimeClause(){
-  var C=[
+  var FIX=[
     ["They'll probably go skiing when they ___ on vacation.","are",["will be","are going to be"]],
     ["I'll go shopping while you ___ dinner.","cook",["will cook","are going to cook"]],
     ["As soon as we ___ , we're going straight to the hotel.","arrive",["will arrive","are arriving"]],
@@ -918,7 +921,52 @@ function u3TimeClause(){
     ["He'll tell us when he ___ the answer.","knows",["will know","is knowing"]],
     ["We won't start until everyone ___ here.","is",["will be","is being"]]
   ];
-  var c=gp(C);
+  /* ⚠️ والفاعلُ يُقرَن بفعلِه لا يُخلَط به — ١٩ ديسمبرَ ٢٠٢٦ ═══════
+     أوّلُ ما كتبتُ المولّدَ خلطَ فاعلًا من قائمةٍ بفعلٍ من أخرى، فخرجَ
+     «the rain finishes the homework» و«the shop reads the message»
+     و«everyone opens». وجملةٌ لا معنى لها لا تُعلّم قاعدةً ولو كان
+     الجوابُ فيها صحيحًا — فصارت الجملةُ الزمنيّةُ وحدةً مقرونةً:
+     [الفاعل, الصوابُ في المضارع, المصدرُ للمشوِّش, صيغةُ be, التتمّة]. */
+  var CL=[
+    ["I","get","get","am","home"],
+    ["he","finishes","finish","is","his homework"],
+    ["she","gets","get","is","home"],
+    ["they","arrive","arrive","are",""],
+    ["we","arrive","arrive","are",""],
+    ["the rain","stops","stop","is",""],
+    ["the shop","opens","open","is",""],
+    ["my father","comes","come","is","back"],
+    ["everyone","is","be","is","here"],
+    ["the bus","leaves","leave","is",""],
+    ["I","read","read","am","the message"],
+    ["she","cooks","cook","is","dinner"],
+    ["they","call","call","are","for boarding"],
+    ["he","knows","know","is","the answer"],
+    ["the plane","lands","land","is",""],
+    ["we","finish","finish","are","the homework"],
+    ["you","leave","leave","are","for the airport"],
+    ["the students","come","come","are","back"]
+  ];
+  var MAIN_POS=["I'll call you","We'll go in","She'll be ready","He'll tell us",
+    "They're going to start","I'll send the photos","We'll leave together"];
+  var MAIN_NEG=["He won't go out","We won't start","I won't leave","She won't decide"];
+  var C_POS=["when","after","as soon as","before","while"];
+  /* وحرفُ «I» لا يصغُر حين تتأخّرُ الجملةُ الرئيسة */
+  var lcf=function(x){ return /^I\b/.test(x) ? x : x.charAt(0).toLowerCase()+x.slice(1); };
+  function build(){
+    var k=gp(CL);
+    var untilCase=(Math.random()<0.35);
+    var conj = untilCase ? "until" : gp(C_POS);
+    var main = untilCase ? gp(MAIN_NEG) : gp(MAIN_POS);
+    var ok=k[1], bad=["will "+k[2], k[3]+" "+(k[2]==="be"?"being":k[2]+"ing")];
+    var clause = k[0]+" ___"+(k[4]?" "+k[4]:"");
+    if(Math.random()<0.5)
+      return [main+" "+conj+" "+clause+".", ok, bad];
+    var c0=conj.charAt(0).toUpperCase()+conj.slice(1);
+    return [c0+" "+clause+", "+lcf(main)+".", ok, bad];
+  }
+  var c = (Math.random() < 0.75) ? build() : gp(FIX);
+  if(!c) return null;
   var o=eOpts(c[1],c[2]);
   if(!o) return null;
   return ["Complete the sentence:<br>"+en(c[0]),o[0].map(en),o[1],
@@ -3417,8 +3465,19 @@ function u1Cohesion(){
 /* ===== إضافات الوحدة ٢ (ص ١٢–١٩) ===== */
 
 /* الماضي البسيط: السؤال والإجابة القصيرة (ص ١٤) */
+/* ═══ مولّدٌ لا قائمةٌ ثابتة — ١٩ ديسمبرَ ٢٠٢٦ ══════════════════════
+   «الجوابُ القصيرُ في الماضي» و«جملةُ الزمنِ» وحدَهما لم تتحرّكا في
+   شهرَين: ٦٢٪ ⇐ ٦٣٪ و٦٦٪ ⇐ ٦٣٪، وكلُّ ما حولَهما صعِد. وسحبَ حسنٌ من
+   جرعتَيهما ٣١٥ و٢٩٠ بندًا، وقائمتاهما سبعَ عشرةَ جملةً وستَّ عشرةَ —
+   أي أنّه رأى كلَّ جملةٍ نحوَ ستِّ مرّات. فـ٨٤٪ في الجرعةِ ذاكرةُ تلك
+   الجمل، و٦٣٪ في المنهجِ — على بنودٍ أوسعَ لم يحفظها — هو الصادق.
+   وهو مرضُ بنكِ ستيبَ نفسُه، والفرقُ أنّ ذاك ٩٦٦ بندًا وهذا ستّةَ عشر.
+
+   فالجملةُ تُبنى من أجزاءٍ: فاعلٌ وفعلٌ ومفعولٌ وأداةٌ تختلف كلَّ مرّة،
+   فلا يُحفَظ موضعُ الجواب. ويبقى ربعُ السحبِ من القائمةِ المكتوبةِ
+   بيدٍ لأنّها من جملِ الكتابِ نفسِه — كما في قواعدِ ستيب. */
 function u2PastQ(){
-  var C=[
+  var FIX=[
     ["___ you live in Riyadh?","Did",["Do","Was"]],
     ["Where did they ___ ?","live",["lived","living"]],
     ["What did she ___ ?","wear",["wore","worn"]],
@@ -3437,12 +3496,40 @@ function u2PastQ(){
     ["___ the bus arrive on time?","Did",["Does","Was"]],
     ["Where did we ___ the tickets?","buy",["bought","buying"]]
   ];
-  var c=gp(C);
+  /* [مصدر, مفرد, ماضٍ, تتمّة] */
+  var V=[["live","lives","lived","in Jeddah"],["finish","finishes","finished","the report"],
+    ["watch","watches","watched","the match"],["visit","visits","visited","his uncle"],
+    ["study","studies","studied","for the test"],["buy","buys","bought","the tickets"],
+    ["eat","eats","ate","breakfast early"],["meet","meets","met","his friends"],
+    ["leave","leaves","left","the house"],["hear","hears","heard","the news"],
+    ["wear","wears","wore","a warm jacket"],["write","writes","wrote","the answers"],
+    ["take","takes","took","the bus"],["find","finds","found","the keys"],
+    ["bring","brings","brought","the papers"],["travel","travels","traveled","by train"]];
+  /* [الفاعل, مفرد؟, ضميرُ الجوابِ القصير] */
+  var S=[["you",0,"I"],["he",1,"he"],["she",1,"she"],["they",0,"they"],["we",0,"we"],
+    ["Ali",1,"he"],["Sara",1,"she"],["the students",0,"they"],["your brother",1,"he"],
+    ["the teacher",1,"she"]];
+  var WH=["Where","When","Why","How"];
+  var cap=function(x){ return x.charAt(0).toUpperCase()+x.slice(1); };
+  function build(){
+    var v=gp(V), s=gp(S), sg=s[1];
+    switch(Math.floor(Math.random()*6)){
+      case 0: return ["___ "+s[0]+" "+v[0]+" "+v[3]+"?","Did", sg?["Does","Was"]:["Do","Were"]];
+      case 1: return [gp(WH)+" did "+s[0]+" ___ "+v[3]+"?", v[0], [v[2], v[0]+"ing"]];
+      case 2: return [cap(s[0])+" ___ "+v[0]+" "+v[3]+" last week.","didn't", sg?["doesn't","wasn't"]:["don't","weren't"]];
+      case 3: return ["Yes, "+s[2]+" ___ .","did", sg?["does","was"]:["do","were"]];
+      case 4: return ["No, "+s[2]+" ___ .","didn't", sg?["doesn't","wasn't"]:["don't","weren't"]];
+      default: return [cap(s[0])+" ___ "+v[3]+" yesterday.", v[2], [v[0], v[1]]];
+    }
+  }
+  var c = (Math.random() < 0.75) ? build() : gp(FIX);
+  if(!c) return null;
   var o=eOpts(c[1],c[2]);
   if(!o) return null;
   return ["Complete the sentence:<br>"+en(c[0]),o[0].map(en),o[1],
-    "في الماضي البسيط: "+en("Did")+" للسؤال، وبعدها يأتي <b>المصدر</b> ("+en("Did you live…?")+")، "+
-    "وكذلك بعد "+en("didn't")+" ("+en("didn't work")+"). أمّا في الإثبات فالفعل في الماضي ("+en("wore")+
+    "في الماضي البسيط: "+en("Did")+" للسؤال، وبعدها يأتي <b>المصدر</b> ("+en("Did you live…?")+"), "+
+    "وكذلك بعد "+en("didn't")+" ("+en("didn't work")+"). والجوابُ القصيرُ يأخذ المساعدَ نفسَه: "+
+    en("Yes, he did.")+" · "+en("No, they didn't.")+" أمّا في الإثباتِ فالفعلُ في الماضي ("+en("wore")+
     ") — ص <span class=ltr>14</span>.",
     "u2pq:"+c[0]];
 }
