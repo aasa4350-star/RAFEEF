@@ -77,7 +77,7 @@
   @keyframes sp{to{transform:rotate(360deg)}}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:28px}
 </style>
-<script src="build-check.js?v=067158328d" defer></script>
+<script src="build-check.js?v=b5a0b8318e" defer></script>
 </head>
 <body>
 <div class="wrap"><div id="app"></div><div id="report"></div><footer id="foot"></footer></div>
@@ -832,6 +832,52 @@ async function loadReport(){
           ' <span class="cnt">'+RR.stamp(saTime(RR.when(p)))+'</span></li>'; }).join("")+
         '</ul></div>';
     }
+    /* ═══ 📚 تغطيةُ وحداتِ المنهج — ١٩ ديسمبرَ ٢٠٢٦ ═══════════════════
+       سألَ الأبُ عن إنجليزيِّ رفيفَ المدرسيِّ فكان ٨٨٪ — رقمٌ صادقٌ
+       لا يصلح لما يريده منه: مئةٌ وتسعون سؤالًا على خمسٍ وأربعين مهارةً
+       = أربعةُ بنودٍ للمهارة. وحسنٌ تحته خمسُ مئةٍ وسبعةٌ وثمانون وفهدٌ
+       ألفٌ وتسعُ مئة، وبهما رُتِّبت أبوابُهما. فالعلاجُ عددٌ لا تحليل.
+       والتفاوتُ أشدُّ من المجموع: الوحدةُ الأولى أربعَ عشرةَ ورقةً
+       والسادسةُ والسابعةُ والثامنةُ ثلاثٌ لكلٍّ. فتُعرَض التغطيةُ
+       وحدةً وحدةً ليُعرَف أين يُوضَع الجهد، ولا يُقال «زِد أوراقًا»
+       مجملًا. والعتبةُ أربعون سؤالًا للوحدة: نحوُ سبعةٍ لكلِّ مهارةٍ
+       فيها، وهو أدنى ما يُفرَّق به بين مهارةٍ ومهارة. */
+    (function(){
+      var UNIT_MIN = 40;
+      /* ⚠️ والعدُّ على الموسومِ بالمهارةِ لا على كلِّ سؤال — فالسؤالُ
+         الذي لا يحمل اسمَ مهارتِه لا يُرتَّب عليه ضعفٌ من قوّة، وإن
+         دخلَ الدرجة. وأسماءُ المهاراتِ لم تُكتَب في صفوفِ الوحداتِ إلّا
+         من ١٣ ديسمبرَ ٢٠٢٦، فما قبلَها درجةٌ بلا تفصيل: ٧٥٩ سؤالًا
+         لرفيفَ منها ١٦٠ موسومة. فلو عدَّت البطاقةُ الكلَّ لقالت «Unit 1:
+         ٢٧٤ سؤالًا ✅» والمُرتَّبُ عليه عشرون. */
+      var uRe = /^إنجليزي .*— Unit (\d+)/;
+      var uBy = {};
+      practice.forEach(function(x){
+        var m = uRe.exec(String((x.meta||{}).test||"")); if(!m) return;
+        var e = uBy[m[1]] || (uBy[m[1]] = { n:0, q:0, c:0, all:0 });
+        e.n++; e.all += ((x.meta.total)||0);
+        var sk = (x.meta.skills)||{};
+        Object.keys(sk).forEach(function(k){ e.q += (sk[k].t||0); e.c += (sk[k].c||0); });
+      });
+      var ks = Object.keys(uBy).sort(function(a,b){ return (+a)-(+b); });
+      if(ks.length < 2) return;                 /* وحدةٌ واحدةٌ لا تُقارَن */
+      var thin = ks.filter(function(k){ return uBy[k].q < UNIT_MIN; });
+      var href = ((typeof SUBJECTS!=="undefined" && SUBJECTS[who])||[]).filter(function(l){ return /^english\d/.test(l.href); })[0];
+      html += '<div class="sec-title"><span class="dot"></span> 📚 تغطية وحدات المنهج</div><div class="card"><ul class="weak">'+
+        ks.map(function(k){
+          var e = uBy[k], ok = e.q >= UNIT_MIN;
+          return '<li style="font-weight:'+(ok?'400':'700')+'">'+(ok?'✅':'📉')+' <b>Unit '+k+'</b>: '+
+            '<b>'+e.q+'</b> سؤالًا مقيسًا بمهارتِه'+(e.all>e.q?' من '+e.all:'')+
+            ' <span class="cnt">('+arCount(e.n,"ورقة واحدة","ورقتين","أوراق","ورقة")+')</span>'+
+            (e.q?' · '+Math.round(100*e.c/e.q)+'٪':'')+'</li>'; }).join("")+
+        (thin.length
+          ? '<li style="font-weight:700;margin-top:6px">📏 '+arCount(thin.length,"وحدةٌ واحدةٌ عيّنتُها","وحدتان عيّنتُهما","وحداتٍ عيّنتُها","وحدةً عيّنتُها")+
+            ' دون '+UNIT_MIN+' سؤالًا مقيسًا (Unit '+thin.join(" · Unit ")+') — فدرجتُها رقمٌ لا يُرتَّب عليه ضعفٌ من قوّة. وأسماءُ المهاراتِ تُكتَب من ١٣ ديسمبر، فما قبلَها لا يُحتسَب هنا.</li>'
+          : '<li style="font-weight:700;margin-top:6px">✅ كلُّ وحدةٍ فوق '+UNIT_MIN+' سؤالًا — فالتغطيةُ تكفي للترتيب.</li>')+
+        '</ul>'+
+        (href && thin.length ? '<div style="margin-top:8px"><a href="'+href.href+'?who='+who+'" style="display:inline-block;text-decoration:none;background:var(--accent);color:#fff;padding:9px 15px;border-radius:11px;font-weight:800">📚 افتح الوحدة '+thin[0]+'</a></div>' : '')+
+        '</div>';
+    })();
     /* 🧩 ترتيبُ الجمل — نشاطٌ لا يدخل المتوسّطَ ويُعرَض بعدده */
     if(sentActs.length){
       var sa=sentActs.slice().sort(function(a,b){ return RR.when(a)<RR.when(b)?1:-1; });
