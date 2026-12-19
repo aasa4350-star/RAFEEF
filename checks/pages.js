@@ -14464,8 +14464,8 @@ function gdosePath(){
        (٣ من ٢٢ في التراكيب): الترتيبُ على ٥٥٧ بندًا بالحدِّ الأدنى
        لثقةِ ٩٥٪، ومسجَّلٌ بندًا بندًا بسطورِ «قياس حسن:» عند
        GD_BY_CHILD — انظر الشرحَ هناك وحدَّه المكتوب. */
-    hasan: ['Relative Clauses','Past Tenses','Capitalization / Punctuation',
-            'Reported Speech','Countable / Uncountable']
+    hasan: ['Past Tenses','Relative Clauses','Reported Speech',
+            'Countable / Uncountable','Capitalization / Punctuation']
   };
   /* ومن له نافذةٌ يُقاس توزيعُه بها لا بطولِ قائمتِه */
   const WIN_BY = { fahad: 2, hasan: 0 };
