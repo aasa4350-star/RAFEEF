@@ -429,6 +429,7 @@ function run(){
   issues.push(...mathDosePath());
   issues.push(...chapNumPath());
   issues.push(...scriptStampPath());
+  issues.push(...examDatePath());
   issues.push(...cleanBankPath());
   issues.push(...longKeyPath());
   issues.push(...vocShownPath());
@@ -12399,6 +12400,42 @@ function chapNumPath(){
    أنّها جرَت: لا سكربتَ بلا وسمٍ، ولا وسمَ يكذب على محتواه.
 
    ويُستثنى build-check.js وحدَه: وسمُه بصمةُ البناءِ كلِّه عمدًا. */
+/* ═══ موعدُ الاختبارِ تاريخٌ لا عددُ شهورٍ — ١٩ ديسمبرَ ٢٠٢٦ ═════════
+   كان step-months.js يحمل { fahad:1, hasan:4 } مكتوبةً بيد. والرقمُ
+   المكتوبُ لا ينقص مع الأيّام: مرَّ شهرٌ وبقيَ حسنٌ على «أربعة»، وهو
+   على بُعدِ سبعةٍ وثلاثين يومًا — فظلَّت أعوانُ الاستماعِ معه (سماعٌ
+   مرّتَين وسؤالٌ مكتوب) وهي ما لا يجده في القاعة. فالتاريخُ أصلٌ
+   والشهورُ تُشتَقّ، ويُحرَس أمران: ألّا يعود عددُ الشهورِ مكتوبًا،
+   وألّا يبقى تاريخٌ مضى — فالماضي يُعيد الحسابَ إلى «بعيد» في صمت. */
+function examDatePath(){
+  const out = [];
+  const F = 'step-months.js';
+  const E = m => out.push({ sev: 'خطأ', file: F, msg: m });
+  const src = fs.readFileSync(path.join(ROOT, F), 'utf8');
+  if (!/var DATES = \{/.test(src) || !/function daysLeft\(who\)/.test(src))
+    { E('لا تواريخَ ولا اشتقاقَ — وعددُ الشهورِ المكتوبُ بيدٍ لا ينقص مع الأيّام'); return out; }
+  if (/var MONTHS = \{\s*\w+:\s*\d/.test(src))
+    E('عددُ الشهورِ عادَ مكتوبًا بيدٍ — فيبلى ويبقى العكّازُ مع من اقترب موعدُه');
+  const m = /var DATES = \{([^}]*)\}/.exec(src);
+  const got = [...m[1].matchAll(/(\w+)\s*:\s*"(\d{4}-\d{2}-\d{2})"/g)];
+  if (!got.length) E('قائمةُ التواريخِ فارغةٌ أو بغيرِ صيغةِ YYYY-MM-DD');
+  const today = new Date().toISOString().slice(0, 10);
+  got.forEach(g => {
+    if (g[2] <= today)
+      E('موعدُ «' + g[1] + '» (' + g[2] + ') مضى أو هو اليوم — والمضيُّ يُعيد الحسابَ إلى «بعيد» في صمتٍ ويردُّ أعوانَ الاستماع. حدِّثه أو احذفه');
+  });
+  const hm = fs.readFileSync(path.join(ROOT, 'home.html'), 'utf8');
+  if (!/stepDaysLeft\(who\)/.test(hm))
+    out.push({ sev: 'خطأ', file: 'home.html', msg: 'لا يُعرَض الباقي على الاختبارِ في صفحةِ المتابعة — فالابنُ لا يرى موعدَه' });
+  /* ⚠️ والنداءُ لا يكفي: كتبتُ البطاقةَ فلم تظهر، وكان السببُ أنّ
+     home.html لا تُحمّل step-months.js أصلًا — فstepDaysLeft غيرُ
+     معرَّفةٍ والبطاقةُ ترجع صامتةً. وحارسٌ يسأل عن النداءِ وحدَه
+     حارسٌ لا يحرس. */
+  if (srcAt(hm, 'step-months.js') < 0)
+    out.push({ sev: 'خطأ', file: 'home.html', msg: 'تنادي stepDaysLeft ولا تُحمّل step-months.js — فالدالّةُ غيرُ معرَّفةٍ والبطاقةُ تُطوى صامتة' });
+  return out;
+}
+
 function scriptStampPath(){
   const out = [];
   const E = (f, m) => out.push({ sev: 'خطأ', file: f, msg: m });
@@ -15383,9 +15420,19 @@ function stepFullPath(){
          الإيقاعِ من قبل. فيُقرأ من هناك لا من نصِّ الصفحة. */
       const monSrc = fs.existsSync(path.join(ROOT, 'step-months.js'))
         ? fs.readFileSync(path.join(ROOT, 'step-months.js'), 'utf8') : '';
-      const mMon = /var MONTHS = \{([^}]*)\};/.exec(monSrc);
-      const mo = mMon ? +((new RegExp(w + ':\\s*(\\d+)').exec(mMon[1]) || [,0])[1]) : 0;
-      if (!mMon) E('STEP_MONTHS غائبة — فعددُ درجاتِ التدرُّجِ رأيٌ بلا سند');
+      /* ⚠️ وصار الأفقُ تاريخًا يُشتَقُّ منه لا عددَ شهورٍ مكتوبًا —
+         ١٩ ديسمبرَ ٢٠٢٦. فيُحسَب هنا كما يُحسَب هناك: ثلاثون يومًا
+         للشهرِ، ولا ينزل عن واحدٍ ما دام الموعدُ لم يأتِ. */
+      const mMon = /var DATES = \{([^}]*)\}/.exec(monSrc);
+      let mo = 0;
+      if (mMon){
+        const md = new RegExp(w + ':\\s*"(\\d{4}-\\d{2}-\\d{2})"').exec(mMon[1]);
+        if (md){
+          const left = Math.ceil((Date.parse(md[1] + 'T00:00:00+03:00') - Date.now()) / 86400000);
+          mo = left <= 0 ? 0 : Math.max(1, Math.round(left / 30));
+        }
+      }
+      if (!mMon) E('تواريخُ الاختبارِ غائبةٌ من step-months.js — فعددُ درجاتِ التدرُّجِ رأيٌ بلا سند');
       else if (!mo) E('لا أفقَ مكتوبًا لـ' + w + ' في STEP_MONTHS');
       const maxSt = Math.max(2, Math.min(4, (mo || 4) + 2));
       if (st.length < 2 || st.length > maxSt)

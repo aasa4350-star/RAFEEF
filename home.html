@@ -11,6 +11,7 @@
 <script src="gate.js?v=0c9e80d4"></script>
 <script src="void-rows.js?v=6bd67f44"></script>
 <script src="report-rules.js?v=fd850b6d"></script>
+<script src="step-months.js?v=2b53914f"></script>
 <script src="gram-rules.js?v=82ded959"></script>
 <script src="attempts-queue.js?v=9b84f60d"></script>
 <style>
@@ -77,7 +78,7 @@
   @keyframes sp{to{transform:rotate(360deg)}}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:28px}
 </style>
-<script src="build-check.js?v=682f612ae0" defer></script>
+<script src="build-check.js?v=39e56aa7d3" defer></script>
 </head>
 <body>
 <div class="wrap"><div id="app"></div><div id="report"></div><footer id="foot"></footer></div>
@@ -762,6 +763,25 @@ async function loadReport(){
        فتُرسَم البطاقةُ ولو بصفرٍ، وتقول صراحةً: لم يفتحه، ومعها الرابطُ
        المباشر. والشرطُ أن يكون له محاولاتُ ستيبَ أصلًا — فطابورُ
        القواعدِ يُبنى من أخطائِه فيها، فمن لم يختبر ستيبَ لا قسمَ له. */
+    /* ═══ ⏳ كم بقي على الاختبار — ١٩ ديسمبرَ ٢٠٢٦ ════════════════════
+       قال الأبُ التاريخَ بعينِه: فهدٌ ١٠ يناير وحسنٌ ٢٥ يناير. والرقمُ
+       يُشتَقُّ من التاريخِ في step-months.js فينقص وحدَه، ويُعرَض هنا
+       ليراه الابنُ كلَّ يومٍ يفتح فيه صفحتَه — فالباقي يُقال لا يُحزَر. */
+    (function(){
+      var n = (window.stepDaysLeft ? stepDaysLeft(who) : null);
+      if(n === null) return;
+      var col = n <= 14 ? "var(--bad)" : n <= 30 ? "var(--warn)" : "var(--good)";
+      html += '<div class="card" style="border-right:4px solid '+col+'">'+
+        '<div style="font-weight:800;font-size:1.05rem">⏳ '+
+        (n > 0 ? 'بقي <b dir="ltr" style="unicode-bidi:isolate;color:'+col+'">'+n+'</b> '+
+                 (n===1?'يوم':n===2?'يومان':n<=10?'أيّام':'يومًا')+' على اختبار ستيب'
+               : 'موعدُ اختبارِ ستيب مضى — حدِّثه في step-months.js')+'</div>'+
+        (n > 0 ? '<div style="color:var(--muted);font-size:.9rem;margin-top:4px">'+
+          'يوافق <span dir="ltr" style="unicode-bidi:isolate">'+(window.STEP_DATES||{})[who]+'</span>'+
+          (n <= 60 ? ' · والاستماعُ الآن بشرطِ القاعة: مرّةٌ واحدةٌ وبلا سؤالٍ مكتوب.' : '')+
+          '</div>' : '')+
+        '</div>';
+    })();
     var hasStep = !!(otherMap["STEP إنجليزي"] && otherMap["STEP إنجليزي"].length);
     if(!gramActs.length && hasStep){
       html+='<div class="sec-title"><span class="dot"></span> ✏️ القواعد المركّزة</div><div class="card"><ul class="weak">'+
