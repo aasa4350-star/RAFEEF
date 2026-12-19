@@ -431,6 +431,7 @@ function run(){
   issues.push(...scriptStampPath());
   issues.push(...cleanBankPath());
   issues.push(...longKeyPath());
+  issues.push(...vocShownPath());
   issues.push(...gdosePath());
   issues.push(...stepWeightedPath());
   issues.push(...stepFullPath());
@@ -12603,6 +12604,35 @@ function longKeyPath(){
     if (n < saves)
       E('حفظٌ في renderSet بلا __markNow (' + n + ' من ' + saves + ') — فورقةٌ تُحفَظ ولا تُعَدُّ معروضةً، فتُعاد موادُّها في قياسٍ ثانٍ');
   }
+  return out;
+}
+
+/* ═══ صفُّ الكلماتِ يحمل ما عُرِض — ١٩ ديسمبرَ ٢٠٢٦ ═════════════════
+   «حفظُ الكلماتِ عند حسنٍ تتكرّر الثلاثون كلمة» — وهي ثالثُ مرّةٍ تُرفَع
+   فيها هذه الشكوى (٦ سبتمبر · ٥ أكتوبر · اليوم). وأردتُ أن أتحقَّق فلم
+   أقدر: الصفُّ يحفظ الدرجةَ والمتقنَ والمخطئَ ولا يحفظ أيَّ كلماتٍ
+   عُرِضت. فالشكوى لا تُثبَت ولا تُنفى، ويُجاب عنها بالنظرِ في الشيفرة
+   لا بالعدّ — ومرّتان قبلها كان في الشيفرةِ خللٌ حقيقيّ.
+   فصار كلُّ صفٍّ يحمل كلماتِ جلستِه وعددَ ما تكرّر منها عن سابقتِها،
+   ويُحرَس ذلك: مواضعُ الحفظِ ثلاثةٌ، فمن سقط منها واحدٌ ضاعت جلسات. */
+function vocShownPath(){
+  const out = [];
+  const F = 'reading.html';
+  const E = m => out.push({ sev: 'خطأ', file: F, msg: m });
+  const src = fs.readFileSync(path.join(ROOT, F), 'utf8');
+  const saves = (src.match(/saveScore\("كلمات إنجليزي/g) || []).length;
+  const tagged = (src.match(/shown:__vShown\.slice\(0,40\), repeat:__vRepeat,/g) || []).length;
+  if (!saves) { E('لا حفظَ لـ«كلمات إنجليزي» في الصفحة'); return out; }
+  if (tagged < saves)
+    E('مواضعُ حفظِ الكلماتِ ' + saves + ' والموسومُ منها بما عُرِض ' + tagged +
+      ' — فجلسةٌ تُحفَظ بلا كلماتِها، ولا يُقاس تكرارُها حين يُشتكى منه');
+  if (!/function vocRepeatN\(/.test(src) || !/vocNoteShown\(__vShown\);/.test(src))
+    E('قياسُ تكرارِ الكلماتِ ساقطٌ — فلا تُقارَن جلسةٌ بسابقتِها');
+  /* والقياسُ قبل التسجيل: لو سُجِّلت الجلسةُ أوّلًا قُورِنت بنفسِها فصار الجوابُ ١٠٠٪ أبدًا */
+  const iR = src.indexOf('__vRepeat = vocRepeatN(__vShown);');
+  const iN = src.indexOf('vocNoteShown(__vShown);');
+  if (iR >= 0 && iN >= 0 && iN < iR)
+    E('تُسجَّل كلماتُ الجلسةِ قبل أن تُقارَن بسابقتِها — فتُقارَن بنفسِها ويصير التكرارُ تامًّا دائمًا');
   return out;
 }
 

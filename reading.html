@@ -120,7 +120,7 @@
   .hint{color:var(--muted);font-size:.85rem;margin:2px 4px 0}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
 </style>
-<script src="build-check.js?v=86ede13284" defer></script>
+<script src="build-check.js?v=2832e0a472" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -3952,6 +3952,25 @@ if(!META[who] || !DATA[who]){
   }
   /* الرقمُ الذي يُحفظ في الصفِّ ويُعرَض في تقريرِ الأب: عددُ كلماتِه */
   function vocLearnedNum(){ return ownedCount(getLearned()); }
+  /* ═══ تكرارُ الكلماتِ يُقاس لا يُقدَّر — ١٩ ديسمبرَ ٢٠٢٦ ═══════════
+     بلاغُ الأب: «حفظُ الكلماتِ عند حسنٍ تتكرّر الثلاثون كلمة». وأردتُ
+     أن أتحقَّق فلم أستطع: الصفُّ يحفظ الدرجةَ والمتقنَ والمخطئَ ولا
+     يحفظ أيَّ كلماتٍ عُرِضت. فالشكوى لا تُثبَت ولا تُنفى من الخادم،
+     وهذه ثالثُ مرّةٍ تُرفَع فيها الشكوى نفسُها (٥ أكتوبر · ٦ سبتمبر).
+     فصار الصفُّ يحمل كلماتِ الجلسةِ وعددَ ما تكرّر منها عن سابقتِها —
+     فتُقاس المرّةَ القادمةَ بسؤالٍ واحدٍ لا بتخمين. */
+  function vocShownKey(){ return vKey("lastshown"); }
+  function vocPrevShown(){
+    try{ return JSON.parse(localStorage.getItem(vocShownKey()) || "[]") || []; }catch(e){ return []; }
+  }
+  function vocNoteShown(list){
+    try{ localStorage.setItem(vocShownKey(), JSON.stringify(list.slice(0, 60))); }catch(e){}
+  }
+  function vocRepeatN(list){
+    var prev = vocPrevShown(), set = {};
+    prev.forEach(function(w){ set[w] = 1; });
+    return list.filter(function(w){ return set[w]; }).length;
+  }
   /* الدفعةُ الجديدة: ما يلي عدّادَه بترتيبِ القائمة — وهو ترتيبُ ورقتِه */
   function nextNewWords(learned){
     return (learned >= VOC_TOTAL) ? [] : VOCAB_LIST.slice(learned, learned+VOC_STEP);
@@ -3968,6 +3987,7 @@ if(!META[who] || !DATA[who]){
 
   var VOC_STEP = 10; // طلب الأب صراحةً (٢ سبتمبر ٢٠٢٦): سعود وأسامة يحفظون ١٠ كلمات جديدة كل جلسة، مثل حسن ورفيف بالضبط
   var VOC_STEP_AR = "١٠";
+  var __vShown = [], __vRepeat = 0;
   var vocMode = "new"; // "new" = تعلّم جديد · "review" = مراجعة
   /* ═══ من عليه دَينٌ ثقيل يُفتح له على دَينه ═══════════════════════
      طلب الأب (٢٦ سبتمبر ٢٠٢٦). الخانةُ موجودةٌ («🔂 كلمات ما ثبتت
@@ -6026,6 +6046,10 @@ if(!META[who] || !DATA[who]){
 
     /* سطرُ العودةِ قبلَ شرحِ الجلسة، وفي المراجعةِ وحدَها:
        الجديدُ لا دفعةَ له تنتظره. */
+    /* كلماتُ هذه الجلسةِ ومقدارُ ما تكرّر منها عن سابقتِها */
+    __vShown = (V || []).map(function(it){ return it[0]; });
+    __vRepeat = vocRepeatN(__vShown);
+    vocNoteShown(__vShown);
     if(!isNew) html += backHtml(dueNow);
     var rangeNote = isNew ? '<p class="hint">📖 كلمات اليوم: '+(startIdx+1)+'–'+(startIdx+V.length)+' من '+goal+'. اقرأ العربي، اكتب الإنجليزي، ثم «تحقّق».</p>'
                 : vocMode==="fresh" ? '<p class="hint">🔂 <b>كلمات ما ثبتت بعد:</b> كلماتٌ مرّت عليك ولم تثبت — ومنها ما طلع غلط أوّل مرّة فرجع لك. عندك <b>'+freshTotal+'</b> كلمة في هذي الخانة، نعرض منها <b>'+V.length+'</b> اليوم، ونبدأ بالأثقل: الي ما طلعت صح ولا مرّة وأقدمها عهدًا بك. أوّل ما ترسخ الكلمة تخرج من هنا وتنتقل لـ«راجع المحفوظ» 🔁'+
@@ -6187,7 +6211,7 @@ if(!META[who] || !DATA[who]){
       if(fixedN === fixedSaved) return;
       fixedSaved = fixedN;
       saveScore("كلمات إنجليزي 🔤", correct, savedN, { mode:(isNew?"new":vocMode), learned:vocLearnedNum(), vocTotal:VOC_TOTAL,
-        missed:missedList(), fixed:fixedN, reps:repN,
+        missed:missedList(), fixed:fixedN, reps:repN, shown:__vShown.slice(0,40), repeat:__vRepeat,
         known:srKnown(ownedList(getLearned())), learning:srLearning(ownedList(getLearned())), unrecalled:srDebt(getLearned()),
         taught:_taught.slice(0,12), stuck:_stuckN, proofs:_proofs,
         dur:Math.round((Date.now()-t0)/1000), pid:attId });
@@ -6274,7 +6298,7 @@ if(!META[who] || !DATA[who]){
          ووسمُ trusted باقٍ في الصفّ كما هو، فيرى الأب في التقرير أنّ الجلسة
          فيها خروج ويحكم بنفسه — إخبارُ الأب أنفعُ من معاقبة الابن. */
       if(isNew && !advanced && startIdx<VOC_TOTAL){ advanced=true; setLearned(startIdx+total); }
-      if(savedN<total){ savedN=total; saved=true; var dur=Math.round((Date.now()-t0)/1000); saveScore("كلمات إنجليزي 🔤", correct, total, { mode:(isNew?"new":vocMode), learned:vocLearnedNum(), vocTotal:VOC_TOTAL, missed:missedList(), fixed:fixedN, reps:repN,
+      if(savedN<total){ savedN=total; saved=true; var dur=Math.round((Date.now()-t0)/1000); saveScore("كلمات إنجليزي 🔤", correct, total, { mode:(isNew?"new":vocMode), learned:vocLearnedNum(), vocTotal:VOC_TOTAL, missed:missedList(), fixed:fixedN, reps:repN, shown:__vShown.slice(0,40), repeat:__vRepeat,
           /* الأرقام الثلاثة للتقرير: ما رآه · ما هو قيد التثبيت · ما يعرفه فعلًا */
           known:srKnown(ownedList(getLearned())), learning:srLearning(ownedList(getLearned())), unrecalled:srDebt(getLearned()),
         taught:_taught.slice(0,12), stuck:_stuckN, proofs:_proofs,
@@ -6292,7 +6316,7 @@ if(!META[who] || !DATA[who]){
       if(isNew) return;
       var tn=Object.keys(tried).length; if(tn<3||tn<=savedN) return;
       savedN=tn; saved=true; var aw=awaySince(aw0); var dur=Math.round((Date.now()-t0)/1000);
-      saveScore("كلمات إنجليزي 🔤", correct, tn, { mode:"review", learned:vocLearnedNum(), vocTotal:VOC_TOTAL, missed:missedList(), fixed:fixedN, reps:repN,
+      saveScore("كلمات إنجليزي 🔤", correct, tn, { mode:"review", learned:vocLearnedNum(), vocTotal:VOC_TOTAL, missed:missedList(), fixed:fixedN, reps:repN, shown:__vShown.slice(0,40), repeat:__vRepeat,
         known:srKnown(ownedList(getLearned())), learning:srLearning(ownedList(getLearned())), unrecalled:srDebt(getLearned()),
         taught:_taught.slice(0,12), stuck:_stuckN, proofs:_proofs,
         dur:dur, away:aw.away, exits:aw.exits, trusted:(aw.exits===0), pid:attId });
