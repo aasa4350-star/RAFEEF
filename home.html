@@ -77,7 +77,7 @@
   @keyframes sp{to{transform:rotate(360deg)}}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:28px}
 </style>
-<script src="build-check.js?v=c4af43714c" defer></script>
+<script src="build-check.js?v=067158328d" defer></script>
 </head>
 <body>
 <div class="wrap"><div id="app"></div><div id="report"></div><footer id="foot"></footer></div>
@@ -402,6 +402,13 @@ async function loadReport(){
      يُعنى به الأبُ ليس عددَ الجولاتِ بل كم خطأً صحّحه فعلًا، فهو
      محفوظٌ في meta.fixed، والباقي في meta.remain من أحدثِ صفّ. */
   var gramActs=rows.filter(function(x){ return x.meta && x.meta.kind==="activity" && x.meta.sect==="gram"; });
+  /* ═══ جلساتُ ترتيبِ الجمل — ١٩ ديسمبرَ ٢٠٢٦ ═══════════════════════
+     سألَ الأبُ عن إنجليزيِّ رفيفَ المدرسيِّ، فإذا ثلاثٌ وعشرون جلسةَ
+     «جمل إنجليزي 🧩» لا تظهر في موضعٍ واحد: الصفُّ يحفظ asked وright
+     والمهاراتِ صحيحةً ويكتب correct/total صفرًا، والتقريرُ يستثني ما
+     نوعُه activity، وهذه الصفحةُ تلتقط read وtalk وrem وgram ولا تلتقط
+     sent. فعملُها ضائعٌ بين الاثنَين: لا درجةَ ولا بطاقة. */
+  var sentActs=rows.filter(function(x){ return x.meta && x.meta.kind==="activity" && x.meta.sect==="sent"; });
   rows=rows.filter(function(x){ return !(x.meta && (x.meta.kind==="micfail"||x.meta.kind==="activity"||x.meta.kind==="practice"||x.meta.kind==="writing"||x.meta.kind==="writing-drill"||x.meta.kind==="talk"||x.meta.kind==="tilawa")); });
 
   var notes=[];
@@ -823,6 +830,27 @@ async function loadReport(){
         '<li style="font-weight:400">تحقُّقٌ من <b>الحفظ</b> لا من <b>التجويد</b> — والتجويدُ يُعرَض على معلّمه.</li>'+
         tlw.slice(0,5).map(function(p){ return '<li>'+RR.tilawaLine(p.meta)+
           ' <span class="cnt">'+RR.stamp(saTime(RR.when(p)))+'</span></li>'; }).join("")+
+        '</ul></div>';
+    }
+    /* 🧩 ترتيبُ الجمل — نشاطٌ لا يدخل المتوسّطَ ويُعرَض بعدده */
+    if(sentActs.length){
+      var sa=sentActs.slice().sort(function(a,b){ return RR.when(a)<RR.when(b)?1:-1; });
+      var sAsk=0, sRight=0, sLv=null, sBy={};
+      sa.forEach(function(x){ var m=x.meta||{};
+        sAsk += (m.asked||0); sRight += (m.right||0);
+        if(sLv===null && typeof m.level==="number") sLv=m.level;
+        Object.keys(m.skills||{}).forEach(function(k){
+          var e=sBy[k]||(sBy[k]={c:0,t:0}); e.c+=(m.skills[k].c||0); e.t+=(m.skills[k].t||0); }); });
+      var sKeys=Object.keys(sBy).sort(function(a,b){
+        return (sBy[a].c/(sBy[a].t||1))-(sBy[b].c/(sBy[b].t||1)); });
+      html+='<div class="sec-title"><span class="dot"></span> 🧩 ترتيب الجمل</div><div class="card"><ul class="weak">'+
+        '<li>🧩 <b>'+sRight+'</b> من <b>'+sAsk+'</b> جملة'+
+          (sAsk?' = <b>'+Math.round(100*sRight/sAsk)+'٪</b>':'')+
+          ' <span class="cnt">في '+arCount(sa.length,"جلسة واحدة","جلستين","جلسات","جلسة")+
+          (sLv!==null?' · المستوى '+sLv:'')+' · آخرها '+RR.stamp(saTime(RR.when(sa[0])))+'</span></li>'+
+        sKeys.slice(0,3).map(function(k){
+          return '<li style="font-weight:400">'+k+': <b>'+sBy[k].c+'</b> من <b>'+sBy[k].t+'</b></li>'; }).join("")+
+        '<li style="font-weight:400;color:var(--muted)">نشاطٌ لا يدخل المتوسّط.</li>'+
         '</ul></div>';
     }
     if(talkActs.length && !talkAll.length){
