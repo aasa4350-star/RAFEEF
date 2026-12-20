@@ -15964,6 +15964,59 @@ function freshDeferPath(){
   if (!/o\.__ck = "listen_dose_en\|" \+ o\.__k;/.test(src))
     E('جرعةُ المسموعِ بلا مفتاحِ تثبيتٍ — فإمّا تُستهلَك بالرسمِ وإمّا لا تُسجَّل أصلًا');
 
+  /* ═══ وفكُّ الأصواتِ بالدورِ لا بالقرعة — ٢٠ ديسمبرَ ٢٠٢٦ ════════════
+     سؤالُ الأب: «فكُّ الأصواتِ عند حسنٍ متكرّرة؟». وقِيس من meta.items:
+     حسنٌ ٥٣٪ مكرَّرًا بين ورقةٍ وتاليتِها، ورفيفُ ٥٢٪ وكلُّ بندٍ ستَّ
+     مرّات، وفهدٌ ٣٢٪ وكلُّ بندٍ ثمانيَ مرّات. والعلّةُ سطرٌ واحدٌ:
+     shuffle(B).slice(0,6) بلا سجلِّ طزاجةٍ البتّة. */
+  if (/return shuffle\(B\.slice\(\)\)\.slice\(0, \(window\.MICRO_TAKE/.test(src))
+    E('فكُّ الأصواتِ يُسحَب بالقرعةِ بلا سجلِّ طزاجة — فيعود البندُ في الجلسةِ التاليةِ بلا مانع');
+  if (!/pickFresh\(keys, "micro_en", microTake\(B\.length\), true\)/.test(src))
+    E('فكُّ الأصواتِ لا يُسحَب بالدورِ المؤجَّل — فإمّا قرعةٌ وإمّا استهلاكٌ بفتحِ الصفحة');
+  if (!/freshHold\("micro", "micro_en", pick\)/.test(src))
+    E('سحبةُ فكِّ الأصواتِ بلا حجزٍ — فلا تُثبَّت ولو حُفِظت الورقة');
+  {
+    const re = /saveScore\("فكّ الأصوات 🎧"/g;
+    let hit, n = 0, bad = 0;
+    while ((hit = re.exec(src))){
+      n++;
+      if (!/freshCommit\("micro"\)/.test(src.slice(Math.max(0, hit.index - 60), hit.index))) bad++;
+    }
+    if (!n) E('لا حفظَ في فكِّ الأصوات — وهذا خبرٌ يُفحَص');
+    if (bad) E('فكُّ الأصواتِ يُحفَظ بلا تثبيتِ الطزاجة (' + bad + ' من ' + n + ') — فتُعاد البنودُ نفسُها');
+  }
+  /* وما يُؤخَذ في الجلسةِ لا يتجاوز ثلثَ الحوض: بنكُ هذا القسمِ صغيرٌ عن
+     قصدٍ (كلُّ بندٍ خطأٌ موثَّقٌ من الابنِ نفسِه، لا يُوسَّع باختلاق)،
+     فستٌّ من تسعةٍ تجعل الدورةَ جلسةً ونصفًا مهما صحَّ الدوران. */
+  {
+    const mt = /function microTake\(n\)\{([\s\S]*?)\n  \}/.exec(src);
+    if (!mt) E('microTake غيرُ موجودةٍ — فما يُؤخَذ لا يتناسب مع صِغَرِ الحوض');
+    else {
+      const vm = require('vm');
+      const sb = { Math: Math, window: { MICRO_TAKE: 6 } };
+      vm.createContext(sb);
+      try {
+        vm.runInContext(mt[0], sb);
+        const B = {};
+        try {
+          const lm = { window: {} }; vm.createContext(lm);
+          vm.runInContext(fs.readFileSync(path.join(ROOT, 'listen-micro.js'), 'utf8'), lm);
+          Object.assign(B, lm.window.MICRO_LISTEN || {});
+        } catch(e){ E('listen-micro.js لا يُقوَّم: ' + String(e.message).slice(0,60)); }
+        for (const w in B){
+          const n = B[w].length, t = vm.runInContext('microTake(' + n + ')', sb);
+          if (!(t >= 1)) { E(w + ': فكُّ الأصواتِ يأخذ ' + t + ' — فلا يُعرَض شيء'); continue; }
+          if (n >= 3 && t * 3 > n)
+            E(w + ': فكُّ الأصواتِ يأخذ ' + t + ' من حوضٍ فيه ' + n +
+                 ' — فالدورةُ ' + (n / t).toFixed(1) + ' جلسةً فقط، والحدُّ ثلاثُ جلسات');
+          /* ولا بندَ مكرَّرٌ في الحوضِ نفسِه */
+          const dup = B[w].map(x => x.heard).filter((x, i, a) => a.indexOf(x) !== i);
+          if (dup.length) E(w + ': ' + dup.length + ' بندًا مكرَّرًا في حوضِ فكِّ الأصوات — أوّلُه «' + dup[0] + '»');
+        }
+      } catch(e){ E('تعذّر تشغيلُ microTake للفحص: ' + e.message); }
+    }
+  }
+
   /* ═══ وتُشغَّل pickFresh نفسُها: دورةٌ كاملةٌ ثمّ التي تليها ═══════════ */
   try {
     const m = /function pickFresh\(pool, key, n, defer\)\{[\s\S]*?\n\}/.exec(src);

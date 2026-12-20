@@ -120,7 +120,7 @@
   .hint{color:var(--muted);font-size:.85rem;margin:2px 4px 0}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
 </style>
-<script src="build-check.js?v=62c85dfddc" defer></script>
+<script src="build-check.js?v=3b0a781a38" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -133,7 +133,7 @@
 <script src="dict-more.js?v=4fc14c7e"></script>
 <script src="reading-xq.js?v=6c53cfaa"></script>
 <script src="vocab-bank.js?v=83044459"></script>
-<script src="listen-micro.js?v=421223d4"></script>
+<script src="listen-micro.js?v=0293763b"></script>
 <script>
 const META = {
   hasan:{name:"حسن",grade:"ثالث متوسط",emoji:"📘",accent:"#0d9488",deep:"#0f766e",rate:0.95},
@@ -2610,7 +2610,7 @@ function voicesFor(isAr){
   var re = isAr ? /^ar/i : /^en/i;
   return speechSynthesis.getVoices().filter(function(x){return re.test(x.lang);});
 }
-var AUDIO_VER = "s21";  /* AUDIO_SIG: 77c49951 */
+var AUDIO_VER = "s22";  /* AUDIO_SIG: 124bf3ed */
 var MANIFEST = null, MANI_DONE = false, CUR_AUDIO = null, AUDUR = null;
 var MANI_P = Promise.all([
     fetch("audio/manifest.json?v=" + AUDIO_VER).then(function(r){ return r.ok ? r.json() : null; }),
@@ -2989,11 +2989,39 @@ if(!META[who] || !DATA[who]){
   /* صيغةُ الخطاب: g("اكتبها","اكتبيها") */
   function g(m, f){ return (META[who] && META[who].fem) ? f : m; }
   var _microSt = null, _microOwner = {};
+  /* ═══ فكُّ الأصواتِ: بالدورِ لا بالقرعة — ٢٠ ديسمبر ٢٠٢٦ ═══════════════
+     سؤالُ الأب: «فكُّ الأصواتِ عند حسنٍ متكرّرة؟». نعم، وقِيست:
+
+       حسن   حوضُه  ٩ · ٦ أوراق ·  ٣٦ عرضًا ⇐ ١٥ مختلفًا · مكرَّرٌ بين ورقةٍ وتاليتِها ٥٣٪
+       رفيف  حوضُه ١٠ · ١٧ ورقة · ١٠٢ عرضًا ⇐ ١٧ مختلفًا · ٥٢٪ · كلُّ بندٍ ٦ مرّات
+       فهد   حوضُه ١٨ · ٥٤ ورقة · ٣١٧ عرضًا ⇐ ٣٩ مختلفًا · ٣٢٪ · كلُّ بندٍ ٨ مرّات
+       سعود  ٢٠ · ٢٢٪   ·   أسامة ٢٠ · ٢٦٪
+
+     وعلّتُه سطرٌ واحد: shuffle(B).slice(0,6) — قرعةٌ بلا سجلِّ طزاجةٍ
+     البتّة، لا SeenCap ولا pickFresh ولا seenIdx. فالبندُ يعود في الجلسةِ
+     التاليةِ باحتمالِ ستٍّ من الحوض.
+
+     فصار السحبُ بـpickFresh مؤجَّلًا كبقيّةِ الأقسام: لا يُستهلَك بفتحِ
+     الصفحةِ ولا يُثبَّت إلّا مع صفٍّ محفوظ.
+
+     وبنكُ هذا القسمِ صغيرٌ عن قصد: كلُّ بندٍ خطأٌ وقعَ من الابنِ نفسِه،
+     بنصِّ ما كتبَ وتاريخِه — «لا تُكتَب بيدي». فلا يُوسَّع باختلاق. وإنّما
+     يُصغَّر ما يُؤخَذ في الجلسةِ حتّى تطولَ الدورةُ: ستٌّ من تسعةٍ تجعل
+     الدورةَ جلسةً ونصفًا مهما صحَّ الدوران، وثلاثٌ تجعلها ثلاثَ جلسات. */
+  function microTake(n){
+    var T = (window.MICRO_TAKE || 6);
+    if(n <= 0) return 0;
+    /* لا يُؤخَذ أكثرُ من ثلثِ الحوضِ، ولا أقلُّ من ثلاثةٍ ما دام فيه ثلاث */
+    return Math.max(Math.min(3, n), Math.min(T, Math.floor(n / 3)));
+  }
   function microItems(){
     if(!MICRO_FOR[who] || curLang !== "en") return [];
     var B = (window.MICRO_LISTEN || {})[who] || [];
     if(!B.length) return [];
-    return shuffle(B.slice()).slice(0, (window.MICRO_TAKE || 6));
+    var keys = B.map(function(_, i){ return String(i); });
+    var pick = pickFresh(keys, "micro_en", microTake(B.length), true);
+    freshReset("micro"); freshHold("micro", "micro_en", pick);
+    return shuffle(pick.map(function(i){ return B[+i]; }));
   }
   /* الكلماتُ التي تسقط منه — تُستخرَج من بنكِه هو بفرقِ الصحيحِ عن
      الخطأ، لا تُكتَب بيدي: عطبُ حسنٍ في has/it/been/that، وعطبُ رفيفَ
@@ -3106,6 +3134,7 @@ if(!META[who] || !DATA[who]){
     var per = [], saved = 0, pid = newPid();
     function save(){
       if(per.length === saved || !per.length) return; saved = per.length;
+      freshCommit("micro");
       saveScore("فكّ الأصوات 🎧", correct, list.length, {
         pid:pid, dur:Math.round((Date.now()-t0)/1000), lang:"en",
         /* لكلِّ بندٍ: الشظيّةُ، وهل ميّزت بالسمعِ، وهل كتبتها — فيُقاس
