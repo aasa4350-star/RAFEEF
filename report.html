@@ -52,7 +52,7 @@
   #copyBox{width:100%;min-height:150px;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-size:.85rem;line-height:1.7;display:none}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
 </style>
-<script src="build-check.js?v=6d8f501c45" defer></script>
+<script src="build-check.js?v=867cbe819e" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -446,6 +446,9 @@ function examPlanCardHtml(student){
       '<span class="nm">'+d.items.map(function(x){
         return '<b>'+esc(x.subj)+'</b> — '+esc(x.lesson)+
           (x.pct !== null ? ' <span style="color:'+(x.pct<60?'var(--bad)':x.pct<80?'#b45309':'var(--good)')+'">'+x.pct+'%</span>' : '')+
+          /* وعددُ أوراقِه يُقال: «صفرٌ في المئة» من ورقةٍ واحدةٍ غيرُ
+             «صفرٍ» من عشر، والأبُ هو الذي يزن — ٢٠ ديسمبرَ ٢٠٢٦. */
+          (x.n ? ' <span style="color:var(--muted);font-size:.8rem">· '+x.n+' ورقة</span>' : '')+
           (x.days ? ' <span style="color:var(--muted);font-size:.8rem">· '+x.days+'ي</span>' : '');
       }).join('<br>')+'</span></li>';
   }).join("")+'</ul></div>';
