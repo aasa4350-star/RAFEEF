@@ -6383,7 +6383,7 @@ function readingPoolPath(){
   /* وstep-reading.js معها: قطعُ فهدٍ تأتي منه لا من DATA، فلو استُبدِل
      بقائمةٍ فارغةٍ لمرّ بنكُه كلُّه بلا فحصٍ وهو لا يُرى. */
   const BANKS = ['reading-bank.js', 'reading-bank2.js', 'reading-long.js', 'step-reading.js',
-                 'reading-osama.js'];
+                 'reading-osama.js', 'dict-more.js'];
   const sb = { window:{} }; vm.createContext(sb);
   for (const b of BANKS){
     const bp = path.join(ROOT, b);
@@ -6411,6 +6411,66 @@ function readingPoolPath(){
   if (!DATA) return (E(F, 'DATA فارغةٌ بعد الدمج'), out.concat());
 
   const W = sb.window;
+
+  /* ═══ حوضُ الإملاءِ يحتمل شهرًا — ٢٠ ديسمبرَ ٢٠٢٦ ═══════════════════
+     خبرُ الأب: التمارينُ الأربعةُ تُحَلُّ يوميًّا، ثمّ: «الإملاء أوّلًا».
+     والورقةُ ثمانيةُ أسطرٍ ثابتةً، فالحوضُ الذي لا يُعيد سطرًا في شهرٍ
+     ٢٤٠. وكان عندهم ٤٥–٩٢: رفيفُ تعود أسطرُها كلَّ أربعةِ أيّام.
+     ويُقاس على القائمةِ المدموجةِ لا على ملفِّ التوسعةِ وحدَه، لأنّ
+     العبرةَ بما يصل الطفلَ بعد الدمجِ والتنقية. */
+  { const NEED = 240, PER = 8;
+    const AR = { saud:'سعود', osama:'أسامة', rafeef:'رفيف', hasan:'حسن', fahad:'فهد' };
+    for (const w in AR){
+      const d = (DATA[w] && DATA[w].en && DATA[w].en.dictation) || null;
+      if (!d){ E(F, AR[w] + ': لا حوضَ إملاءٍ إنجليزيًّا بعد الدمج'); continue; }
+      if (d.length < NEED)
+        E(F, AR[w] + ': حوضُ الإملاءِ ' + d.length + ' سطرًا — فالورقةُ ' + PER +
+             ' أسطرٍ تُعيد السطرَ كلَّ ' + Math.round(d.length / PER) +
+             ' أيّامٍ، والمطلوبُ ' + NEED + ' (شهرٌ بلا إعادة)');
+      const dup = d.filter((x, i) => d.indexOf(x) !== i);
+      if (dup.length)
+        E(F, AR[w] + ': ' + dup.length + ' سطرَ إملاءٍ مكرَّرٌ في الحوضِ نفسِه — أوّلُه «' +
+             String(dup[0]).slice(0, 34) + '»');
+      /* ═══ ولكلِّ ابنٍ مدًى مقيسٌ لا يُتجاوَز ═══════════════════════
+         حسنٌ وفهدٌ بنكُهما شظايا لا جملٌ — قُسِمت في ٢٠ نوفمبرَ لأنّ
+         الإملاءَ دفعةً واحدةً امتحانُ ذاكرةٍ لا هجاء (فهدٌ صفرٌ من
+         واحدٍ وثلاثين على جملٍ كاملة، وكتابتُه تشهد أنّه يسمع ستَّ
+         كلماتٍ ثمّ ينهار). وفي ٢٠ ديسمبرَ كتبتُ لهما توسعةً جملًا من
+         سبعٍ إلى اثنتَي عشرةَ كلمةً — فأعادت ما رُفِع عنهما قبل شهر،
+         وأمسكَها القياسُ لا الحارس: فهدٌ ٨٪ وحسنٌ ١٢٪. فصار المدى
+         محروسًا بعدَدِه حتّى لا يُعاد الخطأُ صامتًا. */
+      /* ويُقاس على الحوضِ الأساسيِّ وحدَه: بركةُ الجرعةِ (dict2) درجةٌ
+         فوقَه عمدًا، لا يُسحَب منها إلّا بقدرِ ما يرتفع المستوى. */
+      const LEN = { saud:[1,1], osama:[1,1], rafeef:[4,9], hasan:[2,6], fahad:[3,6] };
+      const d2b = (DATA[w] && DATA[w].en && DATA[w].en.dict2) || [];
+      const base = d.filter(x => d2b.indexOf(x) < 0);
+      const bandW = LEN[w];
+      const over = base.filter(x => x.trim().split(/\s+/).length > bandW[1]);
+      if (over.length)
+        E(F, AR[w] + ': ' + over.length + ' سطرًا فوق مداه (' + bandW[1] + ' كلماتٍ) — أوّلُه «' +
+             String(over[0]).slice(0, 44) + '»، وهو عينُ ما رُفِع عنه بالقياس');
+      /* ومَن بنكُه جملٌ تامّةٌ تبدأ بحرفٍ كبيرٍ وتنتهي بعلامة: قِيست رفيفُ
+         فأسقطت الحرفَ الكبيرَ في ١١٨ سطرًا من ١٥٢، فالسطرُ نفسُه يعلّمها.
+         والشظيّةُ من وسطِ الجملةِ معفاةٌ — وnorm يُسقِط الترقيمَ أصلًا. */
+      if (w === 'rafeef'){
+        const bad = base.filter(x => /\s/.test(x) && (!/^[A-Z"']/.test(x) || !/[.?!"']$/.test(x)));
+        if (bad.length)
+          E(F, AR[w] + ': ' + bad.length + ' جملةَ إملاءٍ بلا حرفٍ كبيرٍ أو بلا علامةِ نهاية — أوّلُها «' +
+               String(bad[0]).slice(0, 38) + '»');
+      }
+    }
+    /* وبركةُ الجرعةِ لا تُمَسُّ: التوسعةُ تصبُّ في الحوضِ الأساسيِّ وحدَه،
+       فلو صُبَّت في dict2 لكبُرَ المحجوزُ ولم يتّسع حوضُ اليوم. */
+    const D3 = W.READING_DICT3 || {};
+    for (const w in D3){
+      const add = (D3[w] && D3[w].en) || [], d2 = (DATA[w] && DATA[w].en && DATA[w].en.dict2) || [];
+      const leaked = add.filter(x => d2.indexOf(x) >= 0);
+      if (leaked.length)
+        E(F, (AR[w]||w) + ': ' + leaked.length + ' سطرًا من التوسعةِ دخلَ بركةَ الجرعة (dict2) — ' +
+             'فيُحجَز ولا يتّسع حوضُ اليوم');
+    }
+  }
+
   const words = s => String(s||'').trim().split(/\s+/).filter(Boolean);
   const MW = W.READING_MINWORDS || {}, MK0 = W.READING_MINKEEP || 16;
   /* والصمّامُ يُخفَض لابنٍ بعينِه (READING_MINKEEP_BY) — انظر reading-long.js */
