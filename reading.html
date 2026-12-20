@@ -120,7 +120,7 @@
   .hint{color:var(--muted);font-size:.85rem;margin:2px 4px 0}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
 </style>
-<script src="build-check.js?v=3a93b6c2df" defer></script>
+<script src="build-check.js?v=c7dc333955" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -3008,6 +3008,61 @@ if(!META[who] || !DATA[who]){
      بنصِّ ما كتبَ وتاريخِه — «لا تُكتَب بيدي». فلا يُوسَّع باختلاق. وإنّما
      يُصغَّر ما يُؤخَذ في الجلسةِ حتّى تطولَ الدورةُ: ستٌّ من تسعةٍ تجعل
      الدورةَ جلسةً ونصفًا مهما صحَّ الدوران، وثلاثٌ تجعلها ثلاثَ جلسات. */
+  /* ═══ ما أُتقِن لا يعود — ٢٠ ديسمبرَ ٢٠٢٦ ═══════════════════════════
+     بلاغُ الأب: «فكُّ الأصواتِ عند حسنٍ ما تغيّر». وورقتُه اليومَ ثلاثةُ
+     بنودٍ لا ستّة، فالدورُ وصلَ جهازَه — والباقي أعمقُ من الدور:
+
+       فهد  · «which was widely» أصابَها أربعَ مرّاتٍ متتاليةً وتعود
+              · ثمانيةٌ من اثنَي عشرَ بندًا ظهرت عنده مُتقَنة
+       رفيف · خمسةٌ من تسعةٍ مُتقَنة («tired after» أربعًا متتالية)
+       حسن  · بنكُه عشرةٌ وهو يُصيب أكثرَها (٥/٦ · ٥/٦ · ٥/٦)
+
+     فليست العلّةُ أنّ البندَ يعود، بل أنّ بندًا هزمَه الطفلُ يعود. وحوضُ
+     هذا القسمِ لا يُوسَّع باختلاق — كلُّ بندٍ خطأٌ وقعَ منه — ففُتِّشت
+     أوراقُ حسنٍ كلُّها فلم يصحَّ إلّا ثلاثةٌ وثلاثون خطأً، أكثرُها في
+     بنكِه أصلًا. فالمخرجُ ليس زيادةَ المادّةِ بل تقاعُدَ ما أُتقِن.
+
+     والإتقانُ يُقرَأ من الخادمِ لا من الجهاز: كلُّ ورقةٍ تحفظ لكلِّ بندٍ
+     «أمَيَّزْتَه بالسمع؟» (items[].hear)، فمن أصابَ بندًا في آخرِ
+     ظهورَين فقد أُتقِن. ويُقرَأ من الخادمِ ليتبع الطفلَ لا الجهاز —
+     وهو الدرسُ الذي تكرّر في سجلِّ المحجوزِ اليوم.
+
+     ولا يُحذَف المتقَنُ من البنك: يُؤخَّر. فإن لم يبقَ غيرُ المتقَنِ
+     سُحِب منه وقيل للطفلِ إنّه أتمَّها كلَّها — فبنكٌ فارغٌ خيرٌ من
+     بنكٍ يكذب. */
+  var MICRO_OK = null;                 /* {شظيّة: عددُ الإصاباتِ المتتاليةِ الأخيرة} */
+  var _microSynced = false;
+  function microSyncMastery(){
+    if(_microSynced) return; _microSynced = true;
+    try{
+      var nm = (META[who] && META[who].name) || who;
+      /* ⚠️ ويُطلَب باسمِ الاختبارِ لا بوسمِ القسم: الوسمُ (sect) أُضيف
+         اليومَ، فلو طُلِب به لرجعت صفوفُ اليومِ وحدَها وضاع تاريخُ
+         الطفلِ كلُّه — وقِيس: فهدٌ ثمانيةُ بنودٍ مُتقَنةٍ في تاريخِه
+         ولا بندَ واحدٌ لو طُلِب بالوسم. */
+      fetch(SUPA_URL+"/rest/v1/attempts?select=meta&student=eq."+encodeURIComponent(nm)+
+            "&meta->>test=eq."+encodeURIComponent("فكّ الأصوات 🎧")+"&order=created_at.asc&limit=400",
+        { headers:{ "apikey":SUPA_KEY, "Authorization":"Bearer "+SUPA_KEY } })
+      .then(function(r){ return r.ok ? r.json() : []; })
+      .then(function(rows){
+        var H = {};
+        (rows||[]).forEach(function(x){
+          ((x.meta||{}).items||[]).forEach(function(it){
+            var f = String((it&&it.f)||""); if(!f) return;
+            (H[f] = H[f] || []).push(it.hear ? 1 : 0);
+          });
+        });
+        MICRO_OK = {};
+        for(var k in H){
+          var a = H[k], last = a.slice(-2);
+          MICRO_OK[k] = (a.length >= 2 && last.every(function(v){ return v === 1; })) ? 1 : 0;
+        }
+        /* وتُعاد الورقةُ إن لم يكن الطفلُ بدأها بعد */
+        try{ if(!_microSt || !_microSt.started) renderDict(); }catch(e){}
+      })
+      .catch(function(){ MICRO_OK = null; });
+    }catch(e){ MICRO_OK = null; }
+  }
   function microTake(n){
     var T = (window.MICRO_TAKE || 6);
     if(n <= 0) return 0;
@@ -3016,10 +3071,19 @@ if(!META[who] || !DATA[who]){
   }
   function microItems(){
     if(!MICRO_FOR[who] || curLang !== "en") return [];
+    microSyncMastery();
     var B = (window.MICRO_LISTEN || {})[who] || [];
     if(!B.length) return [];
+    /* المتقَنُ يُؤخَّر لا يُحذَف: يُسحَب من غيرِه أوّلًا، فإن لم يبقَ
+       غيرُه سُحِب منه وقيل ذلك في اللافتة. */
     var keys = B.map(function(_, i){ return String(i); });
-    var pick = pickFresh(keys, "micro_en", microTake(B.length), true);
+    var take = microTake(B.length);
+    if(MICRO_OK){
+      var open = keys.filter(function(i){ return !MICRO_OK[String(B[+i].heard)]; });
+      if(open.length >= take) keys = open;
+      else if(open.length) keys = open.concat(keys.filter(function(i){ return open.indexOf(i) < 0; }));
+    }
+    var pick = pickFresh(keys, "micro_en", Math.min(take, keys.length), true);
     freshReset("micro"); freshHold("micro", "micro_en", pick);
     return shuffle(pick.map(function(i){ return B[+i]; }));
   }
@@ -3051,7 +3115,26 @@ if(!META[who] || !DATA[who]){
       microWords(list).map(function(w){ return '<b dir="ltr">'+w+'</b>'; }).join(' · ')+
       '. الكلماتُ الطويلةُ '+g('تكتبها','تكتبينها')+' صح. '+
       'فنتدرّب عليها وحدَها: <b>'+list.length+'</b> مقاطعَ قصيرة، '+g('تسمع وتختار ثمّ تكتب','تسمعين وتختارين ثمّ تكتبين')+'. '+
-      'ولا تدخل درجةَ الإملاء.</p></div>';
+      'ولا تدخل درجةَ الإملاء.'+
+      /* ═══ ويُقال له ما أتقنَ وما بقي — ٢٠ ديسمبرَ ٢٠٢٦ ═══════════════
+         البندُ الذي أصابَه في آخرِ ظهورَين يُؤخَّر، فيرى الطفلُ أقلَّ
+         ممّا كان ويظنُّه نقصًا — وهو ضدُّه. فيُقال العددُ صراحةً.
+         وإن لم يبقَ غيرُ المتقَنِ سُحِب منه وقيل ذلك، فبنكٌ يُعلِن
+         فراغَه خيرٌ من بنكٍ يُوهِم أنّ فيه عملًا. */
+      (function(){
+        try{
+          if(!MICRO_OK) return '';
+          var B = (window.MICRO_LISTEN||{})[who] || [];
+          var done = B.filter(function(x){ return MICRO_OK[x.heard]; }).length;
+          if(!done) return '';
+          var open = B.length - done;
+          if(!open) return '<br><b>🎉 '+g('أتقنتَ','أتقنتِ')+' شظاياك كلَّها ('+B.length+
+            ') — وهذي مراجعةٌ لا أكثر، فإن أخطأتَ في إملاءٍ عاد البندُ من نفسِه.';
+          return '<br>🎯 '+g('أتقنتَ','أتقنتِ')+' <b>'+done+'</b> من <b>'+B.length+
+            '</b> فأُخِّرت، ونتدرّب على الباقي.';
+        }catch(e){ return ''; }
+      })()+
+      '</p></div>';
     list.forEach(function(it, i){
       /* ترتيبُ الخيارَين يُقلَب عشوائيًّا، وإلّا تعلّمت الموضعَ لا الصوت */
       var opts = Math.random() < 0.5 ? [it.heard, it.wrong] : [it.wrong, it.heard];
@@ -3136,7 +3219,7 @@ if(!META[who] || !DATA[who]){
       if(per.length === saved || !per.length) return; saved = per.length;
       freshCommit("micro");
       saveScore("فكّ الأصوات 🎧", correct, list.length, {
-        pid:pid, dur:Math.round((Date.now()-t0)/1000), lang:"en",
+        pid:pid, dur:Math.round((Date.now()-t0)/1000), lang:"en", sect:"micro",
         /* لكلِّ بندٍ: الشظيّةُ، وهل ميّزت بالسمعِ، وهل كتبتها — فيُقاس
            الفكُّ والهجاءُ منفصلَين، وإلّا خُلط عطبُ الأذنِ بعطبِ اليد. */
         items:per.slice(0,12), skills:{ "فكّ الكلمات الوظيفيّة":{ c:correct, t:list.length } } });
