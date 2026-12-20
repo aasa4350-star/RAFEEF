@@ -84,7 +84,7 @@ window.STUDY_TAG  = "en5";
   .prow .en{direction:ltr;unicode-bidi:isolate;font-weight:700}
   .prow .pfb{font-weight:700;font-size:.9rem}
 </style>
-<script src="build-check.js?v=867cbe819e" defer></script>
+<script src="build-check.js?v=a679e9e341" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -820,9 +820,11 @@ if(!NAMES[who]){
       '<button data-tab="u3" aria-selected="false">3) Job Paths</button>'+
       '<button data-tab="u4" aria-selected="false">4) Glorious Food</button>'+
       '<button data-tab="all" aria-selected="false">اختبار شامل 📝</button>'+
+      '<button data-tab="qz" aria-selected="false">اختبار مؤقَّت ⏱️</button>'+
       '<button data-tab="rem" aria-selected="false">علاجي 💪</button>'+
     '</div>'+
     '<section class="panel" id="all"></section>'+
+    '<section class="panel" id="qz"></section>'+
     '<section class="panel active" id="w"></section>'+
     '<section class="panel" id="u1"></section>'+
     '<section class="panel" id="u2"></section>'+
@@ -832,6 +834,15 @@ if(!NAMES[who]){
     '<footer>English · Grade 5 · الفصل الأول كاملًا: Welcome + Units 1–4 · مطابق لكتاب أسامة<br>الوحدات 5–8 (Storylines · Outdoor Activities · Trips · Outfits) للفصل الثاني</footer>';
 
   var CFG = {
+    /* ═══ اختبارُ الوحداتِ المؤقَّت — ٢٠ ديسمبرَ ٢٠٢٦ ═══════════════════
+       طلبُ الأب: «حط اختبار مؤقت لسعود واسامه» بعد أن رآه عند حسنٍ
+       ورفيف. والشرحُ محجوبٌ حتّى تنتهي، ولا يُكشَف الصوابُ عند النقر،
+       ولا يزيد العدّادُ بعد كلِّ سؤال.
+       ⚠️ وزمنُه عشرُ دقائقَ لعشرةِ أسئلة — دقيقةٌ للسؤال — لا ثمانٍ
+       لاثنَي عشرَ كما عند حسنٍ ورفيف: هذا خامسٌ ابتدائيّ. */
+    qz:  {gens:ALL, n:10, quiz:true, label:"إنجليزي٥ — اختبار مؤقَّت ⏱️",
+      intro:"<b>⏱️ اختبارٌ مؤقَّت</b> على Welcome والوحدات 1–4 — عشرةُ أسئلةٍ في عشرِ دقائق. "+
+        "<b>الشرحُ ما يطلع إلا في الآخر</b>، فجاوب من عندك ثمّ شوف التصحيح كلَّه مرّة وحدة."},
     all: {gens:ALL, n:15, intro:"اختبار شامل على Welcome والوحدات 1–4: مفردات وقواعد — <b>أسئلة جديدة كل مرة</b>.", label:"إنجليزي٥ — شامل"},
     w:   {gens:UW,  n:10, intro:"<b>Welcome!</b> — التقويم والتاريخ (<span class=en>ago / early / late / month</span>)، شهور السنة، الأعداد <span class=en>101–1000</span>، وأسئلة <span class=en>How many / How long</span>، ومراجعة الماضي البسيط والتفضيل.", label:"إنجليزي٥ — Welcome"},
     u1:  {gens:U1,  n:10, intro:"<b>Unit 1 — Personal Interests:</b> صفات الوصف (<span class=en>amazing, enormous, popular…</span>)، والسابقة <span class=en>un-</span>، والمضارع البسيط مقابل الماضي البسيط، وأفعال الحالة مقابل أفعال الحدث.", label:"إنجليزي٥ و1 — Personal Interests"},
@@ -840,8 +851,15 @@ if(!NAMES[who]){
     u4:  {gens:U4,  n:10, intro:"<b>Unit 4 — Glorious Food:</b> مفردات الطبخ والوصفات، والنصح بـ<span class=en>should</span> و<span class=en>had better</span>، والشرط الصفريّ (<span class=en>Zero conditional</span>).", label:"إنجليزي٥ و4 — Glorious Food"}
   };
 
+  /* عشرُ دقائقَ لعشرةِ أسئلةٍ — دقيقةٌ للسؤال، انظر CFG.qz */
+  var QUIZ_SECS = 10 * 60;
   function render(id){
     var c = CFG[id], sec = document.getElementById(id);
+    var QZ = !!c.quiz;
+    /* ⚠️ ويُوقَف مؤقّتٌ سابقٌ عند إعادةِ البناء، وإلّا بقي يَعُدُّ على
+       لوحةٍ أُعيد رسمُها فصحّح ورقةً لا ينظر إليها أحد. */
+    if(typeof sec._stop === "function"){ sec._stop(); sec._stop = null; }
+    var MIX = (id === "all" || QZ);
     var items = genN(c.gens, c.n);
     // 📚 اتعلّم أولًا: فيديو شرح الوحدة (من عين) قبل الأسئلة — مستثنى من كشف الخروج
     var html = '';
@@ -851,6 +869,10 @@ if(!NAMES[who]){
         '<div style="margin-top:8px"><a href="https://www.youtube.com/results?search_query='+encodeURIComponent('عين دروس '+(topic.yt||topic.name))+'" target="_blank" rel="noopener" data-eduvid style="display:inline-block;text-decoration:none;background:#dc2626;color:#fff;padding:9px 14px;border-radius:11px;font-weight:800">🎬 شاهد شرح الوحدة</a></div></div>';
     }
     html += '<div class="intro">'+c.intro+'</div>';
+    if(QZ) html += '<div class="q" data-qztop style="border:1.5px solid var(--accent)">'+
+      '<div class="num">⏱️ الوقتُ المتبقّي</div>'+
+      '<div data-qzclock dir="ltr" style="font-size:1.6rem;font-weight:800;text-align:center">10:00</div>'+
+      '<p class="hint" style="margin:4px 0 0">إذا خلص الوقت انصحّحت الورقة على اللي جاوبته.</p></div>';
     /* سؤالان في الجولة يُكتب جوابُهما بدل الاختيار — انظر typed.js */
     var typedPick = (window.TYPED ? TYPED.pick(items, 2, "en", function(q){ return q[1][q[2]]; }) : {});
     items.forEach(function(q,i){
@@ -866,7 +888,7 @@ if(!NAMES[who]){
          واثنان زوجُ معنًى، وعشرةٌ جملٌ عربيّةٌ تبدأ بجزيرةٍ إنجليزيّةٍ
          فـauto يقلبها. فالحسابُ ٢٩ تُصلَح مقابلَ ١٠ تَسوء — فأُخذ.
          (وفي english9 كانت واحدةً بواحدةٍ فلم يُؤخذ هناك.) */
-      html += '<div class="explain" dir="auto">'+q[3]+'</div></div>';
+      html += '<div class="explain" dir="auto"'+(QZ?' style="display:none"':'')+'>'+q[3]+'</div></div>';
     });
     /* ولا يُعادُ عليه في صمت: من أنهى بنكَ درسِه قيل له ليطلب توسيعَه */
     if(SC_RESET) html += '<p class="hint" style="border:1.5px solid var(--warn);border-radius:12px;'+
@@ -952,13 +974,15 @@ if(!NAMES[who]){
     }
     var TALLY={};   /* نتيجةُ كلّ درسٍ داخل الاختبار الشامل */
     var scoreEl = sec.querySelector("[data-score]");
-    sec.querySelectorAll(".q").forEach(function(qEl){
+    /* ⚠️ وتُنتقى بطاقاتُ الأسئلةِ بوسمِها لا بصنفِها: بطاقةُ المؤقّتِ
+       صنفُها «q» وليس فيها data-i، فتدخل الحلقةَ فيخرج items[NaN]. */
+    sec.querySelectorAll(".q[data-i]").forEach(function(qEl){
       var i=+qEl.dataset.i, ans=items[i][2];
       /* مسارُ الحساب واحدٌ للاختيار والكتابة، فلا يختلفان في التسجيل */
       function answer(__ok, __chosen){
         if(answered[i]) return; answered[i]=1;
         __tally(items[i], __ok, __chosen, ans);
-        if(id==="all"){ var __t=topicOfGen(items[i].__g, items[i].__gf); if(__t){ var __e=TALLY[__t]||(TALLY[__t]={c:0,t:0}); __e.t++; if(__ok) __e.c++; } }
+        if(MIX){ var __t=topicOfGen(items[i].__g, items[i].__gf); if(__t){ var __e=TALLY[__t]||(TALLY[__t]={c:0,t:0}); __e.t++; if(__ok) __e.c++; } }
         if(__ok) correct++;
         qEl.querySelector(".explain").classList.add("show");
         // صف القراءة: استمع + قيّم نطقي (يظهر بعد الإجابة كي لا يُكشف الجواب)
@@ -980,11 +1004,18 @@ if(!NAMES[who]){
             var az=row.querySelector(".azbtn"); if(az) az.addEventListener("click",function(){ azureAssess(tgt, fb, az); });
           }
         }
-        scoreEl.textContent = correct+" / "+total;
+        /* ⚠️ والعدّادُ يُخفى في المؤقَّت: لو بقي يَزيد بعد كلِّ سؤالٍ
+           لَعرف من زيادتِه أصاب أم أخطأ — فالشرحُ محجوبٌ والجوابُ
+           مكشوفٌ بالحساب. */
+        scoreEl.textContent = QZ ? "—" : (correct+" / "+total);
         if(Object.keys(answered).length===total && savedN<total){ savedN=total; saved=true; sec._frag=false; saveScore(c.label, correct, total, pid, __meta(total));
           /* يُقال له في وجهِه لا في تقريرِ أبيه وحدَه — وإلّا ظنّ أنّه يتقدّم */
           if(window.PACE) PACE.box(sec, who, Math.round((Date.now()-__t0)/1000), total, __fastN, correct);
-          if(id!=="all" && id!=="rem"){ try{ localStorage.setItem(remKey(id), JSON.stringify({pct:Math.round(correct/total*100)})); }catch(e){} } else saveTopicTallies(TALLY); }
+          if(!MIX && id!=="rem"){ try{ localStorage.setItem(remKey(id), JSON.stringify({pct:Math.round(correct/total*100)})); }catch(e){} } else saveTopicTallies(TALLY); }
+        /* ⚠️ والختامُ هنا لا في زرِّ الاختيار: الأسئلةُ المكتوبةُ لا تمرُّ
+           بالزرِّ، فلو عُلِّق به وكان آخرُ سؤالٍ أُجيب مكتوبًا بقيت الورقةُ
+           مفتوحةً بلا تصحيحٍ حتّى ينفد الوقت. */
+        if(QZ && Object.keys(answered).length === total) __qzEnd(false);
       }
       /* والمكتوب يُسجَّل بـ j = −١: لم يختر مشتّتًا بل كتب جوابَه */
       if(qEl.dataset.typed){
@@ -996,13 +1027,55 @@ if(!NAMES[who]){
           if(answered[i]) return;
           qEl.querySelectorAll(".opts button").forEach(function(b){ b.disabled=true; });
           var __ok = (+btn.dataset.j===ans);
-          if(__ok){ btn.classList.add("correct"); }
+          if(QZ){
+            /* يُسجَّل اختيارُه ولا يُقال أصاب أم أخطأ: الكشفُ في ورقةِ
+               اختبارٍ يُحوّلها تدريبًا ويُفسِد ما بعدَه من أسئلة. */
+            btn.classList.add("chosen");
+            btn.style.outline = "2px solid var(--accent)";
+          }
+          else if(__ok){ btn.classList.add("correct"); }
           else{ btn.classList.add("wrong"); qEl.querySelectorAll(".opts button")[ans].classList.add("correct"); }
           answer(__ok, +btn.dataset.j);
         });
       });
     });
-    function savePartial(){ var n=Object.keys(answered).length; if(n<1||n<=savedN) return;   /* كان ثلاثةً: فدرسٌ أجاب فيه سؤالَين لا يظهر في التقرير أصلًا — بلاغُ الأب «حلّ ٣ دروس وما طلع إلا درسان» */ savedN=n; saved=true; saveScore(c.label, correct, n, pid, __meta(n)); if(id!=="all"&&id!=="rem"){ try{ localStorage.setItem(remKey(id), JSON.stringify({pct:Math.round(correct/n*100)})); }catch(e){} } else saveTopicTallies(TALLY); }
+    /* ═══ نهايةُ الاختبارِ المؤقَّت ═══════════════════════════════════
+       تُكشَف الشروحُ كلُّها، ويُلوَّن الصوابُ والخطأُ في كلِّ سؤال، وتُعرَض
+       النتيجةُ فوقَ الورقة. ويُنادى مرّةً واحدةً: إمّا بإتمامِ الأسئلةِ
+       وإمّا بانتهاءِ الوقت. */
+    var __qzDone = false, __qzT = null, __qzEnds = 0;
+    function __qzEnd(byTime){
+      if(__qzDone) return; __qzDone = true;
+      if(__qzT){ clearInterval(__qzT); __qzT = null; }
+      sec.querySelectorAll(".q[data-i]").forEach(function(qEl){
+        var i = +qEl.dataset.i, ans = items[i][2];
+        var bs = qEl.querySelectorAll(".opts button");
+        bs.forEach(function(b){ b.disabled = true; b.style.outline = ""; });
+        if(bs[ans]) bs[ans].classList.add("correct");
+        bs.forEach(function(b){ if(b.classList.contains("chosen") && +b.dataset.j !== ans) b.classList.add("wrong"); });
+        var ex = qEl.querySelector(".explain"); if(ex) ex.style.display = "";
+      });
+      if(scoreEl) scoreEl.textContent = correct+" / "+total;
+      var top = sec.querySelector("[data-qztop]");
+      if(top){
+        var pct2 = Math.round(correct / Math.max(total,1) * 100);
+        top.innerHTML = '<div class="num">'+(byTime ? "⏱️ خلص الوقت" : "✅ خلصت الورقة")+'</div>'+
+          '<div dir="ltr" style="font-size:1.8rem;font-weight:800;text-align:center">'+correct+' / '+total+'</div>'+
+          '<p class="hint" style="margin:4px 0 0;text-align:center">'+pct2+'٪ — والتصحيحُ تحتَ كلِّ سؤالٍ الآن.</p>';
+      }
+      savePartial();
+    }
+    if(QZ){
+      __qzEnds = Date.now() + QUIZ_SECS*1000;
+      var __clock = sec.querySelector("[data-qzclock]");
+      __qzT = setInterval(function(){
+        var left = Math.max(0, Math.round((__qzEnds - Date.now())/1000));
+        if(__clock) __clock.textContent = Math.floor(left/60)+":"+String(left%60).padStart(2,"0");
+        if(left <= 0) __qzEnd(true);
+      }, 1000);
+      sec._stop = function(){ if(__qzT){ clearInterval(__qzT); __qzT = null; } };
+    }
+    function savePartial(){ var n=Object.keys(answered).length; if(n<1||n<=savedN) return;   /* كان ثلاثةً: فدرسٌ أجاب فيه سؤالَين لا يظهر في التقرير أصلًا — بلاغُ الأب «حلّ ٣ دروس وما طلع إلا درسان» */ savedN=n; saved=true; saveScore(c.label, correct, n, pid, __meta(n)); if(!MIX && id!=="rem"){ try{ localStorage.setItem(remKey(id), JSON.stringify({pct:Math.round(correct/n*100)})); }catch(e){} } else saveTopicTallies(TALLY); }
     sec._leave=savePartial; sec._done=function(){ return saved; };
     sec.querySelector(".reset").addEventListener("click", function(){ savePartial(); render(id); });
     /* احفظ · ثبّت · جمل فوق أسئلةِ الوحدة — انظر study-en4.js */
@@ -1097,7 +1170,11 @@ if(!NAMES[who]){
 
   document.querySelectorAll(".tabs button").forEach(function(b){
     b.addEventListener("click", function(){
-      var cur=document.querySelector(".panel.active"); if(cur && typeof cur._leave==="function") cur._leave();
+      /* ⚠️ ويُوقَف مؤقّتُ الاختبارِ عند مغادرةِ التبويب: وإلّا بقي يَعُدُّ
+         وهو مخفيٌّ، فإذا نفد الوقتُ صحّح ورقةً لا ينظر إليها أحد. */
+      var cur=document.querySelector(".panel.active");
+      if(cur && typeof cur._stop==="function"){ cur._stop(); cur._stop=null; }
+      if(cur && typeof cur._leave==="function") cur._leave();
       document.querySelectorAll(".tabs button").forEach(function(x){ x.setAttribute("aria-selected","false"); });
       b.setAttribute("aria-selected","true");
       document.querySelectorAll(".panel").forEach(function(p){ p.classList.remove("active"); });

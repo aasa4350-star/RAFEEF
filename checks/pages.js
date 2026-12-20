@@ -2791,7 +2791,11 @@ function en4DosePath(){
      فالعطبُ في كلِّ سؤالٍ لا في طائفةٍ منها. */
   if (!/<div class="stem" dir="auto">/.test(src))
     E('جذعُ السؤالِ يرث اتّجاهَ الصفحةِ لا اتّجاهَ لغتِه — فترقيمُ الجملةِ الإنجليزيّةِ يخرج إلى اليسار أو إلى وسطِها');
-  if (!/<div class="explain" dir="auto">/.test(src))
+  /* ⚠️ ولا يُشترَط أن يَعقُبَ الوسمَ قوسُ الإغلاقِ مباشرةً: الاختبارُ
+     المؤقَّتُ يُلحِق بالشرحِ style="display:none" ليحجبَه حتّى التسليم
+     («…dir="auto"'+(QZ?…»)، والاتّجاهُ باقٍ كما هو. فالمطلوبُ وجودُ
+     الاتّجاهِ على الوسمِ لا موضعُ القوس — ٢٠ ديسمبرَ ٢٠٢٦. */
+  if (!/<div class="explain" dir="auto"[>']/.test(src))
     E('شرحُ السؤالِ يرث اتّجاهَ الصفحةِ لا اتّجاهَ لغتِه — وفيه العطبُ نفسُه');
 
   /* ١٢) وdir="auto" يأخذ أوّلَ حرفٍ قويّ، فجذعٌ بلا حرفٍ قويٍّ أصلًا
@@ -16363,19 +16367,32 @@ function dictWordCardPath(){
    إعادةِ البناء، وإلّا عدَّ وهو مخفيٌّ فصحّح ورقةً لا ينظر إليها أحد. */
 function timedQuizPath(){
   const out = [];
-  for (const F of ['english9.html', 'english8.html']) {
+  /* ⚠️ وزمنُ الورقةِ يختلف بالصفّ: ثمانُ دقائقَ لاثنَي عشرَ سؤالًا عند
+     حسنٍ ورفيف (أربعون ثانيةً للسؤال)، وعشرٌ لعشرةٍ عند سعودٍ وأسامة
+     (دقيقةٌ للسؤال) — طلبُ الأبِ لهما في ٢٠ ديسمبرَ ٢٠٢٦، وهما
+     ابتدائيّان يقرآن الجذعَ قبل أن يُجيبا. فيُفحَص كلٌّ بزمنِه، ولا
+     يُترَك بلا فحصٍ فيُكتَب يومًا «٩٠ دقيقة» ولا يَبين. */
+  const SECS = { 'english9.html':'8 * 60', 'english8.html':'8 * 60',
+                 'english.html':'10 * 60', 'english5.html':'10 * 60' };
+  for (const F of Object.keys(SECS)) {
     const E = m => out.push({ sev:'خطأ', file:F, msg:m });
     const src = fs.readFileSync(path.join(ROOT, F), 'utf8');
 
     /* ١) أقسامُ الاختبارِ موجودةٌ ومعروضةٌ في تبويبٍ — وإلّا بُنيت ولا تُفتَح */
-    const ids = [...src.matchAll(/\n    (\w+):\{tab:[^\n]*?\bquiz:true/g)].map(m => m[1]);
+    const ids = [...src.matchAll(/\n    (\w+):\s*\{[^\n]*?\bquiz:true/g)].map(m => m[1]);
     if (!ids.length) { E('لا اختبارَ مؤقَّتٌ في هذه الصفحة — والأبُ طلبه'); continue; }
-    for (const id of ids)
-      if (!new RegExp('ids:\\[[^\\]]*"' + id + '"').test(src))
-        E('قسمُ الاختبارِ «' + id + '» ليس في تبويباتِ أيِّ فصل — فُبني ولا يُفتَح');
+    for (const id of ids) {
+      const inChap = new RegExp('ids:\\[[^\\]]*"' + id + '"').test(src);
+      const inTabs = new RegExp('data-tab="' + id + '"').test(src);
+      if (!inChap && !inTabs)
+        E('قسمُ الاختبارِ «' + id + '» ليس في تبويبٍ — فُبني ولا يُفتَح');
+      if (!new RegExp('<section class="panel"[^>]*id="' + id + '"').test(src) && !inChap)
+        E('قسمُ الاختبارِ «' + id + '» بلا لوحةٍ في الصفحة — فالتبويبُ يُضغَط ولا يفتح شيئًا');
+    }
 
-    /* ٢) ثمانُ دقائقَ ومؤقّتٌ يُعرَض */
-    if (!/var QUIZ_SECS = 8 \* 60;/.test(src)) E('زمنُ الاختبارِ ليس ثمانَ دقائقَ كما استقرَّ عليه');
+    /* ٢) زمنُ الورقةِ كما استقرَّ لهذا الصفّ، ومؤقّتٌ يُعرَض */
+    if (!new RegExp('var QUIZ_SECS = ' + SECS[F].replace(/\*/g, '\\*') + ';').test(src))
+      E('زمنُ الاختبارِ ليس «' + SECS[F] + '» كما استقرَّ عليه لهذا الصفّ');
     /* ⚠️ ويُفحَص الوسمُ في المنشأِ وفي القارئِ معًا: كان الفحصُ يقرأ
        querySelector وحدَه، فإذا سُمِّيت البطاقةُ باسمٍ آخرَ بقي المُنتقي
        سليمًا ورجع فارغًا — فتتجمّد الساعةُ على «8:00» بلا خطأٍ ظاهر. */
@@ -16384,7 +16401,11 @@ function timedQuizPath(){
       E('لا ساعةَ تُعرَض للولدِ في الاختبار');
 
     const a = src.indexOf('function render(id){');
-    const b = src.indexOf('\n  function drawChap(){', a);
+    /* وصفحتا سعودٍ وأسامةَ لا drawChap فيهما: يُؤخَذ ما بين render وما
+       بعدَها من دالّةٍ على رأسِ السطرِ نفسِه. */
+    let b = src.indexOf('\n  function drawChap(){', a);
+    if (b < 0) b = src.indexOf('\n  // ===== علاجي =====', a);
+    if (b < 0) b = src.indexOf('\n  function renderRem(){', a);
     const body = (a >= 0 && b > a) ? src.slice(a, b) : '';
     if (!body) { E('تعذَّر قراءةُ render — فلا يُوثَق بشيءٍ من هذا الفحص'); continue; }
 
