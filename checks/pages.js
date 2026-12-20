@@ -434,6 +434,7 @@ function run(){
   issues.push(...cleanBankPath());
   issues.push(...longKeyPath());
   issues.push(...readRotPath());
+  issues.push(...freshDeferPath());
   issues.push(...vocShownPath());
   issues.push(...gdosePath());
   issues.push(...stepWeightedPath());
@@ -11705,9 +11706,11 @@ function dictDosePath(){
   /* ═══ (٣) الجرعةُ تُستعمَل في العرضِ وتُضبَط بالجلسةِ التامّةِ وحدَها ═══ */
   if (!/var dose = Math\.min\(dictDose\(curLang\)/.test(src))
     E('العرضُ لا يقرأ الجرعة — فتُجمَع البنودُ كما كانت');
-  if (!/pickFresh\(hardAll, "dict2_"\+curLang, dose\)/.test(src))
-    E('الصعبُ لا يُنتقى بالجرعة');
-  if (!/items = pickFresh\(easyAll, "dict_"\+curLang, 8 - dose\)/.test(src))
+  /* والسحبُ صار مؤجَّلًا (٢٠ ديسمبرَ ٢٠٢٦) فلا يُستهلَك الحوضُ بفتحِ الصفحة
+     — والجرعةُ كما هي: الصعبُ بقدرِها والسهلُ يُكمِل الثمانية. */
+  if (!/pickFresh\(hardAll, "dict2_"\+curLang, dose, true\)/.test(src))
+    E('الصعبُ لا يُنتقى بالجرعة (أو سُحِب بلا تأجيل فاستُهلك الحوضُ بفتحِ الصفحة)');
+  if (!/pickFresh\(easyAll, "dict_"\+curLang, 8 - dose, true\)/.test(src))
     E('السهلُ لا يُكمِل بقيّةَ الثمانية — فتنقص بنودُ الجلسةِ أو تزيد');
   /* وتُنتزَع بسطرِها الواحد: الصيغةُ الواسعةُ (\n    \}) تبتلع
      savePartial بعدَها — ٥٩٤٠ حرفًا — فيمرُّ الفحصُ وهو لا يفحصها. */
@@ -14546,7 +14549,7 @@ function seenCapPath(){
 
   /* ٦) وقسمُ الاستماعِ يعدُّ دوراتِه */
   const rd = fs.readFileSync(path.join(ROOT, 'reading.html'), 'utf8');
-  if (!/pickFresh\.cycle = cyc;/.test(rd))
+  if (!/pickFresh\.cycle = \(defer && rolled\) \? cyc \+ 1 : cyc;/.test(rd))
     out.push({ sev:'خطأ', file:'reading.html', msg:'pickFresh لا يعدُّ الدورات — فيُكرَّر بنكُ الاستماعِ في صمت' });
   if (!/lCycle >= 2/.test(rd))
     out.push({ sev:'خطأ', file:'reading.html', msg:'لا يُقال للطفلِ إنّ بنكَ الاستماعِ أُعيد — وهو شرطُ الصدقِ معه' });
@@ -15826,6 +15829,108 @@ function readRotPath(){
     }
   } catch (e){
     E('تعذّر تشغيلُ pickIndex للفحص: ' + e.message);
+  }
+  return out;
+}
+
+/* ═══ أقسامُ الأوراقِ لا تستهلك حوضَها بفتحِ الصفحة — ٢٠ ديسمبر ٢٠٢٦ ═══
+   خبرُ الأب: «أنا قايلٌ لهم يحلّون تمارينَ القراءةِ والاستماعِ — إملاء،
+   قراءة وفهم، حفظ الكلمات، فهم المسموع — بشكلٍ يوميّ». وعند الاستعمالِ
+   اليوميِّ يصير استهلاكُ الحوضِ بالرسمِ عطبًا مضاعفًا: كلُّ تحميلٍ
+   للصفحةِ كان يحرق ثمانيةَ أسطرِ إملاءٍ وبنودَ جرعةِ المفردات، والطفلُ
+   لم يكتب حرفًا. (المسموعُ عولج في ٥ ديسمبر، والقراءةُ في readRotPath.) */
+function freshDeferPath(){
+  const out = [];
+  const F = 'reading.html';
+  const E = m => out.push({ sev:'خطأ', file:F, msg:m });
+  const src = fs.readFileSync(path.join(ROOT, F), 'utf8');
+
+  if (!/function freshHold\(sect, key, keys\)/.test(src) || !/function freshCommit\(sect\)/.test(src))
+    { E('لا سجلَّ للسحباتِ المؤجَّلة — فالتأجيلُ بلا تثبيتٍ يُعطِّل الطزاجةَ عكسًا'); return out; }
+
+  /* كلُّ سحبةٍ مؤجَّلةٍ لها حجزٌ، وكلُّ قسمٍ يُثبِّت عند الحفظ */
+  const SECT = [
+    ['dict',    /saveScore\(ar\?"إملاء عربي ✍️":"إملاء إنجليزي ✍️"/g, 'الإملاء'],
+    ['vocdose', /saveScore\(VD_LABEL,/g,                               'جرعة المفردات']
+  ];
+  for (const [sect, re, nm] of SECT){
+    if (!new RegExp('freshReset\\("' + sect + '"\\)').test(src))
+      E(nm + ': لا تُفرَّغ السحبةُ السابقةُ عند الرسم — فتُثبَّت بنودُ ورقةٍ قديمةٍ مع الجديدة');
+    if (!new RegExp('freshHold\\("' + sect + '"').test(src))
+      E(nm + ': السحبُ بلا حجزٍ — فلا يُثبَّت شيءٌ ولو حُفِظت الورقة');
+    let hit, n = 0, bad = 0;
+    re.lastIndex = 0;
+    while ((hit = re.exec(src))){
+      n++;
+      if (!/freshCommit\("/.test(src.slice(Math.max(0, hit.index - 40), hit.index))) bad++;
+    }
+    if (!n) E(nm + ': لا حفظَ في القسم — وهذا خبرٌ يُفحَص');
+    if (bad) E(nm + ': حفظٌ بلا تثبيتِ الطزاجة (' + bad + ' من ' + n + ') — فتُعاد البنودُ نفسُها غدًا');
+  }
+
+  /* وجرعةُ المسموعِ تُثبَّت عند أوّلِ تشغيلٍ لا عند الحفظ — فمفتاحُها يُبنى */
+  if (!/o\.__ck = "listen_dose_en\|" \+ o\.__k;/.test(src))
+    E('جرعةُ المسموعِ بلا مفتاحِ تثبيتٍ — فإمّا تُستهلَك بالرسمِ وإمّا لا تُسجَّل أصلًا');
+
+  /* ═══ وتُشغَّل pickFresh نفسُها: دورةٌ كاملةٌ ثمّ التي تليها ═══════════ */
+  try {
+    const m = /function pickFresh\(pool, key, n, defer\)\{[\s\S]*?\n\}/.exec(src);
+    const c = /pickFresh\.commit = function\(key, keys\)\{[\s\S]*?\n\};/.exec(src);
+    if (!m || !c) { E('pickFresh أو تثبيتُها غيرُ مقروءٍ — ولا يُحرَس ما لا يُقرأ'); return out; }
+    const store = {};
+    const sandbox = {
+      who: 'osama', Math: Math, JSON: JSON,
+      shuffle: a => a.slice().sort(() => Math.random() - 0.5),
+      localStorage: {
+        getItem: k => (k in store ? store[k] : null),
+        setItem: (k, v) => { store[k] = String(v); },
+        removeItem: k => { delete store[k]; }
+      }
+    };
+    const vm = require('vm');
+    vm.createContext(sandbox);
+    vm.runInContext(m[0] + '\npickFresh._roll = {};\n' + c[0], sandbox);
+
+    /* ١) خمسُ سحباتٍ مؤجَّلةٍ بلا تثبيتٍ لا تكتب شيئًا */
+    vm.runInContext('for(var i=0;i<5;i++) pickFresh(["a","b","c","d","e","f"], "t", 2, true);', sandbox);
+    if (Object.keys(store).length)
+      E('سحبةٌ مؤجَّلةٌ تكتب في سجلِّ الطزاجة — فالحوضُ يُستهلَك بفتحِ الصفحة');
+
+    /* ٢) دورتان كاملتان بالتثبيت: ستٌّ مختلفةٌ في كلِّ دورة */
+    const seen = vm.runInContext(`(function(){
+      var pool=["a","b","c","d","e","f"], cyc=[];
+      for(var d=0;d<2;d++){
+        var got={};
+        for(var i=0;i<3;i++){
+          var p=pickFresh(pool,"t2",2,true);
+          pickFresh.commit("t2",p);
+          p.forEach(function(x){ got[x]=1; });
+        }
+        cyc.push(Object.keys(got).length);
+      }
+      return cyc;
+    })();`, sandbox);
+    if (seen[0] !== 6)
+      E('الدورةُ الأولى أعطت ' + seen[0] + ' بندًا من ستّةٍ — فالطزاجةُ لا تعمل مع التأجيل');
+    else if (seen[1] !== 6)
+      E('الدورةُ الثانيةُ أعطت ' + seen[1] + ' بندًا من ستّةٍ — فسجلُّ «ما رأى» لا يُفرَّغ عند دورانِ الدورة، فيصير السحبُ عشوائيًّا بعد أوّلِ دورة');
+
+    /* ٣) وعدّادُ الدوراتِ لا يتحرّك بسحبةٍ لم تُثبَّت.
+       والدورانُ لا يقع إلّا والسجلُّ غيرُ فارغ، فيُستهلَك بندٌ أوّلًا. */
+    vm.runInContext(`(function(){
+      var p = pickFresh(["a","b","c"], "t3", 1, true);   /* أوّلُ سحبةٍ لا تدور */
+      pickFresh.commit("t3", p);                          /* بقيَ بندان */
+    })();`, sandbox);
+    const cyc0 = +(store['cyc_t3_osama'] || 0);
+    vm.runInContext('for(var i=0;i<4;i++) pickFresh(["a","b","c"], "t3", 3, true);', sandbox);
+    if (+(store['cyc_t3_osama'] || 0) !== cyc0)
+      E('عدّادُ الدوراتِ يتحرّك بسحبةٍ لم تُثبَّت — فيُعلَن للطفلِ مرورٌ لم يقع');
+    /* وبالتثبيتِ يتحرّك مرّةً واحدة */
+    vm.runInContext('pickFresh.commit("t3", pickFresh(["a","b","c"], "t3", 3, true));', sandbox);
+    if (+(store['cyc_t3_osama'] || 0) !== cyc0 + 1)
+      E('عدّادُ الدوراتِ لا يتحرّك عند التثبيت (' + store['cyc_t3_osama'] + ') — فلا يُقال للطفلِ إنّ البنكَ أُعيد');
+  } catch (e){
+    E('تعذّر تشغيلُ pickFresh للفحص: ' + e.message);
   }
   return out;
 }

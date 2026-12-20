@@ -120,7 +120,7 @@
   .hint{color:var(--muted);font-size:.85rem;margin:2px 4px 0}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
 </style>
-<script src="build-check.js?v=0c1e75b7c5" defer></script>
+<script src="build-check.js?v=83e2c97fe5" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -1261,25 +1261,61 @@ function pickFresh(pool, key, n, defer){
   var seen; try{ seen=JSON.parse(localStorage.getItem(k)||"{}")||{}; }catch(e){ seen={}; }
   var cyc = 0; try{ cyc = +(localStorage.getItem(kc)||0) || 0; }catch(e){}
   var remaining = pool.filter(function(x){ return !seen[x]; });
+  var rolled = false;
   if(remaining.length < n){
-    seen={}; remaining = pool.slice();
-    cyc++; try{ localStorage.setItem(kc, String(cyc)); }catch(e){}
+    seen={}; remaining = pool.slice(); rolled = true;
+    /* ودورانُ الدورةِ يُؤجَّل مع ما أُجِّل: لو عُدَّت الدورةُ هنا والسحبةُ
+       لم تُثبَّت، لعُدَّ على الطفلِ مرورٌ لم يقع. */
+    if(!defer){ cyc++; try{ localStorage.setItem(kc, String(cyc)); }catch(e){} }
   }
+  if(defer){ if(rolled) pickFresh._roll[key] = 1; else delete pickFresh._roll[key]; }
   var pick = shuffle(remaining).slice(0, n);
   if(!defer){
     pick.forEach(function(x){ seen[x]=1; });
     try{ localStorage.setItem(k, JSON.stringify(seen)); }catch(e){}
   }
-  pickFresh.cycle = cyc;              /* ٠ = الدورةُ الأولى */
+  pickFresh.cycle = (defer && rolled) ? cyc + 1 : cyc;   /* ٠ = الدورةُ الأولى */
   return pick;
 }
+/* رايةُ «هذي السحبةُ بدأت دورةً جديدة» — تنتظر التثبيتَ كما ينتظره الوسم.
+   وبدونها كان العيبُ خفيًّا: السحبةُ المؤجَّلةُ تُفرِّغ «ما رأى» في الذاكرةِ
+   وحدَها ولا تُفرِّغه في مخزنِه، فبعد أوّلِ دورةٍ كاملةٍ يبقى المخزنُ ممتلئًا
+   أبدًا، فتُسحَب البنودُ من الحوضِ كلِّه عشوائيًّا بلا طزاجة. */
+pickFresh._roll = {};
 /* يُوسَم ما سُمِع فعلًا — يُنادى عند أوّلِ تشغيلٍ لا عند البناء */
 pickFresh.commit = function(key, keys){
-  var k = "seen_"+key+"_"+who;
-  var seen; try{ seen=JSON.parse(localStorage.getItem(k)||"{}")||{}; }catch(e){ seen={}; }
+  var k = "seen_"+key+"_"+who, kc = "cyc_"+key+"_"+who;
+  var seen = {};
+  if(pickFresh._roll[key]){
+    delete pickFresh._roll[key];                 /* الدورةُ تُفتَح الآنَ لا عند السحب */
+    try{ var c = +(localStorage.getItem(kc)||0) || 0; localStorage.setItem(kc, String(c+1)); }catch(e){}
+  } else {
+    try{ seen=JSON.parse(localStorage.getItem(k)||"{}")||{}; }catch(e){ seen={}; }
+  }
   (keys||[]).forEach(function(x){ seen[x]=1; });
   try{ localStorage.setItem(k, JSON.stringify(seen)); }catch(e){}
 };
+/* ═══ سجلُّ السحباتِ المؤجَّلةِ لأقسامِ الأوراق — ٢٠ ديسمبر ٢٠٢٦ ═════════
+   خبرُ الأب: «أنا قايلٌ لهم يحلّون تمارينَ القراءةِ والاستماعِ — إملاء،
+   قراءة وفهم، حفظ الكلمات، فهم المسموع — بشكلٍ يوميّ».
+   وعليه يُقاس الحوض: ما كان يُستهلَك بفتحِ الصفحةِ لا بحلِّها فإنّه عند
+   الاستعمالِ اليوميِّ يُفرِّغ البنكَ أضعافَ ما يُظَنّ. وفهمُ المسموعِ
+   عولج في ٥ ديسمبر، والقراءةُ اليوم، وبقيَ الإملاءُ وجرعتا المفرداتِ
+   والمسموع: كلُّ تحميلٍ للصفحةِ كان يحرق ثمانيةَ أسطرِ إملاءٍ وبنودَ
+   الجرعتَين، والطفلُ لم يكتب حرفًا.
+   فالسحبُ هنا يؤجَّل، ولا يُثبَّت إلّا مع صفٍّ محفوظ. */
+var __freshPend = {};
+function freshHold(sect, key, keys){
+  (__freshPend[sect] = __freshPend[sect] || []).push([key, (keys||[]).slice()]);
+}
+function freshReset(sect){ __freshPend[sect] = []; }
+function freshCommit(sect){
+  try{
+    var a = __freshPend[sect]; if(!a || !a.length) return;
+    __freshPend[sect] = [];
+    a.forEach(function(p){ pickFresh.commit(p[0], p[1]); });
+  }catch(e){}
+}
 // اختيار قطعة قراءة مختلفة كل مرة — نلفّ على كل القطع ثم نعيد
 /* ═══ دورانُ القطعِ: الفهرسُ لا يُستهلَك إلّا إذا صار ورقةً — ٢٠ ديسمبر ٢٠٢٦ ═══
    بلاغُ الأب: «بالنسبة لقسم القراءة والاستماع، عند الأطفال يقولون القطعة
@@ -3235,8 +3271,15 @@ if(!META[who] || !DATA[who]){
     var easyAll = D.dictation.filter(function(x){ return hardAll.indexOf(x) < 0; });
     var dose = Math.min(dictDose(curLang), hardAll.length, 8);
     if(!easyAll.length){ dose = Math.min(8, hardAll.length); easyAll = D.dictation; }
-    var items = pickFresh(easyAll, "dict_"+curLang, 8 - dose);
-    if(dose) items = items.concat(pickFresh(hardAll, "dict2_"+curLang, dose));
+    freshReset("dict");
+    var _de = pickFresh(easyAll, "dict_"+curLang, 8 - dose, true);
+    freshHold("dict", "dict_"+curLang, _de);
+    var items = _de;
+    if(dose){
+      var _dh = pickFresh(hardAll, "dict2_"+curLang, dose, true);
+      freshHold("dict", "dict2_"+curLang, _dh);
+      items = items.concat(_dh);
+    }
     items = shuffle(items);
     var doseLine = hardAll.length
       ? ('<p class="hint" style="margin-top:-4px">📶 جرعتك اليوم: <b>' + (items.length - dose) +
@@ -3329,17 +3372,17 @@ if(!META[who] || !DATA[who]){
       savedN = Math.max(savedN, n); saved = true;
       var aw = awaySince(aw0);
       /* والقسمةُ على طولِ الورقةِ هنا أيضًا — انظر تعليلَ savePartial */
-      saveScore(ar?"إملاء عربي ✍️":"إملاء إنجليزي ✍️", correct, total, { dur:Math.round((Date.now()-t0)/1000),
+      freshCommit("dict"); saveScore(ar?"إملاء عربي ✍️":"إملاء إنجليزي ✍️", correct, total, { dur:Math.round((Date.now()-t0)/1000),
         missed:missedList(), lang:(ar?"ar":"en"), pid:attId, dose:dose, hard:dose,
         away:aw.away, exits:aw.exits, trusted:(aw.exits===0),
         answered:savedN, partial:(savedN<total), wOk:wOk, wTot:wTot,
         heard:{ c:h.c, t:h.t, n:h.n } });
     }
     var t0=Date.now(), aw0=awaySnap(); wireExitWarn(sec);
-    function maybeSave(){ if(savedN<total && Object.keys(tried).length===total){ savedN=total; saved=true; var dur=Math.round((Date.now()-t0)/1000); var aw=awaySince(aw0); saveScore(ar?"إملاء عربي ✍️":"إملاء إنجليزي ✍️", correct, total, {dur:dur, away:aw.away, exits:aw.exits, trusted:(aw.exits===0), missed:missedList(), lang:(ar?"ar":"en"), pid:attId, dose:dose, hard:dose, heard:heardSum(), wOk:wOk, wTot:wTot}); /* الجرعةُ تُضبَط بالجلسةِ التامّةِ وحدَها: الجزئيّةُ قد تكون سطرًا واحدًا فتُحرّكها بلا دليل */ dictDoseAfter(curLang, correct, total); } }
+    function maybeSave(){ if(savedN<total && Object.keys(tried).length===total){ savedN=total; saved=true; var dur=Math.round((Date.now()-t0)/1000); var aw=awaySince(aw0); freshCommit("dict"); saveScore(ar?"إملاء عربي ✍️":"إملاء إنجليزي ✍️", correct, total, {dur:dur, away:aw.away, exits:aw.exits, trusted:(aw.exits===0), missed:missedList(), lang:(ar?"ar":"en"), pid:attId, dose:dose, hard:dose, heard:heardSum(), wOk:wOk, wTot:wTot}); /* الجرعةُ تُضبَط بالجلسةِ التامّةِ وحدَها: الجزئيّةُ قد تكون سطرًا واحدًا فتُحرّكها بلا دليل */ dictDoseAfter(curLang, correct, total); } }
     /* والقسمةُ على طولِ الورقةِ لا على ما أجاب — نفسُ علّةِ القراءةِ
        وتعليلُها عند savePartial هناك (بلاغُ الأبِ ٩ ديسمبرَ ٢٠٢٦). */
-    function savePartial(){ var n=Object.keys(tried).length; if(n<1||n<=savedN) return;   /* كان ثلاثةً: فدرسٌ أجاب فيه سؤالَين لا يظهر في التقرير أصلًا — بلاغُ الأب «حلّ ٣ دروس وما طلع إلا درسان» */ savedN=n; saved=true; var dur=Math.round((Date.now()-t0)/1000); var aw=awaySince(aw0); saveScore(ar?"إملاء عربي ✍️":"إملاء إنجليزي ✍️", correct, total, {dur:dur, away:aw.away, exits:aw.exits, trusted:(aw.exits===0), missed:missedList(), lang:(ar?"ar":"en"), pid:attId, dose:dose, heard:heardSum(), wOk:wOk, wTot:wTot, answered:n, partial:(n<total)}); }
+    function savePartial(){ var n=Object.keys(tried).length; if(n<1||n<=savedN) return;   /* كان ثلاثةً: فدرسٌ أجاب فيه سؤالَين لا يظهر في التقرير أصلًا — بلاغُ الأب «حلّ ٣ دروس وما طلع إلا درسان» */ savedN=n; saved=true; var dur=Math.round((Date.now()-t0)/1000); var aw=awaySince(aw0); freshCommit("dict"); saveScore(ar?"إملاء عربي ✍️":"إملاء إنجليزي ✍️", correct, total, {dur:dur, away:aw.away, exits:aw.exits, trusted:(aw.exits===0), missed:missedList(), lang:(ar?"ar":"en"), pid:attId, dose:dose, heard:heardSum(), wOk:wOk, wTot:wTot, answered:n, partial:(n<total)}); }
     /* ═══ بلاغ الأب (٧ سبتمبر ٢٠٢٦): «حسن دخل قراءة إنجليزي وإملاء
        إنجليزي قبل شوي، بس ما طلع لي» — وكان محقًّا ═══════════════════
 
@@ -5025,7 +5068,9 @@ if(!META[who] || !DATA[who]){
     var pool = vdPool();
     if(pool.length < 4) return [];
     var G = (typeof EN_GLOSS !== "undefined") ? EN_GLOSS : [];
-    var order = pickFresh(pool.map(function(o){ return o.k; }), "vocab_ctx_en", VD_N);
+    freshReset("vocdose");
+    var order = pickFresh(pool.map(function(o){ return o.k; }), "vocab_ctx_en", VD_N, true);
+    freshHold("vocdose", "vocab_ctx_en", order);
     var byK = {}; pool.forEach(function(o){ byK[o.k] = o; });
     var out = [];
     order.forEach(function(k){
@@ -5229,7 +5274,7 @@ if(!META[who] || !DATA[who]){
       if(answered < 2 || answered <= savedN) return;
       savedN = answered;
       var aw = awaySince(aw0);
-      saveScore(VD_LABEL, correct, answered,
+      freshCommit("vocdose"); saveScore(VD_LABEL, correct, answered,
         { dur:Math.round((Date.now()-t0)/1000), away:aw.away, exits:aw.exits,
           trusted:(aw.exits === 0), pid:attId, lang:"en",
           skills:{ "معنى كلمة من السياق":{ c:correct, t:answered } } });
