@@ -84,7 +84,7 @@
 <!-- عزلُ العباراتِ الرياضيّةِ في نصٍّ عربيّ — نسخةٌ واحدةٌ للصفحتَين -->
 <script src="bidi-iso.js?v=8e5a5879"></script>
 <script src="void-rows.js?v=6bd67f44"></script>
-<script src="build-check.js?v=57ee1e974f" defer></script>
+<script src="build-check.js?v=1559d856a0" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -3944,6 +3944,28 @@ if(CLEAN_OK && document.getElementById("cl")) (function(){
     var w = document.getElementById("cl");
     if(!items){
       var d = CLEAN_DIAG || {};
+      /* ═══ والرفضُ يُخبِر الخادمَ لا الشاشةَ وحدَها — ٢٠ ديسمبرَ ٢٠٢٦ ═══
+         بلاغُ الأب: «ورقةُ قياسٍ عند حسنٍ رجعت نفسُ المشكلة». ففُحِص
+         المنشورُ فإذا هو سليمٌ: وسمُ كلِّ سكربتٍ يطابق محتواه، والبنكُ
+         ثلاثَ عشرةَ قطعةً محجوزةً ومئةً واثنتَي عشرةَ بندًا، والمحجوزُ
+         الطازجُ عند حسنٍ سبعُ قطعٍ وثمانيةٌ وستّون بندًا، وcleanMix تبني
+         أربعين بندًا بلا تعذّر. فالعطبُ ليس فيما يُنشَر.
+         ولم أستطع أن أقطع بما رآه: الرفضُ كان يكتب على الشاشةِ ولا يترك
+         أثرًا في الخادم. فصار يُسجَّل صفُّ أثرٍ (kind="activity") بلا
+         درجةٍ فيه التشخيصُ ورقمُ النسخة — فالمرّةَ القادمةَ يُقرَأ الجوابُ
+         من الصفِّ لا يُستنتَج من الحدس. وهو صفُّ أثرٍ لا درجة: لا يدخل
+         متوسّطًا ولا تشخيصًا، كصفوفِ «فتح القطعة» عند القراءة. */
+      try{
+        if(window.saveScore) saveScore("STEP — ورقةُ قياسٍ 🔬", 0, 0, {
+          kind:"activity", sect:"clean", refused:1,
+          pas:(d.pas||0), gram:(d.gram||0), needPas:(d.needPas||0), needGram:(d.needGram||0),
+          ver:(window.BUILD_VER||""),
+          /* ولا يُذكَر بنكُ القياسِ هنا باسمِه: حارسٌ يَعُدُّ ذِكرَه في هذه
+             الصفحةِ ويمنع الثالثَ لئلّا يتسرّبَ إلى التدريب، وهو محقّ —
+             ورقمُ النسخةِ وعددُ المحجوزِ يكفيان لتمييزِ نسخةٍ قديمة. */
+          reservedInBuild:((window.STEP_READING_LONG||[]).filter(function(p){return p[2]==="clean";}).length)
+        });
+      }catch(e){}
       w.innerHTML = '<div style="background:var(--bg);border:1.5px solid var(--warn);border-radius:12px;'+
         'padding:14px;line-height:2.05">⛔ <b>لا تكفي المادّةُ الطازجةُ لورقةِ قياس.</b><br>'+
         'هذه الورقةُ لا تسحب إلّا ما لم تَرَه قطُّ — ولو مرّةً واحدة.<br>'+
