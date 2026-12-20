@@ -6386,7 +6386,7 @@ function readingPoolPath(){
      يقيس حوضًا أضيقَ ممّا يراه الطفل، فيصيح بلا عطبٍ أو يسكت على عطب. */
   const BANKS = ['reading-bank.js', 'reading-bank2.js', 'reading-long.js', 'step-reading.js',
                  'step-reading-skills.js', 'step-reading-story.js',
-                 'reading-osama.js', 'reading-osama2.js', 'dict-more.js'];
+                 'reading-osama.js', 'reading-osama2.js', 'reading-more.js', 'dict-more.js'];
   const sb = { window:{} }; vm.createContext(sb);
   for (const b of BANKS){
     const bp = path.join(ROOT, b);
@@ -6486,10 +6486,11 @@ function readingPoolPath(){
      ولا يُفحَص بعددِ القطعِ المكتوبةِ بل بما يبقى بعد عتبةِ الطولِ
      والرفعِ — فالعبرةُ بما يصل الطفل. */
   /* والعددُ لكلِّ ابنٍ هو ما عنده اليومَ لا ما نتمنّاه: فالحارسُ يمنع
-     النقصانَ ولا يدّعي بلوغَ الغاية. وأسامةُ بلغ الثلاثين في هذا اليوم،
-     وفهدٌ خمسًا وثلاثين بعد رفعِ قصّةِ فالد المكرّرة (كانت ستًّا وثلاثين).
-     وسعودٌ ورفيفُ ثمانيَ عشرةَ — دون شهرٍ بثلثِه، وهما الدفعةُ التالية. */
-  { const MINP = { saud:18, osama:30, rafeef:18, hasan:16, fahad:35 };
+     النقصانَ ولا يدّعي بلوغَ الغاية. وبلغ الثلاثين في هذا اليومِ أسامةُ
+     ثمّ سعودٌ ورفيف، وفهدٌ خمسٌ وثلاثون بعد رفعِ قصّةِ فالد المكرّرة.
+     ويبقى العربيُّ عند حسنٍ ستَّ عشرةَ — وقسمُه العربيُّ لا يكاد يُفتَح
+     (ورقةٌ واحدةٌ في تسعين يومًا)، فلا يُقدَّم على ما يُحَلّ. */
+  { const MINP = { saud:30, osama:30, rafeef:30, hasan:16, fahad:35 };
     const ARP = { saud:'سعود', osama:'أسامة', rafeef:'رفيف', hasan:'حسن', fahad:'فهد' };
     for (const w in MINP){
       if (!DATA[w]) continue;
