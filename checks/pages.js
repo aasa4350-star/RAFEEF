@@ -6382,8 +6382,11 @@ function readingPoolPath(){
   /* ── البنوكُ تُحمَّل كلُّها ── */
   /* وstep-reading.js معها: قطعُ فهدٍ تأتي منه لا من DATA، فلو استُبدِل
      بقائمةٍ فارغةٍ لمرّ بنكُه كلُّه بلا فحصٍ وهو لا يُرى. */
+  /* وكلُّ بنكٍ يصبُّ في قطعِ القراءةِ يُحمَّل هنا: فحارسٌ ينقصه بنكٌ
+     يقيس حوضًا أضيقَ ممّا يراه الطفل، فيصيح بلا عطبٍ أو يسكت على عطب. */
   const BANKS = ['reading-bank.js', 'reading-bank2.js', 'reading-long.js', 'step-reading.js',
-                 'reading-osama.js', 'dict-more.js'];
+                 'step-reading-skills.js', 'step-reading-story.js',
+                 'reading-osama.js', 'reading-osama2.js', 'dict-more.js'];
   const sb = { window:{} }; vm.createContext(sb);
   for (const b of BANKS){
     const bp = path.join(ROOT, b);
@@ -6473,6 +6476,34 @@ function readingPoolPath(){
 
   const words = s => String(s||'').trim().split(/\s+/).filter(Boolean);
   const MW = W.READING_MINWORDS || {}, MK0 = W.READING_MINKEEP || 16;
+
+  /* ═══ حوضُ القطعِ يحتمل شهرًا كذلك — ٢٠ ديسمبرَ ٢٠٢٦ ═══════════════
+     بلاغُ الأب: «عند الأطفال يقولون القطعة متكرّرة». وعلّتُه شطران:
+     دورانٌ كان يُستهلَك بالرسمِ (عولج في readRotPath)، وحوضٌ ضيّقٌ عند
+     أسامةَ وحدَه: عشرُ قطعٍ في كلِّ لغةٍ وهو يحلُّ ثلاثَ عشرةَ ورقةً في
+     ثلاثين يومًا، فتعود عليه القطعةُ كلَّ عشرةِ أيّامٍ ولو صحَّ الدوران.
+     فصار ثلاثين، والقطعةُ واحدةٌ للورقةِ فذاك شهرٌ بلا إعادة.
+     ولا يُفحَص بعددِ القطعِ المكتوبةِ بل بما يبقى بعد عتبةِ الطولِ
+     والرفعِ — فالعبرةُ بما يصل الطفل. */
+  /* والعددُ لكلِّ ابنٍ هو ما عنده اليومَ لا ما نتمنّاه: فالحارسُ يمنع
+     النقصانَ ولا يدّعي بلوغَ الغاية. وأسامةُ بلغ الثلاثين في هذا اليوم،
+     وفهدٌ خمسًا وثلاثين بعد رفعِ قصّةِ فالد المكرّرة (كانت ستًّا وثلاثين).
+     وسعودٌ ورفيفُ ثمانيَ عشرةَ — دون شهرٍ بثلثِه، وهما الدفعةُ التالية. */
+  { const MINP = { saud:18, osama:30, rafeef:18, hasan:16, fahad:35 };
+    const ARP = { saud:'سعود', osama:'أسامة', rafeef:'رفيف', hasan:'حسن', fahad:'فهد' };
+    for (const w in MINP){
+      if (!DATA[w]) continue;
+      for (const lg of ['en','ar']){
+        const D = DATA[w][lg]; if (!D) continue;
+        const pool = D.pass || (D.passage ? [1] : []);
+        if (!pool.length) continue;              /* لغةٌ لا يُفتَح له فيها قسمٌ أصلًا */
+        if (pool.length < MINP[w])
+          E(F, ARP[w] + '/' + lg + ': حوضُ القراءةِ ' + pool.length + ' قطعةً — ' +
+               'والقطعةُ واحدةٌ للورقةِ فتعود عليه كلَّ ' + pool.length +
+               ' أوراقٍ، والمطلوبُ ' + MINP[w]);
+      }
+    }
+  }
   /* والصمّامُ يُخفَض لابنٍ بعينِه (READING_MINKEEP_BY) — انظر reading-long.js */
   const MKB = W.READING_MINKEEP_BY || {};
   const mkOf = w => (MKB[w] > 0 ? MKB[w] : MK0);

@@ -38,7 +38,17 @@ window.READING_DROP = {
       /* نسخةٌ ثانيةٌ من موضوعٍ في DATA تتشابه معه ٦١٪ — تُرفَع وتبقى الأولى */
       ["Volunteering benefits both the individual and society. It develops new skills", "مكرّرة ٦١٪"],
       /* وثالثةٌ تتشابه ٥٩٪ مع نظيرتِها في DATA */
-      ["Critical thinking is the ability to analyze information and form reasoned", "مكرّرة ٥٩٪"]
+      ["Critical thinking is the ability to analyze information and form reasoned", "مكرّرة ٥٩٪"],
+      /* ═══ قصّةُ فالد مرّتَين — ٢٠ ديسمبرَ ٢٠٢٦ ══════════════════════
+         بلاغُ الأب: «عند الأطفال يقولون القطعة متكرّرة». وظهرت حين ضُمَّت
+         بنوكُ ستيبٍ كلُّها إلى الحارس (كان ينقصه step-reading-skills
+         وstep-reading-story فيقيس حوضًا أضيقَ ممّا يرى الطفل): قصّةُ
+         إبراهيم فالد وتدريعِ الطائرات في step-reading.js مقالةً من ١٦٤
+         كلمة، وفي step-reading-story.js قصّةً من ١٣١ — والقصصُ تُدمَج في
+         STEP_READING، فتصل الابنَ نسختان من حكايةٍ واحدةٍ بمغزًى واحد.
+         فتُرفَع القصيرةُ وتبقى الطويلةُ: هي أوفى، وهي وحدَها فوق عتبةِ
+         الطولِ عند فهد. */
+      ["During the Second World War, a statistician named Abraham Wald", "مكرّرة — تبقى نسخةُ ١٦٤ كلمة"]
     ],
     ar: [
       ["الطاقة المتجدّدة تأتي من مصادر طبيعية", "حفظه — طلبُ الأب"],
@@ -51,6 +61,12 @@ window.READING_DROP = {
     en: [
       ["The library is a quiet place. People read books", "مكرّرة ٦٢٪"],
       ["The camel can live in the desert for many days", "مكرّرة ٦٥٪"]
+    ]
+  },
+  /* وقصّةُ فالد تصل فهدًا من البنكِ نفسِه — فتُرفَع عنه كما رُفِعت عن حسن */
+  fahad: {
+    en: [
+      ["During the Second World War, a statistician named Abraham Wald", "مكرّرة — تبقى نسخةُ ١٦٤ كلمة"]
     ]
   }
 };
