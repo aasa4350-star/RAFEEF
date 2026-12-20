@@ -11,7 +11,7 @@
      ٣. اختبارٌ هجره الجميع: أداةٌ في الموقع لم يفتحها أحدٌ منذ مدّة.
      ٤. جلساتٌ مبتورة: لا اسم اختبار ولا نتيجة.
    ============================================================ */
-const fs = require('fs'), path = require('path');
+const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..');
 
 const URL_ = 'https://kmopkxlhisrwxllagjbu.supabase.co';
@@ -99,6 +99,27 @@ async function run(){
   let rows;
   try { rows = await fetchAll(); }
   catch(e){ return { issues: issues.concat([{ sev:'تنبيه', msg:'تعذّر الوصول إلى القاعدة: ' + e.message }]), rows:0 }; }
+
+  /* ═══ والمبطَلُ لا يُحاسَب عليه الموقع — ٢٠ ديسمبرَ ٢٠٢٦ ═════════════
+     أُبطِل صفٌّ بطلبِ الأب، فبقي هذا الفحصُ أحمرَ عليه: يقرأ من القاعدةِ
+     رأسًا ولا يمرُّ على void-rows.js كما تمرُّ صفحاتُ الموقع. فحارسٌ
+     يحاسب على ما أسقطه الموقعُ عمدًا يصيح بلا عطب، ومن صاح بلا عطبٍ
+     عُلِّم أن يُسكَت. فيُحمَّل القائمةَ ويطرحُها كما يطرحها التقرير. */
+  let voided = 0;
+  try {
+    const vs = fs.readFileSync(path.join(ROOT, 'void-rows.js'), 'utf8');
+    const box = { window:{} }; vm.createContext(box);
+    vm.runInContext(vs, box);
+    const VR = box.window.VoidRows;
+    if (VR && typeof VR.strip === 'function'){
+      const before = rows.length;
+      rows = VR.strip(rows);
+      voided = before - rows.length;
+    }
+  } catch(e){
+    issues.push({ sev:'تنبيه', msg:'تعذّر تحميل قائمةِ المبطَل: ' + e.message });
+  }
+  if (voided) issues.push({ sev:'معلومة', msg: voided + ' صفًّا مُبطَلًا طُرِح من الفحص (void-rows.js)' });
 
   /* ١) هل بلغنا السقف؟ */
   if (rows.length >= PAGE)
