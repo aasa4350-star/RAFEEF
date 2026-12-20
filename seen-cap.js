@@ -233,11 +233,54 @@
 
   function forget(q){ delete counts[keyOf(q)]; }
 
+  /* ═══ إصلاحُ سجلٍّ أنفقَ ما لم يُحفَظ — ٢٠ ديسمبرَ ٢٠٢٦ ═══════════════
+     بلاغُ الأب وصورةُ شاشتِه: لوحُ ورقةِ القياسِ عند حسنٍ يقول «المحجوزُ
+     الطازجُ الآن: ١ قطعةً و٥٠ بندَ تراكيب»، والخادمُ يقول سبعَ قطعٍ
+     وثمانيةً وستّين. والورقةُ تحتاج قطعتَين، فتُرفَض.
+
+     وعلّتُه أنّ markShown كان يَسِم عند الرسمِ لا عند الحفظ، فكلُّ ضغطةٍ
+     على «ابدأ» تُركَت بلا إجابةٍ أنفقَت قطعتَين على الجهازِ وحدَه. وقد
+     أُصلِح التأجيلُ في ١٩ ديسمبر، لكنّه أوقف النزيفَ ولم يُداوِ ما سبق:
+     ستُّ قطعٍ وثمانيةَ عشرَ بندًا محبوسةٌ في سجلِّ جهازِه بلا ورقةٍ
+     واحدةٍ تقابلها.
+
+     والإصلاحُ ممكنٌ بدقّةٍ لأنّ كلَّ صفٍّ في الخادمِ يحمل مفاتيحَ ما
+     عُرِض فيه (seenKeys): فتُنسى عدّاداتُ المفاتيحِ المعطاةِ كلِّها، ثمّ
+     تُفَكُّ أختامُ الأوراقِ التي تخصُّها (pids) فيُعاد دمجُها من الخادم.
+     فيعود العدُّ إلى ما تشهد به أوراقٌ محفوظةٌ لا أكثرَ ولا أقلّ.
+
+     ⚠️ ولا يُمَسُّ إلّا ما يُعطى من مفاتيح: المدعوُّ يمرّر مفاتيحَ
+     المحجوزِ وحدَه، فلا يُصفَّر سجلُّ التدريبِ ولا يُعاد على الابنِ ما
+     قاسَه فعلًا. ويُرَدُّ ما تغيّر ليُعرَض ويُقاس. */
+  function rebuild(keys, rows){
+    var want = {}, i;
+    for(i = 0; i < (keys || []).length; i++) want[keys[i]] = 1;
+    var before = 0;
+    for(var k in want) if(counts[k]) before += counts[k];
+    /* ١) تُنسى عدّاداتُ هذي المفاتيحِ وحدَها */
+    for(var k2 in want) delete counts[k2];
+    /* ٢) وتُفَكُّ أختامُ الأوراقِ التي عرضَت شيئًا منها */
+    var freed = 0;
+    (rows || []).forEach(function(r){
+      var m = (r && r.meta) || r || {};
+      var id = m.pid || m.cid, ks = m.seenKeys;
+      if(!id || !ks || !ks.length || !pids[id]) return;
+      for(var j = 0; j < ks.length; j++) if(want[ks[j]]){ delete pids[id]; freed++; return; }
+    });
+    save();
+    /* ٣) ويُعاد الدمجُ فيُبنى العدُّ من الأوراقِ المحفوظةِ وحدَها */
+    var merged = merge(rows);
+    var after = 0;
+    for(var k3 in want) if(counts[k3]) after += counts[k3];
+    return { keys:Object.keys(want).length, before:before, after:after, papers:freed, merged:merged };
+  }
+
   window.SeenCap = {
     CAP: CAP, forget: forget,
     init: function(w){ who = String(w || ""); LS = "rafeef_seen_" + who; load(); },
     merge: merge, count: count, pick: pick, fresh: fresh, MAX_KEYS: MAX_KEYS, claim: claim,
     markShown: markShown, sessionKeys: sessionKeys, visitKeys: visitKeys, startSession: startSession,
+    rebuild: rebuild,
     keyOf: keyOf,
     stats: function(){ var n=0, c2=0; for(var k in counts){ n++; if(counts[k]>=CAP) c2++; } return { keys:n, atCap:c2 }; }
   };

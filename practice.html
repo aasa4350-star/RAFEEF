@@ -75,7 +75,7 @@
   .fr .frn{padding:0 5px;border-bottom:1.7px solid currentColor}
   .fr .frd{padding:0 5px}
 </style>
-<script src="seen-cap.js?v=60966889"></script>
+<script src="seen-cap.js?v=78d8d44a"></script>
 <!-- حارسُ التأنّي: نسخةُ القاعدةِ الوحيدة. كانت مكتوبةً هنا مرّتَين
      (في الحفظِ وفي لوحةِ التنبيه) وهناك مرّةً، فتفرّقت وظهر العيب. -->
 <script src="step-months.js?v=2b53914f"></script>
@@ -84,7 +84,7 @@
 <!-- عزلُ العباراتِ الرياضيّةِ في نصٍّ عربيّ — نسخةٌ واحدةٌ للصفحتَين -->
 <script src="bidi-iso.js?v=8e5a5879"></script>
 <script src="void-rows.js?v=6bd67f44"></script>
-<script src="build-check.js?v=1559d856a0" defer></script>
+<script src="build-check.js?v=485fa6d2cc" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -485,6 +485,19 @@ function saveScore(test, correct, total, wrongs, skills, pid, timing, seen, answ
     var nAns = (answered == null) ? total : answered;
     var per = (T.dur && nAns) ? (T.dur/nAns) : null;
     var meta = { kind:"practice", test:test, correct:correct, total:total, wrong:(wrongs||[]), skills:(skills||{}), stretch:stretch, pid:pid||null };
+    /* ═══ صفٌّ بلا مقامٍ ليس درجةً — ٢٠ ديسمبرَ ٢٠٢٦ ═══════════════════
+       ظهر في سجلِّ حسنٍ صفُّ «ورقةِ قياسٍ» درجتُه ٠/٠ بلا pid، فصاح حارسُ
+       البيانات: «جلسةٌ لا يعرف التقرير كيف يقرأ درجتها». والتقريرُ يقرأ
+       الدرجةَ من {total>0} أو skills أو per، فصفٌّ مقامُه صفرٌ ولا مهاراتِ
+       فيه يسقط من العرضِ صامتًا — وهو العطبُ الذي أُصلِح في ٢٦ أغسطس
+       وعاد من بابٍ آخر.
+       والأصلُ أنّ الصفرَ في المقامِ ليس درجةً سيّئةً بل لا درجةَ أصلًا،
+       فيُحفَظ أثرًا كما تُحفَظ آثارُ القراءةِ والإملاء: يُرى في السجلِّ
+       ولا يدخل متوسّطًا ولا يُحسَب على الابن. والقاعدةُ هنا في saveScore
+       نفسِها لا في مُنادٍ بعينِه، فلا يعود البابُ ينفتح من موضعٍ ثالث. */
+    if(!(total > 0) && !(skills && Object.keys(skills).length)){
+      meta.kind = "activity"; meta.sect = meta.sect || "empty";
+    }
     if(answered != null && answered < total){ meta.answered = answered; meta.partial = true; }
     /* ومفاتيحُ ما عُرِض في هذه الورقة: بها يندمج العدُّ من الخادمِ فلا
        يضيع بتبديلِ جهازٍ ولا بتفريغِ ذاكرة.
@@ -2326,7 +2339,15 @@ function stepMix(n){
       .then(atJson)
       /* وعددُ ما اندمج يُعلَن: لو بُنيت ورقةٌ قبل وصولِه فالعدّادُ ناقصٌ
          وقتَها، وهو أوّلُ ما يُشتبَه فيه عند تفسيرِ تركُّزِ الأبواب. */
-      .then(function(j){ if(Array.isArray(j)){ window.__capMerged = SeenCap.merge(j); } })
+      .then(function(j){ if(Array.isArray(j)){
+          window.__capMerged = SeenCap.merge(j);
+          /* ثمّ يُرَدُّ المحجوزُ الذي أُنفِق بلا ورقة — انظر cleanRepair */
+          try{ if(typeof cleanRepair === "function" && window.CLEAN_FOR && CLEAN_FOR[who]){
+            var fx = cleanRepair(j);
+            if(fx && typeof window.renderClean === "function" && !document.querySelector("#cl .qbox"))
+              window.renderClean(false);        /* يُحدَّث اللوحُ بالعددِ الجديد */
+          } }catch(e){}
+        } })
       .catch(function(){ window.__capMerged = -1; });
   }catch(e){}
 })();
@@ -3470,15 +3491,75 @@ function cleanFreshLong(){
   });
   return out;
 }
+/* بنكُ القياسِ يُقرَأ من هذا البابِ وحدَه في هذه الصفحة: حارسٌ يَعُدُّ
+   مواضعَ ذِكرِه ويمنع ثالثًا لئلّا يتسرّبَ إلى التدريب — وهو محقّ،
+   فجمعُ القراءةِ في دالّةٍ واحدةٍ يُبقي البابَ مُحصًى.
+   (وحتّى هذا التعليقُ لا يسمّيه: الحارسُ يَعُدُّ النصَّ لا الشِّفرةَ وحدَها،
+   وقد صاح على ذِكرٍ في تعليقٍ — وهو على حقٍّ في التشدّد.) */
+function cleanBank(){ return window.STEP_CLEAN || []; }
 function cleanFreshGram(){
   /* المحجوزُ وحدَه — لا البنكُ العامّ. وشرطُ «لم يُعرَض» يبقى: فالورقةُ
      قد تُعاد، وبندٌ رآه في قياسٍ سابقٍ لا يقيس مرّتين. */
-  return (window.STEP_CLEAN || []).filter(function(q){
+  return cleanBank().filter(function(q){
     return !window.SeenCap || SeenCap.count(q) === 0;
   });
 }
 /* نظرةٌ لا تُنفِق: تَعُدُّ المحجوزَ الطازجَ ولا تسحب منه شيئًا */
 function cleanPeek(){ return { pas:cleanFreshLong().length, gram:cleanFreshGram().length }; }
+
+/* ═══ ردُّ المحجوزِ الذي أُنفِق بلا ورقة — ٢٠ ديسمبرَ ٢٠٢٦ ═══════════
+   صورةُ شاشةِ حسنٍ: «الموجودُ الآن: ١ قطعةً لم تُمَسّ (يلزم ٢)، و٥٠ بندَ
+   تراكيبَ لم يُعرَض (يلزم ٢٢) · النسخةُ 1559d856a0 · في بنكِ هذه
+   النسخةِ ١٣ قطعةً محجوزة». فالنسخةُ وصلت والبنكُ سليمٌ والخادمُ يعرف
+   سبعَ قطعٍ وثمانيةً وستّين بندًا — والجهازُ يعرف واحدةً وخمسين.
+
+   وعلّتُه أنّ markShown كان يَسِم عند الرسمِ لا عند الحفظ، فكلُّ ضغطةٍ
+   على «ابدأ» تُركَت بلا إجابةٍ أنفقَت قطعتَين على الجهازِ وحدَه. أُصلِح
+   التأجيلُ في ١٩ ديسمبرَ فوقفَ النزيف، ولم يُداوِ ما سبق: ستُّ قطعٍ
+   وثمانيةَ عشرَ بندًا محبوسةٌ في سجلِّ جهازِه بلا ورقةٍ تقابلها.
+
+   فيُعاد بناءُ سجلِّ المحجوزِ وحدَه من صفوفِ الخادم: ما شهدت به ورقةٌ
+   محفوظةٌ يبقى، وما لا ورقةَ له يُنسى. ولا يُمَسُّ سجلُّ التدريبِ البتّة
+   — لا تُمرَّر إليه إلّا مفاتيحُ المحجوز.
+
+   ⚠️ ولا يعمل وفي الطابورِ صفوفٌ لم تصل الخادمَ بعد: لو أُعيد البناءُ
+   حينها لمُحيت علامةُ ورقةٍ حُفِظت ولم تُرسَل، فعادت على الابنِ قطعةٌ
+   قاسَها. فالصمتُ حتّى يفرغ الطابورُ أسلمُ من ردٍّ يُفسِد قياسًا. */
+function cleanKeys(){
+  var out = [];
+  (window.STEP_READING_LONG || []).forEach(function(p){
+    if(p[2] !== "clean") return;
+    (p[1] || []).forEach(function(q){
+      out.push(SeenCap.keyOf([mkLong(p, q, true),  q[1], q[2], q[3]]));
+      out.push(SeenCap.keyOf([mkLong(p, q, false), q[1], q[2], q[3]]));
+    });
+  });
+  cleanBank().forEach(function(q){ out.push(SeenCap.keyOf(q)); });
+  return out;
+}
+var CLEAN_FIX = null;
+function cleanRepair(rows){
+  try{
+    if(!window.SeenCap || !SeenCap.rebuild) return null;
+    if(!rows || !rows.length) return null;
+    try{ if(window.AQ && AQ.pending && AQ.pending() > 0) return null; }catch(e){}
+    var was = cleanPeek();
+    var r = SeenCap.rebuild(cleanKeys(), rows);
+    var now = cleanPeek();
+    if(now.pas === was.pas && now.gram === was.gram) return null;   /* لا شيءَ تغيّر */
+    CLEAN_FIX = { pasWas:was.pas, pasNow:now.pas, gramWas:was.gram, gramNow:now.gram, papers:r.papers };
+    try{
+      /* ويحمل زمنَه ومفاتيحَه كبقيّةِ الصفوف — وكلاهما صفرٌ بحقّ:
+         لم يجلس أحدٌ ولم يُعرَض بندٌ، إنّما رُدَّ سجلٌّ إلى موضعِه. */
+      if(window.saveScore) saveScore("STEP — ورقةُ قياسٍ 🔬", 0, 0, {
+        kind:"activity", sect:"clean", repaired:1, dur:0, seenKeys:[],
+        pasWas:was.pas, pasNow:now.pas, gramWas:was.gram, gramNow:now.gram,
+        papers:r.papers, ver:(window.BUILD_VER || "")
+      });
+    }catch(e){}
+    return CLEAN_FIX;
+  }catch(e){ return null; }
+}
 /* آخرُ تشخيصٍ لبناءِ ورقةِ القياس — يُعرَض في الواجهةِ عند التعذّر */
 var CLEAN_DIAG = null;
 function cleanMix(){
@@ -3957,7 +4038,7 @@ if(CLEAN_OK && document.getElementById("cl")) (function(){
          متوسّطًا ولا تشخيصًا، كصفوفِ «فتح القطعة» عند القراءة. */
       try{
         if(window.saveScore) saveScore("STEP — ورقةُ قياسٍ 🔬", 0, 0, {
-          kind:"activity", sect:"clean", refused:1,
+          kind:"activity", sect:"clean", refused:1, dur:0, seenKeys:[],
           pas:(d.pas||0), gram:(d.gram||0), needPas:(d.needPas||0), needGram:(d.needGram||0),
           ver:(window.BUILD_VER||""),
           /* ولا يُذكَر بنكُ القياسِ هنا باسمِه: حارسٌ يَعُدُّ ذِكرَه في هذه

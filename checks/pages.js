@@ -1540,12 +1540,19 @@ function pacePath(){
     }
     if (calls.length < 3)
       E(f, 'مواضعُ الحفظِ أقلُّ من ثلاثةٍ (' + calls.length + ') — فموضعٌ حُذِف، والحفظُ عند الإكمالِ وعند المغادرةِ وعند الجزءِ الناقص');
-    const noT = calls.filter(c => !/__timing\(\)/.test(c));
+    /* ⚠️ وصفوفُ الأثرِ (kind:"activity") تُستثنى: ليست جلساتٍ تُقاس بل
+       آثارًا تُخبِر الأبَ بما وقع — رفضُ ورقةِ القياسِ وردُّ سجلِّها
+       (٢٠ ديسمبرَ ٢٠٢٦). ولا زمنَ لها لأنّه لم يجلس أحد، ولا مفاتيحَ
+       لأنّه لم يُعرَض بندٌ، وتمريرُ أرقامٍ لا معنى لها أسوأُ من تركِها.
+       وهي مستثناةٌ من كلِّ متوسّطٍ أصلًا، كصفوفِ «فتح القطعة» في القراءة.
+       والشرطُ يبقى كاملًا على كلِّ صفٍّ يحمل درجة. */
+    const graded = calls.filter(c => !/kind:\s*"activity"/.test(c));
+    const noT = graded.filter(c => !/__timing\(\)/.test(c));
     if (noT.length)
-      E(f, 'الزمنُ لا يُمرَّر في كلّ مواضع الحفظ (' + noT.length + ' من ' + calls.length + ') — جلسةٌ تُحفظ بلا زمنٍ تمرّ بلا فحص');
-    const noS = calls.filter(c => !/__seen/.test(c));
+      E(f, 'الزمنُ لا يُمرَّر في كلّ مواضع الحفظ (' + noT.length + ' من ' + graded.length + ') — جلسةٌ تُحفظ بلا زمنٍ تمرّ بلا فحص');
+    const noS = graded.filter(c => !/__seen/.test(c));
     if (noS.length)
-      E(f, 'مفاتيحُ الورقةِ لا تُمرَّر في كلّ مواضع الحفظ (' + noS.length + ' من ' + calls.length + ') — فالصفُّ يحمل مفاتيحَ لوحةٍ غيرِ لوحتِه');
+      E(f, 'مفاتيحُ الورقةِ لا تُمرَّر في كلّ مواضع الحفظ (' + noS.length + ' من ' + graded.length + ') — فالصفُّ يحمل مفاتيحَ لوحةٍ غيرِ لوحتِه');
   }
   if (!/meta\.trusted = false; meta\.why =/.test(src))
     E(f, 'الجلسةُ المتسرّعةُ لا تُوسَم — ستدخل المتوسّط');
@@ -12688,8 +12695,12 @@ function cleanBankPath(){
   const ph = fs.readFileSync(path.join(ROOT, PF), 'utf8');
   if (srcAt(ph, LF) < 0) E(PF, 'لا تُحمّل ' + LF + ' — فورقةُ القياسِ بلا تراكيب');
   const refs = (ph.match(/STEP_CLEAN/g) || []).length;
+  /* ⚠️ وموضعُ القراءةِ الثاني صار دالّةَ وصولٍ واحدةً (cleanBank) بدل
+     القراءةِ المباشرةِ داخلَ cleanFreshGram — ٢٠ ديسمبرَ ٢٠٢٦، حين لزم
+     أن تُقرَأ مفاتيحُ البنكِ كلِّها لردِّ سجلٍّ أُنفِق بلا ورقة. والحصرُ
+     بها أضيقُ لا أوسع: بابٌ واحدٌ يُقرَأ منه البنكُ، وما عداه يُمسَك. */
   const okRefs = /var CLEAN_OK = !!\(CLEAN_FOR\[who\] && window\.STEP_CLEAN/.test(ph) &&
-                 /return \(window\.STEP_CLEAN \|\| \[\]\)\.filter/.test(ph);
+                 /function cleanBank\(\)\{ return window\.STEP_CLEAN \|\| \[\]; \}/.test(ph);
   if (!okRefs) E(PF, 'مواضعُ STEP_CLEAN ليست موضعَي الحجزِ المعروفَين — فراجِع إلى أين ذهب');
   if (refs > 2)
     E(PF, 'STEP_CLEAN مذكورٌ ' + refs + ' مرّاتٍ لا مرّتين — والمحجوزُ يُحجَز بالفصلِ، فذِكرٌ ثالثٌ قد يكون تسرُّبًا إلى التدريب');
@@ -12778,6 +12789,84 @@ function longKeyPath(){
      إلّا بسؤالِه. فصار الرفضُ يُسجِّل صفَّ أثرٍ فيه التشخيصُ ورقمُ النسخة. */
   if (!/refused:1/.test(src) || !/sect:"clean"/.test(src))
     E('رفضُ ورقةِ القياسِ لا يُسجَّل في الخادم — فلا يبقى منه أثرٌ يُقرَأ، ويُستنتَج العطبُ بالحدس');
+
+  /* ═══ وردُّ المحجوزِ الذي أُنفِق بلا ورقة — ٢٠ ديسمبرَ ٢٠٢٦ ═════════
+     صورةُ شاشةِ حسن: «١ قطعةً (يلزم ٢) و٥٠ بندًا · النسخةُ 1559d856a0 ·
+     في بنكِ هذه النسخةِ ١٣ قطعة» — فالنسخةُ وصلت والبنكُ سليمٌ والخادمُ
+     يعرف سبعًا وثمانيةً وستّين. والفرقُ علاماتٌ وسمَها الجهازُ عند الرسمِ
+     قبل إصلاحِ ١٩ ديسمبرَ ولم تصر أوراقًا. فيُعاد بناءُ سجلِّ المحجوزِ
+     وحدَه من صفوفِ الخادم. */
+  if (!/function cleanRepair\(rows\)/.test(src) || !/SeenCap\.rebuild\(cleanKeys\(\), rows\)/.test(src))
+    E('لا يُرَدُّ المحجوزُ الذي أُنفِق بلا ورقة — فالإصلاحُ أوقفَ النزيفَ ولم يُداوِ ما سبق');
+  if (!/cleanRepair\(j\)/.test(src))
+    E('ردُّ المحجوزِ لا يُنادى بعد دمجِ صفوفِ الخادم — فلا يعمل أبدًا');
+  if (!/AQ\.pending\(\) > 0\) return null;/.test(src))
+    E('ردُّ المحجوزِ يعمل والطابورُ فيه صفوفٌ لم تصل — فتُمحى علامةُ ورقةٍ حُفِظت ولم تُرسَل، فتعود على الابنِ قطعةٌ قاسَها');
+  if (!/repaired:1/.test(src))
+    E('ردُّ المحجوزِ لا يترك أثرًا في الخادم — فلا يُعرَف أوقعَ أم لا');
+
+  /* ═══ وصفٌّ بلا مقامٍ ليس درجةً — ٢٠ ديسمبرَ ٢٠٢٦ ═══════════════════
+     ظهر في سجلِّ حسنٍ صفُّ «ورقةِ قياسٍ» ٠/٠ بلا pid فصاح حارسُ البيانات:
+     «جلسةٌ لا يعرف التقرير كيف يقرأ درجتها» — والتقريرُ يقرأ الدرجةَ من
+     {total>0} أو skills أو per، فصفٌّ مقامُه صفرٌ يسقط صامتًا. والقاعدةُ
+     في saveScore نفسِها لا في مُنادٍ بعينِه، فلا ينفتح البابُ من ثالث. */
+  if (!/if\(!\(total > 0\) && !\(skills && Object\.keys\(skills\)\.length\)\)\{/.test(src) ||
+      !/meta\.kind = "activity";/.test(src))
+    E('صفٌّ بمقامٍ صفرٍ يُحفَظ درجةً — فيسقط من التقريرِ صامتًا، وهو العطبُ الذي أُصلِح في ٢٦ أغسطس');
+  {
+    const a = src.indexOf('function cleanKeys(){');
+    const b = src.indexOf('\n}', a);
+    const body = (a >= 0 && b > a) ? src.slice(a, b) : '';
+    if (!body) E('متنُ cleanKeys غيرُ مقروء');
+    else {
+      if (!/p\[2\] !== "clean"/.test(body))
+        E('مفاتيحُ الردِّ تشمل غيرَ المحجوز — فيُصفَّر سجلُّ التدريبِ وتعود عليه موادُّه');
+      if (!/mkLong\(p, q, true\)/.test(body) || !/mkLong\(p, q, false\)/.test(body))
+        E('مفاتيحُ الردِّ تبني صيغةً واحدةً من مفتاحَي القطعة — فيبقى الآخرُ ويُقصيها بعد الردّ');
+    }
+  }
+
+  /* ═══ ويُشغَّل الردُّ نفسُه على سجلٍّ معلومِ الجواب ═══════════════════ */
+  try {
+    const sc = fs.readFileSync(path.join(ROOT, 'seen-cap.js'), 'utf8');
+    if (!/function rebuild\(keys, rows\)/.test(sc))
+      E('SeenCap بلا rebuild — ولا سبيلَ لردِّ سجلٍّ أُنفِق بلا ورقة');
+    else {
+      const vm = require('vm');
+      const store = {};
+      const box = {
+        window: {},
+        localStorage: {
+          getItem: k => (k in store ? store[k] : null),
+          setItem: (k, v) => { store[k] = String(v); },
+          removeItem: k => { delete store[k]; }
+        },
+        Math, JSON, Date, String, Object, Array
+      };
+      vm.createContext(box);
+      vm.runInContext(sc, box);
+      const S = box.window.SeenCap;
+      S.init('t');
+      const rows = [ { meta:{ pid:'p1', seenKeys:['R1','R2'] } },
+                     { meta:{ pid:'p2', seenKeys:['R3','R4'] } } ];
+      S.merge(rows);
+      /* ضررٌ محلّيٌّ: محجوزانِ أُنفِقا بلا ورقة · ومفتاحُ تدريبٍ لا يُمَسّ */
+      const raw = JSON.parse(store['rafeef_seen_t']);
+      raw.c['R5'] = 1; raw.c['R6'] = 1; raw.c['TRAIN'] = 2;
+      store['rafeef_seen_t'] = JSON.stringify(raw);
+      S.init('t');
+      S.rebuild(['R1','R2','R3','R4','R5','R6'], rows);
+      const c = JSON.parse(store['rafeef_seen_t']).c;
+      if (!(c.R1 === 1 && c.R2 === 1 && c.R3 === 1 && c.R4 === 1))
+        E('الردُّ يمحو علاماتٍ تشهد بها أوراقٌ محفوظة — فتعود على الابنِ مادّةٌ قاسَها');
+      if (c.R5 || c.R6)
+        E('الردُّ يُبقي علاماتٍ لا ورقةَ لها — وهي عينُ ما جاء يردُّه');
+      if (c.TRAIN !== 2)
+        E('الردُّ يمسُّ سجلَّ التدريبِ — ولا يُمَسُّ إلّا ما يُعطى من مفاتيحِ المحجوز');
+    }
+  } catch (e){
+    E('تعذّر تشغيلُ ردِّ المحجوزِ للفحص: ' + e.message);
+  }
   {
     const i = src.indexOf('refused:1');
     const near = i > 0 ? src.slice(Math.max(0, i - 400), i + 500) : '';
