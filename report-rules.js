@@ -377,6 +377,9 @@
          تسخينًا قبل التمرين — ٢٠ ديسمبرَ ٢٠٢٦. */
       { re: /^\s*\u062A\u0648\u0635\u064A\u0644\s+\u0625\u0646\u062C\u0644\u064A\u0632\u064A\s*\u0648\s*\d+/,
         as: "\u062A\u0648\u0635\u064A\u0644 \uD83D\uDD17", unit: true },
+      /* و«كتابة إنجليزي و3 ✍️»: ورقةُ الكتابةِ الموجَّهةِ للوحدة */
+      { re: /^\s*\u0643\u062A\u0627\u0628\u0629\s+\u0625\u0646\u062C\u0644\u064A\u0632\u064A\s*\u0648\s*\d+/,
+        as: "\u0643\u062A\u0627\u0628\u0629 \u270D\uFE0F", unit: true },
       /* والتربيةُ الإسلاميّةُ كذلك: طلبُ الأب (٢ نوفمبر ٢٠٢٦) ومعه
          صورةُ لوحتِه: «الإسلامية عند أسامة — اجمعها في خانة وحدة».
          وهي عنده إحدى عشرةَ وحدةً وشاملٌ، واحدٌ وستّون صفًّا في اثنَي
@@ -1112,24 +1115,38 @@
 
     studyUnits: function(rows, student){
       var self = this;
-      var byUnit = {}, miss = {}, nMemo = 0, nSent = 0, nPair = 0, tag = null, last = 0;
+      var byUnit = {}, miss = {}, nMemo = 0, nSent = 0, nPair = 0, nWrite = 0, tag = null, last = 0;
+      var texts = [];                     /* ما كتبه بيدِه — يقرؤه أبوه بعينِه */
       (rows || []).forEach(function(r){
         var m = (r && r.meta) || {};
         if (student && r.student !== student) return;
-        if (m.mode !== "memo" && m.mode !== "sentences" && m.mode !== "pair") return;
+        if (m.mode !== "memo" && m.mode !== "sentences" && m.mode !== "pair" && m.mode !== "write") return;
         if (typeof m.total !== "number" || m.total <= 0) return;
         var id = m.unit || "—";
         var u = byUnit[id] || (byUnit[id] = { id:id, title:m.unitTitle || self.studyUnitName(id),
                                               memo:{n:0,c:0,t:0}, sent:{n:0,c:0,t:0},
-                                              pair:{n:0,c:0,t:0}, last:0 });
+                                              pair:{n:0,c:0,t:0}, write:{n:0,c:0,t:0}, last:0 });
         if (m.unitTitle) u.title = m.unitTitle;
-        var k = (m.mode === "memo") ? u.memo : (m.mode === "pair" ? u.pair : u.sent);
+        var k = (m.mode === "memo") ? u.memo
+              : (m.mode === "pair") ? u.pair
+              : (m.mode === "write") ? u.write : u.sent;
         k.n++; k.c += (m.correct || 0); k.t += m.total;
-        if (m.mode === "memo") nMemo++; else if (m.mode === "pair") nPair++; else nSent++;
+        if (m.mode === "memo") nMemo++;
+        else if (m.mode === "pair") nPair++;
+        else if (m.mode === "write") nWrite++;
+        else nSent++;
         if (m.tag) tag = m.tag;
         var ts = Date.parse((m.at || r.created_at) || "") || 0;
         if (ts > u.last) u.last = ts;
         if (ts > last) last = ts;
+        /* ═══ نصُّ الكتابةِ يُرفَع كما كُتِب ═══════════════════════════
+           درجةُ الكتابةِ درجةُ شكلٍ لا معنًى — فلو عُرِضت وحدَها لقال
+           الأبُ «ثمانيةٌ من تسعة» وهو لم يقرأ جملةً واحدة. فيُرفَع
+           النصُّ ليحكم فيه بعينِه، وهو كلُّ المقصودِ من الباب. */
+        if (m.mode === "write" && m.text)
+          texts.push({ unit:id, title:(m.unitTitle || self.studyUnitName(id)), text:String(m.text),
+                       at: Date.parse((m.at || r.created_at) || "") || 0,
+                       right:(m.correct || 0), total:m.total, missing:(m.missing || []) });
         /* الكلمةُ تُعدّ مرّةً لكلِّ جولةٍ أخطأ فيها — فالتكرارُ هو الدلالة */
         (m.missed || []).forEach(function(w){ if(w) miss[w] = (miss[w] || 0) + 1; });
       });
@@ -1138,8 +1155,9 @@
       if (!units.length) return null;
       var hard = Object.keys(miss).map(function(w){ return { w:w, n:miss[w] }; })
         .sort(function(a, b){ return b.n - a.n || a.w.localeCompare(b.w); });
+      texts.sort(function(a, b){ return b.at - a.at; });
       return { units:units, hard:hard, memoRounds:nMemo, sentRounds:nSent, pairRounds:nPair,
-               tag:tag, last:last };
+               writeRounds:nWrite, texts:texts.slice(0, 3), tag:tag, last:last };
     }
   };
 })(window);

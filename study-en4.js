@@ -288,6 +288,160 @@ function partSaver(label, pid){
     home();
   }
 
+  /* ════════ ✍️ اكتب ════════
+     الفكرةُ الثانيةُ من الثلاثِ التي طلبها الأب: ورقةُ كتابةٍ لكلِّ وحدة.
+     موادُّها في write-guided.js — سؤالٌ وكلماتٌ ملزِمةٌ من الوحدةِ نفسِها
+     وبداياتُ جملٍ ونموذجٌ للمقارنة.
+
+     وما يُقاس يُقال باسمِه: الحاسوبُ يَعُدُّ الكلماتِ الملزِمةَ وشكلَ
+     الجُمَل — عددَها، وأن تبدأ بحرفٍ كبيرٍ وتنتهيَ بعلامة، وألّا تكون
+     كلمتَين. أمّا المعنى وصحّةُ التركيبِ فلا يحكم فيهما برنامج، ولذلك
+     يُحفَظ نصُّ ما كتبه ليقرأه أبوه في التقرير. ومن قيل له «١٠٠٪» وهو
+     يكتب جملًا مكسورةً فقد غُشَّ — فاسمُ الدرجةِ هنا «درجةُ الشكل». */
+  function wgOf(id){ var b = window.WRITE_GUIDED || {}; return (b[TAG()] || {})[id] || null; }
+
+  /* ويُقسَّم بلا نظرٍ خلفيٍّ ((?<=…)): بعضُ أجهزةِ البيتِ قديمةٌ لا تعرفه،
+     وخطأُ صياغةٍ في تعبيرٍ نمطيٍّ يُسقِط الملفَّ كلَّه عند التحميل — فلا
+     «احفظ» ولا «ثبّت» ولا «جمل» لأحدٍ من الأربعة. */
+  function wgSents(t){
+    return (String(t || "").replace(/\s+/g, " ").match(/[^.!?]+[.!?]*/g) || [])
+      .map(function(s){ return s.trim(); }).filter(Boolean);
+  }
+  /* والكلمةُ تُقبَل بتصريفِها: من كتب working out وقد طُلب work out لم
+     يُخطئ، فالمقصودُ أن يستعملها لا أن ينسخها حرفًا بحرف. */
+  function wgHas(text, w){
+    /* والتصريفُ يُقبَل على كلِّ كلمةٍ من العبارةِ لا على آخرِها وحدَها:
+       «work out» المطلوبةُ تُقبَل من «working out» — وأوّلُ صياغةٍ كانت
+       تسمح باللاحقةِ في الآخرِ فقط فردَّتها، وهي الصورةُ الأشيعُ في
+       كتابةِ الولد. */
+    var SUF = "(?:s|es|ed|d|ing)?";
+    var esc = String(w).trim().split(/\s+/).map(function(t){
+      return t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + SUF;
+    }).join("\\s+");
+    return new RegExp("(^|[^A-Za-z])" + esc + "([^A-Za-z]|$)", "i").test(String(text || ""));
+  }
+  function wgCheck(text, spec){
+    var S = wgSents(text), must = (spec && spec.must) || [], min = (spec && spec.min) || 3;
+    var used = [], missing = [];
+    must.forEach(function(w){ (wgHas(text, w) ? used : missing).push(w); });
+    var enough = S.length >= min;
+    var caps = S.length > 0 && S.every(function(s){ return /^[A-Z]/.test(s); });
+    var stops = S.length > 0 && S.every(function(s){ return /[.!?]$/.test(s); });
+    var full = S.length > 0 && S.every(function(s){ return s.split(/\s+/).filter(Boolean).length >= 4; });
+    var right = used.length + (enough ? 1 : 0) + (caps ? 1 : 0) + (stops ? 1 : 0) + (full ? 1 : 0);
+    return { sents:S, used:used, missing:missing, enough:enough, caps:caps, stops:stops, full:full,
+             right:right, total:must.length + 4 };
+  }
+
+  function write(box, id, unit){
+    var spec = wgOf(id);
+    if(!spec){ box.innerHTML = '<div class="intro">لا ورقةَ كتابةٍ لهذه الوحدةِ بعد. قل لوالدك.</div>'; return; }
+    var label = "كتابة إنجليزي " + id.replace("u", "و") + " ✍️";
+    var saved = false, pid = window.newPid ? newPid() : null, t0 = Date.now(), draft = "";
+    /* ═══ النموذجُ لا يُرى قبلَ التسليم ═══════════════════════════════
+       أوّلُ صياغةٍ كانت تكشفه مع أوّلِ مراجعة، فمن راجع ثمّ نسخ النموذجَ
+       في الحقلِ خرج بتسعةٍ من تسعة — فحصتُها بيدي فوقعت. فالمراجعةُ
+       تعرض القائمةَ وحدَها، ولا يَنزل النموذجُ إلّا بعد أن يُسلِّم.
+       وتسليمُه هو المحفوظُ في التقرير: المراجعةُ إرشادٌ لا درجة، وورقةُ
+       الكتابةِ ما استقرَّ عليه لا أوّلَ ما كتب. */
+    function stash(){
+      /* ومن كتب ولم يُسلِّم لا يضيع أثرُه: صفُّ نشاطٍ بلا درجةٍ ومعه نصُّه */
+      if(saved || wgSents(draft).length < 1) return;
+      saved = true;
+      try{ if(window.saveScore) saveScore(label, 0, 0, pid, {
+        kind:"activity", mode:"write", unit:id, tag:TAG(), unitTitle:(unit && unit.title) || id,
+        submitted:0, dur: Math.round((Date.now() - t0) / 1000), text: draft }); }catch(e){}
+    }
+    document.addEventListener("visibilitychange", function(){ if(document.hidden) stash(); });
+    window.addEventListener("pagehide", stash);
+
+    function key(){ return "wg_" + TAG() + "_" + (window.who || "saud") + "_" + id; }
+    function loadDraft(){ try{ return localStorage.getItem(key()) || ""; }catch(e){ return ""; } }
+    function saveDraft(v){ try{ localStorage.setItem(key(), v); }catch(e){} }
+
+    function home(){
+      draft = draft || loadDraft();
+      if(saved){
+        box.innerHTML = '<div class="intro"><b>✍️ اكتب:</b> سُلِّمت ورقةُ هذه الوحدةِ في هذه الجلسة. '+
+          'افتح وحدةً أخرى، أو ارجع غدًا بورقةٍ جديدة.</div>'+
+          '<div class="st-card"><div class="st-sec"><div class="st-row">'+
+          '<span class="e" style="line-height:1.9">'+esc(draft)+'</span></div></div></div>';
+        return;
+      }
+      var h = '<div class="intro"><b>✍️ اكتب:</b> '+esc(spec.ask)+'<br>'+
+        'واستعمل هذه الكلماتِ من وحدتك، واكتب <b>'+spec.min+'</b> جملٍ على الأقلّ.</div>'+
+        '<div class="st-card"><div class="st-prog">الكلماتُ الملزِمة</div>'+
+        '<div class="st-chips">'+spec.must.map(function(w){
+          return '<button data-say="'+esc(w)+'" type="button">'+esc(w)+' 🔊</button>'; }).join("")+'</div>';
+      if(spec.frame && spec.frame.length)
+        h += '<p class="st-hint" style="margin-top:10px">إن وقفتَ فابدأ هكذا:</p>'+
+          '<div class="st-sec">'+spec.frame.map(function(f){
+            return '<div class="st-row"><span class="e">'+esc(f)+'</span></div>'; }).join("")+'</div>';
+      h += '<textarea data-txt rows="7" dir="ltr" lang="en" spellcheck="false" autocorrect="off" '+
+        'autocapitalize="off" autocomplete="off" placeholder="Write here…" '+
+        'style="width:100%;margin-top:12px;padding:12px;border:1.5px solid var(--line);border-radius:12px;'+
+        'background:var(--bg);color:var(--ink);font-family:inherit;font-size:1.02rem;line-height:1.8;direction:ltr;text-align:left">'+
+        esc(draft)+'</textarea>'+
+        '<p class="st-hint" style="margin:8px 0 0">التصحيحُ التلقائيُّ مُطفأٌ عمدًا: نريد كتابتَك أنت.</p>'+
+        '<div class="st-act"><button data-go>راجِع كتابتي ✍️</button></div></div>';
+      box.innerHTML = h;
+      var ta = box.querySelector("[data-txt]");
+      ta.oninput = function(){ draft = ta.value; saveDraft(draft); };
+      box.querySelectorAll("[data-say]").forEach(function(b){ b.onclick = function(){ say(b.dataset.say); }; });
+      box.querySelector("[data-go]").onclick = function(){
+        draft = ta.value; saveDraft(draft);
+        if(wgSents(draft).length < 1){ ta.focus(); return; }
+        show(wgCheck(draft, spec), false);
+      };
+    }
+
+    function submit(r){
+      saved = true;
+      try{ if(window.saveScore) saveScore(label, r.right, r.total, pid, {
+        mode:"write", unit:id, tag:TAG(), unitTitle:(unit && unit.title) || id,
+        submitted:1, dur: Math.round((Date.now() - t0) / 1000), text: draft,
+        used: r.used, missing: r.missing, sents: r.sents.length, min: spec.min }); }catch(e){}
+      show(r, true);
+    }
+
+    function show(r, done){
+      function row(ok, t){
+        return '<div class="st-row"><span style="font-size:1.1rem">'+(ok ? "✅" : "❌")+'</span>'+
+          '<span class="a" style="flex:1;color:var(--ink)">'+t+'</span></div>';
+      }
+      var h = '<div class="st-card"><div class="st-big">✍️ '+r.right+' / '+r.total+'</div>'+
+        '<div class="st-prog">درجةُ <b>الشكلِ</b> والكلماتِ الملزِمة — لا درجةُ المعنى</div>'+
+        '<div class="st-sec"><h4>الكلماتُ الملزِمة</h4>'+
+        spec.must.map(function(w){ return row(r.used.indexOf(w) >= 0, '<span dir="ltr">'+esc(w)+'</span>'); }).join("")+
+        '</div>'+
+        '<div class="st-sec"><h4>شكلُ الجُمَل</h4>'+
+        row(r.enough, 'كتبتَ '+r.sents.length+' جملٍ والمطلوبُ '+spec.min)+
+        row(r.caps, 'كلُّ جملةٍ تبدأ بحرفٍ كبير')+
+        row(r.stops, 'كلُّ جملةٍ تنتهي بنقطةٍ أو علامة')+
+        row(r.full, 'لا جملةَ أقصرُ من أربعِ كلمات')+
+        '</div>';
+      h += '<p class="st-hint" style="margin-top:10px">والمعنى وصحّةُ التركيبِ لا يحكم فيهما الموقع — '+
+        'كتابتُك محفوظةٌ في التقريرِ ليقرأها والدُك.</p>';
+      if(done)
+        h += '<div class="st-sec"><h4>نموذجٌ للمقارنة — لا جوابٌ وحيد</h4>'+
+          '<div class="st-row"><button class="st-sp" data-say="'+esc(spec.model)+'">🔊</button>'+
+          '<span class="e" style="line-height:1.9">'+esc(spec.model)+'</span></div></div>'+
+          '<p class="st-hint">سُلِّمت ورقتُك ومعها نصُّها.</p>'+
+          '<div class="st-act"><button data-back class="ghost">ارجع إلى ورقتك ✍️</button></div></div>';
+      else
+        h += '<p class="st-hint">عدِّل ما تحته ❌ ثمّ راجِع من جديد — المراجعةُ لا تُحفَظ. '+
+          'وإذا استقرَّت ورقتُك فسلِّمها، وعندها يَنزل النموذجُ للمقارنة.</p>'+
+          '<div class="st-act"><button data-send>سلِّم الورقة ✅</button>'+
+          '<button data-back class="ghost">ارجع وعدِّل ✍️</button></div></div>';
+      box.innerHTML = h;
+      box.querySelectorAll("[data-say]").forEach(function(b){ b.onclick = function(){ say(b.dataset.say); }; });
+      box.querySelector("[data-back]").onclick = home;
+      var sd = box.querySelector("[data-send]");
+      if(sd) sd.onclick = function(){ submit(wgCheck(draft, spec)); };
+    }
+    home();
+  }
+
   /* ════════ 🔗 وصّل ════════
      فكرةٌ رآها الأب في موقعِ أ. خالد الشايع (englishsmile.org) وطلب
      بناءها من موادِّنا: تسخينٌ خفيفٌ قبل التمرين — ستُّ كلماتٍ من
@@ -538,6 +692,7 @@ function partSaver(label, pid){
   window.STUDY = {
     has: function(id){ var b=BK(); return !!(b && b[id]); },
     __pick: pairPick,            /* للفحصِ وحدَه — انظر pairPath في checks/pages.js */
+    __check: wgCheck,            /* ومثلُه — انظر writePath */
     mount: function(sec, id){
       if(!this.has(id)) return;
       injectCss();
@@ -545,7 +700,11 @@ function partSaver(label, pid){
       var qpane = document.createElement("div");
       while(sec.firstChild) qpane.appendChild(sec.firstChild);
       var bar = document.createElement("div"); bar.className = "st-bar";
-      var MODES = [["learn", "📖 احفظ"], ["pair", "🔗 وصّل"], ["memo", "🔁 ثبّت"], ["sent", "🧩 جمل"], ["quiz", "📝 أسئلة"]];
+      var MODES = [["learn", "📖 احفظ"], ["pair", "🔗 وصّل"], ["memo", "🔁 ثبّت"], ["sent", "🧩 جمل"]];
+      /* وورقةُ الكتابةِ لا تُعرَض إلّا حيث كُتِبت: وحدةٌ بلا ورقةٍ تفتح
+         قسمًا فارغًا يُقال فيه «قل لوالدك» — وهو إحراجٌ بلا فائدة. */
+      if(wgOf(id)) MODES.push(["write", "✍️ اكتب"]);
+      MODES.push(["quiz", "📝 أسئلة"]);
       bar.innerHTML = MODES.map(function(m){ return '<button data-m="'+m[0]+'">'+m[1]+'</button>'; }).join("");
       var pane = document.createElement("div");
       sec.appendChild(bar); sec.appendChild(pane); sec.appendChild(qpane);
@@ -558,6 +717,7 @@ function partSaver(label, pid){
         else if(m === "pair") pair(pane, id, unit);
         else if(m === "memo") memo(pane, id, unit);
         else if(m === "sent") sent(pane, id, unit);
+        else if(m === "write") write(pane, id, unit);
         else pane.innerHTML = "";
       }
       bar.querySelectorAll("button").forEach(function(b){ b.onclick = function(){ show(b.dataset.m); }; });

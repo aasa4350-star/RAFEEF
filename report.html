@@ -8,7 +8,7 @@
 <script src="config.js?v=908aa183"></script>
 <script src="gate.js?v=0c9e80d4"></script>
 <script src="void-rows.js?v=4e960ed4"></script>
-<script src="report-rules.js?v=7c87f7a2"></script>
+<script src="report-rules.js?v=cd2bcc9b"></script>
 <style>
   :root{
     --accent:#0f766e; --accent-deep:#115e59;
@@ -51,7 +51,7 @@
   #copyBox{width:100%;min-height:150px;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-size:.85rem;line-height:1.7;display:none}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
 </style>
-<script src="build-check.js?v=05038744cd" defer></script>
+<script src="build-check.js?v=7bac921134" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -340,12 +340,13 @@ function studyCardHtml(student){
     '<p class="note">ما فتح «احفظ · ثبّت · جمل» بعد — تجده داخل كلّ وحدةٍ في صفحة الإنجليزي.</p></div>';
 
   var rows = s.units.map(function(u){
-    var all = { c:u.memo.c+u.sent.c+u.pair.c, t:u.memo.t+u.sent.t+u.pair.t };
+    var all = { c:u.memo.c+u.sent.c+u.pair.c+u.write.c, t:u.memo.t+u.sent.t+u.pair.t+u.write.t };
     var p = pct(all.c, all.t);
     var bits = [];
     if(u.memo.n) bits.push('🔁 ثبّت: '+u.memo.n+' جولة · '+pct(u.memo.c,u.memo.t)+'%');
     if(u.sent.n) bits.push('🧩 جمل: '+u.sent.n+' جولة · '+pct(u.sent.c,u.sent.t)+'%');
     if(u.pair.n) bits.push('🔗 وصّل: '+u.pair.n+' جولة · '+pct(u.pair.c,u.pair.t)+'%');
+    if(u.write.n) bits.push('✍️ كتابة: '+u.write.n+' ورقة · '+pct(u.write.c,u.write.t)+'% شكلًا');
     return '<li><span class="pill '+cls(p)+'">'+p+'%</span>'+
       '<span class="nm">'+esc(u.title)+
         '<span style="display:block;font-weight:400;font-size:.78rem;color:var(--muted)">'+
@@ -364,12 +365,28 @@ function studyCardHtml(student){
       '</div>'
     : (s.hard.length ? '<p class="note" style="margin-top:10px">✅ ما فيه كلمةٌ تعثّر فيها أكثر من مرّة.</p>' : '');
 
+  /* ═══ ما كتبه بيدِه يُعرَض كما كتبه ═══════════════════════════════
+     والدرجةُ فوقَه درجةُ شكلٍ لا معنًى، فتُسمّى باسمِها هنا كذلك: الحاسوبُ
+     عدَّ الكلماتِ الملزِمةَ وشكلَ الجُمَل، والمعنى يقرؤه الأبُ بعينِه. */
+  var txt = (s.texts || []).length
+    ? '<p class="note" style="margin-top:12px">✍️ <b>آخرُ ما كتبه بيده</b> — والدرجةُ أعلاه درجةُ '+
+      '<b>الشكلِ والكلماتِ الملزِمة</b>، أمّا المعنى والتركيبُ فاقرأهما أنت:</p>'+
+      s.texts.map(function(t){
+        return '<div style="border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;background:var(--bg)">'+
+          '<div style="font-size:.8rem;color:var(--muted);margin-bottom:6px">'+esc(t.title)+
+          ' · <b>'+t.right+'/'+t.total+'</b> شكلًا'+(t.at?' · '+saDate(new Date(t.at).toISOString()):'')+
+          (t.missing && t.missing.length ? ' · ما استعمل: <span dir="ltr">'+t.missing.map(esc).join(", ")+'</span>' : '')+
+          '</div><div dir="ltr" style="text-align:left;line-height:1.9;white-space:pre-wrap">'+esc(t.text)+'</div></div>';
+      }).join("")
+    : '';
+
   return '<div class="card"><h2>📚 حفظ كلمات المنهج وجمله</h2>'+
     '<p class="note">من «احفظ · ثبّت · جمل» داخل وحدات الإنجليزي — مادّتها كتابه هو. '+
     '<b>'+s.memoRounds+'</b> جولة تثبيتٍ و<b>'+s.sentRounds+'</b> جولة جمل'+
     (s.pairRounds ? ' و<b>'+s.pairRounds+'</b> جولة توصيل' : '')+'. '+
+    (s.writeRounds ? ' و<b>'+s.writeRounds+'</b> ورقة كتابة' : '')+'. '+
     (s.pairRounds ? 'ونسبةُ التوصيلِ هي ما وصَله <b>من أوّلِ مرّة</b> لا ما وصَله بعد المحاولة.' : '')+'</p>'+
-    '<ul class="sk">'+rows+'</ul>'+ hardHtml +'</div>';
+    '<ul class="sk">'+rows+'</ul>'+ hardHtml + txt +'</div>';
 }
 
 /* ═══ الإملاء: بالسطرِ وبالكلمة — ٢٠ ديسمبرَ ٢٠٢٦ ═══════════════════

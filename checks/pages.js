@@ -439,6 +439,7 @@ function run(){
   issues.push(...dictRepeatPath());
   issues.push(...timedQuizPath());
   issues.push(...pairPath());
+  issues.push(...writePath());
   issues.push(...vocShownPath());
   issues.push(...gdosePath());
   issues.push(...stepWeightedPath());
@@ -16522,6 +16523,151 @@ function pairPath(){
       out.push({ sev:'خطأ', file:f, msg:'جولاتُ التوصيلِ خارجَ نسبةِ الوحدةِ المجموعة — فالنسبةُ تُحسَب على بعضِ عملِه' });
   if (!/p\.meta\.mode==="pair"/.test(fs.readFileSync(path.join(ROOT, 'child.html'), 'utf8')))
     out.push({ sev:'خطأ', file:'child.html', msg:'صفُّ التوصيلِ لا يُوضَع في دلوِ حفظِ المنهج — فيسقط في «الاختبارات التجريبية»' });
+  return out;
+}
+
+/* ═══ الكتابةُ الموجَّهة: تُقاس بما يُقاس وتُسمّى باسمِها ═════════════
+   الفكرةُ الثانيةُ من ثلاثٍ طلبها الأب. ومادّتُها write-guided.js: أربعٌ
+   وعشرون ورقةً، لكلِّ وحدةٍ في كتبِ الأربعةِ ورقة.
+
+   وفيها أربعةُ مواضعَ تَعطَب صامتةً:
+   ١) الكلماتُ الملزِمةُ يجب أن تكون من وحدةِ الولدِ نفسِها — وإلّا طُلب
+      منه ما لم يدرسه، ولا يَبين إلّا بشكواه.
+   ٢) النموذجُ لا يُرى قبل التسليم: أوّلُ صياغةٍ كشفته مع أوّلِ مراجعةٍ
+      فنُسِخ في الحقلِ وخرج بتسعةٍ من تسعة — فحصَها كاتبُها بيدِه فوقعت.
+   ٣) الدرجةُ درجةُ شكلٍ لا معنًى، ويجب أن يُقال ذلك في وجهِ الولدِ وفي
+      تقريرِ الأب: من قيل له «١٠٠٪» على جملٍ مكسورةٍ فقد غُشّ.
+   ٤) ونصُّه يُرفَع كما كتبه — وهو كلُّ المقصود: الحاسوبُ يَعُدّ، والأبُ
+      يقرأ. فإن سقط النصُّ لم يبقَ من الباب شيء.
+   ويُفحَص الحسابُ بتشغيلِ دالّةِ الصفحةِ نفسِها (STUDY.__check). */
+function writePath(){
+  const out = [];
+  const F = 'study-en4.js';
+  const E = (m, f) => out.push({ sev:'خطأ', file:f || F, msg:m });
+  const src = fs.readFileSync(path.join(ROOT, F), 'utf8');
+
+  if (!/if\(wgOf\(id\)\) MODES\.push\(\["write", "✍️ اكتب"\]\);/.test(src) ||
+      !/else if\(m === "write"\) write\(pane, id, unit\);/.test(src))
+    { E('قسمُ «اكتب» ليس في شريطِ أقسامِ الوحدة — فبُني ولا يُفتَح'); return out; }
+
+  const wa = src.indexOf('function write(box, id, unit){');
+  const wb = src.indexOf('\n  /* ════════ 🔗 وصّل ════════', wa);
+  const body = (wa >= 0 && wb > wa) ? src.slice(wa, wb) : src.slice(wa, wa + 9000);
+  if (!body) { E('تعذَّر قراءةُ جسدِ write — فلا يُوثَق بشيءٍ من هذا الفحص'); return out; }
+
+  /* ١) النموذجُ خلفَ التسليم */
+  if (!/if\(done\)\s*\n\s*h \+= '<div class="st-sec"><h4>نموذجٌ للمقارنة/.test(body))
+    E('النموذجُ يظهر قبل التسليم — فيُنسَخ في الحقلِ وتخرج الورقةُ كاملةَ الدرجة');
+  if (!/<button data-send>سلِّم الورقة ✅<\/button>/.test(body))
+    E('لا زرَّ تسليمٍ في ورقةِ الكتابة — فالمراجعةُ وحدَها هي المحفوظة');
+
+  /* ٢) المحفوظُ هو المُسلَّم، ومعه نصُّه */
+  if (!/submitted:1, dur:/.test(body) || !/text: draft,/.test(body))
+    E('ورقةُ الكتابةِ تُحفَظ بلا نصِّها أو بلا وسمِ التسليم — فلا يقرأ الأبُ ما كتبه');
+  if (!/kind:"activity", mode:"write"/.test(body) || !/submitted:0/.test(body))
+    E('من كتب ولم يُسلِّم لا يبقى له أثرٌ — ولا صفَّ نشاطٍ بنصِّه');
+  if (!/mode:"write", unit:id, tag:TAG\(\)/.test(body))
+    E('صفُّ الكتابةِ بلا mode/unit/tag — فيسقط في «الاختبارات التجريبية» بدل حفظِ المنهج');
+  if (!/var label = "كتابة إنجليزي " \+ id\.replace\("u", "و"\) \+ " ✍️";/.test(body))
+    E('اسمُ جلسةِ الكتابةِ ليس على صيغةِ أخواتِه — فلا يُطوى في خانةِ الوحدةِ في التقرير');
+
+  /* ٣) اسمُ الدرجةِ صريحٌ في وجهِ الولد */
+  if (!/درجةُ <b>الشكلِ<\/b> والكلماتِ الملزِمة — لا درجةُ المعنى/.test(body))
+    E('درجةُ الكتابةِ معروضةٌ بلا اسمِها — فيحسبها الولدُ درجةَ معنًى وهي درجةُ شكل');
+
+  /* ٤) والتصحيحُ التلقائيُّ مُطفأٌ في حقلِ الكتابة — قاعدةُ البيتِ كلِّه */
+  if (!/spellcheck="false" autocorrect="off" /.test(body) || !/autocapitalize="off"/.test(body))
+    E('حقلُ الكتابةِ بلا إطفاءِ التصحيحِ والتوقّع — فالهاتفُ يصلح حروفَه الكبيرةَ ويُفسِد القياس');
+
+  /* ٥) الحسابُ — تُشغَّل دالّةُ الصفحةِ نفسُها على موادِّها نفسِها */
+  {
+    const box = { window: {} };
+    vm.createContext(box);
+    for (const f of ['write-guided.js', 'study-en4.js'])
+      try { vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), box); }
+      catch(e){ E('تعذَّر تشغيلُ ' + f + ': ' + e.message); return out; }
+    const C = box.window.STUDY && box.window.STUDY.__check;
+    const W = box.window.WRITE_GUIDED;
+    if (typeof C !== 'function') { E('حسابُ الكتابةِ غيرُ مكشوفٍ على STUDY.__check فلا يُفحَص بتشغيله'); return out; }
+    if (!W) { E('بنكُ أوراقِ الكتابةِ غيرُ محمَّل', 'write-guided.js'); return out; }
+
+    const spec0 = W.en9 && W.en9.u1;
+    if (!spec0) { E('ورقةُ حسنٍ الأولى مفقودة', 'write-guided.js'); return out; }
+    const z = C('', spec0);
+    if (z.right !== 0 || z.total !== spec0.must.length + 4)
+      E('ورقةٌ فارغةٌ لا تُحسَب صفرًا — خرجت ' + z.right + ' من ' + z.total);
+    const junk = C('i go. i go. no. yes. ok.', spec0);
+    if (junk.caps || junk.full)
+      E('جملٌ بحروفٍ صغيرةٍ وأقصرُ من أربعِ كلماتٍ تمرُّ في حسابِ الكتابة');
+    if (!C('I am working out every day.', { must:['work out'], min:1 }).used.length)
+      E('الكلمةُ الملزِمةُ لا تُقبَل بتصريفِها — فمن كتب working out وقد طُلب work out رُدَّ بلا ذنب');
+
+    /* وكلُّ ورقةٍ: كلماتُها من وحدتِها، ونموذجُها يجتازها كاملةً */
+    const BOOKS = {};
+    for (const f of ['book-en4.js', 'book-en5.js', 'book-en8.js', 'book-en9.js'])
+      try { vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), box); } catch(e){}
+    BOOKS.en4 = box.window.BOOK_EN4; BOOKS.en5 = box.window.BOOK_EN5;
+    BOOKS.en8 = box.window.BOOK_EN8; BOOKS.en9 = box.window.BOOK_EN9;
+    let nPaper = 0;
+    for (const tag of Object.keys(W)) for (const id of Object.keys(W[tag])) {
+      nPaper++;
+      const sp = W[tag][id], u = BOOKS[tag] && BOOKS[tag][id];
+      if (!u) { E('ورقةُ «' + tag + ' ' + id + '» لوحدةٍ ليست في الكتاب', 'write-guided.js'); continue; }
+      const hay = u.sections.map(x => x.items.map(i => i[0]).join(' | ')).join(' | ').toLowerCase();
+      for (const m of sp.must)
+        if (hay.indexOf(String(m).toLowerCase()) < 0)
+          E('«' + m + '» مطلوبةٌ في ورقةِ ' + tag + ' ' + id + ' وليست في بنكِ وحدتِه — فطُلب منه ما لم يدرسه', 'write-guided.js');
+      const r = C(sp.model, sp);
+      if (r.right !== r.total)
+        E('نموذجُ ' + tag + ' ' + id + ' لا يجتاز ورقتَه: ' + r.right + '/' + r.total +
+          (r.missing.length ? ' — لا يستعمل ' + r.missing.join(', ') : '') +
+          (!r.enough ? ' — جملُه ' + r.sents.length + ' والمطلوبُ ' + sp.min : '') +
+          (!r.caps ? ' — جملةٌ بلا حرفٍ كبير' : '') + (!r.stops ? ' — جملةٌ بلا علامة' : '') +
+          (!r.full ? ' — جملةٌ أقصرُ من أربعِ كلمات' : ''), 'write-guided.js');
+      if (!sp.ask || !sp.model || !(sp.min >= 3) || !(sp.must.length >= 4))
+        E('ورقةُ ' + tag + ' ' + id + ' ناقصةُ الحقول', 'write-guided.js');
+    }
+    if (nPaper < 24) E('أوراقُ الكتابةِ ' + nPaper + ' والمنتظَرُ أربعٌ وعشرون — وحدةٌ بلا ورقةٍ تُخفي القسمَ عن صاحبِها', 'write-guided.js');
+  }
+
+  /* ٦) وصفحاتُ التقريرِ تعرضها ومعها نصُّها */
+  /* ⚠️ ويُشغَّل جمعُ التقريرِ نفسُه لا يُقرَأ نصُّه: كسرةٌ متعمَّدةٌ
+     (if(false) قبل رفعِ النصّ) أفلتت من قراءةِ النصِّ وحدَها. */
+  {
+    const rbox = { window: {} };
+    vm.createContext(rbox);
+    try { vm.runInContext(fs.readFileSync(path.join(ROOT, 'report-rules.js'), 'utf8'), rbox); }
+    catch(e){ E('تعذَّر تشغيلُ report-rules.js: ' + e.message, 'report-rules.js'); return out; }
+    const RRb = rbox.window.RR;
+    const row = { student:'س', created_at:'2026-12-20T19:00:00Z', meta:{ mode:'write', unit:'u1',
+      unitTitle:'Unit 1', tag:'en9', correct:7, total:9, text:'I wrote this myself.', missing:['x'] } };
+    /* ⚠️ ويُحاط النداءُ بحارس: صفحةٌ مكسورةٌ تَرمي هنا فتُسقِط الفحصَ
+       كلَّه، والفحصُ الساقطُ ليس فحصًا ناجحًا — قِيس بكسرةٍ متعمَّدةٍ
+       فرمت TypeError وأوقفت كلَّ شيء. */
+    let got = null;
+    try { got = RRb && RRb.studyUnits ? RRb.studyUnits([row], 'س') : null; }
+    catch(e){ E('جمعُ studyUnits يرمي على صفِّ كتابةٍ سليم: ' + e.message, 'report-rules.js'); return out; }
+    if (!got || !got.units.length || !got.units[0].write || got.units[0].write.n !== 1 || got.writeRounds !== 1)
+      E('جولاتُ الكتابةِ لا تُجمَع في studyUnits — فلا تظهر للأبِ أصلًا', 'report-rules.js');
+    else if (!got.texts || got.texts.length !== 1 || got.texts[0].text !== 'I wrote this myself.')
+      E('نصُّ ما كتبه لا يُرفَع إلى التقرير — والحاسوبُ يَعُدُّ الشكلَ وحدَه، فلا يبقى من الباب شيء', 'report-rules.js');
+    if (RRb && RRb.foldName && RRb.foldName('كتابة إنجليزي و1 ✍️') !== 'كتابة ✍️')
+      E('اسمُ الكتابةِ لا يُطوى في خانةِ الوحدة — فتتناثر أوراقُه سطرًا سطرًا', 'report-rules.js');
+  }
+  const rh = fs.readFileSync(path.join(ROOT, 'report.html'), 'utf8');
+  if (!/if\(u\.write\.n\) bits\.push/.test(rh)) E('سطرُ الكتابةِ غيرُ معروضٍ في بطاقةِ حفظِ المنهج', 'report.html');
+  if (!/u\.memo\.c\+u\.sent\.c\+u\.pair\.c\+u\.write\.c/.test(rh))
+    E('جولاتُ الكتابةِ خارجَ نسبةِ الوحدةِ المجموعة', 'report.html');
+  if (!/آخرُ ما كتبه بيده/.test(rh) || !/white-space:pre-wrap/.test(rh))
+    E('نصُّ الكتابةِ لا يُعرَض للأبِ كما كُتِب — وهو موضعُ الحكمِ في المعنى', 'report.html');
+  const ch = fs.readFileSync(path.join(ROOT, 'child.html'), 'utf8');
+  if (!/p\.meta\.mode==="write"/.test(ch)) E('صفُّ الكتابةِ لا يُوضَع في دلوِ حفظِ المنهج', 'child.html');
+  if (!/if\(u\.write\.n\) bits\.push/.test(ch)) E('سطرُ الكتابةِ غيرُ معروضٍ في لوحةِ الابن', 'child.html');
+
+  /* ٧) والبنكُ محمَّلٌ في صفحاتِ الأربعة */
+  for (const f of ['english.html', 'english5.html', 'english8.html', 'english9.html'])
+    if (!/write-guided\.js\?v=/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')))
+      E('بنكُ أوراقِ الكتابةِ غيرُ محمَّلٍ في هذه الصفحة — فالقسمُ لا يظهر لصاحبِها', f);
   return out;
 }
 
