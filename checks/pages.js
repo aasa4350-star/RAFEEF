@@ -13130,6 +13130,30 @@ function microListenPath(){
     try { dictOf[w] = EXTRACT.evalLiteral(t, w + '.dictation') || []; } catch(e){}
   });
 
+  /* ═══ والبنكُ هو ما يصل الطفلَ بعد الدمج — ٢٠ ديسمبرَ ٢٠٢٦ ══════════
+     كان يُقرَأ من كتلةِ DATA في الصفحةِ وحدَها، فلا يرى قناتَي التوسعة
+     (READING_EXTRA2 وREADING_DICT3). فلمّا بُنيت شظيّةٌ لفهدٍ على جملةٍ
+     من التوسعةِ صاح الحارسُ «ليست في بنكِه» وهي في بنكِه يقرؤها كلَّ
+     يوم. وهو العطبُ نفسُه الذي ظهر في حارسِ القطعِ قبل ساعاتٍ: حارسٌ
+     ينقصه بنكٌ يقيس غيرَ ما يرى الطفل. */
+  for (const bf of ['reading-bank2.js', 'dict-more.js']){
+    const bp = path.join(ROOT, bf);
+    if (!fs.existsSync(bp)) continue;
+    const sbx = { window:{} }; vm.createContext(sbx);
+    try { vm.runInContext(fs.readFileSync(bp, 'utf8'), sbx); } catch(e){ continue; }
+    const CH = [sbx.window.READING_EXTRA2, sbx.window.READING_DICT3];
+    for (const src of CH){
+      if (!src) continue;
+      for (const w in src){
+        const v = src[w];
+        const add = Array.isArray(v && v.en) ? v.en
+                  : (v && v.en && Array.isArray(v.en.dictation)) ? v.en.dictation : null;
+        if (!add) continue;
+        dictOf[w] = (dictOf[w] || []).concat(add);
+      }
+    }
+  }
+
   const mp = path.join(ROOT, 'audio', 'manifest.json');
   let micro = {};
   if (fs.existsSync(mp)){

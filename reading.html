@@ -120,7 +120,7 @@
   .hint{color:var(--muted);font-size:.85rem;margin:2px 4px 0}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
 </style>
-<script src="build-check.js?v=3b0a781a38" defer></script>
+<script src="build-check.js?v=5508bbe3fc" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -133,7 +133,7 @@
 <script src="dict-more.js?v=4fc14c7e"></script>
 <script src="reading-xq.js?v=6c53cfaa"></script>
 <script src="vocab-bank.js?v=83044459"></script>
-<script src="listen-micro.js?v=0293763b"></script>
+<script src="listen-micro.js?v=3335f5cd"></script>
 <script>
 const META = {
   hasan:{name:"حسن",grade:"ثالث متوسط",emoji:"📘",accent:"#0d9488",deep:"#0f766e",rate:0.95},
@@ -2610,7 +2610,7 @@ function voicesFor(isAr){
   var re = isAr ? /^ar/i : /^en/i;
   return speechSynthesis.getVoices().filter(function(x){return re.test(x.lang);});
 }
-var AUDIO_VER = "s22";  /* AUDIO_SIG: 124bf3ed */
+var AUDIO_VER = "s23";  /* AUDIO_SIG: f60a4b03 */
 var MANIFEST = null, MANI_DONE = false, CUR_AUDIO = null, AUDUR = null;
 var MANI_P = Promise.all([
     fetch("audio/manifest.json?v=" + AUDIO_VER).then(function(r){ return r.ok ? r.json() : null; }),

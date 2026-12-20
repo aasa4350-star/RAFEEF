@@ -64,7 +64,35 @@
       from:"We visited our grandparents last weekend." },
     { heard:"in the library", wrong:"in a library",
       why:"«the» معيَّنةٌ و«a» نكرة. الفرقُ حرفٌ واحدٌ غيرُ منبور.",
-      from:"The students are studying in the library." }
+      from:"The students are studying in the library." },
+    /* ═══ ستّةٌ من أوراقِها نفسِها — ٢٠ ديسمبرَ ٢٠٢٦ ═══════════════════
+       طلبُ الأب: «فتّش». فتُشّت إحدى وأربعون ورقةَ إملاءٍ لها، فخرجت
+       ١٣٦ محاولةً مختلفةً عن أصلِها (وثلاثُ إجاباتٍ عبثيّةٍ في يومٍ
+       واحدٍ قديم). ثمّ رُتِّبت الأخطاءُ بعَدَدِها لا بالانطباع:
+         will ⇐ well ٥ مرّات · will ⇐ wall ٥ · well ⇐ will ٤ = ١٤ مرّة
+         are ⇐ a ٦ · our ⇐ a ٤ · they ⇐ the ٥ · the ⇐ in ٥
+         watch ⇐ watching ٤ · bought ⇐ put ٤ · new ⇐ your ٤
+       وزوجُ الحركةِ will/well أكثرُها وليس في بنكِها منه شيء — وبنكُها
+       كلُّه are/is/the/for. فهذي ستٌّ تسدُّ ما ليس فيه، بنصِّ ما كتبته
+       وتاريخِه، ولا تُعيد بابًا مسدودًا. */
+    { heard:"will travel next", wrong:"well travel next",
+      why:"«will» للمستقبلِ و«well» معناها جيّدًا. وهذا أكثرُ خطأٍ عندك: كتبتِها «well» أو «wall» أربعَ عشرةَ مرّةً في ديسمبر — ١٤ و١٦ و١٩. والفرقُ حركةٌ قصيرةٌ واحدة.",
+      from:"We will travel next summer." },
+    { heard:"will watch a movie", wrong:"well watching movie",
+      why:"بعد «will» يأتي الفعلُ مجرَّدًا: watch لا watching. كتبتِها «well watching movie» يومَي ١٢ و١٦ ديسمبر — وسقطت معها «a».",
+      from:"They will watch a movie tonight." },
+    { heard:"in the east", wrong:"in the est",
+      why:"«east» حركتُها طويلةٌ /iː/ و«est» ليست كلمة. كتبتِها هكذا يومَ ١٩ ديسمبر — أطِل الحركةَ تسمعِ الفرق.",
+      from:"The sun rises in the east." },
+    { heard:"bought a new bag", wrong:"put in your bag",
+      why:"«bought» ماضي buy و«put» فعلٌ آخر. كتبتِها «put in your bag» ثلاثَ مرّاتٍ — ١٢ و١٤ و١٦ ديسمبر — فالكلمتانِ متباعدتانِ معنًى ومتقاربتانِ في سرعةِ النطق.",
+      from:"She bought a new bag yesterday." },
+    { heard:"in a hospital", wrong:"in the hospital",
+      why:"«a» نكرةٌ هنا: مستشفًى من المستشفيات. كتبتِها «the» يومَ ١٩ ديسمبر — والحرفانِ خفيفانِ فيلتبسان، والمعنى يفرّق.",
+      from:"My brother works in a hospital." },
+    { heard:"likes to draw", wrong:"like to draw",
+      why:"مع she تلحق الفعلَ سينٌ: likes. كتبتِها «like» يومَ ١٣ ديسمبر — وهي سينٌ خفيفةٌ في آخرِ الكلمةِ فتسقط من السمع.",
+      from:"She likes to draw pictures of animals." }
   ];
 
   /* ═══ حسنٌ — من محاولاتِه الخمسين الحقيقيّةِ وحدَها ═══════════════
@@ -281,7 +309,34 @@
       from:"A great deal of evidence" },
     { heard:"be submitted before", wrong:"be submitted after",
       why:"‏before وafter ضدّان، وأوّلُ before /b/. انتبه للمعنى لا للصوتِ وحدَه.",
-      from:"be submitted before Thursday" }
+      from:"be submitted before Thursday" },
+    /* ═══ ستّةٌ من أوراقِه نفسِها — ٢٠ ديسمبرَ ٢٠٢٦ ═══════════════════
+       طلبُ الأب: «فتّش». فتُشّت اثنتان وثلاثون ورقةَ إملاءٍ له، فخرجت
+       ٢٢٩ محاولةً مختلفةً عن أصلِها وإجابةٌ عبثيّةٌ واحدةٌ لا غير —
+       فهو يحاول في كلِّ بندٍ ولا يهرب. ثمّ رُتِّب الساقطُ بعَدَدِه:
+         the ٣١ مرّةً · that ٢٤ · to ١٩ · a ١٣ · was ١٢ · for ١٠ · been ٩
+       والمبدَلُ في موضعِه: used ⇐ you ٤ · nor ⇐ no ٤ · that ⇐ the ٤ ·
+       heavy ⇐ have ٣ · how ⇐ have ٣ · over ⇐ of ٣.
+       وأثقلُ ما في الورقةِ عنده عنقودُ «had been»: يكتبه «have» فينقلب
+       الزمنُ كلُّه. وليس في بنكِه منه شيءٌ إلّا «been published». */
+    { heard:"had been largely", wrong:"have long been",
+      why:"«had been» ماضٍ تامٌّ مبنيٌّ للمجهول، و«have» يقلب الزمنَ إلى الحاضر. كتبتَها «have long been only out» يومَ ٢٠ ديسمبر — وهذا أكثرُ ما يُسقِط لك السطرَ كلَّه.",
+      from:"had been largely overlooked" },
+    { heard:"is used to dealing", wrong:"is you defiicult",
+      why:"«used to» عبارةٌ واحدةٌ تُنطَق مدغمةً /juːstə/ فتُسمَع «you». كتبتَها «is you defiicult» يومَ ١٨ ديسمبر — واعرفها بما بعدَها: بعد used to اسمٌ أو فعلٌ بـing.",
+      from:"She is used to dealing" },
+    { heard:"the heavy rain", wrong:"to have built",
+      why:"«heavy» صفةٌ و«have» فعلٌ مساعد، وأوّلُهما /h/ في كليهما. أبدلتَهما ثلاثَ مرّاتٍ، منها ١٨ ديسمبر — والذي يفرّق موضعُها: بعد «the» تأتي صفةٌ لا فعل.",
+      from:"Despite the heavy rain" },
+    { heard:"Little did he know", wrong:"little de now",
+      why:"«did» مساعدٌ مقدَّمٌ للتوكيد، و«know» فعلٌ أوّلُه ساكنٌ لا يُنطَق. كتبتَها «little de now» يومَ ١٨ ديسمبر — فسقطَ المساعدُ وانقلب know إلى now.",
+      from:"Little did he know" },
+    { heard:"insisted that every", wrong:"if the sustem",
+      why:"«that» تربط الفعلَ بما بعدَه، وهي أكثرُ كلمةٍ تسقط من سمعك (أربعًا وعشرين مرّة). كتبتَ «The maning of the sustem popky» يومَي ١٧ و١٩ ديسمبر وليس فيها «that».",
+      from:"The manager insisted that every employee" },
+    { heard:"to inform you", wrong:"great phone you",
+      why:"«inform» فعلٌ بعد «to»، وقد سمعتَها «phone». كتبتَ «we win great phone you» يومَ ٢٠ ديسمبر — وعلامتُها أنّ بعد «to» يأتي فعلٌ مجرَّد.",
+      from:"We regret to inform you" }
   ];;
 
   /* ═══ أسامة — خامسٌ ابتدائيّ (٢٠ نوفمبر ٢٠٢٦) ═══════════════════════
@@ -376,12 +431,17 @@
      متطابقةً — وقد أعادت خدمةُ التعرّفِ مقطعَ ball «Paul» و«Bull».
      فسؤالُ «أيُّهما سمعت؟» يُحاسبه على تمييزٍ لا وجودَ له، والصوابُ
      «أيُّهما الكتابةُ الصحيحة؟». والصوتُ معينٌ لا مقياس. */
+  /* ورفيفُ لحقت بهما في ٢٠ ديسمبرَ ٢٠٢٦: أكثرُ أخطائها المقيسةِ زوجُ
+     حركةٍ داخلَ كلمةٍ واحدةٍ بعددِ مقاطعِها (will ⇐ well أو wall، أربعَ
+     عشرةَ مرّةً · east ⇐ est) — وسؤالُ «أيُّهما سمعت؟» في مثلِه يحاسبها
+     على تمييزٍ لا وجودَ له. فسؤالُها سؤالُ هجاءٍ كسؤالِ أخوَيها. */
   window.MICRO_ASK = {
-    saud:  { m:"أيُّهما الكتابةُ الصحيحة؟", f:"أيُّهما الكتابةُ الصحيحة؟" },
-    osama: { m:"أيُّهما الكتابةُ الصحيحة؟", f:"أيُّهما الكتابةُ الصحيحة؟" }
+    saud:   { m:"أيُّهما الكتابةُ الصحيحة؟", f:"أيُّهما الكتابةُ الصحيحة؟" },
+    osama:  { m:"أيُّهما الكتابةُ الصحيحة؟", f:"أيُّهما الكتابةُ الصحيحة؟" },
+    rafeef: { m:"أيُّهما الكتابةُ الصحيحة؟", f:"أيُّهما الكتابةُ الصحيحة؟" }
   };
   window.MICRO_NOTE = {
-    rafeef: "أخطاؤك كلُّها في كلماتٍ صغيرةٍ تُقال خفيفةً",
+    rafeef: "أخطاؤك في will/well وفي الكلماتِ الصغيرةِ التي تُقال خفيفةً",
     hasan:  "أخطاؤك كلُّها في كلماتٍ صغيرةٍ تُقال خفيفةً",
     saud:   "أخطاؤك في الصوائت — الحروفُ الساكنةُ تكتبها صح، والعلّةُ في a e i o u",
     fahad:  "أخطاؤك في الباءِ والپاءِ والفاءِ والڤاءِ وفي الخفيفِ الذي يسقط",
