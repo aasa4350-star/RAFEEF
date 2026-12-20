@@ -373,6 +373,10 @@
         as: "\u062C\u0645\u0644 \uD83E\uDDE9", unit: true },
       { re: /^\s*\u062A\u062B\u0628\u064A\u062A\s+\u0625\u0646\u062C\u0644\u064A\u0632\u064A\s*\u0648\s*\d+/,
         as: "\u062A\u062B\u0628\u064A\u062A \uD83D\uDD01", unit: true },
+      /* و«توصيل إنجليزي و3 🔗» مثلُهما: ستُّ كلماتٍ تُوصَل بمعانيها
+         تسخينًا قبل التمرين — ٢٠ ديسمبرَ ٢٠٢٦. */
+      { re: /^\s*\u062A\u0648\u0635\u064A\u0644\s+\u0625\u0646\u062C\u0644\u064A\u0632\u064A\s*\u0648\s*\d+/,
+        as: "\u062A\u0648\u0635\u064A\u0644 \uD83D\uDD17", unit: true },
       /* والتربيةُ الإسلاميّةُ كذلك: طلبُ الأب (٢ نوفمبر ٢٠٢٦) ومعه
          صورةُ لوحتِه: «الإسلامية عند أسامة — اجمعها في خانة وحدة».
          وهي عنده إحدى عشرةَ وحدةً وشاملٌ، واحدٌ وستّون صفًّا في اثنَي
@@ -1108,19 +1112,20 @@
 
     studyUnits: function(rows, student){
       var self = this;
-      var byUnit = {}, miss = {}, nMemo = 0, nSent = 0, tag = null, last = 0;
+      var byUnit = {}, miss = {}, nMemo = 0, nSent = 0, nPair = 0, tag = null, last = 0;
       (rows || []).forEach(function(r){
         var m = (r && r.meta) || {};
         if (student && r.student !== student) return;
-        if (m.mode !== "memo" && m.mode !== "sentences") return;
+        if (m.mode !== "memo" && m.mode !== "sentences" && m.mode !== "pair") return;
         if (typeof m.total !== "number" || m.total <= 0) return;
         var id = m.unit || "—";
         var u = byUnit[id] || (byUnit[id] = { id:id, title:m.unitTitle || self.studyUnitName(id),
-                                              memo:{n:0,c:0,t:0}, sent:{n:0,c:0,t:0}, last:0 });
+                                              memo:{n:0,c:0,t:0}, sent:{n:0,c:0,t:0},
+                                              pair:{n:0,c:0,t:0}, last:0 });
         if (m.unitTitle) u.title = m.unitTitle;
-        var k = (m.mode === "memo") ? u.memo : u.sent;
+        var k = (m.mode === "memo") ? u.memo : (m.mode === "pair" ? u.pair : u.sent);
         k.n++; k.c += (m.correct || 0); k.t += m.total;
-        if (m.mode === "memo") nMemo++; else nSent++;
+        if (m.mode === "memo") nMemo++; else if (m.mode === "pair") nPair++; else nSent++;
         if (m.tag) tag = m.tag;
         var ts = Date.parse((m.at || r.created_at) || "") || 0;
         if (ts > u.last) u.last = ts;
@@ -1133,7 +1138,8 @@
       if (!units.length) return null;
       var hard = Object.keys(miss).map(function(w){ return { w:w, n:miss[w] }; })
         .sort(function(a, b){ return b.n - a.n || a.w.localeCompare(b.w); });
-      return { units:units, hard:hard, memoRounds:nMemo, sentRounds:nSent, tag:tag, last:last };
+      return { units:units, hard:hard, memoRounds:nMemo, sentRounds:nSent, pairRounds:nPair,
+               tag:tag, last:last };
     }
   };
 })(window);

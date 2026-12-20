@@ -438,6 +438,7 @@ function run(){
   issues.push(...dictWordCardPath());
   issues.push(...dictRepeatPath());
   issues.push(...timedQuizPath());
+  issues.push(...pairPath());
   issues.push(...vocShownPath());
   issues.push(...gdosePath());
   issues.push(...stepWeightedPath());
@@ -16419,6 +16420,108 @@ function timedQuizPath(){
     if (!/if\(typeof sec\._stop === "function"\)\{ sec\._stop\(\); sec\._stop = null; \}/.test(body))
       E('مؤقّتُ الاختبارِ لا يُوقَف عند إعادةِ بناءِ القسم — فيبقى مؤقّتان يَعُدّان');
   }
+  return out;
+}
+
+/* ═══ لعبةُ التوصيل: تُقاس ولا تُجامِل ═══════════════════════════════
+   فكرةٌ ثالثةٌ من موقعِ أ. خالد الشايع رآها الأب وطلب بناءها من موادِّنا:
+   ستُّ كلماتٍ من وحدةِ الولدِ ومعانيها مبعثرةً يَصِلُ كلًّا بمعناه،
+   تسخينًا قبل التمرين. وتخدم أربعةَ أبناءٍ بملفٍّ واحد (study-en4.js)
+   لأنّ موادَّها كتبُهم أنفسُهم (book-en4/5/8/9.js).
+
+   وفيها موضعان يَعطَبان صامتَين:
+   ١) الدرجةُ لو حُسبت على ما وُصِل آخرَ الأمرِ لكانت كلُّ جولةٍ مئةً في
+      المئة — فلا تدلُّ على شيءٍ وتملأ تقريرَ الأب. فالمحسوبُ ما أصابه
+      من أوّلِ محاولةٍ لا غير.
+   ٢) دورانُ الكلماتِ — وهو عينُ ما شكا منه الأب في القراءةِ والإملاء:
+      «القطعة متكررة». فالطازجُ يتقدَّم كلَّه قبل أن يرجع شيءٌ وُصِل.
+   والثاني يُفحَص بتشغيلِ انتقاءِ الصفحةِ نفسِه (STUDY.__pick) لا بقراءةِ
+   نصِّه: فالنصُّ قد يبقى ويَفسُد المعنى. */
+function pairPath(){
+  const out = [];
+  const F = 'study-en4.js';
+  const E = m => out.push({ sev:'خطأ', file:F, msg:m });
+  const src = fs.readFileSync(path.join(ROOT, F), 'utf8');
+
+  if (!/\["pair", "🔗 وصّل"\]/.test(src) || !/else if\(m === "pair"\) pair\(pane, id, unit\);/.test(src))
+    { E('قسمُ «وصّل» ليس في شريطِ أقسامِ الوحدة — فبُني ولا يُفتَح'); return out; }
+
+  /* ⚠️ ويُقرأ جسدُ pair وحدَه لا الملفُّ كلُّه: «ثبّت» و«جمل» فيهما
+     أسطرٌ بنصِّ أسطرِه (partSaver وغيرُها)، فلو فُحِص الملفُّ كلُّه لَمرَّ
+     حذفُ السطرِ من التوصيلِ ما دام في أخَوَيه مثلُه — قِيس بكسرةٍ
+     متعمَّدةٍ فأفلتت. */
+  const pa = src.indexOf('function pair(box, id, unit){');
+  const pb = src.indexOf('\n  /* ════════ 🧩 جمل ════════ */', pa);
+  const src2 = (pa >= 0 && pb > pa) ? src.slice(pa, pb) : '';
+  if (!src2) { E('تعذَّر قراءةُ جسدِ pair — فلا يُوثَق بشيءٍ من هذا الفحص'); return out; }
+
+  /* ١) من أوّلِ محاولةٍ لا بعدَها */
+  if (!/var first = !missed\[round\[i\]\[0\]\];/.test(src2) || !/done\[i\] = 1; if\(first\) right\+\+;/.test(src2))
+    E('درجةُ التوصيلِ لا تُحسَب «من أوّلِ محاولة» — فكلُّ جولةٍ مئةٌ في المئةِ ولا تدلّ');
+
+  /* ٢) والمتعثَّرُ فيه يدخل قائمةَ الأبِ نفسَها لا قائمةً ثانية */
+  if (!/missed\[w\] = \(missed\[w\] \|\| 0\) \+ 1;/.test(src2) || !/missed: ms,/.test(src2))
+    E('كلماتُ التعثّرِ في التوصيلِ لا تُرفَع في meta.missed — فلا يراها الأبُ في «كلماتٌ يتعثّر فيها»');
+
+  /* ٣) والصفُّ يُحفَظ باسمِ الوحدةِ ووسمِها لتجده صفحاتُ التقرير */
+  if (!/var label = "توصيل إنجليزي " \+ id\.replace\("u", "و"\) \+ " 🔗";/.test(src2))
+    E('اسمُ جلسةِ التوصيلِ ليس على صيغةِ أخواتِه — فلا يُطوى في خانةِ الوحدةِ في التقرير');
+  if (!/mode:"pair", unit:id, tag:TAG\(\)/.test(src2))
+    E('صفُّ التوصيلِ بلا mode/unit/tag — فيسقط في «الاختبارات التجريبية» بدل حفظِ المنهج');
+
+  /* ٤) والجزئيُّ يُحفَظ: من وصَل ثلاثًا ثمّ أغلق لا يضيع عملُه */
+  if (!/var part = partSaver\(label, pid\);/.test(src2) || !/part\.wire\(function\(\)\{ part\(Object\.keys\(done\)\.length, take, meta\(\)\); \}\);/.test(src2))
+    E('جولةُ التوصيلِ لا تُحفَظ جزئيًّا — وهي العلّةُ التي شكا منها الأبُ مرّتَين من قبل');
+
+  /* ٥) الدورانُ — يُشغَّل انتقاءُ الصفحةِ نفسُه */
+  {
+    const box = { window: {} };
+    vm.createContext(box);
+    try { vm.runInContext(src, box); } catch(e){ E('تعذَّر تشغيلُ ' + F + ': ' + e.message); return out; }
+    const pick = box.window.STUDY && box.window.STUDY.__pick;
+    if (typeof pick !== 'function') { E('انتقاءُ التوصيلِ غيرُ مكشوفٍ على STUDY.__pick فلا يُفحَص بتشغيله'); return out; }
+    const V = Array.from({ length:24 }, (_, i) => ['w' + i, 'م' + i]);
+
+    /* أربعُ جولاتٍ على أربعٍ وعشرين كلمةً: لا تتكرّر واحدةٌ قبل أن تُمَسَّ كلُّها */
+    const seen = {}, all = [];
+    for (let r = 0; r < 4; r++){
+      const R = pick(V, seen, 6);
+      if (!Array.isArray(R) || R.length !== 6) { E('انتقاءُ التوصيلِ لا يُخرج ستًّا — أخرج ' + (R && R.length)); return out; }
+      R.forEach(x => { all.push(x[0]); seen[x[0]] = 1000 + r; });
+    }
+    if (new Set(all).size !== 24)
+      E('كلماتُ التوصيلِ تتكرّر قبل أن تُمَسَّ كلُّها — ٢٤ كلمةً في أربعِ جولاتٍ أخرجت ' +
+        new Set(all).size + ' مختلفةً لا ٢٤، وهي عينُ ما شكا منه الأب');
+
+    /* والمَوسومُ حديثًا يُؤخَّر ما بقي طازجٌ */
+    const s2 = {}; V.slice(0, 12).forEach(x => s2[x[0]] = 9e12);
+    if (pick(V, s2, 6).filter(x => !s2[x[0]]).length !== 6)
+      E('انتقاءُ التوصيلِ يُقدِّم ما وُصِل حديثًا على ما لم يُوصَل قطّ');
+
+    /* وبعد نفادِ الطازجِ يعود الأقدمُ عهدًا، ولا يَثبت ترتيبُه */
+    const s3 = {}; V.forEach((x, i) => s3[x[0]] = 1000 + i);
+    const r1 = pick(V, s3, 6), r2 = pick(V, s3, 6);
+    if (r1.length !== 6 || !r1.every(x => s3[x[0]] <= 1011))
+      E('بعد نفادِ الطازجِ لا يُقدَّم الأقدمُ عهدًا في التوصيل');
+    if (r1.map(x => x[0]).join() === r2.map(x => x[0]).join() &&
+        pick(V, s3, 6).map(x => x[0]).join() === r1.map(x => x[0]).join())
+      E('ترتيبُ الدورةِ الثانيةِ في التوصيلِ ثابتٌ — فتعود الستُّ هي الستَّ كلَّ ليلة');
+  }
+
+  /* ٦) وصفحاتُ التقريرِ تعرضه: خانةٌ وجمعٌ ونسبة */
+  const rr = fs.readFileSync(path.join(ROOT, 'report-rules.js'), 'utf8');
+  if (!/m\.mode !== "pair"/.test(rr) || !/pair:\{n:0,c:0,t:0\}/.test(rr) || !/pairRounds:nPair/.test(rr))
+    out.push({ sev:'خطأ', file:'report-rules.js', msg:'جولاتُ التوصيلِ لا تُجمَع في studyUnits — فلا تظهر للأبِ في مكانٍ أصلًا' });
+  if (!/\u062A\u0648\u0635\u064A\u0644\s*\\uD83D\\uDD17/.test(rr) && !/\\u062A\\u0648\\u0635\\u064A\\u0644 \\uD83D\\uDD17/.test(rr))
+    out.push({ sev:'خطأ', file:'report-rules.js', msg:'اسمُ التوصيلِ لا يُطوى في خانةِ الوحدة — فتتناثر جولاتُه سطرًا سطرًا' });
+  for (const [f, re] of [['report.html', /if\(u\.pair\.n\) bits\.push/], ['child.html', /if\(u\.pair\.n\) bits\.push/]])
+    if (!re.test(fs.readFileSync(path.join(ROOT, f), 'utf8')))
+      out.push({ sev:'خطأ', file:f, msg:'سطرُ التوصيلِ غيرُ معروضٍ في بطاقةِ حفظِ المنهج' });
+  for (const [f, re] of [['report.html', /u\.memo\.c\+u\.sent\.c\+u\.pair\.c/], ['child.html', /u\.memo\.c\+u\.sent\.c\+u\.pair\.c/]])
+    if (!re.test(fs.readFileSync(path.join(ROOT, f), 'utf8')))
+      out.push({ sev:'خطأ', file:f, msg:'جولاتُ التوصيلِ خارجَ نسبةِ الوحدةِ المجموعة — فالنسبةُ تُحسَب على بعضِ عملِه' });
+  if (!/p\.meta\.mode==="pair"/.test(fs.readFileSync(path.join(ROOT, 'child.html'), 'utf8')))
+    out.push({ sev:'خطأ', file:'child.html', msg:'صفُّ التوصيلِ لا يُوضَع في دلوِ حفظِ المنهج — فيسقط في «الاختبارات التجريبية»' });
   return out;
 }
 

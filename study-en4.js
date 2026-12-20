@@ -155,7 +155,13 @@ function partSaver(label, pid){
   '.st-act{display:flex;gap:8px;margin-top:12px}'+
   '.st-act button{flex:1;border:0;background:var(--accent);color:#fff;padding:11px;border-radius:12px;font-weight:800;cursor:pointer;font-family:inherit}'+
   '.st-act button.ghost{background:transparent;border:1.5px solid var(--accent);color:var(--accent)}'+
-  '.st-hint{color:var(--muted);text-align:center;font-size:.95rem}';
+  '.st-hint{color:var(--muted);text-align:center;font-size:.95rem}'+
+  '.st-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 2px}'+
+  '.st-col{display:grid;gap:8px;align-content:start}'+
+  '.st-pair button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:11px 8px;border-radius:12px;font-weight:700;font-size:.98rem;cursor:pointer;font-family:inherit;min-height:46px}'+
+  '.st-pair button.en{direction:ltr;unicode-bidi:isolate}'+
+  '.st-pair button.sel{border-color:var(--accent);background:var(--accent);color:#fff}'+
+  '.st-pair button.ok{background:var(--good-bg);border-color:var(--good);color:var(--good);font-weight:800}';
 
   function injectCss(){
     if(document.getElementById("st-css")) return;
@@ -282,6 +288,151 @@ function partSaver(label, pid){
     home();
   }
 
+  /* ════════ 🔗 وصّل ════════
+     فكرةٌ رآها الأب في موقعِ أ. خالد الشايع (englishsmile.org) وطلب
+     بناءها من موادِّنا: تسخينٌ خفيفٌ قبل التمرين — ستُّ كلماتٍ من
+     وحدتِك ومعانيها مبعثرةً، تَصِلُ كلًّا بمعناه.
+
+     وليست لعبةً بلا قياس: الدرجةُ هي ما وصَلْتَه من أوّلِ محاولة، فمن
+     جرَّب حتّى أصاب لم يُحسَب له. ولولا ذلك لكانت كلُّ جولةٍ مئةً في
+     المئة — تملأ تقريرَ الأبِ بما لا يدلّ على شيء.
+
+     وما أخطأ فيه يدخل قائمةَ «الكلماتُ التي يتعثّر فيها» نفسَها
+     (meta.missed) التي يقرؤها الأبُ في التقرير، فلا تنشأ قائمةٌ ثانية.
+
+     والكلماتُ تدور: يُؤخَّر ما وُصِل حديثًا ويُقدَّم ما لم يُعرَض — وإلّا
+     كانت الستُّ هي الستَّ كلَّ ليلة. */
+  function pairKey(id){ return "pair_" + TAG() + "_" + (window.who || "saud") + "_" + id; }
+  function pairLoad(id){ try{ return JSON.parse(localStorage.getItem(pairKey(id))) || {}; }catch(e){ return {}; } }
+  function pairSave(id, m){ try{ localStorage.setItem(pairKey(id), JSON.stringify(m)); }catch(e){} }
+
+  /* والانتقاءُ وحدَه دالّةٌ مستقلّةٌ مكشوفةٌ على STUDY.__pick ليَفحصَه
+     checks/pages.js بتشغيلِه لا بقراءةِ نصِّه: دورانُ الكلماتِ أوّلُ ما
+     يَعطَب صامتًا — تعمل اللعبةُ وتُحفَظ الدرجةُ وتبقى الستُّ هي الستَّ.
+     ويُنتقى من ضِعفِ العددِ الأقدمِ عهدًا ثمّ يُخلَط: فلا يَثبت الترتيبُ
+     ولا يَخرج ما وُصِل أمسِ ما بقي في الوحدةِ ما لم يُوصَل. */
+  function pairPick(V, seen, take){
+    var fresh = [], used = [];
+    V.forEach(function(v){ (seen[v[0]] ? used : fresh).push(v); });
+    /* ما لم يُوصَل قطُّ يتقدَّم كلَّه: فلا يرجع ما وُصِل أمسِ وفي الوحدةِ
+       كلماتٌ لم تُمَسّ. وكان الانتقاءُ من ضِعفِ العددِ الأقدمِ عهدًا فخرج
+       المَوسومُ مع الطازجِ وتكرّر — قِيس: ٢٤ كلمةً في أربعِ جولاتٍ
+       خرجت ٢٠ مختلفةً لا ٢٤. */
+    used.sort(function(a, b){ return seen[a[0]] - seen[b[0]]; });
+    var cand = shuf(fresh).concat(shuf(used.slice(0, Math.min(take * 2, used.length))));
+    return cand.slice(0, Math.min(take, cand.length));
+  }
+
+  function pair(box, id, unit){
+    var V = vocab(unit), N = 6;
+    if(V.length < 4){
+      box.innerHTML = '<div class="intro"><b>🔗 وصّل:</b> كلماتُ هذه الوحدةِ أقلُّ من أن تُوصَل. قل لوالدك.</div>';
+      return;
+    }
+    var label = "توصيل إنجليزي " + id.replace("u", "و") + " 🔗";
+    var take = Math.min(N, V.length);
+
+    function home(){
+      var seen = pairLoad(id), fresh = 0;
+      V.forEach(function(v){ if(!seen[v[0]]) fresh++; });
+      box.innerHTML = '<div class="intro"><b>🔗 وصّل:</b> تسخينٌ قبل التمرين — '+take+' كلماتٍ من وحدتك ومعانيها مبعثرة. '+
+        'صِلْ كلَّ كلمةٍ بمعناها. <b>والمحسوبُ ما تصيبه من أوّلِ مرّة</b>، فلا تُجرِّب على عمياء.</div>'+
+        '<div class="st-card"><div class="st-prog">في وحدتك <b>'+V.length+'</b> كلمة — '+
+        (fresh ? ('لم تُوصَل منها بعد <b>'+fresh+'</b>') : 'وصَلْتَها كلَّها مرّةً على الأقلّ، فتدور عليك من جديد')+'</div>'+
+        '<div class="st-act"><button data-go>ابدأ الجولة 🔗</button></div></div>';
+      box.querySelector("[data-go]").onclick = play;
+    }
+
+    function play(){
+      /* الأقدمُ عهدًا أوّلًا: ما لم يُعرَض قطُّ عهدُه صفرٌ فيتقدّم */
+      var round = pairPick(V, pairLoad(id), take);
+      var L = shuf(round.map(function(r, i){ return { i:i, t:r[0] }; }));
+      var R = shuf(round.map(function(r, i){ return { i:i, t:r[1] }; }));
+      var pid = window.newPid ? newPid() : null, t0 = Date.now();
+      var part = partSaver(label, pid);
+      var done = {}, missed = {}, right = 0, sel = null;
+
+      function meta(){
+        var ms = Object.keys(missed);
+        return { mode:"pair", unit:id, tag:TAG(), unitTitle:(unit && unit.title) || id,
+                 dur: Math.round((Date.now() - t0) / 1000), missed: ms, __right: right };
+      }
+      function stamp(){
+        var s = pairLoad(id), now = Date.now();
+        round.forEach(function(r){ s[r[0]] = now; });
+        pairSave(id, s);
+      }
+      part.wire(function(){ part(Object.keys(done).length, take, meta()); });
+
+      function draw(){
+        var h = '<div class="st-card"><div class="st-prog">'+
+          'وصَلْتَ <b>'+Object.keys(done).length+'</b> من <b>'+take+'</b> · من أوّلِ مرّة: <b>'+right+'</b></div>'+
+          '<div class="st-meter"><i style="width:'+Math.round(Object.keys(done).length / take * 100)+'%"></i></div>'+
+          '<div class="st-pair">';
+        h += '<div class="st-col">'+L.map(function(x){
+          return '<button data-s="L" data-i="'+x.i+'" class="en'+(done[x.i] ? ' ok' : '')+'">'+esc(x.t)+'</button>';
+        }).join("")+'</div>';
+        h += '<div class="st-col">'+R.map(function(x){
+          return '<button data-s="R" data-i="'+x.i+'" class="ar'+(done[x.i] ? ' ok' : '')+'">'+esc(x.t)+'</button>';
+        }).join("")+'</div>';
+        h += '</div><div class="st-fb" data-fb></div></div>';
+        box.innerHTML = h;
+        box.querySelectorAll(".st-pair button").forEach(function(b){ b.onclick = function(){ tap(b); }; });
+        if(sel){
+          var cur = box.querySelector('[data-s="'+sel.s+'"][data-i="'+sel.i+'"]');
+          if(cur) cur.classList.add("sel");
+        }
+      }
+      function fb(t, cls){
+        var e = box.querySelector("[data-fb]");
+        if(e){ e.textContent = t; e.style.color = cls === "ok" ? "var(--good)" : (cls === "no" ? "var(--bad)" : "var(--muted)"); }
+      }
+      function tap(b){
+        var s = b.dataset.s, i = +b.dataset.i;
+        if(done[i] !== undefined){ if(s === "L") say(round[i][0]); return; }
+        if(!sel){ sel = { s:s, i:i }; draw(); fb("", ""); return; }
+        if(sel.s === s){ sel = { s:s, i:i }; draw(); return; }       /* بدَّل اختيارَه في العمودِ نفسِه */
+        var ok = (sel.i === i);
+        if(ok){
+          var first = !missed[round[i][0]];
+          done[i] = 1; if(first) right++;
+          sel = null; draw();
+          fb(first ? "✅ صحّ — من أوّلِ مرّة" : "✅ صحّ", "ok");
+          part(Object.keys(done).length, take, meta());
+          if(Object.keys(done).length === take) finish();
+        } else {
+          /* ويُعَدُّ على الكلمةِ الإنجليزيّةِ في المحاولةِ لا على الكلمتَين:
+             هي الكلمةُ التي ادّعى لها هذا المعنى، وهي ما يُراجَع. ولو
+             عُدَّ على الطرفَين لكلّفته النقرةُ الواحدةُ درجتَين. */
+          var w = round[(sel.s === "L") ? sel.i : i][0];
+          missed[w] = (missed[w] || 0) + 1;
+          sel = null; draw();
+          fb("❌ ما تطابقا — جرّب غيرَه", "no");
+        }
+      }
+      function finish(){
+        stamp();
+        part.seal(take);
+        try{ if(window.saveScore) saveScore(label, right, take, pid, meta()); }catch(e){}
+        var p = Math.round(right / take * 100);
+        var h = '<div class="st-card"><div class="st-big">🔗 '+right+' / '+take+'</div>'+
+          '<div class="st-prog">'+p+'٪ من أوّلِ مرّة</div>';
+        h += '<div class="st-sec">'+round.map(function(r){
+          return '<div class="st-row"><button class="st-sp" data-say="'+esc(r[0])+'">🔊</button>'+
+            '<span class="e">'+esc(r[0])+'</span><span class="a">'+esc(r[1])+'</span></div>';
+        }).join("")+'</div>';
+        var ms = Object.keys(missed);
+        if(ms.length) h += '<p class="st-hint">تعثّرتَ في: <b dir="ltr">'+ms.map(esc).join(" · ")+'</b> — اسمعها مرّةً وردِّدها.</p>';
+        h += '<div class="st-act"><button data-again>جولة أخرى 🔄</button></div></div>';
+        box.innerHTML = h;
+        box.querySelectorAll("[data-say]").forEach(function(b){ b.onclick = function(){ say(b.dataset.say); }; });
+        box.querySelector("[data-again]").onclick = play;
+      }
+      draw();
+    }
+    home();
+  }
+
   /* ════════ 🧩 جمل ════════ */
   function sent(box, id, unit){
     var S = sentences(unit), V = vocab(unit);
@@ -386,6 +537,7 @@ function partSaver(label, pid){
      ويضع أمامه شريطَ الأقسام. ويبقى القسمُ المختار إن أُعيد الرسم. */
   window.STUDY = {
     has: function(id){ var b=BK(); return !!(b && b[id]); },
+    __pick: pairPick,            /* للفحصِ وحدَه — انظر pairPath في checks/pages.js */
     mount: function(sec, id){
       if(!this.has(id)) return;
       injectCss();
@@ -393,7 +545,7 @@ function partSaver(label, pid){
       var qpane = document.createElement("div");
       while(sec.firstChild) qpane.appendChild(sec.firstChild);
       var bar = document.createElement("div"); bar.className = "st-bar";
-      var MODES = [["learn", "📖 احفظ"], ["memo", "🔁 ثبّت"], ["sent", "🧩 جمل"], ["quiz", "📝 أسئلة"]];
+      var MODES = [["learn", "📖 احفظ"], ["pair", "🔗 وصّل"], ["memo", "🔁 ثبّت"], ["sent", "🧩 جمل"], ["quiz", "📝 أسئلة"]];
       bar.innerHTML = MODES.map(function(m){ return '<button data-m="'+m[0]+'">'+m[1]+'</button>'; }).join("");
       var pane = document.createElement("div");
       sec.appendChild(bar); sec.appendChild(pane); sec.appendChild(qpane);
@@ -403,6 +555,7 @@ function partSaver(label, pid){
         qpane.style.display = m === "quiz" ? "" : "none";
         pane.style.display = m === "quiz" ? "none" : "";
         if(m === "learn") learn(pane, id, unit);
+        else if(m === "pair") pair(pane, id, unit);
         else if(m === "memo") memo(pane, id, unit);
         else if(m === "sent") sent(pane, id, unit);
         else pane.innerHTML = "";

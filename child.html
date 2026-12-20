@@ -10,7 +10,7 @@
 <script src="config.js?v=908aa183"></script>
 <script src="gate.js?v=0c9e80d4"></script>
 <script src="void-rows.js?v=4e960ed4"></script>
-<script src="report-rules.js?v=fd850b6d"></script>
+<script src="report-rules.js?v=7c87f7a2"></script>
 <script src="gram-rules.js?v=82ded959"></script>
 <style>
   :root{
@@ -74,7 +74,7 @@
   @keyframes sp{to{transform:rotate(360deg)}}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
 </style>
-<script src="build-check.js?v=03550b444d" defer></script>
+<script src="build-check.js?v=05038744cd" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"><p class="empty"><span class="spin"></span> جارٍ التحميل...</p></div>
@@ -418,7 +418,7 @@ async function main(){
          لا يبدأ باسمِ مادّةٍ ولا بـ«كلمات»، فكان يسقط إلى دلوِ
          «الاختبارات التجريبية (قدرات/تحصيلي/STEP/كانجرو…)» — وهو آخرُ
          مكانٍ يفتّش فيه أبٌ عن حفظِ ابنِه لمنهجه. */
-      else if(p.meta.mode==="memo" || p.meta.mode==="sentences"){ studyAll.push(p); }
+      else if(p.meta.mode==="memo" || p.meta.mode==="sentences" || p.meta.mode==="pair"){ studyAll.push(p); }
       /* أحدثُ جلسةٍ محتسبة، لا أحدثُ جلسةٍ مطلقًا — انظر RR.curKeep */
       else if(subj && SUBJ_EMOJI[subj]){ currMap[t]=RR.curKeep(currMap[t], p); }
       else { (otherMap[t]=otherMap[t]||[]).push(p); } });
@@ -479,12 +479,13 @@ async function main(){
         const hard = S.hard.filter(h=>h.n>=2).slice(0,12);
         html += `<div class="sec-title"><span class="dot"></span> 📚 حفظ كلمات المنهج وجمله</div><div class="card">`+
           `<div style="color:var(--muted);font-size:.9rem;margin-bottom:8px">من «احفظ · ثبّت · جمل» داخل وحدات الإنجليزي — مادّتها كتابك أنت. `+
-            `<b>${S.memoRounds}</b> جولة تثبيت و<b>${S.sentRounds}</b> جولة جمل.</div><ul class="weak">`+
+            `<b>${S.memoRounds}</b> جولة تثبيت و<b>${S.sentRounds}</b> جولة جمل${S.pairRounds?` و<b>${S.pairRounds}</b> جولة توصيل`:''}.</div><ul class="weak">`+
           S.units.map(u=>{
-            const c=u.memo.c+u.sent.c, t=u.memo.t+u.sent.t, p=pct(c,t);
+            const c=u.memo.c+u.sent.c+u.pair.c, t=u.memo.t+u.sent.t+u.pair.t, p=pct(c,t);
             const bits=[];
             if(u.memo.n) bits.push(`🔁 ثبّت ${u.memo.n}× · ${pct(u.memo.c,u.memo.t)}%`);
             if(u.sent.n) bits.push(`🧩 جمل ${u.sent.n}× · ${pct(u.sent.c,u.sent.t)}%`);
+            if(u.pair.n) bits.push(`🔗 وصّل ${u.pair.n}× · ${pct(u.pair.c,u.pair.t)}%`);
             return `<li><b>${esc(u.title)}</b> — <span style="color:${p<60?'var(--bad)':(p<80?'#b45309':'var(--good)')}">${p}%</span> `+
               `<span class="cnt">${bits.join(' · ')}${u.last?' · '+RR.stamp(saTime(new Date(u.last).toISOString())):''}</span></li>`;
           }).join("")+`</ul>`+
