@@ -436,6 +436,7 @@ function run(){
   issues.push(...readRotPath());
   issues.push(...freshDeferPath());
   issues.push(...dictWordCardPath());
+  issues.push(...dictRepeatPath());
   issues.push(...vocShownPath());
   issues.push(...gdosePath());
   issues.push(...stepWeightedPath());
@@ -16205,5 +16206,64 @@ function dictWordCardPath(){
   } catch (e){
     E('تعذّر تشغيلُ بطاقةِ الإملاءِ للفحص: ' + e.message);
   }
+  return out;
+}
+
+/* ═══ جولةُ التثبيتِ في الإملاء — ٢٠ ديسمبرَ ٢٠٢٦ ═══════════════════
+   طلبُ الأب: «عالج الكشف». وقِيس: حسنٌ كشفَ ٥٩٪ من بنودِه في آخرِ ثلاثين
+   يومًا (١٣ من ٢٢) وكانت ٢٥٪ قبلها، ونسخَ الجوابَ بعد كشفِه ٤٤ مرّةً من
+   ٥٩. والدرجةُ سليمةٌ («أوّلُ محاولةٍ ولا كشف») لكنّ المنسوخَ لا يُتعلَّم.
+   والعلاجُ موجودٌ في قسمِ الكلماتِ منذ ٢٦ سبتمبرَ ولم يُنقَل إلى الإملاء:
+   ما لم يُحسَب يرجع في الجلسةِ نفسِها ليُكتَب من الذاكرةِ والجوابُ غائب. */
+function dictRepeatPath(){
+  const out = [];
+  const F = 'reading.html';
+  const E = m => out.push({ sev:'خطأ', file:F, msg:m });
+  const src = fs.readFileSync(path.join(ROOT, F), 'utf8');
+
+  if (!/function makeDictRep\(text\)/.test(src) || !/function queueDictRep\(fromEl, text\)/.test(src))
+    { E('لا جولةَ تثبيتٍ في الإملاء — فالمكشوفُ يُنسَخ ويمضي ولا يبقى منه شيء'); return out; }
+
+  /* ١) تُنادى عند كلِّ بندٍ لم يُحسَب — لا عند الخطأِ وحدَه ولا الكشفِ وحدَه */
+  if (!/if\(!scored\) queueDictRep\(qEl, text\);/.test(src))
+    E('جولةُ التثبيتِ لا تُنادى على كلِّ بندٍ لم يُحسَب — فالمكشوفُ أو المخطَأُ يفلت');
+
+  /* ٢) ولا كشفَ في بطاقةِ التثبيت: المرادُ أن يكتبَها والجوابُ غائب */
+  {
+    const a = src.indexOf('function makeDictRep(text){');
+    const b = src.indexOf('\n    }', a);
+    const body = (a >= 0 && b > a) ? src.slice(a, b) : '';
+    if (!body) E('متنُ بطاقةِ التثبيتِ غيرُ مقروء');
+    else {
+      if (/data-show|data-rshow|class="corr"/.test(body))
+        E('بطاقةُ التثبيتِ فيها كشفٌ للجواب — فهي تُعيد العيبَ الذي جاءت تعالجه');
+      if (!/data-rsay/.test(body) || !/data-rslow/.test(body))
+        E('بطاقةُ التثبيتِ بلا زرِّ سماعٍ — فلا سبيلَ لكتابتِها من الذاكرةِ أصلًا');
+      if (!/norm\(inp\.value, ar\) === norm\(text, ar\)/.test(body))
+        E('بطاقةُ التثبيتِ لا تُقارن بالتطبيعِ نفسِه — فتُخطِّئ صوابًا أو تُصوِّب خطأً');
+    }
+  }
+
+  /* ٣) ولا تمسُّ الدرجة: correct لا يزيد فيها */
+  {
+    const a = src.indexOf('function makeDictRep(text){');
+    const b = src.indexOf('\n    function queueDictRep', a);
+    const body = (a >= 0 && b > a) ? src.slice(a, b) : '';
+    if (body && /\bcorrect\s*\+\+/.test(body))
+      E('بطاقةُ التثبيتِ تزيد الدرجةَ — والجولةُ تُثبِّت ولا تُحاسِب');
+  }
+
+  /* ٤) وحدٌّ لئلّا تطولَ الجلسةُ بلا نهاية */
+  if (!/if\(dRepN >= \d+\) return;/.test(src))
+    E('جولةُ التثبيتِ بلا حدٍّ — فجلسةٌ لا تنتهي');
+
+  /* ٥) والعدُّ يُعرَض ويُحفَظ: «٠ / ٨» وحدها تُقرَأ إخفاقًا */
+  if (!/function paintDictScore\(\)/.test(src) || !/data-dfix/.test(src))
+    E('عدّادُ التثبيتِ لا يُعرَض — فتُقرَأ الدرجةُ إخفاقًا وقد ثبّتَ بيدِه');
+  if (!/fixed:dFixed, repeats:dRepN,/.test(src))
+    E('عددُ المثبَّتِ لا يُحفَظ في الصفّ — فلا يُقاس أتنفع الجولةُ أم لا');
+  /* والمعدودُ على وجهِه */
+  if (!/dFixed === 2 \? "بندَين"/.test(src))
+    E('عدّادُ التثبيتِ لا يُثنّي المعدود — «٢ بنودٍ» لحنٌ يقرؤه الابن');
   return out;
 }

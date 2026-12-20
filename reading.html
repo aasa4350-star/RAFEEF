@@ -120,7 +120,7 @@
   .hint{color:var(--muted);font-size:.85rem;margin:2px 4px 0}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
 </style>
-<script src="build-check.js?v=907d8f118a" defer></script>
+<script src="build-check.js?v=57ee1e974f" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -3426,6 +3426,7 @@ if(!META[who] || !DATA[who]){
         missed:missedList(), lang:(ar?"ar":"en"), pid:attId, dose:dose, hard:dose,
         away:aw.away, exits:aw.exits, trusted:(aw.exits===0),
         answered:savedN, partial:(savedN<total), wOk:wOk, wTot:wTot,
+        fixed:dFixed, repeats:dRepN,
         heard:{ c:h.c, t:h.t, n:h.n } });
     }
     var t0=Date.now(), aw0=awaySnap(); wireExitWarn(sec);
@@ -3452,6 +3453,96 @@ if(!META[who] || !DATA[who]){
 
        فصار تبديلُ التبويب لا يُنهي شيئًا (الطفل يعود غالبًا)، والحفظُ
        الجزئيّ عند مغادرة الصفحة وحدها. */
+    /* ═══ جولةُ التثبيتِ في الإملاء — ٢٠ ديسمبرَ ٢٠٢٦ ══════════════════
+       طلبُ الأب: «عالج الكشف». وقِيس أوّلًا: حسنٌ كشفَ ثلاثةَ عشرَ سطرًا
+       من اثنَين وعشرين في آخرِ ثلاثين يومًا (٥٩٪)، وكانت ٢٥٪ قبلها،
+       ورفيفُ وفهدٌ واحدًا بالمئةِ لا غير. ثمّ فُصِّل المكشوفُ عنده:
+         نسخَ الجوابَ بعد كشفِه ٤٤ مرّة · حاولَ ثمّ كشفَ ١٥ · وتركَ
+         فارغًا صفرًا.
+       فالدرجةُ سليمةٌ — «أوّلُ محاولةٍ ولا كشف» تمنعها أن تقيسَ النسخ —
+       لكنّ الذي يُنسَخ لا يُتعلَّم، فالبندُ يمضي ولا يبقى منه شيء.
+
+       وعلاجُه موجودٌ في الموقعِ منذ ٢٦ سبتمبرَ بطلبِك («سوّها») — لكن في
+       قسمِ الكلماتِ وحدَه: الكلمةُ التي لا تُحسَب ترجع في الجلسةِ نفسِها
+       بعد خمسِ بطاقاتٍ فيكتبها من ذاكرتِه والجوابُ غائبٌ عن الشاشة.
+       ونُسيَ الإملاءُ منها — وهو عينُ ما وقع في «أوّلِ محاولة» قبلَها.
+       فهذي هي بعينِها منقولةً إلى الإملاء، وقواعدُها قواعدُها:
+         ١) لا تمسُّ الدرجة: الدرجةُ أوّلُ محاولةٍ كما كانت.
+         ٢) لا كشفَ في بطاقةِ التثبيت — فيها السماعُ والكتابةُ فقط،
+            إذ المرادُ أن يكتبها والجوابُ غيرُ معروض.
+         ٣) وحدٌّ لئلّا تطولَ الجلسةُ بلا نهاية. */
+    var dRepN = 0, dFixed = 0;
+    function makeDictRep(text){
+      var d = document.createElement("div");
+      d.className = "q rep";
+      d.setAttribute("style", "border:1.5px dashed var(--accent)");
+      d.innerHTML = '<div class="num">🔁 تثبيت — رجعت لك</div>'+
+        '<span class="hint">اسمعها واكتبها من ذاكرتك — ما تدخل الدرجة، بس تُثبّتها:</span>'+
+        '<div class="row" style="margin:4px 0">'+
+          '<button class="say small" data-rsay>🔊 اسمع</button>'+
+          '<button class="say small" data-rslow>🐢 بطيء</button>'+
+        '</div>'+
+        '<input class="dinp rinp" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" '+
+          'placeholder="'+(ar ? "اكتب هنا..." : "Type here...")+'" style="direction:'+(ar?"rtl":"ltr")+';text-align:'+(ar?"right":"left")+'">'+
+        '<div class="row"><button class="chk rchk">تحقّق</button></div>'+
+        '<div class="fb"></div>';
+      var inp = d.querySelector(".rinp"), fb = d.querySelector(".fb"), done2 = false;
+      d.querySelector("[data-rsay]").addEventListener("click", function(){ sayDict(text, ar, "-10%"); });
+      d.querySelector("[data-rslow]").addEventListener("click", function(){ sayDict(text, ar, "-35%"); });
+      d.querySelector(".rchk").addEventListener("click", function(){
+        if(done2) return;
+        if(!String(inp.value||"").trim()){
+          fb.className="fb"; fb.textContent="✍️ اكتبها من ذاكرتك — سمعتها قبل شوي."; return;
+        }
+        if(norm(inp.value, ar) === norm(text, ar)){
+          done2 = true; dFixed++;
+          d.style.borderColor = "var(--good)";
+          fb.className="fb ok"; fb.innerHTML="🎉 ثبّتّها! كتبتها بنفسك هالمرّة."+meanTag(text);
+          paintDictScore();
+          /* ويُقيَّد في الصفِّ أنّها ثُبِّتت، فيُعرَف أتنفع الجولةُ أم لا */
+          for(var mi=0; mi<missed.length; mi++){
+            if(missed[mi].w === String(text).slice(0,40)){ missed[mi].fx = 1; break; }
+          }
+        } else {
+          fb.className="fb no";
+          fb.innerHTML='❌ مو بعد — اسمعها مرّةً ثانيةً وجرّب. (ما نكشفها هنا: المقصودُ أن تكتبَها من ذاكرتك.)';
+        }
+      });
+      return d;
+    }
+    /* والعدُّ يُعرَض بجانبَ الدرجة: «٢ / ٨» وحدها تُقرَأ إخفاقًا، وهي في
+       الحقيقةِ: أخطأ ستًّا وثبّتَ منها أربعًا بيدِه — وذاك ثاني أفضلِ ما
+       يقع في جلسة. (وهو نصُّ تعليلِ العدّادِ في قسمِ الكلمات.) */
+    function paintDictScore(){
+      if(!scoreEl) return;
+      scoreEl.textContent = correct + " / " + total;
+      var tag = sec.querySelector("[data-dfix]");
+      if(!dFixed){ if(tag) tag.remove(); return; }
+      if(!tag){
+        tag = document.createElement("span");
+        tag.setAttribute("data-dfix", "1");
+        tag.setAttribute("style", "display:block;font-weight:800;font-size:.8rem;color:var(--accent);margin-top:2px");
+        scoreEl.parentNode.appendChild(tag);
+      }
+      /* والمعدودُ في العربيّة: واحدٌ واثنانِ لهما صيغتاهما، وثلاثةٌ إلى
+         عشرةٍ جمعٌ، وما فوقَها مفردٌ منصوب (كعدّادِ قسمِ الكلمات). */
+      tag.textContent = "🔁 وثبّتَّ " + (
+        dFixed === 1 ? "بندًا واحدًا" :
+        dFixed === 2 ? "بندَين" :
+        dFixed <= 10 ? (dFixed + " بنودٍ") :
+                       (dFixed + " بندًا")) + " بيدك بعد ما رجعت لك";
+    }
+    function queueDictRep(fromEl, text){
+      if(dRepN >= 8) return;            /* حدٌّ لئلّا تطولَ الجلسة */
+      dRepN++;
+      var cards = [].slice.call(sec.querySelectorAll(".q"));
+      var at = cards.indexOf(fromEl);
+      var target = (at > -1 && cards[at+5]) ? cards[at+5] : null;
+      var card = makeDictRep(text);
+      if(target && target.nextSibling) target.parentNode.insertBefore(card, target.nextSibling);
+      else if(target) target.parentNode.appendChild(card);
+      else { var sb = sec.querySelector(".score"); if(sb) sb.parentNode.insertBefore(card, sb); else sec.appendChild(card); }
+    }
     renderDict._save = savePartial;
     sec._leave = function(){};
     hookLeaveSave(renderDict, savePartial);
@@ -3535,6 +3626,8 @@ if(!META[who] || !DATA[who]){
           else if(missed.length<10){ missed.push({ w:String(text).slice(0,40),
                     t:String(inp.value||"").replace(/\s+/g," ").trim().slice(0,40),
                     seen:!!revealed[i] }); }
+          /* وما لم يُحسَب يرجع في الجلسةِ نفسِها ليُكتَب من الذاكرة */
+          if(!scored) queueDictRep(qEl, text);
           if(ok && revealed[i]) { fb.className="fb"; fb.innerHTML='👀 كتبتها صح بعد ما شفتها — ما نحسبها، جرّب اللي بعدها بنفسك.'+meanTag(text); }
           else if(ok){ fb.className="fb ok"; fb.innerHTML="✅ صحيح!"+meanTag(text); }
           else{ fb.className="fb no"; fb.innerHTML='❌ حاول مرة ثانية · الصحيح: <span class="corr">'+text+'</span>'+meanTag(text); }
@@ -3543,7 +3636,7 @@ if(!META[who] || !DATA[who]){
         } else {
           fb.className="fb no"; fb.innerHTML='❌ حاول مرة ثانية · الصحيح: <span class="corr">'+text+'</span>'+meanTag(text);
         }
-        scoreEl.textContent=correct+" / "+total;
+        paintDictScore();
         maybeSave();
       });
     });
