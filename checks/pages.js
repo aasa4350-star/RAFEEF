@@ -435,6 +435,7 @@ function run(){
   issues.push(...longKeyPath());
   issues.push(...readRotPath());
   issues.push(...freshDeferPath());
+  issues.push(...dictWordCardPath());
   issues.push(...vocShownPath());
   issues.push(...gdosePath());
   issues.push(...stepWeightedPath());
@@ -16100,6 +16101,109 @@ function freshDeferPath(){
       E('عدّادُ الدوراتِ لا يتحرّك عند التثبيت (' + store['cyc_t3_osama'] + ') — فلا يُقال للطفلِ إنّ البنكَ أُعيد');
   } catch (e){
     E('تعذّر تشغيلُ pickFresh للفحص: ' + e.message);
+  }
+  return out;
+}
+
+/* ═══ بطاقةُ الإملاءِ بالكلمة — ٢٠ ديسمبرَ ٢٠٢٦ ═══════════════════════
+   طلبُ الأب: «ايه» — على عرضِ الدرجةِ بالكلمةِ بجانبِ درجةِ السطر.
+   والدرجةُ تُحسَب بمطابقةِ السطرِ كاملًا فحرفٌ واحدٌ يُسقِطه، فظهر فهدٌ
+   ٧٪ وهو ٢٩٪ بالكلمة. والحارسُ يُخرِج الدالّةَ ويُشغّلُها على صفوفٍ
+   مصنوعةٍ — لا يُعيد كتابةَ حسابِها. */
+function dictWordCardPath(){
+  const out = [];
+  const F = 'report.html';
+  const E = m => out.push({ sev:'خطأ', file:F, msg:m });
+  const src = fs.readFileSync(path.join(ROOT, F), 'utf8');
+
+  if (!/function dictWordCardHtml\(student\)\{/.test(src))
+    { E('بطاقةُ الإملاءِ بالكلمةِ غيرُ موجودة'); return out; }
+  const calls = (src.match(/dictWordCardHtml\(current\)/g) || []).length;
+  if (calls < 2)
+    E('البطاقةُ تُنادى في ' + calls + ' مسارٍ من مسارَي العرض — فتغيب عمّن لا تفصيلَ لمهاراتِه');
+
+  /* ولا يُقدَّم القياسُ التامُّ إلّا إذا غطّى أوراقَ المدّةِ كلَّها:
+     أوّلُ ورقةٍ حملته أعطت ٣٣ كلمةً في شهرٍ فيه ٨٨٢ — فلو قُدِّم لتكلّم
+     عن الشهرِ بورقةٍ منه. */
+  if (!/v\.et > 0 && v\.ne === v\.n/.test(src))
+    E('القياسُ التامُّ يُقدَّم ولو غطّى ورقةً واحدةً من الشهر — فيتكلّم عن المدّةِ بجزءٍ منها');
+
+  /* ═══ وتُشغَّل الدالّةُ على صفوفٍ معلومةِ الجواب ═══════════════════ */
+  try {
+    const body = EXTRACT.literalAfter
+      ? null : null;
+    const a = src.indexOf('function dictWordCardHtml(student){');
+    const b = src.indexOf('\n}', a);
+    if (a < 0 || b < 0) { E('متنُ البطاقةِ غيرُ مقروء'); return out; }
+    const fnSrc = src.slice(a, b + 2);
+    const now = Date.now();
+    const mk = (days, correct, total, missed, extra) => ({
+      student: 'فهد', created_at: new Date(now - days * 864e5).toISOString(),
+      meta: Object.assign({ test:'إملاء إنجليزي ✍️', correct, total, missed,
+                            at: new Date(now - days * 864e5).toISOString() }, extra || {})
+    });
+    /* ⚠️ وصفوفُ الفحصِ تُبنى كما يبنيها القسمُ لا كما يحلو: لا يدخل
+       سجلَّ missed إلّا سطرٌ لم يُحسَب، فورقةٌ درجتُها ١ من ٣ فيها
+       سطرانِ مقيَّدانِ لا ثلاثة. (أوّلُ صياغةٍ وضعتُ فيها سطرًا صحيحًا
+       داخلَ missed، فاختلّ المرجوُّ وصاح الحارسُ على حسابٍ سليم.) */
+    const ALL = [
+      /* ورقةٌ: سطرٌ صحيحٌ (لا يُقيَّد) · وسطرٌ أخطأ فيه كلمةً من أربعٍ · وسطرٌ كُشِف */
+      mk(2, 1, 3, [ { w:'had been largely overlooked', t:'had been largely missed' },
+                    { w:'to inform you', t:'', seen:true } ]),
+      mk(40, 0, 1, [ { w:'one two three four', t:'one two' } ])
+    ];
+    const vm = require('vm');
+    const sb = {
+      ALL,
+      pct: (c, t) => (t ? Math.round(c / t * 100) : 0),
+      cls: () => 'ok',
+      Date, Math, String, Number, Array, Object, isNaN
+    };
+    vm.createContext(sb);
+    vm.runInContext(fnSrc + '\n;this.__f = dictWordCardHtml;', sb);
+    const html = sb.__f('فهد');
+    if (!html) { E('البطاقةُ لا تُعرَض وفي الصفوفِ أوراقُ إملاءٍ'); return out; }
+    /* المرجوُّ في الثلاثين: سطرٌ من ثلاثة = ٣٣٪ · والكلماتُ في السطرَين
+       اللذَين لم يُحسبا: ٣ من ٤ في الأوّلِ وصفرٌ من ٣ في المكشوف = ٣ من ٧ = ٤٣٪ */
+    if (!/33%/.test(html))
+      E('حسابُ درجةِ السطرِ في البطاقةِ خطأٌ — المرجوُّ ٣٣٪ على صفوفِ الفحص');
+    if (!/43%/.test(html))
+      E('حسابُ الكلماتِ في الأسطرِ الساقطةِ خطأٌ — المرجوُّ ٤٣٪ (٣ من ٧) على صفوفِ الفحص');
+    if (!/\(3 من 7\)/.test(html))
+      E('المكشوفُ لا يدخل المقامَ وحدَه — فالبسطُ أو المقامُ خطأ');
+    /* والمدّةُ الثانيةُ: كلمتانِ من أربعٍ = ٥٠٪ */
+    if (!/50%/.test(html))
+      E('المدّةُ الثانيةُ لا تُحسَب — ٣١–٦٠ يومًا غائبةٌ أو خاطئة');
+    /* وبوجودِ wTot على ورقةٍ من ورقتَي المدّةِ نفسِها لا يُقدَّم التامّ:
+       تُضاف ورقةٌ ثانيةٌ داخلَ الثلاثين بلا wTot، فتصير التغطيةُ واحدةً
+       من اثنتَين — وهي الحالُ التي ظهرت في أوراقِ فهدٍ يومَ كُتِب هذا. */
+    ALL[0].meta.wOk = 1; ALL[0].meta.wTot = 10;
+    ALL.push(mk(5, 0, 1, [ { w:'alpha beta', t:'alpha' } ]));
+    const h2 = sb.__f('فهد');
+    if (!/ومنها 1 ورقةً فيها القياسُ التامُّ \(10%\)/.test(h2))
+      E('القياسُ التامُّ قُدِّم وهو يغطّي ورقةً من ورقتَين — أو لم يُذكَر أنّه جزئيّ');
+    if (/بالكلمة \(كلُّ الأسطر\)/.test(h2))
+      E('البطاقةُ تسمّيه «كلَّ الأسطر» وهو يغطّي بعضَها');
+    /* ويُقدَّم إذا عمَّ: تُنزَع الورقةُ الثانيةُ ويُوسَم التامُّ على الأولى */
+    ALL.pop();
+    const h3 = sb.__f('فهد');
+    if (!/بالكلمة \(كلُّ الأسطر\) <b>10%<\/b>/.test(h3))
+      E('القياسُ التامُّ لا يُقدَّم ولو غطّى أوراقَ المدّةِ كلَّها — فيُهمَل الأصدق');
+
+    /* ولا يُعرَض على إملاءِ الكلمةِ المفردة: سعودٌ بنكُه كلماتٌ، فالسطرُ
+       الساقطُ كلمةٌ خاطئةٌ والمقياسُ صفرٌ بالضرورةِ لا بالضعف. */
+    delete ALL[0].meta.wOk; delete ALL[0].meta.wTot;
+    const SNG = [ mk(3, 2, 4, [ { w:'bucket', t:'bukit' }, { w:'candle', t:'candel' } ]) ];
+    const sb2 = Object.assign({}, sb, { ALL: SNG });
+    vm.createContext(sb2);
+    vm.runInContext(fnSrc + '\n;this.__f = dictWordCardHtml;', sb2);
+    const h4 = sb2.__f('فهد');
+    if (/0%/.test(h4) && !/كلماتٌ مفردةٌ فلا يُقاس/.test(h4))
+      E('البطاقةُ تعرض «٠٪ بالكلمة» على إملاءِ الكلمةِ المفردة — وهو بناءُ القسمِ لا حالُ الابن');
+    if (!/كلماتٌ مفردةٌ فلا يُقاس/.test(h4))
+      E('لا يُقال في إملاءِ الكلمةِ المفردةِ إنّ المقياسَ لا ينطبق');
+  } catch (e){
+    E('تعذّر تشغيلُ بطاقةِ الإملاءِ للفحص: ' + e.message);
   }
   return out;
 }

@@ -51,7 +51,7 @@
   #copyBox{width:100%;min-height:150px;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-size:.85rem;line-height:1.7;display:none}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
 </style>
-<script src="build-check.js?v=5508bbe3fc" defer></script>
+<script src="build-check.js?v=907d8f118a" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -367,6 +367,103 @@ function studyCardHtml(student){
     '<p class="note">من «احفظ · ثبّت · جمل» داخل وحدات الإنجليزي — مادّتها كتابه هو. '+
     '<b>'+s.memoRounds+'</b> جولة تثبيتٍ و<b>'+s.sentRounds+'</b> جولة جمل.</p>'+
     '<ul class="sk">'+rows+'</ul>'+ hardHtml +'</div>';
+}
+
+/* ═══ الإملاء: بالسطرِ وبالكلمة — ٢٠ ديسمبرَ ٢٠٢٦ ═══════════════════
+   طلبُ الأب: «ايه» — على عرضِ الدرجةِ بالكلمةِ بجانبِ درجةِ السطر.
+
+   وسببُه أنّ الدرجةَ تُحسَب بمطابقةِ السطرِ كاملًا، فحرفٌ واحدٌ يُسقِطه
+   كلَّه. وفي أوراقِ فهدٍ أسطرٌ مثل «Into thre new markets» و«On the
+   gruonds» — كلماتُها صحيحةٌ إلّا حرفًا، وتُحسَب صفرًا. فقِيست أوراقُه
+   فإذا هو ٧٪ بالسطرِ و٢٩٪ من كلماتِ الأسطرِ التي لم تُحسب له، ورفيفُ
+   ٤٣٪ و٦٨٪، وحسنٌ ٢٧٪ و١٠٪ — فاثنانِ يقاربانِ الصوابَ وواحدٌ بعيدٌ عنه،
+   وهي ثلاثُ حالاتٍ مختلفةٌ علاجًا لا حالةٌ واحدة.
+
+   ⚠️ والمقياسُ المعروضُ هنا «الكلماتُ في الأسطرِ التي لم تُحسب» لا
+   «الكلماتُ كلُّها»: الأوّلُ يُحسَب من سجلِّ missed حرفًا بحرفٍ بلا
+   تقدير، والثاني يحتاج طولَ الأسطرِ الصحيحةِ وهو غيرُ محفوظٍ في الصفّ.
+   فإن وُجد wOk/wTot في الصفِّ (أُضيف ١٩ ديسمبر) عُرِض الرقمُ التامُّ
+   مكانَه فهو أصدقُ وأشمل — ولم تُحفَظ به ورقةٌ بعدُ يومَ كُتِب هذا.
+   والأسطرُ المكشوفةُ تدخل المقامَ ولا تدخل البسطَ: كُتِبت بعد النظر. */
+function dictWordCardHtml(student){
+  var LAB = { "إملاء إنجليزي ✍️":1, "إملاء عربي ✍️":1 };
+  var rows = ALL.filter(function(r){
+    var m = r.meta;
+    return r.student === student && m && m.kind !== "activity" && LAB[m.test] &&
+           typeof m.total === "number" && m.total > 0;
+  });
+  if(!rows.length) return "";
+
+  var nz = function(x){ return String(x||"").toLowerCase()
+    .replace(/[.,!?;:\u060C\u061B\u061F]/g," ").replace(/\s+/g," ").trim(); };
+  function wsc(want, got){
+    var A = nz(want).split(" ").filter(Boolean), B = nz(got).split(" ").filter(Boolean);
+    var hit = 0;
+    A.forEach(function(t){ var i = B.indexOf(t); if(i >= 0){ hit++; B.splice(i,1); } });
+    return { ok:hit, tot:A.length };
+  }
+  function win(d0, d1){
+    var now = Date.now();
+    var a = rows.filter(function(r){
+      var g = (now - new Date(r.meta.at || r.created_at)) / 864e5;
+      return g >= d0 && g < d1;
+    });
+    var v = { n:a.length, c:0, t:0, wo:0, wt:0, eo:0, et:0, ne:0, seen:0, ml:0, mw:0 };
+    a.forEach(function(r){
+      var m = r.meta;
+      v.c += (+m.correct || 0); v.t += (+m.total || 0);
+      if(typeof m.wTot === "number" && m.wTot > 0){ v.eo += (+m.wOk || 0); v.et += m.wTot; v.ne++; }
+      (m.missed || []).forEach(function(it){
+        var w = it && it.w;
+        if(!w) return;
+        if(it.seen){ var nw = nz(w).split(" ").filter(Boolean).length;
+          v.seen++; v.wt += nw; v.ml++; v.mw += nw; return; }
+        var sx = wsc(w, it.t); v.wo += sx.ok; v.wt += sx.tot;
+        v.ml++; v.mw += sx.tot;          /* طولُ الأسطرِ المقيَّدة — به يُعرَف أيُنفَع المقياس */
+      });
+    });
+    return v;
+  }
+  var A = win(0, 30), B = win(30, 60);
+  if(!A.n && !B.n) return "";
+
+  function line(lbl, v){
+    if(!v.n) return '<li><span class="pill">—</span><span class="nm">'+lbl+
+      '<span style="display:block;font-weight:400;font-size:.78rem;color:var(--muted)">لا أوراقَ في هذي المدّة</span></span></li>';
+    var pl = pct(v.c, v.t);
+    /* ولا يُعرَض القياسُ التامُّ إلّا إذا غطّى أوراقَ المدّةِ كلَّها: أُضيف
+       wOk/wTot في ١٩ ديسمبرَ فأوّلُ ورقةٍ حملته أعطت ٣٣ كلمةً في مدّةٍ
+       فيها ستٌّ وعشرون ورقةً وثمانمئةٍ واثنتان وثمانون كلمة — فلو قُدِّم
+       لتكلّم عن الشهرِ بورقةٍ منه. فالمشتقُّ يبقى حتّى يعمَّ التامّ. */
+    var exact = v.et > 0 && v.ne === v.n;
+    /* ═══ ولا يُعرَض المقياسُ على إملاءِ الكلمةِ المفردة ═══════════════
+       سعودٌ وأسامةُ بنكُهما كلماتٌ مفردة، فالسطرُ الساقطُ كلمةٌ واحدةٌ
+       خاطئة — فالمقياسُ صفرٌ بالضرورةِ لا بالضعف. وقد عرضته البطاقةُ
+       لسعودٍ «٠٪ (٠ من ١١)» فظهر إنذارًا وهو بناءُ القسمِ لا حالُه.
+       فمتى كان وسطُ الأسطرِ المقيَّدةِ كلمةً ونصفًا فأقلّ قيل: لا يُقاس. */
+    var single = !exact && v.ml > 0 && (v.mw / v.ml) <= 1.5;
+    var pw = exact ? pct(v.eo, v.et) : pct(v.wo, v.wt);
+    return '<li><span class="pill '+cls(pl)+'">'+pl+'%</span>'+
+      '<span class="nm">'+lbl+' · <b>'+v.n+'</b> ورقة'+
+      '<span style="display:block;font-weight:400;font-size:.78rem;color:var(--muted)">'+
+        'بالسطر '+v.c+' من '+v.t+
+        (single ? ' · وإملاؤه كلماتٌ مفردةٌ فلا يُقاس فيه «كم كلمةً من السطر»'
+                : ' · و'+(exact
+                  ? 'بالكلمة (كلُّ الأسطر) <b>'+pw+'%</b> ('+v.eo+' من '+v.et+')'
+                  : 'الكلماتُ في الأسطرِ التي لم تُحسب <b>'+pw+'%</b> ('+v.wo+' من '+v.wt+')'))+
+        (v.seen ? ' · و'+v.seen+' سطرًا كُشِف قبل الكتابة' : '')+
+        (!exact && v.ne ? ' · ومنها '+v.ne+' ورقةً فيها القياسُ التامُّ ('+pct(v.eo, v.et)+'%)' : '')+
+      '</span></span></li>';
+  }
+
+  var exactNow = A.et > 0 || B.et > 0;
+  return '<div class="card"><h2>✍️ الإملاء — بالسطرِ وبالكلمة</h2>'+
+    '<p class="note">الدرجةُ تُحسَب بمطابقةِ السطرِ كاملًا، فحرفٌ واحدٌ يُسقِطه كلَّه. '+
+      'والرقمُ الثاني يقول كم كلمةً كتبها صحيحةً داخلَ تلك الأسطر — '+
+      'فمن ينقصه حرفٌ غيرُ من لم يسمع الجملةَ أصلًا، وهما حالانِ مختلفتانِ علاجًا.'+
+      (exactNow ? '' : '<br>ويُحسَب من سجلِّ الأسطرِ التي لم تُحسب له، حرفًا بحرفٍ بلا تقدير.')+
+    '</p>'+
+    '<ul class="sk">'+ line("آخرَ ٣٠ يومًا", A) + line("٣١–٦٠ يومًا", B) +'</ul></div>';
 }
 
 function vocabCardHtml(student){
@@ -862,6 +959,7 @@ function render(){
       sc+
       studyCardHtml(current)+
       vocabCardHtml(current)+
+      dictWordCardHtml(current)+
       writingCardHtml(current)+
       talkCardHtml(current)+
       pronCardHtml(current)+
@@ -900,6 +998,7 @@ function render(){
     sessionsCardHtml(current)+
     studyCardHtml(current)+
     vocabCardHtml(current)+
+    dictWordCardHtml(current)+
     repeatCardHtml(d)+
     writingCardHtml(current)+
     talkCardHtml(current)+
