@@ -433,6 +433,7 @@ function run(){
   issues.push(...en9GenPath());
   issues.push(...cleanBankPath());
   issues.push(...longKeyPath());
+  issues.push(...readRotPath());
   issues.push(...vocShownPath());
   issues.push(...gdosePath());
   issues.push(...stepWeightedPath());
@@ -15745,5 +15746,86 @@ function listenLongPath(){
     RE('الحوارُ الطويلُ لا يُضَمُّ إلى الورقة — فتبقى كلُّها قصيرةً كما كانت');
   if (!/MANIFEST\.listen\["LD\|" \+ text\]/.test(rd))
     RE('مقطعُ الحوارِ الطويلِ لا يُطلَب بمفتاحِه');
+  return out;
+}
+
+/* ═══ دورانُ قطعِ القراءةِ: لا يُستهلَك فهرسٌ إلّا بصفٍّ محفوظ ═══════════
+   بلاغُ الأب (٢٠ ديسمبر ٢٠٢٦): «عند الأطفال يقولون القطعة متكرّرة».
+   وقِيس: أسامةُ ثلاثَ عشرةَ ورقةً في ثلاثين يومًا من حوضِ عشرِ قطعٍ ⇐
+   ستُّ قطعٍ لا عشر، واحدةٌ خمسَ مرّاتٍ وأربعٌ لم تأتِه. وعلّتُه أنّ
+   pickIndex كانت تكتب «رأيتُها» وقتَ الرسم، وفتحُ الصفحةِ وحدَه يرسم.
+   فهذا الحارسُ يُخرِج الدالّةَ من الصفحةِ ويُشغّلُها — لا يُعيد كتابتَها. */
+function readRotPath(){
+  const out = [];
+  const F = 'reading.html';
+  const E = m => out.push({ sev:'خطأ', file:F, msg:m });
+  const src = fs.readFileSync(path.join(ROOT, F), 'utf8');
+
+  const m = /function pickIndex\(len, key, defer\)\{[\s\S]*?\n\}/.exec(src);
+  if (!m){ E('pickIndex بلا معاملِ التأجيل (defer) — فاختيارُ القطعةِ يُسجَّل عند الرسمِ لا عند الحفظ'); return out; }
+  if (!/pickIndex\(list\.length, "read_"\+curLang, true\)/.test(src))
+    E('رسمُ القطعةِ لا يؤجّل التسجيل — فزيارةٌ بلا قراءةٍ تحرق فهرسًا من حوضِ الطفل');
+  if (!/function __markReadNow\(\)/.test(src))
+    E('لا دالّةَ تسجيلٍ مؤجَّلة (__markReadNow) — فالمؤجَّلُ لا يُسجَّل أبدًا، والدورانُ يتعطّل عكسًا');
+
+  /* وكلُّ حفظٍ لصفِّ قراءةٍ يسبقه تسجيل: وإلّا دارت القطعةُ على الطفلِ
+     وهي محسوبةٌ «لم تُعرَض». */
+  {
+    const re = /saveScore\(ar\?"قراءة عربي 📖":"قراءة إنجليزي 📖"/g;
+    let hit, n = 0, bad = 0;
+    while ((hit = re.exec(src))){
+      n++;
+      if (!/__markReadNow\(\)/.test(src.slice(Math.max(0, hit.index - 40), hit.index))) bad++;
+    }
+    if (!n) E('لا حفظَ لصفِّ قراءةٍ في الصفحة — وهذا نفسُه خبرٌ يُفحَص');
+    if (bad) E('حفظُ صفِّ قراءةٍ بلا __markReadNow (' + bad + ' من ' + n + ') — فالقطعةُ تُقرَأ ولا تُعَدُّ مقروءةً، فتعود على الطفل');
+    /* وصفُّ الأثرِ (activity) حفظٌ أيضًا: فتحَ وأجابَ فقد رآها. */
+    const act = /_actN = n;([\s\S]{0,80}?)saveScore\(/.exec(src);
+    if (act && !/__markReadNow\(\)/.test(act[1]))
+      E('صفُّ الأثرِ يُحفَظ بلا تسجيلِ العرض — فمن فتحَ وأجابَ سؤالًا تعود عليه القطعةُ نفسُها');
+  }
+
+  /* ═══ وتُشغَّل الدالّةُ نفسُها ═══════════════════════════════════════ */
+  try {
+    const store = {};
+    const sandbox = {
+      who: 'osama',
+      localStorage: {
+        getItem: k => (k in store ? store[k] : null),
+        setItem: (k, v) => { store[k] = String(v); },
+        removeItem: k => { delete store[k]; }
+      },
+      Math: Math, JSON: JSON
+    };
+    const vm = require('vm');
+    vm.createContext(sandbox);
+    vm.runInContext('var __readCommit = null;\n' + m[0] +
+      '\nfunction __markReadNow(){ if(__readCommit){ __readCommit(); __readCommit = null; } }', sandbox);
+
+    /* ١) خمسُ زياراتٍ بلا حفظٍ لا تكتب شيئًا */
+    for (let i = 0; i < 5; i++) vm.runInContext('pickIndex(10, "read_en", true);', sandbox);
+    if (Object.keys(store).length)
+      E('زيارةٌ بلا حفظٍ تكتب في سجلِّ «ما قُرئ» — فالفهرسُ يُحرَق بفتحِ الصفحةِ وحدَه');
+
+    /* ٢) حفظٌ واحدٌ يسجّل فهرسًا واحدًا */
+    vm.runInContext('__markReadNow();', sandbox);
+    const after = JSON.parse(store['seenIdx_read_en_osama'] || '[]');
+    if (after.length !== 1)
+      E('الحفظُ يسجّل ' + after.length + ' فهرسًا لا واحدًا — فالعدُّ مختلٌّ بين الرسمِ والحفظ');
+
+    /* ٣) ثلاثُ دوراتٍ كاملةٍ: عشرٌ مختلفةٌ في كلِّ عشر */
+    delete store['seenIdx_read_en_osama'];
+    const seq = vm.runInContext(
+      '(function(){ var s=[]; for(var i=0;i<30;i++){ s.push(pickIndex(10,"read_en")); } return s; })();', sandbox);
+    for (let c = 0; c < 3; c++){
+      const d = new Set(seq.slice(c * 10, c * 10 + 10)).size;
+      if (d !== 10){
+        E('دورةُ القطعِ رقم ' + (c + 1) + ' أعطت ' + d + ' قطعةً مختلفةً من عشرٍ — فالاختيارُ عشوائيٌّ لا بالدور');
+        break;
+      }
+    }
+  } catch (e){
+    E('تعذّر تشغيلُ pickIndex للفحص: ' + e.message);
+  }
   return out;
 }

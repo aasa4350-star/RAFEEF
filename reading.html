@@ -120,7 +120,7 @@
   .hint{color:var(--muted);font-size:.85rem;margin:2px 4px 0}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
 </style>
-<script src="build-check.js?v=1f7aa4225d" defer></script>
+<script src="build-check.js?v=0c1e75b7c5" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -1281,16 +1281,44 @@ pickFresh.commit = function(key, keys){
   try{ localStorage.setItem(k, JSON.stringify(seen)); }catch(e){}
 };
 // اختيار قطعة قراءة مختلفة كل مرة — نلفّ على كل القطع ثم نعيد
-function pickIndex(len, key){
+/* ═══ دورانُ القطعِ: الفهرسُ لا يُستهلَك إلّا إذا صار ورقةً — ٢٠ ديسمبر ٢٠٢٦ ═══
+   بلاغُ الأب: «بالنسبة لقسم القراءة والاستماع، عند الأطفال يقولون القطعة
+   متكرّرة». وفهمُ المسموعِ قِيس فخرج بريئًا (صفرٌ بالمئة تكرارٌ بين ورقةٍ
+   والتي تليها منذ ٥ ديسمبر)، أمّا القراءةُ فالشكوى فيها صادقة:
+   أسامةُ ثلاثَ عشرةَ ورقةً في ثلاثين يومًا من حوضٍ فيه عشرُ قطعٍ، فجاءته
+   ستُّ قطعٍ لا عشر، وواحدةٌ خمسَ مرّات، وأربعٌ لم تأتِه البتّة — وواحدةٌ
+   عادت في اليومِ التالي مباشرة. وهذا مستحيلٌ على الدورِ الصحيح.
+
+   والعلّةُ أنّ هذي الدالّةَ كانت تكتب «رأيتُها» وقتَ الرسمِ لا وقتَ الحفظ،
+   وفتحُ الصفحةِ وحدَه يرسم (renderAll عند التحميل) — فكلُّ زيارةٍ تحرق
+   فهرسًا وإن لم يقرأ الطفلُ حرفًا، حتّى يمتلئ السجلُّ فيُفرَّغ، فيعود
+   الاختيارُ عشوائيًّا لا بالدور. قِيس في متصفّحٍ نظيف: ستُّ زياراتٍ بلا
+   قراءةٍ ⇐ ستُّ فهارسَ محروقة.
+
+   وهو عينُ خللِ ورقةِ القياسِ الذي عالجناه بتأجيلِ markShown إلى الحفظ،
+   فعلاجُه هنا هو هو: نختار بلا تسجيل، ولا نسجّل إلّا مع صفٍّ حقيقيّ
+   (درجةً كان أو أثرَ نشاط). ومَن فتح وخرج لا يُنقِص حوضَ أخيه. */
+var __readCommit = null;
+function pickIndex(len, key, defer){
   if(len<=1) return 0;
   var k = "seenIdx_"+key+"_"+who;
   var seen; try{ seen=JSON.parse(localStorage.getItem(k)||"[]")||[]; }catch(e){ seen=[]; }
   if(seen.length>=len) seen=[];
   var avail=[]; for(var i=0;i<len;i++){ if(seen.indexOf(i)<0) avail.push(i); }
   var pick = avail[Math.floor(Math.random()*avail.length)];
-  seen.push(pick); try{ localStorage.setItem(k, JSON.stringify(seen)); }catch(e){}
+  /* التسجيلُ يُعيد قراءةَ السجلِّ من مخزنِه لا من نسخةٍ في الذاكرة: بين
+     الرسمِ والحفظِ قد يمرُّ وقتٌ طويلٌ وقد يكون للطفلِ لسانٌ آخرُ مفتوح. */
+  function commit(){
+    var s2; try{ s2=JSON.parse(localStorage.getItem(k)||"[]")||[]; }catch(e){ s2=[]; }
+    if(s2.length>=len) s2=[];
+    if(s2.indexOf(pick)<0) s2.push(pick);
+    try{ localStorage.setItem(k, JSON.stringify(s2)); }catch(e){}
+  }
+  if(defer) __readCommit = commit; else commit();
   return pick;
 }
+/* يُنادى قبلَ كلِّ حفظٍ لصفِّ قراءةٍ — ومرّةً واحدةً للورقةِ الواحدة. */
+function __markReadNow(){ try{ if(__readCommit){ __readCommit(); __readCommit = null; } }catch(e){} }
 
 // ===== تقييم النطق عبر Azure Speech (يعمل فقط إذا وُضع المفتاح في azure-config.js) =====
 function azureCreds(){ var A = window.AZURE_SPEECH||{}; var c = A[who]; if(c && c.key && c.region) return c; var d = A["default"]; return (d && d.key && d.region) ? d : null; }
@@ -3572,7 +3600,7 @@ if(!META[who] || !DATA[who]){
     var D = DATA[who][curLang], ar = curLang==="ar", dir = ar?"rtl":"ltr", ta = ar?"right":"left";
     var sec = document.getElementById("read");
     var list = D.pass || [[D.passage, D.questions]];
-    var chosen = list[pickIndex(list.length, "read_"+curLang)];
+    var chosen = list[pickIndex(list.length, "read_"+curLang, true)];
     var passage = chosen[0], questions = chosen[1];
     questions = questions.concat(xqAuthored(passage)).concat(xqMeaning(passage, ar));
     // القفل يُفتح بعد أن *يقرأ* الطفل القطعة بصوته (قيّم نطقي / اقرأ بصوتك) — مب بالاستماع فقط.
@@ -3756,7 +3784,7 @@ if(!META[who] || !DATA[who]){
        الصفِّ باسمِه (answered) فلا يضيع شيءٌ ولا يُكذَب على الأب.
        ⚠️ ويبقى الحفظُ الجزئيُّ قائمًا كما كان: المرادُ ألّا تضيعَ قراءتُه
        إذا غادرَ الصفحة (بلاغُ الأبِ ٧ سبتمبر)، لا أن تُجمَّل درجتُه. */
-    function savePartial(){ var n=Object.keys(ans).length; if(n<1||n<=savedN) return;   /* كان ثلاثةً: فدرسٌ أجاب فيه سؤالَين لا يظهر في التقرير أصلًا — بلاغُ الأب «حلّ ٣ دروس وما طلع إلا درسان» */ savedN=n; saved=true; var dur=Math.round((Date.now()-t0)/1000); var aw=awaySince(aw0); saveScore(ar?"قراءة عربي 📖":"قراءة إنجليزي 📖", correct, total, {dur:dur, away:aw.away, exits:aw.exits, trusted:(aw.exits===0), skills:skills, item:_pid, noMic:noMic, pid:attId, answered:n, partial:(n<total)}); }
+    function savePartial(){ var n=Object.keys(ans).length; if(n<1||n<=savedN) return;   /* كان ثلاثةً: فدرسٌ أجاب فيه سؤالَين لا يظهر في التقرير أصلًا — بلاغُ الأب «حلّ ٣ دروس وما طلع إلا درسان» */ savedN=n; saved=true; var dur=Math.round((Date.now()-t0)/1000); var aw=awaySince(aw0); __markReadNow(); saveScore(ar?"قراءة عربي 📖":"قراءة إنجليزي 📖", correct, total, {dur:dur, away:aw.away, exits:aw.exits, trusted:(aw.exits===0), skills:skills, item:_pid, noMic:noMic, pid:attId, answered:n, partial:(n<total)}); }
     /* ═══ ما دون ثلاثِ إجاباتٍ: أثرٌ لا درجة ═══════════════════════
        جواب الأب حين سألتُه ماذا فعل حسن (٢٥ سبتمبر ٢٠٢٦): «مدري عنه
        صراحةً، لكن ممكن أنّه حلّ الأسئلة ولم يقرأها — ممكن طبعًا».
@@ -3775,7 +3803,7 @@ if(!META[who] || !DATA[who]){
       if(!unlocked) return;              /* لم تُفتح الأسئلة له أصلًا */
       if(n >= 3 || n === _actN) return;  /* الثلاثُ فأكثر لها صفُّ درجةٍ كامل */
       _actN = n;
-      saveScore(ar?"قراءة عربي 📖":"قراءة إنجليزي 📖", 0, 0,
+      __markReadNow(); saveScore(ar?"قراءة عربي 📖":"قراءة إنجليزي 📖", 0, 0,
         /* correct/total صفران عمدًا: صفُّ أثرٍ لا درجة. والعددُ الحقيقيّ
            في answered/right فلا يدخل أيّ متوسّط ولو سها عنه فلترٌ يومًا. */
         { kind:"activity", sect:"read", answered:n, of:total, right:correct,
@@ -3828,7 +3856,7 @@ if(!META[who] || !DATA[who]){
             var dur=Math.round((Date.now()-t0)/1000), aw=awaySince(aw0);
             var _x={dur:dur, away:aw.away, exits:aw.exits, trusted:(aw.exits===0), skills:skills, item:_pid, noMic:noMic, pid:attId};
             try{ _x.maxRz=READ_DIAG.maxRz; _x.partOnly=READ_DIAG.partOnly; }catch(e){}
-            saveScore(ar?"قراءة عربي 📖":"قراءة إنجليزي 📖", correct, total, _x);
+            __markReadNow(); saveScore(ar?"قراءة عربي 📖":"قراءة إنجليزي 📖", correct, total, _x);
           }
         });
       });
