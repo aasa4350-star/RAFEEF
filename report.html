@@ -8,6 +8,7 @@
 <script src="config.js?v=908aa183"></script>
 <script src="gate.js?v=0c9e80d4"></script>
 <script src="void-rows.js?v=4e960ed4"></script>
+<script src="exam-plan.js?v=e3f1f603"></script>
 <script src="report-rules.js?v=cd2bcc9b"></script>
 <style>
   :root{
@@ -51,7 +52,7 @@
   #copyBox{width:100%;min-height:150px;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-size:.85rem;line-height:1.7;display:none}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
 </style>
-<script src="build-check.js?v=7bac921134" defer></script>
+<script src="build-check.js?v=6d8f501c45" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -405,6 +406,52 @@ function studyCardHtml(student){
    فإن وُجد wOk/wTot في الصفِّ (أُضيف ١٩ ديسمبر) عُرِض الرقمُ التامُّ
    مكانَه فهو أصدقُ وأشمل — ولم تُحفَظ به ورقةٌ بعدُ يومَ كُتِب هذا.
    والأسطرُ المكشوفةُ تدخل المقامَ ولا تدخل البسطَ: كُتِبت بعد النظر. */
+/* ═══ 📅 خطّةُ الأيّامِ الباقيةِ للاختبارِ النهائيّ — ٢٠ ديسمبرَ ٢٠٢٦ ═══
+   قال الأبُ: «اختباراتهم النهائية الفصل الدراسي الأول تبدأ 3 يناير».
+
+   والخطّةُ تُشتَقُّ من أوراقِ الابنِ نفسِه كلَّ مرّةٍ تُفتَح فيها الصفحة
+   (exam-plan.js): الأضعفُ والأبردُ أوّلًا، ومادّةٌ بلا قياسٍ حديثٍ تُقال
+   باسمِها ولا تُحسَب قوّة — فالفراغُ لا يُفرَّق عن الإتقانِ في النسبة.
+
+   ولا تُقارَن خطّةُ ابنٍ بخطّةِ أخيه: لكلِّ واحدٍ موادُّه وأوراقُه.
+   وفهدٌ ليس في الموقعِ من موادِّ صفِّه شيءٌ (ثالثٌ ثانويٌّ — مادّتُه هنا
+   ستيبُ والتحصيليُّ والقدرات)، فتُقال له الحقيقةُ ولا تُختلَق له خطّة. */
+function examPlanCardHtml(student){
+  if(!window.ExamPlan) return "";
+  var KEY = { "حسن":"hasan", "رفيف":"rafeef", "أسامة":"osama", "سعود":"saud", "فهد":"fahad" };
+  var who = KEY[student];
+  var n = ExamPlan.daysLeft();
+  if(!who || n === null || n <= 0) return "";
+  var rows = ALL.filter(function(r){ return r.student === student && r.meta && r.meta.kind === "practice"; });
+  var R = ExamPlan.build(rows, who, student);
+  var col = n <= 7 ? "var(--bad)" : n <= 14 ? "#b45309" : "var(--good)";
+  var head = '<div class="card"><h2>📅 خطّة الاختبار النهائي — بقي <span style="color:'+col+'">'+n+'</span> يومًا</h2>'+
+    '<p class="note">تبدأ <span dir="ltr">'+ExamPlan.date+'</span>. '+
+    'والخطّة مبنيّة على أوراقه هو: الأضعف والأبرد أوّلًا، وتتغيّر كلّما حلّ شيئًا — '+
+    'ليست ورقةً مكتوبةً تَقدُم.</p>';
+  if(!R.plan.length)
+    return head + '<p class="note">⚠️ <b>ما عندي أوراقٌ من موادّ صفّه لأبني عليها خطّة.</b>'+
+      (who === "fahad" ? ' وفهدٌ ثالثٌ ثانويّ: الموقع عنده ستيب والتحصيلي والقدرات، وليس فيه موادُّ صفّه الدراسيّة — '+
+        'فإن كانت اختباراته النهائيّة في موادّ المدرسة فقل لي أيَّ مادّةٍ أبني.'
+        : ' خلّه يفتح أيَّ مادّةٍ ويحلّ، وترجع الخطّة في نفس اليوم.')+'</p></div>';
+  var cold = R.plan.reduce(function(a, d){ return a.concat(d.items.filter(function(x){ return x.cold; })); }, []);
+  var h = head;
+  if(cold.length)
+    h += '<p class="note" style="color:var(--bad)">🚪 <b>موادُّ بلا قياسٍ حديث:</b> '+
+      cold.map(function(x){ return esc(x.subj)+' ('+(x.days === null ? 'ما فُتِحت قطُّ' : 'منذ '+x.days+' يومًا')+')'; }).join(' · ')+
+      ' — ونسبتُها في بقيّة التقرير مبنيّةٌ على ورقٍ قديم.</p>';
+  h += '<ul class="sk">'+R.plan.map(function(d){
+    var day = d.d === 0 ? "اليوم" : (d.d === 1 ? "غدًا" : d.date.slice(5));
+    return '<li><span class="pill '+(d.d === 0 ? 'lo' : 'mid')+'" style="min-width:52px">'+day+'</span>'+
+      '<span class="nm">'+d.items.map(function(x){
+        return '<b>'+esc(x.subj)+'</b> — '+esc(x.lesson)+
+          (x.pct !== null ? ' <span style="color:'+(x.pct<60?'var(--bad)':x.pct<80?'#b45309':'var(--good)')+'">'+x.pct+'%</span>' : '')+
+          (x.days ? ' <span style="color:var(--muted);font-size:.8rem">· '+x.days+'ي</span>' : '');
+      }).join('<br>')+'</span></li>';
+  }).join("")+'</ul></div>';
+  return h;
+}
+
 function dictWordCardHtml(student){
   var LAB = { "إملاء إنجليزي ✍️":1, "إملاء عربي ✍️":1 };
   var rows = ALL.filter(function(r){
@@ -977,6 +1024,7 @@ function render(){
           : 'التسجيل التفصيلي بدأ حديثًا — خلّه يحلّ اختبارات وارجع بعد يومين.')+
       (d.skipped ? '<br><br>⚠️ فيه '+d.skipped+' جلسة مستبعدة (خروج من الصفحة أو سرعة مريبة).' : '')+'</div>'+
       sc+
+      examPlanCardHtml(current)+
       studyCardHtml(current)+
       vocabCardHtml(current)+
       dictWordCardHtml(current)+
@@ -1016,6 +1064,7 @@ function render(){
     (thin.length ? '<div class="card"><h2>🕓 تحتاج أسئلة أكثر قبل الحكم</h2>'+
        '<p class="note">أقلّ من '+MIN_N+' أسئلة — الرقم فيها غير موثوق.</p>'+listHtml(thin, true)+'</div>' : '')+
     sessionsCardHtml(current)+
+    examPlanCardHtml(current)+
     studyCardHtml(current)+
     vocabCardHtml(current)+
     dictWordCardHtml(current)+
