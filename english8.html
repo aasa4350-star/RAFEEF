@@ -69,7 +69,7 @@ window.STUDY_TAG  = "en8";
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
   .locked{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 18px;text-align:center;color:var(--muted)}
 </style>
-<script src="build-check.js?v=c1c6256b28" defer></script>
+<script src="build-check.js?v=03550b444d" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -1229,6 +1229,21 @@ if(!NAMES[who]){
     '<footer>الإنجليزي · ثاني متوسط · مطابق لجدول <span class="ltr">Scope and Sequence</span> في كتابك · أسئلة جديدة كل مرة</footer>';
 
   var CFG = {
+    /* ═══ اختبارُ الوحداتِ المؤقَّت — ٢٠ ديسمبرَ ٢٠٢٦ ═══════════════════
+       فكرةٌ من موقعِ أ. خالد الشايع (englishsmile.org) رآها الأب، مبنيّةٌ
+       من بنوكِنا لا من مادّتِه — موادُّه موقَّعةٌ باسمِه فلا تُنقَل بلا
+       إذنِه، والفكرةُ ليست ملكًا لأحد.
+       والفرقُ عن «الشامل» القائم: الشرحُ محجوبٌ حتّى تنتهي، ولا يُكشَف
+       الصوابُ عند النقر، ومؤقّتٌ ثمانُ دقائقَ لاثنَي عشرَ سؤالًا، ثمّ
+       تُعرَض النتيجةُ والتصحيحُ دفعةً واحدة. والتدريبُ باقٍ في تبويبِه. */
+    qz1:{tab:"اختبار مؤقَّت ⏱️", gens:ALLU, n:12, quiz:true,
+      label:"إنجليزي م٢ — اختبار مؤقَّت · الوحدات 1–4 ⏱️",
+      intro:"<b>⏱️ اختبارٌ مؤقَّت</b> على الوحدات <span class=ltr>1–4</span> — اثنا عشرَ سؤالًا في ثماني دقائق. "+
+        "<b>الشرحُ لا يظهر إلّا في النهاية</b>، فأجيبي من عندكِ ثمّ راجعي التصحيحَ كلَّه مرّةً واحدة."},
+    qz2:{tab:"اختبار مؤقَّت ⏱️", gens:ALLU2, n:12, quiz:true,
+      label:"إنجليزي م٢ — اختبار مؤقَّت · الوحدات 5–8 ⏱️",
+      intro:"<b>⏱️ اختبارٌ مؤقَّت</b> على الوحدات <span class=ltr>5–8</span> — اثنا عشرَ سؤالًا في ثماني دقائق. "+
+        "<b>الشرحُ لا يظهر إلّا في النهاية</b>."},
     all1:{tab:"اختبار شامل 📝", gens:ALLU, n:12, intro:"<b>اختبار شامل</b> على الوحدات <span class=ltr>1–4</span>.", label:"إنجليزي م٢ — شامل و1-4"},
     u1:{tab:"1 Vacation", gens:U1, n:10, intro:"<b><span class=ltr>Unit 1 — Are You Here on Vacation?</span> (ص <span class=ltr>2–9</span>):</b> التحية والتعارف والشكر والاعتذار وإرشاد الطريق · المضارع البسيط من <span class=ltr>be</span>، وأدوات السؤال <span class=ltr>how/what/when/where/who/why</span>، وحروف الجرّ المكانية.", label:"إنجليزي م٢ — Unit 1"},
     u2:{tab:"2 Making", gens:U2, n:10, intro:"<b><span class=ltr>Unit 2 — What Are They Making?</span> (ص <span class=ltr>10–17</span>):</b> الاستحسان وعدمه، والحديث عمّا يجري الآن · المضارع المستمرّ وإملاء <span class=ltr>-ing</span>، وصيغة الأمر والنهي، وحروف الجرّ المكانية.", label:"إنجليزي م٢ — Unit 2"},
@@ -1257,9 +1272,9 @@ if(!NAMES[who]){
          unit:'📝 <b>اختبار الإنجليزي — الأربعاء</b> · الوحدات <span class="ltr">4</span> و<span class="ltr">5</span> و<span class="ltr">6</span>',
          ids:["allx","u4","u5","u6"] },
     p1:{ name:"الوحدات 1–4", unit:'📘 كتابك · <span class="ltr">Part 1</span> · الوحدات <span class="ltr">1–4</span> ومراجعتها (ص <span class="ltr">2–39</span>)',
-         ids:["u1","u2","u3","u4","exp1","all1"] },
+         ids:["u1","u2","u3","u4","exp1","all1","qz1"] },
     p2:{ name:"الوحدات 5–8", unit:'📘 كتابك · <span class="ltr">Part 1</span> · الوحدات <span class="ltr">5–8</span> ومراجعتها (ص <span class="ltr">40–77</span>)',
-         ids:["u5","u6","u7","u8","exp2","all2"] }
+         ids:["u5","u6","u7","u8","exp2","all2","qz2"] }
   };
   var ALL_IDS = ["all1","all2","allx"];
   /* وتبويبٌ بـonly لا يراه غيرُ صاحبتِه، وأوّلُ المتاحِ هو المفتوح */
@@ -1273,7 +1288,10 @@ if(!NAMES[who]){
     if(!pan){ pan = document.createElement("section"); pan.className="panel"; pan.id="p_"+id; document.getElementById("panels").appendChild(pan); }
     return pan;
   }
-  function leaveCur(){ var cur=document.querySelector(".panel.active"); if(cur && typeof cur._leave==="function") cur._leave(); }
+  /* ⚠️ ويُوقَف مؤقّتُ الاختبارِ عند مغادرةِ القسم: وإلّا بقي يَعُدُّ وهو
+     مخفيٌّ، فإذا نفد الوقتُ صحّح ورقةً لا ينظر إليها أحدٌ وحفظ نتيجتَها
+     ناقصةً في التقرير — ٢٠ ديسمبرَ ٢٠٢٦. */
+  function leaveCur(){ var cur=document.querySelector(".panel.active"); if(cur && typeof cur._stop==="function"){ cur._stop(); cur._stop=null; } if(cur && typeof cur._leave==="function") cur._leave(); }
 
   /* ═══ قاعدةُ كلِّ وحدةٍ (tip) ═══════════════════════════════════════
      كانت هذه الصفحةُ وحدَها من إحدى وعشرين صفحةَ منهجٍ بلا قواعد: فيها
@@ -1330,12 +1348,20 @@ if(!NAMES[who]){
     return rule + '<div style="margin-top:10px"><a href="https://www.youtube.com/results?search_query='+encodeURIComponent('عين دروس '+(rt.yt||rt.name))+'" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;background:#dc2626;color:#fff;padding:9px 14px;border-radius:11px;font-weight:800;font-size:.88rem">🎬 شاهد شرح الدرس</a></div>';
   }
 
+  /* ثماني دقائقَ لاثنَي عشرَ سؤالًا — أربعون ثانيةً للسؤال */
+  var QUIZ_SECS = 8 * 60;
   function render(id){
     var c = CFG[id], sec = panelOf(id);
+    var QZ = !!c.quiz;
+    if(typeof sec._stop === "function"){ sec._stop(); sec._stop = null; }
     /* وللاختبارِ المحدَّدِ ساحبُه: خمسةٌ من كلِّ وحدةٍ لا سحبٌ عشوائيٌّ
        يُسقِط وحدةً من الثلاث. وما عداه على السحبِ المعتاد. */
     var items = c.pick ? c.pick() : genN(c.gens, c.n);
     var html = '<div class="intro">'+c.intro+ytLinkHtml(id)+'</div>';
+    if(QZ) html += '<div class="q" data-qztop style="border:1.5px solid var(--accent)">'+
+      '<div class="num">⏱️ الوقتُ المتبقّي</div>'+
+      '<div data-qzclock dir="ltr" style="font-size:1.6rem;font-weight:800;text-align:center">8:00</div>'+
+      '<p class="hint" style="margin:4px 0 0">إذا انتهى الوقتُ صُحِّحت الورقةُ على ما أجبتِ.</p></div>';
     /* سؤالان في الجولة يُكتب جوابُهما بدل الاختيار — انظر typed.js */
     var typedPick = (window.TYPED ? TYPED.pick(items, 2, "en", function(q){ return q[1][q[2]]; }) : {});
     items.forEach(function(q,i){
@@ -1360,7 +1386,7 @@ if(!NAMES[who]){
          فلا تتغيّر، وخمسةٌ إنجليزيٌّ خالص، وخمسةٌ زوجُ معنًى، واثنان
          جملتان عربيّتان تبدآن بجزيرةٍ إنجليزيّةٍ فـauto يقلبهما.
          فالحسابُ ١٠ تُصلَح مقابلَ اثنتَين تَسوءان — فأُخذ. */
-      html += '<div class="explain" dir="auto">'+q[3]+'</div></div>';
+      html += '<div class="explain" dir="auto"'+(QZ?' style="display:none"':'')+'>'+q[3]+'</div></div>';
     });
     /* ولا يُعادُ عليه في صمت: من أنهى بنكَ درسِه قيل له ليطلب توسيعَه */
     if(SC_RESET) html += '<p class="hint" style="border:1.5px solid var(--warn);border-radius:12px;'+
@@ -1382,7 +1408,10 @@ if(!NAMES[who]){
     var answered={}, correct=0, total=items.length, saved=false, savedN=0;
     var SKILLS={};                      /* مهارةٌ لكلِّ سؤالٍ أُجيب */
     var scoreEl = sec.querySelector("[data-score]");
-    sec.querySelectorAll(".q").forEach(function(qEl){
+    /* ⚠️ وتُنتقى بطاقاتُ الأسئلةِ بوسمِها لا بصنفِها: بطاقةُ مؤقّتِ
+       الاختبارِ صنفُها «q» كذلك وليس فيها data-i، فكانت تدخل الحلقةَ
+       فيخرج items[NaN] — ٢٠ ديسمبرَ ٢٠٢٦. */
+    sec.querySelectorAll(".q[data-i]").forEach(function(qEl){
       var i=+qEl.dataset.i, ans=items[i][2];
       /* مسارُ الحساب واحدٌ للاختيار والكتابة، فلا يختلفان في التسجيل */
       function answer(__ok, __chosen){
@@ -1394,8 +1423,12 @@ if(!NAMES[who]){
           __s.t++; if(__ok) __s.c++;
         }catch(e){}
         qEl.querySelector(".explain").classList.add("show");
-        scoreEl.textContent = correct+" / "+total;
+        scoreEl.textContent = QZ ? "—" : (correct+" / "+total);
         if(Object.keys(answered).length===total && savedN<total){ savedN=total; saved=true; sec._frag=false; saveScore(c.label, correct, total, pid, { skills:SKILLS }); }
+        /* ⚠️ والختامُ هنا لا في زرِّ الاختيار: الأسئلةُ المكتوبةُ لا تمرُّ
+           بالزرِّ أصلًا، فلو كان آخرُ سؤالٍ أُجيب مكتوبًا بقيت الورقةُ
+           مفتوحةً بلا تصحيحٍ حتّى ينفد الوقت — ٢٠ ديسمبرَ ٢٠٢٦. */
+        if(QZ && Object.keys(answered).length === total) __qzEnd(false);
       }
       if(qEl.dataset.typed){
         TYPED.wire(qEl, items[i][1][ans], "en", function(__ok){ answer(__ok, -1); });
@@ -1406,12 +1439,54 @@ if(!NAMES[who]){
           if(answered[i]) return;
           qEl.querySelectorAll(".opts button").forEach(function(b){ b.disabled=true; });
           var __ok = (+btn.dataset.j===ans);
-          if(__ok){ btn.classList.add("correct"); }
+          if(QZ){
+            /* يُسجَّل اختيارُها ولا يُقال أصابت أم أخطأت: الكشفُ في ورقةِ
+               اختبارٍ يُحوّلها تدريبًا، ويُفسِد ما بعدَه من أسئلة. */
+            btn.classList.add("chosen");
+            btn.style.outline = "2px solid var(--accent)";
+          }
+          else if(__ok){ btn.classList.add("correct"); }
           else{ btn.classList.add("wrong"); qEl.querySelectorAll(".opts button")[ans].classList.add("correct"); }
           answer(__ok, +btn.dataset.j);
         });
       });
     });
+    /* ═══ نهايةُ الاختبارِ المؤقَّت ═══════════════════════════════════
+       تُكشَف الشروحُ كلُّها، ويُلوَّن الصوابُ والخطأُ في كلِّ سؤال، وتُعرَض
+       النتيجةُ فوقَ الورقة. ويُنادى مرّةً واحدةً: إمّا بإتمامِ الأسئلةِ
+       وإمّا بانتهاءِ الوقت. */
+    var __qzDone = false, __qzT = null, __qzEnds = 0;
+    function __qzEnd(byTime){
+      if(__qzDone) return; __qzDone = true;
+      if(__qzT){ clearInterval(__qzT); __qzT = null; }
+      sec.querySelectorAll(".q[data-i]").forEach(function(qEl){
+        var i = +qEl.dataset.i, ans = items[i][2];
+        var bs = qEl.querySelectorAll(".opts button");
+        bs.forEach(function(b){ b.disabled = true; b.style.outline = ""; });
+        if(bs[ans]) bs[ans].classList.add("correct");
+        bs.forEach(function(b){ if(b.classList.contains("chosen") && +b.dataset.j !== ans) b.classList.add("wrong"); });
+        var ex = qEl.querySelector(".explain"); if(ex) ex.style.display = "";
+      });
+      if(scoreEl) scoreEl.textContent = correct+" / "+total;
+      var top = sec.querySelector("[data-qztop]");
+      if(top){
+        var pct = Math.round(correct / Math.max(total,1) * 100);
+        top.innerHTML = '<div class="num">'+(byTime ? "⏱️ انتهى الوقت" : "✅ انتهت الورقة")+'</div>'+
+          '<div dir="ltr" style="font-size:1.8rem;font-weight:800;text-align:center">'+correct+' / '+total+'</div>'+
+          '<p class="hint" style="margin:4px 0 0;text-align:center">'+pct+'٪ — والتصحيحُ تحتَ كلِّ سؤالٍ الآن.</p>';
+      }
+      savePartial();
+    }
+    if(QZ){
+      __qzEnds = Date.now() + QUIZ_SECS*1000;
+      var __clock = sec.querySelector("[data-qzclock]");
+      __qzT = setInterval(function(){
+        var left = Math.max(0, Math.round((__qzEnds - Date.now())/1000));
+        if(__clock) __clock.textContent = Math.floor(left/60)+":"+String(left%60).padStart(2,"0");
+        if(left <= 0) __qzEnd(true);
+      }, 1000);
+      sec._stop = function(){ if(__qzT){ clearInterval(__qzT); __qzT = null; } };
+    }
     function savePartial(){ var n=Object.keys(answered).length; if(n<1||n<=savedN) return;   /* كان ثلاثةً: فدرسٌ أجاب فيه سؤالَين لا يظهر في التقرير أصلًا — بلاغُ الأب «حلّ ٣ دروس وما طلع إلا درسان» */ savedN=n; saved=true; saveScore(c.label, correct, n, pid, { skills:SKILLS }); }
     sec._leave=savePartial; sec._done=function(){ return saved; };
     sec.querySelector(".reset").addEventListener("click", function(){ savePartial(); render(id); });
