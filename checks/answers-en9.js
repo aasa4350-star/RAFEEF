@@ -509,6 +509,21 @@ function vocabCheck(fnName, arrName, N=1500){
     return e===a||('متوقّع '+e);
   },N);
 }
+/* تحقّق من مولّدات pickGen: النصُّ واحدٌ «Which sentence is correct?»
+   فيُعرَف البندُ من خياراتِه: الجملةُ الصحيحةُ من القائمةِ هي التي تظهر. */
+function pickCheck(fnName, arrName, N=1500){
+  let arr; try{ arr=vm.runInContext(arrName,ctx); }catch(e){ say('  ⚠️ '+arrName+' غير موجودة'); return; }
+  check(fnName,(t,a,opts)=>{
+    if(!/Which sentence is correct/.test(t)) return 'قراءة: '+t;
+    const hit=arr.find(r=>opts.includes(S(r[0])));
+    if(!hit) return 'لا جملةَ صحيحةً من القائمة بين الخيارات: ['+opts.join(' | ')+']';
+    const allowed=new Set([S(hit[0]),...hit[1].map(S)]);
+    if(opts.some(o=>!allowed.has(o))) return 'خيارٌ ليس من القائمة: ['+opts.join(' | ')+']';
+    if(opts.filter(o=>arr.some(r=>S(r[0])===o)).length!==1)
+      return 'أكثرُ من جملةٍ صحيحةٍ بين الخيارات: ['+opts.join(' | ')+']';
+    return S(hit[0])===a||('متوقّع '+S(hit[0]));
+  },N);
+}
 /* تحقّق من مولّدات clozeGen: النصّ "أكمل الجملة: <الجملة>" */
 function clozeCheck(fnName, arrName, N=1500){
   let arr; try{ arr=vm.runInContext(arrName,ctx); }catch(e){ say('  ⚠️ '+arrName+' غير موجودة'); return; }
@@ -581,6 +596,13 @@ dataCheck('u4Foods','U4_FOODS');
 dataCheck('u4Maha','U4_MAHA');
 clozeCheck('u4Reflexive','U4_REFL');
 clozeCheck('u4BecauseSo','U4_BECSO');
+/* البنوكُ الموسَّعةُ (ديسمبر ٢٠٢٦): أُضيفت حين قارب بنكُ الوحدةِ النفادَ قبل الاختبار */
+vocabCheck('u4FoodX','U4_FOODX');
+clozeCheck('u4QtyX','U4_QTYX');
+vocabCheck('u4CookX','U4_COOKX');
+clozeCheck('u4RefX','U4_REFX');
+pickCheck('u4PickX','U4_PICKX');
+clozeCheck('u4BecX','U4_BECX');
 
 say('\n### Unit 5 — Since When? (ص 48–57)');
 dataCheck('u5Inventions','U5_INV');
@@ -612,6 +634,14 @@ check('u5Ref',(t,a,opts)=>{
   if(opts.some(o=>!allowed.has(o))) return 'خيارٌ ليس من القائمة';
   return S(hit[1])===a||('متوقّع '+S(hit[1]));});
 clozeCheck('u5Passive','U5_PASS');
+/* البنوكُ الموسَّعة */
+vocabCheck('u5VocX','U5_VOCX');
+clozeCheck('u5PPX','U5_PPX');
+clozeCheck('u5FSX','U5_FSX');
+clozeCheck('u5PassX','U5_PASSX');
+pickCheck('u5PickX','U5_PICKX');
+dataCheck('u5InvX','U5_INVX');
+clozeCheck('u5QAX','U5_QAX');
 
 say('\n### Unit 6 — Do You Know Where It Is? (ص 58–67)');
 dataCheck('u6Places','U6_PLACES');
@@ -638,6 +668,10 @@ dataCheck('u6Jeddah','U6_JEDDAH');
 vocabCheck('u6JeddahVocab','U6_JV');
 dataCheck('u6JeddahB','U6_JB');
 clozeCheck('u6Article','U6_ART');
+/* البنوكُ الموسَّعة */
+vocabCheck('u6PlaceX','U6_PLACEX');
+clozeCheck('u6CompX','U6_COMPX');
+clozeCheck('u6AsIX','U6_ASIX');
 
 say('\n### Expansion 4–6 (ص 68–73)');
 check('ex2Same',(t,a,opts)=>{
@@ -649,6 +683,7 @@ check('ex2Same',(t,a,opts)=>{
   return S(hit[1])===a||('متوقّع '+S(hit[1]));});
 dataCheck('ex2Adventure','EX2_ADV');
 dataCheck('ex2Chant','EX2_CHANT');
+pickCheck('exp2X','EXP2_X');
 
 say('\n### Unit 7 — It\'s a Good Deal, Isn\'t It? (ص 74–76)');
 check('u7Tools',(t,a,opts)=>{
@@ -1126,6 +1161,93 @@ check('u12TrueFalse',(t,a,o,q)=>{
   if(got!==want) return 'متوقّع '+want+' لا '+got;
   const alsoSame=o.filter(x=>x!==a&&(x.match(/^(True|False)\b/)||[])[1]===want);
   return !alsoSame.length||'مشتّتٌ بالحكم نفسه: '+alsoSame.join(' / '); });
+
+/* ═══════════════════════════════════════════════════════════════════
+   تدقيقُ القاعدةِ نفسِها لا مطابقةُ الجدول
+   ═══════════════════════════════════════════════════════════════════
+   الفحوصُ أعلاه تقارن المعلَّمَ بما في المصفوفة: فإن كُتِب في المصفوفةِ
+   جوابٌ خاطئٌ مرّت الورقةُ كلُّها سليمةً وهي تُعلِّمه الخطأ. فهذه ثلاثةُ
+   تدقيقاتٍ تقرأ الجملةَ وتحكم عليها بقاعدةِ الكتاب:
+   for/since، وتطابقُ has/have، وصحّةُ المبنيّ للمجهول.
+   ═══════════════════════════════════════════════════════════════════ */
+function audit(label, fn){
+  let n=0; try{ n=fn(m=>{ say('  ❌ '+label+' | '+m); bad++; }); }
+  catch(e){ say('  ❌ '+label+' | تعذّر التدقيق: '+e.message); bad++; return; }
+  /* صفرُ بنودٍ = تدقيقٌ لا يدقّق: بنكٌ أُعيدت تسميتُه، أو تصنيفٌ لم يعد
+     يُطابق شيئًا. يُعَدُّ خطأً لا تنبيهًا، وإلّا مرَّ الصمتُ على أنّه سلامة. */
+  if(!n){ say('  ❌ '+label+' لم يُدقَّق منه بندٌ واحد — فهو حرفٌ لا عمل'); bad++; return; }
+  ok++; say('  ✅ '+label+' ('+n+' بندًا)');
+}
+const ARR=n=>{ try{ return vm.runInContext(n,ctx); }catch(e){ return null; } };
+
+/* ١) for زمنٌ ممتدّ، و since نقطةُ بداية (ص ٥١) */
+const DUR=/^(a |an |\d|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|several|many|a few|ages|a long time|a while|hours|days|weeks|months|years|centuries)/i;
+const PNT=/^(\d{4}|last |yesterday|this morning|childhood|birth|then|January|February|March|April|May|June|July|August|September|October|November|December|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|I (was|moved|came)|he |she |we |they )/i;
+audit('for/since', E=>{
+  let n=0;
+  ['U5_FS','U5_FSX'].forEach(name=>{
+    const arr=ARR(name); if(!arr) return;
+    arr.forEach(r=>{
+      const key=S(r[1]).toLowerCase();
+      if(key!=='for' && key!=='since') return;
+      const after=S(r[0]).split('___')[1];
+      if(after===undefined) return;
+      const ph=after.replace(/^[\s,]+/,'').replace(/[.?!].*$/,'').trim();
+      const dur=DUR.test(ph), pnt=PNT.test(ph);
+      if(dur===pnt) return;                      /* غيرُ مُصنَّفٍ بيقين: يُترك */
+      n++;
+      const want=dur?'for':'since';
+      if(key!==want) E(name+': «'+ph+'» تقتضي '+want+' والمعلَّمُ '+key);
+      if(!r[2].map(S).map(x=>x.toLowerCase()).includes(want==='for'?'since':'for'))
+        E(name+': «'+ph+'» بلا المشتِّتِ المقابل — فالاختيارُ لا يختبر القاعدة');
+    });
+  });
+  return n;
+});
+
+/* ٢) has للمفردِ الغائب، have لغيره (ص ٥٠) */
+const SING=/^(he|she|it|nobody|everybody|somebody|no one|everyone|my (father|mother|brother|sister|uncle|friend)|the (company|train|bus|shop|museum|teacher|boy|girl)|khalid|saad|salem|noura|maha|thomas edison|scientists' leader)$/i;
+const PLUR=/^(i|we|they|you|the (lights|results|windows|guests|students|boys|girls)|scientists|people|many (trees|people)|these|those)$/i;
+audit('تطابقُ has/have', E=>{
+  let n=0;
+  ['U5_PP','U5_PPX','U5_QAX'].forEach(name=>{
+    const arr=ARR(name); if(!arr) return;
+    arr.forEach(r=>{
+      const key=S(r[1]), low=key.toLowerCase();
+      const m=/^(has|have|hasn't|haven't)\b/i.exec(low); if(!m) return;
+      const head=m[1];
+      const subj=S(r[0]).split('___')[0].replace(/[“”"‘’]/g,'').replace(/[,.:;]+$/,'').trim().toLowerCase();
+      if(!subj) return;                           /* السؤالُ يبدأ بالفراغ: الفاعلُ بعدَه */
+      const sing=SING.test(subj), plur=PLUR.test(subj);
+      if(sing===plur) return;
+      n++;
+      const want=sing?'has':'have';
+      const got=head.replace(/n't$/,'');
+      if(got!==want) E(name+': الفاعلُ «'+subj+'» يقتضي '+want+' والمعلَّمُ «'+key+'»');
+    });
+  });
+  return n;
+});
+
+/* ٣) المبنيُّ للمجهول: كونٌ + اسمُ مفعول، والمشتِّتاتُ ليست مجهولًا (ص ٥٥) */
+const BE=/\b(is|are|was|were|be|been)\b/i;
+audit('المبنيُّ للمجهول', E=>{
+  let n=0;
+  ['U5_PASS','U5_PASSX'].forEach(name=>{
+    const arr=ARR(name); if(!arr) return;
+    arr.forEach(r=>{
+      const key=S(r[1]);
+      if(!/\s/.test(key)) return;                 /* كلمةٌ واحدة: ليست صيغةَ مجهول */
+      n++;
+      if(!BE.test(key)) E(name+': المعلَّمُ «'+key+'» بلا فعلِ كونٍ — وهو ركنُ المجهول');
+      r[2].map(S).forEach(w=>{
+        if(BE.test(w) && /ed\b|\b(made|built|grown|sent|spoken|worn|written|given|taken|known|seen|done)\b/i.test(w))
+          E(name+': المشتِّتُ «'+w+'» مجهولٌ صحيحٌ أيضًا — فللسؤالِ جوابان');
+      });
+    });
+  });
+  return n;
+});
 
 say('\n'+(bad?('⚠️ إجمالي الأخطاء: '+bad):('✅ الإجمالي: '+ok+' مولّدًا سليمًا')));
 

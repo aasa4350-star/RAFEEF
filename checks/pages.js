@@ -450,6 +450,7 @@ function run(){
   issues.push(...stepWeightedPath());
   issues.push(...stepFullPath());
   issues.push(...listenLongPath());
+  issues.push(...genLivePath());
   issues.push(...guardNamesPath());
   issues.push(...reportChapPath());
   issues.push(...osamaReadPath());
@@ -17190,6 +17191,64 @@ function en9SeenPath(){
     const fresh = SC.count(['سؤالٌ لم يُعرَض', ['أ', 'ب', 'ج']]);
     if (fresh !== 0) E('سؤالٌ لم يُعرَض يُحسَب معروضًا');
   }
+  return out;
+}
+
+/* كلُّ قائمةِ مولّداتٍ في صفحاتِ الإنجليزيّة تحمل مولّداتٍ تعمل.
+   السببُ: المولّدُ يُعرَّف بـvar، فإن وُضِع تعريفُه بعدَ القائمةِ التي
+   تضمُّه دخل في القائمةِ undefined — لا الدالّة. الصفحةُ تبتلع الخطأ
+   في catch، فتمرُّ الفحوصُ كلُّها والورقةُ ينقصها سؤال، أو تسقط. */
+function genLivePath(){
+  const out = [];
+  const FILES = ['english.html', 'english5.html', 'english8.html', 'english9.html'];
+  FILES.forEach(F => {
+    const E = m => out.push({ sev:'خطأ', file:F, msg:m });
+    const src = fs.readFileSync(path.join(ROOT, F), 'utf8');
+    const noop = () => {};
+    /* عنصرٌ وهميٌّ صالحٌ للكتابة: الكتلةُ تكتب innerHTML في أثنائها، فلو
+       رجع getElementById فارغًا سقطت الكتلةُ قبل آخرِ قوائمِها. */
+    const el = () => ({ style:{}, dataset:{}, children:[], innerHTML:'', textContent:'', value:'',
+      className:'', classList:{ add:noop, remove:noop, toggle:noop, contains:()=>false },
+      setAttribute:noop, getAttribute:()=>null, removeAttribute:noop, appendChild:noop, remove:noop,
+      addEventListener:noop, insertAdjacentHTML:noop, focus:noop, closest:()=>null,
+      querySelector:()=>null, querySelectorAll:()=>[] });
+    const box = { document:{ getElementById:el, querySelector:el, querySelectorAll:()=>[],
+        createElement:el, addEventListener:noop, body:el() },
+      navigator:{}, localStorage:{ getItem:()=>null, setItem:noop, removeItem:noop },
+      location:{ search:'?who=hasan' }, fetch:()=>new Promise(()=>{}), setTimeout:noop, setInterval:noop,
+      console:{ log:noop, warn:noop, error:noop }, URLSearchParams, JSON, Math, Date, encodeURIComponent };
+    box.window = box; box.globalThis = box;
+    vm.createContext(box);
+    (src.match(/<script[^>]*\bsrc=["']([^"']+)["']/gi) || []).forEach(tag => {
+      const f = /src=["']([^"']+)["']/i.exec(tag)[1].split('?')[0];
+      const fp = path.join(ROOT, f);
+      if (fs.existsSync(fp)) { try { vm.runInContext(fs.readFileSync(fp, 'utf8'), box); } catch(e){} }
+    });
+    [...src.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)].forEach(m => {
+      try { vm.runInContext(m[1], box); } catch(e){}
+    });
+
+    const lists = Object.keys(box).filter(k => /^[A-Z][A-Za-z0-9_]*$/.test(k)
+      && Array.isArray(box[k]) && box[k].length && box[k].some(x => typeof x === 'function'));
+    if (lists.length < 3) { E('لم يُعثَر على قوائمِ المولّدات في الفحص (وُجِد ' + lists.length + ') — فلا يُوثَق بنتيجتِه'); return; }
+    lists.forEach(name => {
+      const arr = box[name];
+      arr.forEach((g, i) => {
+        if (typeof g !== 'function'){
+          E('القائمةُ ' + name + ' فيها عنصرٌ ليس مولّدًا في الموضع ' + i
+            + ' — الأرجحُ أنّ تعريفَ المولّدِ وقع بعدَ القائمة، فدخلت القائمةَ قيمةٌ خالية');
+          return;
+        }
+        let okq = 0, err = null;
+        for (let k = 0; k < 400 && !okq; k++){
+          let q; try { q = g(); } catch(e){ err = err || e.message; continue; }
+          if (q && q[0] && Array.isArray(q[1]) && q[1].length) okq++;
+        }
+        if (!okq)
+          E('مولّدٌ في ' + name + '[' + i + '] لا يُخرِج سؤالًا' + (err ? ' (' + err.slice(0, 60) + ')' : ''));
+      });
+    });
+  });
   return out;
 }
 

@@ -94,7 +94,7 @@
     font-family:"Comic Sans MS","Chalkboard SE","Comic Neue",cursive;
   }
 </style>
-<script src="build-check.js?v=41967d80f2" defer></script>
+<script src="build-check.js?v=6aabb83014" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -4373,13 +4373,485 @@ var U3 = [u3PresProg,u3GoingWill,u3Vocab,u3Advice,
           u3Read,u3ReadVocab,u3Adnan,u3Intensifier,u3TimeClause,u3TimeComma,
           u3Match,u3Move,u3London];
 var EXP = [exTigers,exPanda,exAskQ,exWater,exWaterA,exChant];
+/* ═══════════════════════════════════════════════════════════════════
+   توسعةُ بنوكِ الوحداتِ ٤ و٥ و٦ — ٢١ ديسمبرَ ٢٠٢٦
+   ───────────────────────────────────────────────────────────────────
+   قال الأبُ قبل اختبارِ حسنٍ الإنجليزيِّ (٣ يناير) بثلاثةَ عشرَ يومًا:
+   «افحص أسئلةَ المنهجِ الإنجليزيِّ، تكرارَها وغيرَها» ثمّ «وسّع».
+
+   والقياسُ الذي بُنيت عليه هذه التوسعة: الجزءُ الأوّلُ (١–٣) بنكُه
+   ثلاثةُ آلافٍ وسبعُ مئةٍ وأربعةٌ وستّون سؤالًا وقد أجاب منه ألفًا
+   وستَّ مئةٍ وثمانية — فلا تكرارَ فيه. أمّا الجزءُ الثاني (٤–٦) فبنكُه
+   أربعُ مئةٍ واثنان وسبعون وقد أجاب منه خمسَ مئةٍ وستّةَ عشر: الوحدةُ
+   الخامسةُ مستهلَكةٌ ثمانيةً وتسعين في المئة، والرابعةُ خمسةً وثمانين.
+   فالتوسعةُ ههنا وحدَها، ولا تُمَسُّ الوحداتُ الأُوَل: الحشوُ في بنكٍ
+   واسعٍ لا ينفع، ويُثقِل الصفحةَ على جهازِ الولد.
+
+   والمادّةُ من الكتابِ نفسِه (SuperGoal 3 · الوحدات ٤–٦، ص ٣٨–٦٧)،
+   على صيغةِ بنوكِه القائمةِ وبمولّداتِها نفسِها. ═══════════════════ */
+
+/* ─── الوحدة ٤: مفرداتُ الطعامِ وأصنافُه (ص ٣٨–٣٩) ─── */
+var U4_FOODX = [
+  ["beef","لحم البقر",["لحم الضأن","لحم الدجاج"]],
+  ["lamb","لحم الضأن",["لحم البقر","السمك"]],
+  ["turkey","الديك الرومي",["الدجاج","البطّ"]],
+  ["sausage","النقانق",["شرائح اللحم","الكبد"]],
+  ["salmon","سمك السلمون",["سمك التونة","الروبيان"]],
+  ["tuna","سمك التونة",["سمك السلمون","السردين"]],
+  ["shrimp","الروبيان (الجمبري)",["الكابوريا","الحبّار"]],
+  ["crab","الكابوريا (السلطعون)",["الروبيان","الحبّار"]],
+  ["squid","الحبّار",["الكابوريا","الروبيان"]],
+  ["pineapple","الأناناس",["المانجو","البابايا"]],
+  ["papaya","البابايا",["الأناناس","الأفوكادو"]],
+  ["avocado","الأفوكادو",["البابايا","المانجو"]],
+  ["grapes","العنب",["التمر","الفراولة"]],
+  ["dates","التمر",["العنب","التين"]],
+  ["watermelon","البطّيخ",["الشمّام","الأناناس"]],
+  ["strawberries","الفراولة",["العنب","التوت الأزرق"]],
+  ["carrots","الجزر",["البصل","الفلفل"]],
+  ["onions","البصل",["الثوم","الجزر"]],
+  ["garlic","الثوم",["البصل","الفلفل"]],
+  ["peppers","الفلفل",["البصل","المشروم"]],
+  ["mushrooms","المشروم (الفطر)",["الفاصوليا","الفلفل"]],
+  ["beans","الفاصوليا",["العدس","المشروم"]],
+  ["cereal","حبوب الإفطار",["الأرز","الكسكس"]],
+  ["couscous","الكسكس",["الأرز","حبوب الإفطار"]],
+  ["yogurt","الزبادي",["الزبدة","الجبن"]],
+  ["ketchup","صلصة الطماطم",["زيت الزيتون","المربّى"]],
+  ["jam","المربّى",["العسل","الصلصة"]]
+];
+var u4FoodX = vocabGen(U4_FOODX,
+  "من مفرداتِ الطعامِ في الوحدة <span class=ltr>4</span> (ص <span class=ltr>38–39</span>).","u4fx");
+
+/* ─── الوحدة ٤: كمّيّاتٌ ومعدودٌ وغيرُ معدود (ص ٤٠–٤١) ─── */
+var U4_QTYX = [
+  ["How ___ onions do we need?","many",["much","a little"]],
+  ["How ___ olive oil is in the bottle?","much",["many","a few"]],
+  ["We have ___ eggs, so we can make a cake.","a few",["a little","much"]],
+  ["There is only ___ sugar left in the jar.","a little",["a few","many"]],
+  ["I don't have ___ money to buy the fish.","enough",["many","a few"]],
+  ["There aren't ___ apples in the basket.","many",["much","a little"]],
+  ["She bought ___ of carrots for the soup.","a kilogram",["a carton","a slice"]],
+  ["Please get ___ of milk from the store.","a carton",["a kilogram","a loaf"]],
+  ["He ate ___ of eggs this week — twelve!","a dozen",["a package","a bottle"]],
+  ["We need ___ of rice for the party.","a package",["a glass","a slice"]],
+  ["My mother put ___ of cheese on the bread.","a slice",["a bowl","a carton"]],
+  ["There is ___ water in the glass.","some",["many","a few"]],
+  ["Is there ___ bread in the kitchen?","any",["many","a few"]],
+  ["We don't need ___ salt.","any",["many","a few"]],
+  ["There are ___ bananas on the table.","some",["much","a little"]],
+  ["How ___ does a kilogram of beef cost?","much",["many","few"]],
+  ["I'd like ___ box of cereal, please.","a",["an","some"]],
+  ["She drank ___ of orange juice.","a glass",["a kilogram","a package"]],
+  ["We bought ___ of bread from the bakery.","a loaf",["a dozen","a bowl"]],
+  ["There is too ___ salt in this soup.","much",["many","few"]],
+  ["There are too ___ people in the shop.","many",["much","little"]],
+  ["Do we have ___ tomatoes for the salad?","enough",["much","a little"]]
+];
+var u4QtyX = clozeGen(U4_QTYX,
+  "الكمّيّاتُ في الوحدة <span class=ltr>4</span>: <span class=ltr>many</span> للمعدودِ و<span class=ltr>much</span> لغيرِ المعدود، و<span class=ltr>a few</span> للمعدودِ و<span class=ltr>a little</span> لغيرِه.","u4qx");
+
+/* ─── الوحدة ٤: أفعالُ الطبخِ (ص ٤٢) ─── */
+var U4_COOKX = [
+  ["bake","يخبز في الفرن",["يقلي في الزيت","يسلق في الماء"]],
+  ["roast","يشوي في الفرن",["يسلق","يبخّر"]],
+  ["grill","يشوي على الشوّاية",["يخبز","يسلق"]],
+  ["fry","يقلي في الزيت",["يسلق في الماء","يشوي في الفرن"]],
+  ["boil","يسلق في الماء",["يقلي في الزيت","يشوي"]],
+  ["steam","يطهو بالبخار",["يقلي","يشوي على الفحم"]],
+  ["chop","يقطّع إلى قطعٍ صغيرة",["يخلط","يسكب"]],
+  ["peel","يقشّر",["يقطّع","يبشر"]],
+  ["stir","يحرّك المزيج",["يصبّ","يقشّر"]],
+  ["pour","يصبّ",["يحرّك","يقطّع"]],
+  ["slice","يقطّع شرائح",["يسلق","يخلط"]],
+  ["mix","يخلط",["يصبّ","يقشّر"]]
+];
+var u4CookX = vocabGen(U4_COOKX,
+  "أفعالُ الطبخِ في الوحدة <span class=ltr>4</span> (ص <span class=ltr>42</span>).","u4cx");
+
+/* ─── الوحدة ٤: الضمائرُ الانعكاسيّة (ص ٤٤) ─── */
+var U4_REFX = [
+  ["I cooked the dinner ___.","myself",["himself","yourself"]],
+  ["She bought the vegetables ___.","herself",["himself","themselves"]],
+  ["He cut the bread ___.","himself",["herself","itself"]],
+  ["We cleaned the kitchen ___.","ourselves",["yourselves","themselves"]],
+  ["You can help ___ to more rice.","yourself",["myself","himself"]],
+  ["They made the cake ___.","themselves",["ourselves","yourselves"]],
+  ["The cat washed ___ after eating.","itself",["himself","themselves"]],
+  ["Boys, did you carry the bags ___?","yourselves",["ourselves","themselves"]],
+  ["My sister and I prepared the salad ___.","ourselves",["themselves","myself"]],
+  ["Hamad burned ___ while frying the fish.","himself",["itself","yourself"]],
+  ["The students organized the party ___.","themselves",["himself","ourselves"]],
+  ["Did you write this recipe ___?","yourself",["himself","itself"]],
+  ["She taught ___ how to bake bread.","herself",["himself","itself"]],
+  ["We enjoyed ___ at the restaurant.","ourselves",["themselves","yourselves"]]
+];
+var u4RefX = clozeGen(U4_REFX,
+  "الضميرُ الانعكاسيُّ يرجع إلى فاعلِ الجملةِ نفسِه (ص <span class=ltr>44</span>).","u4rx");
+
+/* ─── الوحدة ٤: جملٌ صحيحةٌ وخاطئة ─── */
+var U4_PICKX = [
+  ["How much rice do we need?",["How many rice do we need?","How much rices do we need?"]],
+  ["There aren't many eggs left.",["There aren't much eggs left.","There isn't many eggs left."]],
+  ["I have a little milk in my cup.",["I have a few milk in my cup.","I have many milk in my cup."]],
+  ["First, chop the onions. Then, fry them.",["First, chopping the onions. Then, fry them.",
+    "First, chop the onions. Finally, fry them and then eat."]],
+  ["She made the soup herself.",["She made the soup heself.","She made the soup by herselfs."]],
+  ["We bought a carton of milk.",["We bought a carton of milks.","We bought carton of milk."]],
+  ["Is there any bread in the kitchen?",["Is there some bread in the kitchen?",
+    "Is there many bread in the kitchen?"]],
+  ["I didn't buy any tomatoes.",["I didn't buy some tomatoes.","I didn't buy many tomato."]],
+  ["There is enough sugar for the cake.",["There is enough sugars for the cake.",
+    "There are enough sugar for the cake."]],
+  ["He ate the whole pizza by himself.",["He ate the whole pizza by hisself.",
+    "He ate the whole pizza by himselves."]],
+  ["Next, add a little salt to the pot.",["Next, add a few salt to the pot.",
+    "Next, adding a little salt to the pot."]],
+  ["How many bananas did you buy?",["How much bananas did you buy?","How many banana did you buy?"]],
+  ["Finally, serve the rice with the chicken.",["Final, serve the rice with the chicken.",
+    "Finally, serving the rice with the chicken."]],
+  ["I was hungry, so I made a sandwich.",["I was hungry, because I made a sandwich.",
+    "I made a sandwich, so I was hungry."]]
+];
+var u4PickX = pickGen(U4_PICKX,
+  "الكمّيّاتُ والضمائرُ الانعكاسيّةُ وترتيبُ خطواتِ الوصفةِ في الوحدة <span class=ltr>4</span>.","u4px");
+/* ─── الوحدة ٤: التعليلُ والربطُ — because و so (ص ٤٦) ─── */
+var U4_BECX = [
+  ["I bought more rice ___ we have guests tonight.","because",["so","but"]],
+  ["We had no eggs, ___ I went to the shop.","so",["because","although"]],
+  ["She didn't buy the fish ___ it was expensive.","because",["so","and"]],
+  ["The soup was too salty, ___ nobody ate it.","so",["because","or"]],
+  ["He boiled the potatoes ___ he wanted to make a salad.","because",["so","but"]],
+  ["The oven was broken, ___ we grilled the meat.","so",["because","while"]],
+  ["I like couscous ___ it is easy to cook.","because",["so","or"]],
+  ["We arrived late, ___ the restaurant was closed.","so",["because","and"]],
+  ["Buy a carton of milk ___ we need it for the cake.","because",["so","but"]],
+  ["There wasn't enough sugar, ___ the cake wasn't sweet.","so",["because","while"]]
+];
+var u4BecX = clozeGen(U4_BECX,
+  "<span class=ltr>because</span> يُدخِل السببَ، و<span class=ltr>so</span> يُدخِل النتيجةَ (ص <span class=ltr>46</span>).","u4bx");
+
 var U4  = [u4Category,u4Prices,u4Quantity,u4SomeAnyNo,u4Sequence,u4Noura,u4Cooking,
-           u4Sound,u4Conv,u4RealTalk,u4Foods,u4Maha,u4Reflexive,u4BecauseSo];
+           u4Sound,u4Conv,u4RealTalk,u4Foods,u4Maha,u4Reflexive,u4BecauseSo,
+           /* توسعةُ ٢١ ديسمبرَ ٢٠٢٦ — انظر التعليلَ فوق البنوك */
+           u4FoodX,u4QtyX,u4CookX,u4RefX,u4PickX,u4BecX];
+/* ─── الوحدة ٥: مفرداتُ الاختراعِ والابتكار (ص ٤٨–٤٩) ─── */
+var U5_VOCX = [
+  ["invention","اختراع",["مخترع","ابتكار"]],
+  ["inventor","مخترع",["اختراع","صناعة"]],
+  ["innovation","ابتكار / تجديد",["اختراع قديم","تقليد"]],
+  ["accomplish","يُنجز / يُحقّق",["يفشل","يؤجّل"]],
+  ["technique","أسلوب / تقنية عمل",["آلة","مصنع"]],
+  ["sequence","تسلسل / تتابع",["فوضى","توقّف"]],
+  ["interrupt","يقاطع",["يُكمل","ينتظر"]],
+  ["miniature","مصغَّر جدًّا",["ضخم","متوسّط"]],
+  ["preserve","يحفظ من التلف",["يُتلف","يبيع"]],
+  ["widespread","منتشر على نطاق واسع",["نادر","محلّي"]],
+  ["portable","قابل للحمل والتنقّل",["ثابت","ثقيل جدًّا"]],
+  ["recharge","يُعيد الشحن",["يُفرغ","يكسر"]],
+  ["resolution","دقّة الصورة / وضوحها",["حجم الشاشة","سعر الجهاز"]],
+  ["commercially available","متوفّر للبيع في الأسواق",["ممنوع البيع","تحت التجربة"]],
+  ["the printing press","المطبعة",["الآلة الكاتبة","الحاسوب"]],
+  ["the lightbulb","المصباح الكهربائي",["البطّارية","المفتاح"]],
+  ["the wristwatch","ساعة اليد",["ساعة الحائط","المنبّه"]],
+  ["the ballpoint pen","قلم الحبر الجافّ",["قلم الرصاص","الريشة"]],
+  ["the paper clip","مشبك الورق",["الدبّاسة","المسطرة"]],
+  ["canned food","الطعام المعلّب",["الطعام الطازج","الطعام المجمّد"]],
+  ["the microwave oven","فرن الميكروويف",["الموقد الغازي","الثلّاجة"]],
+  ["the gas stove","الموقد الغازي",["فرن الميكروويف","الغسّالة"]]
+];
+var u5VocX = vocabGen(U5_VOCX,
+  "من مفرداتِ الاختراعاتِ في الوحدة <span class=ltr>5</span> (ص <span class=ltr>48–49</span>).","u5vx");
+
+/* ─── الوحدة ٥: المضارعُ التامُّ — تكملة (ص ٥٠–٥١) ─── */
+var U5_PPX = [
+  ["She ___ in Riyadh since 2015.","has lived",["lived","lives"]],
+  ["They ___ their homework yet.","haven't finished",["didn't finished","don't finished"]],
+  ["___ he ever ridden a bullet train?","Has",["Have","Did"]],
+  ["I ___ never seen such a big fountain.","have",["has","did"]],
+  ["We ___ known each other for ten years.","have",["had","are"]],
+  ["My father ___ already repaired the car.","has",["have","is"]],
+  ["___ you finished the project yet?","Have",["Did","Are"]],
+  ["He ___ to Makkah three times this year.","has been",["was","went"]],
+  ["The lights ___ out since the storm started.","have been",["were","are"]],
+  ["Khalid ___ his phone yesterday.","charged",["has charged","charges"]],
+  ["Scientists ___ many new techniques in the last ten years.","have developed",
+   ["developed","develop"]],
+  ["Thomas Edison ___ the lightbulb in 1879.","invented",["has invented","invents"]],
+  ["Since then, people ___ electric light everywhere.","have used",["used","use"]],
+  ["I ___ my keys. I can't open the door.","have lost",["lost","lose"]],
+  ["She ___ the book last week and returned it.","read",["has read","reads"]],
+  ["We ___ in this apartment since last Ramadan.","have stayed",["stayed","stay"]],
+  ["___ they moved to the new building?","Have",["Has","Did"]],
+  ["The company ___ phones since 2003.","has made",["made","makes"]],
+  ["He hasn't ___ the email yet.","sent",["send","sended"]],
+  ["My brother ___ his laptop twice this month.","has recharged",["recharged","recharges"]],
+  ["Nobody ___ answered the question yet.","has",["have","did"]],
+  ["They ___ the bridge in 1998.","built",["have built","build"]],
+  ["I ___ already eaten, thank you.","have",["has","am"]],
+  ["How long ___ you had this watch?","have",["did","are"]]
+];
+var u5PPX = clozeGen(U5_PPX,
+  "المضارعُ التامُّ لما يمتدُّ أثرُه إلى الآن، والماضي البسيطُ لما انتهى بزمنٍ محدَّد (ص <span class=ltr>50–51</span>).","u5px");
+
+/* ─── الوحدة ٥: for و since و already و yet و ever (ص ٥٠–٥٢) ─── */
+var U5_FSX = [
+  ["I have studied English ___ six years.","for",["since","from"]],
+  ["She has worked here ___ 2019.","since",["for","during"]],
+  ["We haven't seen him ___ last Friday.","since",["for","ago"]],
+  ["He has had this car ___ a long time.","for",["since","from"]],
+  ["They have been friends ___ childhood.","since",["for","during"]],
+  ["The shop has been closed ___ two weeks.","for",["since","ago"]],
+  ["Have you ___ visited Al-Ula?","ever",["yet","already"]],
+  ["I have ___ finished my homework, so I can play.","already",["yet","ever"]],
+  ["Has the train arrived ___?","yet",["already","ever"]],
+  ["She hasn't called me ___.","yet",["already","ever"]],
+  ["We have ___ seen that film twice.","already",["yet","since"]],
+  ["___ you ever eaten couscous?","Have",["Did","Are"]],
+  ["He has been in the hospital ___ Monday.","since",["for","during"]],
+  ["I have known Saad ___ ten years.","for",["since","from"]],
+  ["They have ___ paid the rent.","already",["yet","ever"]],
+  ["Hasn't she finished ___?","yet",["already","ever"]]
+];
+var u5FSX = clozeGen(U5_FSX,
+  "<span class=ltr>for</span> لمدّةٍ زمنيّة، و<span class=ltr>since</span> لنقطةِ بداية، و<span class=ltr>yet</span> في النفيِ والسؤال، و<span class=ltr>already</span> في الإثبات.","u5fx");
+
+/* ─── الوحدة ٥: المبنيُّ للمجهول (ص ٥٤) ─── */
+var U5_PASSX = [
+  ["The lightbulb ___ by Edison.","was invented",["invented","is inventing"]],
+  ["Rice ___ in many countries.","is grown",["grows","is growing"]],
+  ["These phones ___ in Korea.","are made",["make","are making"]],
+  ["The letter ___ yesterday.","was sent",["sent","is sending"]],
+  ["The bridge ___ in 1998.","was built",["built","builds"]],
+  ["Arabic ___ by millions of people.","is spoken",["speaks","is speaking"]],
+  ["The food ___ at eight o'clock every night.","is served",["serves","serving"]],
+  ["The windows ___ last week.","were cleaned",["cleaned","are cleaning"]],
+  ["Paper ___ from wood.","is made",["makes","is making"]],
+  ["The car ___ by my uncle.","was repaired",["repaired","repairs"]],
+  ["Many trees ___ in the park last year.","were planted",["planted","plant"]],
+  ["Coffee ___ in Jazan.","is produced",["produces","is producing"]],
+  ["The museum ___ at six.","is closed",["closes it","closing"]],
+  ["The results ___ tomorrow.","will be announced",["will announce","announce"]],
+  ["This room ___ every morning.","is cleaned",["cleans","cleaning"]],
+  ["The first wristwatches ___ in the 1860s.","were worn",["wore","are wearing"]],
+  ["The microwave oven ___ by accident.","was discovered",["discovered","discovers"]],
+  ["Our homework ___ by the teacher every day.","is checked",["checks","checking"]]
+];
+var u5PassX = clozeGen(U5_PASSX,
+  "المبنيُّ للمجهول: <span class=ltr>be + V3</span> — ويُستعمَل حين يكون الفاعلُ مجهولًا أو غيرَ مهمّ (ص <span class=ltr>54</span>).","u5sx");
+
+/* ─── الوحدة ٥: جملٌ صحيحةٌ وخاطئة ─── */
+var U5_PICKX = [
+  ["I have lived here since 2018.",["I have lived here for 2018.","I live here since 2018."]],
+  ["Have you ever been to Egypt?",["Have you ever went to Egypt?","Did you ever been to Egypt?"]],
+  ["She hasn't arrived yet.",["She hasn't arrived already.","She doesn't arrived yet."]],
+  ["The telephone was invented in 1876.",["The telephone invented in 1876.",
+    "The telephone was invent in 1876."]],
+  ["They have already eaten lunch.",["They have eaten already lunch yet.",
+    "They has already eaten lunch."]],
+  ["He has worked here for five years.",["He has worked here since five years.",
+    "He works here for five years."]],
+  ["Rice is grown in many countries.",["Rice is grow in many countries.",
+    "Rice grown in many countries."]],
+  ["We saw that film last night.",["We have seen that film last night.","We seen that film last night."]],
+  ["How long have you known him?",["How long do you know him?","How long you have known him?"]],
+  ["The books were printed in Cairo.",["The books was printed in Cairo.",
+    "The books were print in Cairo."]],
+  ["I haven't finished my project yet.",["I haven't finished my project already.",
+    "I don't have finished my project yet."]],
+  ["Nobody has answered the phone.",["Nobody have answered the phone.","Nobody has answer the phone."]],
+  ["This camera has a high resolution.",["This camera has a high resolutions.",
+    "This camera have a high resolution."]],
+  ["The new laptop is portable and light.",["The new laptop is portably and light.",
+    "The new laptop portable and light."]],
+  ["Canned food can be preserved for years.",["Canned food can be preserve for years.",
+    "Canned food can preserved for years."]],
+  ["Has he recharged the battery?",["Have he recharged the battery?","Has he recharge the battery?"]]
+];
+var u5PickX = pickGen(U5_PICKX,
+  "المضارعُ التامُّ والمبنيُّ للمجهولِ في الوحدة <span class=ltr>5</span>.","u5kx");
+
+/* ─── الوحدة ٦: مفرداتُ المدينةِ والسكن (ص ٥٨–٥٩) ─── */
+var U6_PLACEX = [
+  ["a studio apartment","شقّة من غرفة واحدة",["شقّة بغرفتَي نوم","فيلّا كبيرة"]],
+  ["a one-bedroom apartment","شقّة بغرفة نوم واحدة",["شقّة استوديو","عمارة كاملة"]],
+  ["the ground floor","الدور الأرضي",["الدور الأخير","السطح"]],
+  ["run down","قديم ومتهالك",["جديد تمامًا","واسع ونظيف"]],
+  ["brand new","جديد تمامًا",["قديم ومتهالك","مستعمَل"]],
+  ["crowded","مزدحم",["هادئ","خالٍ"]],
+  ["polluted","ملوَّث",["نظيف","واسع"]],
+  ["noisy","كثير الضجيج",["هادئ","آمن"]],
+  ["safe","آمن",["خطِر","ملوَّث"]],
+  ["an express train","قطار سريع يقف قليلًا",["قطار بطيء","حافلة المدرسة"]],
+  ["a bullet train","القطار فائق السرعة",["قطار البضائع","الترام"]],
+  ["fare","أجرة الركوب",["ثمن البيت","راتب السائق"]],
+  ["vehicle","مركبة",["طريق","محطّة"]],
+  ["the Corniche","الكورنيش — طريقٌ على البحر",["وسط المدينة","الحيّ الصناعي"]],
+  ["fountain","نافورة",["جسر","نفق"]],
+  ["an open-air gallery","معرض في الهواء الطلق",["متحف مغلق","مكتبة"]],
+  ["sculpture","منحوتة",["لوحة زيتية","صورة فوتوغرافية"]],
+  ["an amusement park","مدينة ملاهٍ",["حديقة حيوان","مركز تجاري"]],
+  ["a shopping mall","مركز تجاري",["مدينة ملاهٍ","محطّة قطار"]],
+  ["boutique","محلّ ملابس صغير أنيق",["سوق شعبي","مخبز"]],
+  ["consecutive","متتالٍ / متتابع",["متقطّع","نادر"]]
+];
+var u6PlaceX = vocabGen(U6_PLACEX,
+  "من مفرداتِ المدينةِ والسكنِ في الوحدة <span class=ltr>6</span> (ص <span class=ltr>58–59</span>).","u6px");
+
+/* ─── الوحدة ٦: المقارنةُ والتفضيل — تكملة (ص ٦٠–٦١) ─── */
+var U6_COMPX = [
+  ["This apartment is ___ than that one.","cheaper",["cheapest","more cheap"]],
+  ["Jeddah is ___ than Abha in summer.","hotter",["hottest","more hot"]],
+  ["The bullet train is the ___ way to travel.","fastest",["faster","most fast"]],
+  ["My street is ___ than yours at night.","noisier",["noisiest","more noisy"]],
+  ["This is the ___ restaurant in the city.","most expensive",["expensivest","more expensive"]],
+  ["The new mall is ___ than the old one.","more crowded",["crowdeder","most crowded"]],
+  ["Riyadh is ___ city in the Kingdom.","the biggest",["the bigger","the most big"]],
+  ["Her apartment is ___ than mine.","cleaner",["cleanest","more clean"]],
+  ["This café is ___ than the one near the Corniche.","more popular",["popularer","most popular"]],
+  ["Today is ___ day of the week for traffic.","the worst",["the baddest","the worse"]],
+  ["The ground floor is ___ than the top floor.","safer",["safest","more safe"]],
+  ["This is ___ apartment I have seen.","the best",["the goodest","the better"]],
+  ["Air in the park is ___ polluted than in the factory area.","less",["least","little"]],
+  ["Of all the flats, this one has ___ rent.","the least",["the less","the lesser"]],
+  ["A studio is ___ expensive than a one-bedroom apartment.","less",["least","little"]],
+  ["The fare on the express train is ___ than on the bus.","higher",["highest","more high"]],
+  ["That building is ___ run down than this one.","more",["most","much"]],
+  ["Which is ___, the metro or the taxi?","cheaper",["cheapest","more cheaper"]],
+  ["This is ___ fountain in the city.","the most beautiful",["the beautifulest","the more beautiful"]],
+  ["My new flat is ___ than my old one.","quieter",["quietest","more quiet"]],
+  ["He lives in ___ apartment in the building.","the smallest",["the smaller","the most small"]],
+  ["The weather today is ___ than yesterday.","better",["gooder","more good"]]
+];
+var u6CompX = clozeGen(U6_COMPX,
+  "المقارنةُ بـ<span class=ltr>-er / more</span>، والتفضيلُ بـ<span class=ltr>the -est / the most</span>، و<span class=ltr>less</span> للأقلِّ (ص <span class=ltr>60–61</span>).","u6cx");
+
+/* ─── الوحدة ٦: as … as والسؤالُ غيرُ المباشر (ص ٦٢–٦٤) ─── */
+var U6_ASIX = [
+  ["This flat is as ___ as that one.","big",["bigger","biggest"]],
+  ["The metro isn't as ___ as the bullet train.","fast",["faster","fastest"]],
+  ["My street is as ___ as yours.","noisy",["noisier","noisiest"]],
+  ["Do you know where the station ___?","is",["is it","does it"]],
+  ["Can you tell me what time the train ___?","leaves",["does leave","is leave"]],
+  ["I wonder why the shop ___ closed.","is",["is it","does it"]],
+  ["Do you know how much the fare ___?","is",["is it","does it cost it"]],
+  ["Could you tell me where I ___ find a pharmacy?","can",["can I","do I can"]],
+  ["She asked me where the museum ___.","was",["was it","did it be"]],
+  ["Do you know if the mall ___ on Friday?","opens",["does open","is open it"]],
+  ["I'd like to know when the bus ___.","arrives",["does arrive","is arriving it"]],
+  ["Can you tell me how far the Corniche ___?","is",["is it","does it"]],
+  ["This apartment is not as ___ as I expected.","clean",["cleaner","cleanest"]],
+  ["Our new home is as ___ as the old one.","safe",["safer","safest"]]
+];
+var u6AsIX = clozeGen(U6_ASIX,
+  "<span class=ltr>as + adjective + as</span> للتساوي، والسؤالُ غيرُ المباشرِ يأخذ ترتيبَ الجملةِ الخبريّةِ لا السؤال (ص <span class=ltr>62–64</span>).","u6ax");
+/* ─── الوحدة ٥: الاختراعاتُ — حقائقُ من القطعة (ص ٤٨–٤٩ · ٥٦) ─── */
+var U5_INVX = [
+  ["Who invented the printing press?","Johannes Gutenberg",["Thomas Edison","Alexander Graham Bell"]],
+  ["What did Thomas Edison invent in 1879?","The lightbulb",["The telephone","The printing press"]],
+  ["Which invention let people read books cheaply?","The printing press",
+   ["The wristwatch","The paper clip"]],
+  ["Why was canned food invented?","To preserve food for a long time",
+   ["To make food taste sweeter","To cook food faster"]],
+  ["What does a microwave oven do?","It heats food quickly",["It freezes food","It washes dishes"]],
+  ["Which invention do people wear on the arm?","The wristwatch",
+   ["The ballpoint pen","The paper clip"]],
+  ["What is a ballpoint pen used for?","Writing with ink that dries fast",
+   ["Measuring distance","Holding papers together"]],
+  ["What is a paper clip used for?","Holding sheets of paper together",
+   ["Writing on paper","Cutting paper"]],
+  ["What does the word \u201cportable\u201d tell you about a device?","You can carry it with you",
+   ["It is very heavy","It needs no electricity"]],
+  ["What happens when you recharge a battery?","It fills with power again",
+   ["It becomes empty","It breaks"]],
+  ["What does \u201cwidespread\u201d mean?","Used by many people in many places",
+   ["Used by one person only","Not used any more"]],
+  ["What is an innovation?","A new idea or a new way of doing something",
+   ["An old habit","A kind of machine only"]],
+  ["Who is an inventor?","A person who makes something new",
+   ["A person who sells machines","A person who repairs cars"]],
+  ["What does \u201ccommercially available\u201d mean?","People can buy it in shops",
+   ["It is still a secret","It is free for everyone"]],
+  ["What does a high-resolution screen give you?","A clearer picture",
+   ["A louder sound","A longer battery"]],
+  ["What does \u201cminiature\u201d describe?","Something made very small",
+   ["Something very expensive","Something very old"]],
+  ["Why do people preserve food?","So it does not go bad",
+   ["So it costs more","So it looks bigger"]],
+  ["What does \u201cinterrupt\u201d mean?","To stop someone while they are speaking",
+   ["To listen quietly","To repeat a sentence"]]
+];
+var u5InvX = factGen(U5_INVX,
+  "من قطعةِ الاختراعاتِ ومفرداتِها في الوحدة <span class=ltr>5</span> \u2014 ","u5ix");
+
+/* ─── الوحدة ٥: أسئلةُ المضارعِ التامِّ وأجوبتُها القصيرة (ص ٥٢) ─── */
+var U5_QAX = [
+  ["\u201cHave you finished?\u201d \u2014 \u201cYes, I ___.\u201d","have",["has","did"]],
+  ["\u201cHas she arrived?\u201d \u2014 \u201cNo, she ___.\u201d","hasn't",["haven't","didn't"]],
+  ["\u201cHave they paid?\u201d \u2014 \u201cYes, they ___.\u201d","have",["has","are"]],
+  ["\u201cHas it stopped raining?\u201d \u2014 \u201cNo, it ___.\u201d","hasn't",["haven't","isn't"]],
+  ["\u201cHave you ever flown?\u201d \u2014 \u201cNo, I ___.\u201d","haven't",["didn't","hadn't"]],
+  ["\u201cHow long has he waited?\u201d \u2014 \u201c___ an hour.\u201d","For",["Since","From"]],
+  ["\u201cWhen did you buy it?\u201d \u2014 \u201cI bought it ___.\u201d","two days ago",
+   ["for two days","since two days"]],
+  ["\u201cHas the bus left ___?\u201d \u2014 \u201cYes, it has.\u201d","yet",["already","ever"]],
+  ["\u201cHave you seen my keys ___?\u201d \u2014 \u201cNo, sorry.\u201d","anywhere",["somewhere","nowhere"]],
+  ["\u201c___ he worked here long?\u201d \u2014 \u201cSince 2020.\u201d","Has",["Have","Did"]],
+  ["\u201cHave the guests eaten?\u201d \u2014 \u201cThey have ___ eaten, thanks.\u201d","already",
+   ["yet","ever"]],
+  ["\u201cHas anyone called?\u201d \u2014 \u201cNo, ___ has called.\u201d","nobody",["anybody","everybody"]],
+  ["\u201cHave you been to the new mall?\u201d \u2014 \u201cYes, ___.\u201d","twice",
+   ["since twice","for twice"]],
+  ["\u201cHas your father come back ___?\u201d \u2014 \u201cNot yet.\u201d","yet",["already","still"]]
+];
+var u5QAX = clozeGen(U5_QAX,
+  "أسئلةُ المضارعِ التامِّ وأجوبتُها القصيرةُ في الوحدة <span class=ltr>5</span> (ص <span class=ltr>52</span>).","u5qx");
+
+
+/* ─── مراجعةُ الوحدات ٤–٦: جملٌ صحيحة (ص ٦٨–٦٩) ─── */
+var EXP2_X = [
+  ["This apartment is cheaper than that one.",
+   ["This apartment is more cheaper than that one.","This apartment is cheapest than that one."]],
+  ["I have lived here for five years.",
+   ["I have lived here since five years.","I have live here for five years."]],
+  ["The letter was written by Salem.",
+   ["The letter was write by Salem.","The letter were written by Salem."]],
+  ["She hasn't called me yet.",
+   ["She hasn't called me already.","She haven't called me yet."]],
+  ["There isn't much milk in the fridge.",
+   ["There aren't much milk in the fridge.","There isn't many milk in the fridge."]],
+  ["He cooked the meal himself.",
+   ["He cooked the meal hisself.","He cooked the meal themselves."]],
+  ["Do you know where the station is?",
+   ["Do you know where is the station?","Do you know where the station it is?"]],
+  ["My street is as noisy as yours.",
+   ["My street is as noisier as yours.","My street is so noisy as yours."]],
+  ["First boil the water, then add the rice.",
+   ["First boiling the water, then add the rice.","First boil the water, then adding the rice."]],
+  ["The bullet train is the fastest vehicle here.",
+   ["The bullet train is the most fast vehicle here.","The bullet train is fastest vehicle here."]],
+  ["We need a few onions and a little oil.",
+   ["We need a little onions and a few oil.","We need much onions and many oil."]],
+  ["Rice is grown in Egypt.",
+   ["Rice is grow in Egypt.","Rice grown in Egypt."]],
+  ["Have you ever visited the Corniche?",
+   ["Did you ever visited the Corniche?","Have you ever visit the Corniche?"]],
+  ["This flat is less expensive than that one.",
+   ["This flat is less expensiver than that one.","This flat is the less expensive than that one."]],
+  ["They have already moved to the new building.",
+   ["They has already moved to the new building.","They have already move to the new building."]]
+];
+var exp2X = pickGen(EXP2_X,
+  "من مراجعةِ الوحداتِ <span class=ltr>4–6</span> (ص <span class=ltr>68–69</span>): الكمّيّاتُ والمقارنةُ والمضارعُ التامُّ والمبنيُّ للمجهول.","e2x");
 var U5  = [u5Inventions,u5Perfect,u5ForSince,u5Dates,u5Fadi,u5RealTalk,u5Effects,
-           u5FxVocab,u5Ref,u5Passive];
+           u5FxVocab,u5Ref,u5Passive,
+           /* توسعةُ ٢١ ديسمبرَ ٢٠٢٦ */
+           u5VocX,u5PPX,u5FSX,u5PassX,u5PickX,u5InvX,u5QAX];
 var U6  = [u6Places,u6Compare,u6AsAs,u6Indirect,u6Rent,u6Faris,u6RealTalk,u6Jeddah,
-           u6JeddahVocab,u6JeddahB,u6Article];
-var EXP2= [ex2Same,ex2Adventure,ex2Chant];
+           u6JeddahVocab,u6JeddahB,u6Article,
+           /* توسعةُ ٢١ ديسمبرَ ٢٠٢٦ */
+           u6PlaceX,u6CompX,u6AsIX];
+var EXP2= [exp2X,ex2Same,ex2Adventure,ex2Chant];
 var U7  = [u7Tools,u7Tags,u7Answer,u7BeAble,u7NegQ,u7Situation,u7AbleCtx,u7Quiz,
            u7Ted,u7RealTalk,u7Twins,u7TwinsVocab,u7Order,u7Tense,u7Suggest,u7Accept];
 var U8  = [u8Aggressive,u8George,u8RealTalk,u8Right,u8RightVocab,u8License,
