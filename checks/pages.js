@@ -441,6 +441,7 @@ function run(){
   issues.push(...pairPath());
   issues.push(...writePath());
   issues.push(...examPlanPath());
+  issues.push(...stepPlanPath());
   issues.push(...vocShownPath());
   issues.push(...gdosePath());
   issues.push(...stepWeightedPath());
@@ -16818,6 +16819,117 @@ function examPlanPath(){
     const old = P.lessons([row('علوم م٣ — 9-9 قديم', 0, 10, 200, 'z')], 'hasan', 'حسن');
     if (old.length)
       E('أوراقٌ أقدمُ من الفصلِ الأوّلِ تدخل الخطّة — والاختبارُ على هذا الفصلِ لا على السنة');
+  }
+  return out;
+}
+
+/* ═══ خطّةُ ستيب: موعدٌ آخرُ ومادّةٌ أخرى ═══════════════════════════
+   قال الأبُ (٢٠ ديسمبرَ ٢٠٢٦): «حط اختبارات فهد (٢١ يومًا) وحسن (٣٦)» —
+   وهما موعدا ستيب، لا النهائيُّ المدرسيُّ في ٣ يناير.
+
+   وخمسةُ مواضعَ تَعطَب صامتةً:
+   ١) التاريخُ يُكتَب هنا ثانيةً فيتفرّقُ عن step-months.js — وهو العيبُ
+      الذي كلّف موعدَ ستيبَ شهرًا كاملًا حين كُتِب بيدٍ عددُ شهور.
+   ٢) تُخلَط مادّةُ ستيبَ بموادِّ المدرسة، فيُراجِع الولدُ لامتحانٍ غيرِ
+      الذي أمامَه.
+   ٣) يدخلها «نطق إنجليزي 🗣️» — ستيبُ لا يقيس النطق، ونسبةُ فهدٍ فيه
+      مئةٌ من تسعمئةٍ وخمسٍ وأربعين ورقة، فتزاحم إملاءَه وهو في العَشَرات.
+   ٤) يدخلها «قواعد مركّزة ✏️» وصفوفُها نشاطٌ بلا درجة، فتبقى أبدًا
+      «ما فُتِحت قطُّ» مهما عمل فيها — إنذارٌ كاذبٌ يُفقِد الخطّةَ ثقتَها.
+   ٥) يخرج البابُ الواحدُ مرّتَين (باردًا ثمّ بنسبتِه) فيُحسَب له يومان.
+   وتُفحَص كلُّها بتشغيلِ البناءِ نفسِه. */
+function stepPlanPath(){
+  const out = [];
+  const F = 'exam-plan.js';
+  const E = (m, f) => out.push({ sev:'خطأ', file:f || F, msg:m });
+  const src = fs.readFileSync(path.join(ROOT, F), 'utf8');
+
+  /* ١) لا تاريخَ ثانيًا: التاريخُ الوحيدُ في هذا الملفِّ هو النهائيُّ */
+  if (/202\d-01-(10|25)/.test(src))
+    E('موعدُ ستيبَ مكتوبٌ هنا — ومحلُّه step-months.js وحدَه، وإلّا تفرّق الموضعان');
+  if (!/g\.stepDaysLeft \? g\.stepDaysLeft\(who\) : null/.test(src))
+    E('أيّامُ ستيبَ لا تُقرأ من step-months.js — فمن أين تأتي؟');
+
+  /* ٢) والبطاقتان محمَّلتان حيث تُعرَضان */
+  for (const f of ['home.html', 'report.html'])
+    if (!/step-months\.js\?v=/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')))
+      E('تواريخُ ستيبَ غيرُ محمَّلةٍ في هذه الصفحة — فالبطاقةُ لا تُرسَم', f);
+  {
+    const rh = fs.readFileSync(path.join(ROOT, 'report.html'), 'utf8');
+    const n = (rh.match(/stepPlanCardHtml\(current\)/g) || []).length;
+    if (n < 2) E('بطاقةُ ستيبَ مُستدعاةٌ في ' + n + ' من مسارَي التقرير — فتغيب عن أحدِهما', 'report.html');
+  }
+  if (!/ExamPlan\.stepBuild\(practice, who, name\)/.test(fs.readFileSync(path.join(ROOT, 'home.html'), 'utf8')))
+    E('خطّةُ ستيبَ لا تُعرَض للابنِ في صفحتِه — والعدُّ وحدَه لا يقول له ماذا يعمل اليوم', 'home.html');
+
+  /* ٣) المادّةُ — تُشغَّل الدالّةُ نفسُها */
+  {
+    const box = { window: {} };
+    vm.createContext(box);
+    for (const f of ['step-months.js', 'exam-plan.js'])
+      try { vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), box); }
+      catch(e){ E('تعذَّر تشغيلُ ' + f + ': ' + e.message); return out; }
+    const P = box.window.ExamPlan;
+    if (!P || typeof P.stepBuild !== 'function') { E('ExamPlan.stepBuild غيرُ مكشوفٍ فلا يُفحَص بتشغيله'); return out; }
+
+    const MAT = P.STEP_MAT || {};
+    if (MAT['نطق إنجليزي 🗣️'])
+      E('«نطق إنجليزي» في مادّةِ ستيب — وستيبُ لا يقيس النطق، ومئةٌ في المئةِ منه تزاحم ما يُختَبر فيه');
+    if (MAT['قواعد مركّزة ✏️'])
+      E('«قواعد مركّزة ✏️» في مادّةِ ستيب — وصفوفُها نشاطٌ بلا درجة، فتبقى أبدًا «ما فُتِحت قطُّ»');
+    for (const k of ['إملاء إنجليزي ✍️', 'فهم المسموع 🎧', 'قراءة إنجليزي 📖', 'كلمات إنجليزي 🔤',
+                     'فكّ الأصوات 🎧', 'STEP إنجليزي'])
+      if (!MAT[k]) E('بابُ «' + k + '» ليس في مادّةِ ستيب — وهو من أبوابِ الاختبار');
+    for (const k of Object.keys(MAT))
+      if (P.pageOf('hasan', k) || P.pageOf('fahad', k))
+        E('بابُ «' + k + '» محسوبٌ في موادِّ المدرسةِ أيضًا — فيُراجَع مرّتَين في خطّتَين');
+
+    /* والروابطُ تُفتَح: القراءةُ بالمِرساة والتدرُّبُ بالمَعلَمة */
+    const h1 = P.stepHref('إملاء إنجليزي ✍️', 'hasan');
+    const h2 = P.stepHref('STEP إنجليزي', 'hasan');
+    if (h1 !== 'reading.html?who=hasan#dict')
+      E('رابطُ بابِ القراءةِ لا يفتح تبويبَه — reading.html تقرأ المِرساةَ لا المَعلَمة (خرج: ' + h1 + ')');
+    if (h2 !== 'practice.html?who=hasan&tab=s')
+      E('رابطُ بابِ التدرُّبِ لا يفتح تبويبَه — practice.html تقرأ المَعلَمةَ لا المِرساة (خرج: ' + h2 + ')');
+
+    const DAY = 86400000, now = Date.now();
+    const row = (test, c, t, dAgo, pid) => ({ student:'فهد', created_at:new Date(now - dAgo*DAY).toISOString(),
+      meta:{ kind:'practice', test:test, correct:c, total:t, pid:pid || (test + dAgo) } });
+    const rows = [
+      row('إملاء إنجليزي ✍️', 1, 10, 1),
+      row('قراءة إنجليزي 📖', 9, 10, 1),
+      /* ⚠️ وبابٌ له أوراقٌ وقد بَرَد: هو وحدَه الذي يكشف غيابَ منعِ
+         التكرار — بابٌ طازجٌ لا يخرج باردًا أصلًا، فكسرةُ المنعِ تمرُّ
+         عليه. قِيس بكسرةٍ متعمَّدةٍ فأفلتت. */
+      row('كلمات إنجليزي 🔤', 5, 10, 30),
+      row('رياضيات م٣ — 1-1 المعادلات', 1, 10, 1)   /* مادّةُ مدرسةٍ: لا تدخل */
+    ];
+    const S = P.stepBuild(rows, 'fahad', 'فهد');
+    if (S.days === null || S.days <= 0) { E('أيّامُ ستيبَ لا تُحسَب — أو مضى الموعدُ ولم يُحدَّث في step-months.js'); return out; }
+    const names = S.lessons.map(x => x.test);
+    if (names.indexOf('رياضيات م٣ — 1-1 المعادلات') >= 0)
+      E('مادّةُ المدرسةِ دخلت خطّةَ ستيب — فيُراجِع لامتحانٍ غيرِ الذي أمامَه');
+    const iD = names.indexOf('إملاء إنجليزي ✍️'), iR = names.indexOf('قراءة إنجليزي 📖');
+    if (!(iD >= 0 && iR >= 0 && iD < iR))
+      E('ترتيبُ أبوابِ ستيبَ مقلوب: البابُ الضعيفُ لا يتقدَّم على القويّ');
+
+    /* ولا بابَ مرّتَين في الخطّةِ كلِّها */
+    const seen = {}; let dup = 0;
+    S.plan.forEach(d => d.items.forEach(x => { if (seen[x.test]) dup++; seen[x.test] = 1; }));
+    if (dup) E('بابٌ يتكرّر في خطّةِ ستيب (' + dup + ') — فيُحسَب له يومان وهو واحد');
+    for (const d of S.plan) {
+      const ss = d.items.map(x => x.subj);
+      if (new Set(ss).size !== ss.length) { E('يومٌ في خطّةِ ستيبَ فيه بابٌ مرّتَين'); break; }
+    }
+    /* والباردُ لا يُحسَب إتقانًا */
+    if (!P.stepCold(rows, 'fahad', 'فهد').some(x => x.test === 'فهم المسموع 🎧'))
+      E('بابٌ من أبوابِ ستيبَ لم يُفتَح قطُّ لا يظهر في الخطّة — فالفراغُ يُحسَب إتقانًا');
+    /* ولا يُطالَب بجرعةٍ أو ورقةِ قياسٍ قد لا يكون عنده تبويبُها */
+    if (P.stepCold([], 'fahad', 'فهد').some(x => /💊|🔬/.test(x.test)))
+      E('يُقال له «افتح» جرعةً أو ورقةَ قياسٍ قد لا تُعرَض له أصلًا — فهي مشروطةٌ بقياسِ أخطائِه');
+    /* ومن لا موعدَ له لا خطّةَ له */
+    if (P.stepBuild(rows, 'saud', 'فهد').plan.length)
+      E('بُنيت خطّةُ ستيبَ لمن لا موعدَ ستيبَ له');
   }
   return out;
 }

@@ -8,7 +8,8 @@
 <script src="config.js?v=908aa183"></script>
 <script src="gate.js?v=0c9e80d4"></script>
 <script src="void-rows.js?v=4e960ed4"></script>
-<script src="exam-plan.js?v=e3f1f603"></script>
+<script src="step-months.js?v=2b53914f"></script>
+<script src="exam-plan.js?v=7b19dac3"></script>
 <script src="report-rules.js?v=cd2bcc9b"></script>
 <style>
   :root{
@@ -52,7 +53,7 @@
   #copyBox{width:100%;min-height:150px;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-size:.85rem;line-height:1.7;display:none}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
 </style>
-<script src="build-check.js?v=a679e9e341" defer></script>
+<script src="build-check.js?v=67a8d0115e" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -451,7 +452,50 @@ function examPlanCardHtml(student){
           (x.n ? ' <span style="color:var(--muted);font-size:.8rem">· '+x.n+' ورقة</span>' : '')+
           (x.days ? ' <span style="color:var(--muted);font-size:.8rem">· '+x.days+'ي</span>' : '');
       }).join('<br>')+'</span></li>';
-  }).join("")+'</ul></div>';
+  }).join("")+'</ul>'+
+  (R.plan.length < n ? '<p class="note">وهذه الدورةُ الأولى ('+R.plan.length+' أيّام من '+n+
+    '): بعدها تُعاد على ما بقي ضعيفًا، وتُحسَب كلَّ يومٍ من أوراقه من جديد.</p>' : '')+
+  '</div>';
+  return h;
+}
+
+/* ═══ 🎧 خطّةُ ستيب — اختبارٌ آخرُ بموعدٍ آخر ═══════════════════════
+   قال الأبُ (٢٠ ديسمبرَ ٢٠٢٦): «حط اختبارات فهد (٢١ يومًا) وحسن (٣٦)».
+   والتاريخانِ محفوظان في step-months.js ولا يُكتَبان هنا ثانيةً.
+   ومادّتُها أبوابُ ستيب لا موادُّ المدرسة — فهي بطاقةٌ ثانيةٌ مستقلّةٌ
+   عن خطّةِ النهائيّ، ولا تُعرَض إلّا لمن له موعدُ ستيب. */
+function stepPlanCardHtml(student){
+  if(!window.ExamPlan || !ExamPlan.stepBuild) return "";
+  var KEY = { "فهد":"fahad", "حسن":"hasan" };
+  var who = KEY[student];
+  if(!who) return "";
+  var n = ExamPlan.stepDays(who);
+  if(n === null || n <= 0) return "";
+  var rows = ALL.filter(function(r){ return r.student === student && r.meta && r.meta.kind === "practice"; });
+  var S = ExamPlan.stepBuild(rows, who, student);
+  var col = n <= 7 ? "var(--bad)" : n <= 21 ? "#b45309" : "var(--good)";
+  var head = '<div class="card"><h2>🎧 خطّة ستيب — بقي <span style="color:'+col+'">'+n+'</span> يومًا</h2>'+
+    '<p class="note">يوافق <span dir="ltr">'+((window.STEP_DATES||{})[who]||"")+'</span>. '+
+    'وهذه أبوابُ ستيب لا موادّ المدرسة — بطاقةٌ مستقلّة عن خطّة النهائي، ومبنيّة على أوراقه هو.</p>';
+  if(!S.plan.length) return head + '<p class="note">ما عنده أوراقٌ في أبواب ستيب بعد.</p></div>';
+  var h = head + '<ul class="sk">'+S.plan.map(function(d){
+    var day = d.d === 0 ? "اليوم" : (d.d === 1 ? "غدًا" : d.date.slice(5));
+    return '<li><span class="pill '+(d.d === 0 ? 'lo' : 'mid')+'" style="min-width:52px">'+day+'</span>'+
+      '<span class="nm">'+d.items.map(function(x){
+        return '<b>'+esc(x.subj)+'</b>'+(x.cold ? ' — '+esc(x.lesson) : '')+
+          (x.pct !== null ? ' <span style="color:'+(x.pct<60?'var(--bad)':x.pct<80?'#b45309':'var(--good)')+'">'+x.pct+'%</span>' : '')+
+          (x.n ? ' <span style="color:var(--muted);font-size:.8rem">· '+x.n+' ورقة</span>' : '')+
+          (x.days ? ' <span style="color:var(--muted);font-size:.8rem">· '+x.days+'ي</span>' : '');
+      }).join('<br>')+'</span></li>';
+  }).join("")+'</ul>'+
+  /* ⚠️ ويُقال صراحةً إن كانت الأبوابُ أقلَّ من الأيّام: عشرةُ أبوابٍ
+     بندَين في اليومِ تملأ خمسةَ أيّامٍ من عشرين — فلو عُرِضت الخمسةُ
+     وحدَها قُرِئت «وبعدها لا شيء»، وهي تُعاد كلَّ يومٍ من جديدٍ على ما
+     بقي ضعيفًا. ولا تُكتَب الدورةُ الثانيةُ الآن: ترتيبُها يتوقّف على
+     ما يعمله هو في الأولى، فكتابتُها تخمينٌ لا خطّة. */
+  (S.plan.length < n ? '<p class="note">وهذه الدورةُ الأولى ('+S.plan.length+' أيّام من '+n+
+    '): بعدها تُعاد على ما بقي ضعيفًا، وتُحسَب كلَّ يومٍ من أوراقه من جديد.</p>' : '')+
+  '</div>';
   return h;
 }
 
@@ -1028,6 +1072,7 @@ function render(){
       (d.skipped ? '<br><br>⚠️ فيه '+d.skipped+' جلسة مستبعدة (خروج من الصفحة أو سرعة مريبة).' : '')+'</div>'+
       sc+
       examPlanCardHtml(current)+
+      stepPlanCardHtml(current)+
       studyCardHtml(current)+
       vocabCardHtml(current)+
       dictWordCardHtml(current)+
@@ -1068,6 +1113,7 @@ function render(){
        '<p class="note">أقلّ من '+MIN_N+' أسئلة — الرقم فيها غير موثوق.</p>'+listHtml(thin, true)+'</div>' : '')+
     sessionsCardHtml(current)+
     examPlanCardHtml(current)+
+    stepPlanCardHtml(current)+
     studyCardHtml(current)+
     vocabCardHtml(current)+
     dictWordCardHtml(current)+

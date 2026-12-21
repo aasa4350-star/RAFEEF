@@ -11,7 +11,7 @@
 <script src="gate.js?v=0c9e80d4"></script>
 <script src="void-rows.js?v=4e960ed4"></script>
 <script src="report-rules.js?v=cd2bcc9b"></script>
-<script src="exam-plan.js?v=e3f1f603"></script>
+<script src="exam-plan.js?v=7b19dac3"></script>
 <script src="step-months.js?v=2b53914f"></script>
 <script src="gram-rules.js?v=82ded959"></script>
 <script src="attempts-queue.js?v=9b84f60d"></script>
@@ -79,7 +79,7 @@
   @keyframes sp{to{transform:rotate(360deg)}}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:28px}
 </style>
-<script src="build-check.js?v=a679e9e341" defer></script>
+<script src="build-check.js?v=67a8d0115e" defer></script>
 </head>
 <body>
 <div class="wrap"><div id="app"></div><div id="report"></div><footer id="foot"></footer></div>
@@ -827,6 +827,34 @@ async function loadReport(){
           'يوافق <span dir="ltr" style="unicode-bidi:isolate">'+(window.STEP_DATES||{})[who]+'</span>'+
           (n <= 60 ? ' · والاستماعُ الآن بشرطِ القاعة: مرّةٌ واحدةٌ وبلا سؤالٍ مكتوب.' : '')+
           '</div>' : '')+
+        /* ═══ وخطّةُ ستيبَ داخلَ بطاقةِ عدِّه — ٢٠ ديسمبرَ ٢٠٢٦ ══════════
+           طلبُ الأب: «حط اختبارات فهد (٢١ يومًا) وحسن (٣٦)». والعدُّ
+           وحدَه لا يقول له ماذا يعمل اليوم، فهذه أبوابُه مرتَّبةً من
+           أوراقِه هو — انظر ExamPlan.stepBuild. */
+        (function(){
+          if(!window.ExamPlan || !ExamPlan.stepBuild || n <= 0) return '';
+          function esc2(x){ return String(x == null ? "" : x)
+            .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+          var S = ExamPlan.stepBuild(practice, who, name);
+          if(!S.plan.length) return '';
+          var t0 = S.plan[0];
+          var h2 = '<div style="margin-top:10px;font-weight:800">أبوابُ ستيب — اليوم:</div><ul class="weak">'+
+            t0.items.map(function(x){
+              var tail = x.cold ? esc2(x.lesson)
+                : '<b style="color:'+(x.pct<60?'var(--bad)':x.pct<80?'#b45309':'var(--good)')+'">'+x.pct+'%</b>'+
+                  (x.days ? ' · آخرُ عهدٍ به '+x.days+' يومًا' : ' · اليوم');
+              return '<li>'+(x.cold?'🚪':'🎧')+' <b>'+esc2(x.subj)+'</b> — '+tail+
+                (x.href ? ' <a href="'+x.href+'" style="text-decoration:none;font-weight:800">افتح ↩</a>' : '')+'</li>';
+            }).join("")+'</ul>';
+          if(S.plan.length > 1)
+            h2 += '<details style="margin-top:6px"><summary style="cursor:pointer;font-weight:800">بقيّةُ أيّامِ ستيب ('+(S.plan.length-1)+')</summary>'+
+              '<ul class="weak">'+S.plan.slice(1).map(function(d){
+                return '<li><b>'+d.date.slice(5)+'</b> — '+d.items.map(function(x){
+                  return esc2(x.subj)+(x.pct!==null?' ('+x.pct+'%)':' · افتحه');
+                }).join('  ·  ')+'</li>';
+              }).join("")+'</ul></details>';
+          return h2;
+        })()+
         '</div>';
     })();
     var hasStep = !!(otherMap["STEP إنجليزي"] && otherMap["STEP إنجليزي"].length);

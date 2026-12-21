@@ -197,8 +197,139 @@
     return { days:n, lessons:L, plan:plan };
   }
 
+  /* ══════════════════════════════════════════════════════════════
+     خطّةُ ستيب — اختبارٌ آخرُ بموعدٍ آخر
+     ══════════════════════════════════════════════════════════════
+     قال الأبُ (٢٠ ديسمبرَ ٢٠٢٦): «حط اختبارات فهد (٢١ يومًا) وحسن
+     (٣٦)». وهما موعدا ستيبَ المحفوظان في step-months.js — ولا يُكتَب
+     هنا تاريخٌ ثانٍ البتّة: التاريخُ يُقرأ من هناك، كما يُقرأ تاريخُ
+     النهائيِّ من هنا. موضعانِ اثنانِ لاختبارَين اثنَين، لا أكثر.
+
+     ومادّةُ هذه الخطّةِ غيرُ مادّةِ النهائيِّ: النهائيُّ موادُّ المدرسة،
+     وستيبُ أبوابُه هذه — القراءةُ والاستماعُ والقواعدُ والمفرداتُ
+     والإملاءُ وفكُّ الأصوات، ونماذجُه.
+
+     ⚠️ و«نطق إنجليزي 🗣️» ليس منها عمدًا: ستيبُ لا يقيس النطق، ونسبةُ
+     فهدٍ فيه مئةٌ في المئةِ من تسعمئةٍ وخمسٍ وأربعين ورقة — فلو دخلت
+     لَرفعت رقمًا لا يُختَبر فيه ولَزاحمت إملاءَه وهو أربعةٌ في المئة. */
+  var STEP_MAT = {
+    "إملاء إنجليزي ✍️":           "reading.html#dict",
+    "قراءة إنجليزي 📖":            "reading.html#read",
+    "كلمات إنجليزي 🔤":            "reading.html#vocab",
+    "فهم المسموع 🎧":              "reading.html#listen",
+    "فهم المسموع — جرعة 💊":       "reading.html#lisdose",
+    "فكّ الأصوات 🎧":              "reading.html#listen",
+    "قواعد ستيب — جرعة مركّزة 💊": "practice.html&tab=gd",
+    /* ⚠️ و«قواعد مركّزة ✏️» ليست هنا وإن كانت بابًا قائمًا: صفوفُها
+       صفوفُ نشاطٍ بلا درجة (kind:"activity") — تُحصي ما صحّحه من أخطائِه
+       لا نسبةَ إجابة. فلو دخلت لَبقيت أبدًا «ما فُتِحت قطُّ» مهما عمل
+       فيها، وهو إنذارٌ كاذبٌ يُفقِد الخطّةَ ثقتَها. وجرعةُ القواعدِ
+       (gd) تُقاس وتغطّي البابَ نفسَه. */
+    "STEP إنجليزي":                "practice.html&tab=s",
+    "STEP — نموذج كامل ⏱️":        "practice.html&tab=sf",
+    "STEP — ورقةُ قياسٍ 🔬":        "practice.html&tab=cl"
+  };
+  /* والبابُ يُسمّى للولدِ باسمٍ يعرفه، لا باسمِ الصفِّ في القاعدة */
+  var STEP_AR = {
+    "إملاء إنجليزي ✍️": "الإملاء", "قراءة إنجليزي 📖": "القراءة والفهم",
+    "كلمات إنجليزي 🔤": "المفردات", "فهم المسموع 🎧": "فهم المسموع",
+    "فهم المسموع — جرعة 💊": "جرعة المسموع", "فكّ الأصوات 🎧": "فكّ الأصوات",
+    "قواعد ستيب — جرعة مركّزة 💊": "جرعة القواعد",
+    "STEP إنجليزي": "أوراق ستيب", "STEP — نموذج كامل ⏱️": "النموذج الكامل",
+    "STEP — ورقةُ قياسٍ 🔬": "ورقة القياس"
+  };
+
+  function stepHref(test, who){
+    var h = STEP_MAT[test];
+    if(!h) return null;
+    /* الصفحتان تختلفان في طريقةِ فتحِ التبويب: القراءةُ بالمِرساة،
+       والتدرُّبُ بالمَعلَمة — فلا يُوحَّد شكلٌ واحدٌ لا تعرفه إحداهما. */
+    return h.indexOf("#") >= 0
+      ? h.replace("#", "?who=" + who + "#")
+      : h.replace("&tab=", "?who=" + who + "&tab=");
+  }
+
+  function stepDays(who){
+    return (g.stepDaysLeft ? g.stepDaysLeft(who) : null);
+  }
+
+  function stepLessons(rows, who, student){
+    var by = {};
+    fold(rows, student).forEach(function(p){
+      if(!STEP_MAT[p.t]) return;
+      var e = by[p.t] || (by[p.t] = { test:p.t, n:0, at:0, papers:[] });
+      e.n++; e.papers.push(p); if(p.at > e.at) e.at = p.at;
+    });
+    var now = Date.now();
+    var out = Object.keys(by).map(function(k){
+      var e = by[k];
+      e.papers.sort(function(a, b){ return b.at - a.at; });
+      e.c = 0; e.t = 0;
+      e.papers.slice(0, RECENT_PAPERS).forEach(function(x){ e.c += x.c; e.t += x.n; });
+      e.pct = Math.round(e.c / e.t * 100);
+      e.days = Math.max(0, Math.floor((now - e.at) / DAY));
+      e.subj = STEP_AR[e.test] || e.test;
+      e.lesson = "";
+      e.href = stepHref(e.test, who);
+      e.score = (100 - e.pct) + Math.min(e.days, 45) * 0.8;
+      return e;
+    });
+    out.forEach(function(e){ if(e.t < 5) e.score -= 25; });
+    out.sort(function(a, b){ return b.score - a.score || a.days - b.days; });
+    return out;
+  }
+
+  /* وبابٌ من أبوابِ ستيبَ لم يُفتَح يُقال باسمِه كمادّةِ المنهجِ سواء */
+  function stepCold(rows, who, student){
+    var seen = {}, now = Date.now(), out = [];
+    fold(rows, student).forEach(function(p){
+      if(!STEP_MAT[p.t]) return;
+      if(!seen[p.t] || p.at > seen[p.t]) seen[p.t] = p.at;
+    });
+    Object.keys(STEP_MAT).forEach(function(t){
+      /* ولا يُطالَب بجرعةٍ لم تُفتَح له أصلًا: الجرعاتُ وأوراقُ القياسِ
+         تُعرَض لمن قِيست أخطاؤه، فمن لا صفَّ له فيها قد لا يكون عنده
+         تبويبُها — فلا يُقال له «افتح» بابًا لا يراه. */
+      if(/💊|🔬/.test(t)) return;
+      var last = seen[t] || 0;
+      var d = last ? Math.floor((now - last) / DAY) : 9999;
+      if(d < COLD_DAYS) return;
+      out.push({ test:t, subj:(STEP_AR[t] || t), href:stepHref(t, who), cold:true,
+                 pct:null, n:0, t:0, days:(d === 9999 ? null : d),
+                 lesson:(last ? "ما قِيس منذ " + d + " يومًا — افتحه" : "ما فُتِح قطُّ — افتحه"),
+                 score: 70 + Math.min(d, 60) * 0.5 });
+    });
+    return out;
+  }
+
+  function stepBuild(rows, who, student, perDay){
+    var n = stepDays(who);
+    var C = stepCold(rows, who, student), dup = {};
+    C.forEach(function(x){ dup[x.test] = 1; });
+    /* ⚠️ ولا يُعَدُّ البابُ مرّتَين: بابٌ باردٌ له أوراقٌ قديمةٌ كان يخرج
+       سطرًا «افتحه» وسطرًا بنسبتِه في يومٍ آخر — فيُحسَب يومان لبابٍ
+       واحد. والسطرُ الباردُ أولى: فيه الخبرُ وفيه النسبةُ لا تُغني. */
+    var L = C.concat(stepLessons(rows, who, student).filter(function(x){ return !dup[x.test]; }));
+    L.sort(function(a, b){ return b.score - a.score; });
+    if(n === null || n <= 0 || !L.length) return { days:n, lessons:L, plan:[] };
+    var per = perDay || 2, pool = L.slice(), plan = [], today = new Date();
+    for(var d = 0; d < n && pool.length; d++){
+      var items = [], used = {};
+      for(var i = 0; i < pool.length && items.length < per; i++){
+        if(used[pool[i].subj]) continue;
+        used[pool[i].subj] = 1;
+        items.push(pool.splice(i, 1)[0]); i--;
+      }
+      if(!items.length) break;
+      plan.push({ d:d, date:new Date(today.getTime() + d * DAY).toISOString().slice(0, 10), items:items });
+    }
+    return { days:n, lessons:L, plan:plan };
+  }
+
   g.EXAM_FINALS = FINALS;
   g.examDaysLeft = daysLeft;
   g.ExamPlan = { date:FINALS, daysLeft:daysLeft, lessons:lessons, build:build,
-                 cold:coldSubjects, pageOf:pageOf, subjOf:subjOf, lessonOf:lessonOf };
+                 cold:coldSubjects, pageOf:pageOf, subjOf:subjOf, lessonOf:lessonOf,
+                 stepBuild:stepBuild, stepLessons:stepLessons, stepCold:stepCold,
+                 stepDays:stepDays, stepHref:stepHref, STEP_MAT:STEP_MAT };
 })(window);
