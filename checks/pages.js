@@ -443,6 +443,7 @@ function run(){
   issues.push(...examPlanPath());
   issues.push(...stepPlanPath());
   issues.push(...cleanVsOpenPath());
+  issues.push(...sciPapersPath());
   issues.push(...vocShownPath());
   issues.push(...gdosePath());
   issues.push(...stepWeightedPath());
@@ -5731,13 +5732,16 @@ function muthPath(){
     E('مجموعُ درجاتِ النموذجِ لا يُجمَع من جزأيه');
   if (!/var ESS = S\.essays\.map\(function\(bank, j\)\{\s*\n\s*return \(S\.eIdx == null\) \? gp\(bank\) : bank\[\(S\.eIdx \+ j\) % bank\.length\];/.test(src))
     E('مقاليّاتُ النموذجِ لا تدور على بنوكِها — فيتكرّر المقاليُّ نفسُه في النماذجِ كلِّها');
-  if (!/muthSlice\(S\.bank\[k\], S\.slice\)/.test(src))
+  /* ⚠️ وللشريحةِ وسيطٌ ثالثٌ منذ ٢١ ديسمبرَ ٢٠٢٦ (رقمُ البابِ، وهو
+     مبدأُ دورانِ بقيّةِ القسمة) — فيُقبَل بوسيطَين أو بثلاثة، والمرادُ
+     أن يأخذ شريحتَه لا أن يسحبَ عشوائيًّا. */
+  if (!/muthSlice\(S\.bank\[k\], S\.slice(, t)?\)/.test(src))
     E('النموذجُ يسحب عشوائيًّا لا يأخذ شريحتَه — فتفوت أسئلةٌ وتتكرّر أخرى، وهي علّةُ الترقيمِ نفسُها');
   /* ═══ وخلطُ الخياراتِ يُفحَص داخلَ muthSlice وحدَها ══════════════
      حارسُ الخلطِ القديمُ مقصورٌ على جسدِ muthPick، فنجت طفرةٌ نزعت
      الخلطَ من muthSlice وحدَها: النموذجُ ثابتُ الأسئلةِ، فلو ثبت
      موضعُ الجوابِ أيضًا حفظ الطالبُ «الثالثُ دائمًا» لا العلم. */
-  const ms = /function muthSlice\(bank, i\)\{[\s\S]*?\n  \}/.exec(src);
+  const ms = /function muthSlice\(bank, i(?:, off)?\)\{[\s\S]*?\n  \}/.exec(src);
   if (!ms) E('شريحةُ النموذج (muthSlice) مفقودة');
   else {
     if (!/shuffle\(o\);/.test(ms[0]))
@@ -5749,7 +5753,7 @@ function muthPath(){
   }
 
   const wn = /var WRQ_N\s*=\s*(\d+);/.exec(src);
-  const wp = /function wrqPart\(len, i\)\{[\s\S]*?\n  \}/.exec(src);
+  const wp = /function wrqPart\(len, i(?:, off)?\)\{[\s\S]*?\n  \}/.exec(src);
   if (!wn) E('عددُ النماذجِ (WRQ_N) مفقود');
   if (!wp) E('قسمةُ النموذج (wrqPart) مفقودة');
   if (wn && wp && PKLENS){
@@ -17023,6 +17027,96 @@ function cleanVsOpenPath(){
     E('زمنُ السؤالِ لا يُسجَّل عند الإجابة', 'practice.html');
   if (!/if\(__QMS_ON && __QMS\.length\) o\.qms = __QMS;/.test(psrc))
     E('زمنُ الأسئلةِ يُجمَع ولا يُرفَع مع الصفّ — فيضيع عند الإغلاق', 'practice.html');
+  return out;
+}
+
+/* ═══ نماذجُ أوراقِ المعلّم: لا يسقط سؤالٌ ولا يتكرّر ═══════════════
+   قال الأب (٢١ ديسمبرَ ٢٠٢٦) وهو يرسل دفعةً ثانيةً من أوراقِ معلّمِ
+   العلوم: «اكتبها كاملة وخلّها على نماذج مرقّمة، حطّ نفس الأسئلة
+   بالضبط». ووعدُ الصفحةِ مكتوبٌ في وجهِ الولد: «من أتمَّ النماذجَ
+   كلَّها مرَّ على كلِّ سؤالٍ في أوراقِ معلّمك».
+
+   فأربعةُ مواضعَ تَعطَب صامتةً:
+   ١) سؤالٌ يسقط من النماذجِ كلِّها — فيَعِدُه الموقعُ ولا يُوفي.
+   ٢) سؤالٌ يقع في نموذجَين — فيُحسَب عملُه مرّتَين ويضيع غيرُه.
+   ٣) ورقةٌ تطول حتّى لا تُجلَس: صارت الأبوابُ ثلاثةَ عشرَ، فلو بقي
+      لكلِّ بابٍ مقاليٌّ في كلِّ ورقةٍ لصارت تسعًا وثلاثين درجةَ
+      مقاليٍّ وحدَها.
+   ٤) يُعَدُّ في رأسِ الورقةِ غيرُ ما يُرسَم فيها، لأنّ العدَّ والرسمَ
+      يقسمان بطريقتَين.
+   ويُفحَص هذا بتشغيلِ قسمةِ الصفحةِ نفسِها على بنكِها نفسِه. */
+function sciPapersPath(){
+  const out = [];
+  const F = 'science9.html';
+  const E = (m, f) => out.push({ sev:'خطأ', file:f || F, msg:m });
+  const src = fs.readFileSync(path.join(ROOT, F), 'utf8');
+
+  for (const f of ['sci9-papers.js', 'sci9-papers2.js'])
+    if (!new RegExp('<script src="' + f.replace('.', '\\.') + '\\?v=').test(src))
+      E('بنكُ «' + f + '» غيرُ محمَّلٍ في الصفحة — فأوراقُه لا تدخل النماذج');
+
+  /* بنكا الدفعتَين يُحمَّلان معًا كما تحمّلهما الصفحة */
+  const box = { window: {} };
+  vm.createContext(box);
+  for (const f of ['sci9-papers.js', 'sci9-papers2.js'])
+    try { vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), box); }
+    catch(e){ E('تعذَّر تشغيلُ ' + f + ': ' + e.message, f); return out; }
+  const P = box.window.SCI9_PAPERS;
+  if (!P || !P.bank) { E('بنكُ أوراقِ المعلّمِ غيرُ مبنيّ'); return out; }
+
+  /* والدفعةُ الثانيةُ تُضاف ولا تمحو الأولى */
+  if (!(P.bank.div && P.bank.div.length) || !(P.bank.work && P.bank.work.length))
+    E('دفعةُ ديسمبرَ الأولى أو الثانيةُ غائبةٌ عن البنك — والدمجُ بالإضافةِ لا بالاستبدال', 'sci9-papers2.js');
+  if (!/P\.bank\[key\]\s*=\s*\(P\.bank\[key\]\s*\|\|\s*\[\]\)\.concat\(bank\)/.test(
+        fs.readFileSync(path.join(ROOT, 'sci9-papers2.js'), 'utf8')))
+    E('الدمجُ يستبدل ولا يضيف — فأوراقُ الدفعةِ الأولى تُمحى', 'sci9-papers2.js');
+
+  /* تُستخرَج قسمةُ الصفحةِ نفسُها وتُشغَّل */
+  const mn = /var WRQ_N\s*=\s*(\d+);/.exec(src);
+  const mp = /function wrqPart\(len, i, off\)\{([\s\S]*?)\n  \}/.exec(src);
+  if (!mn || !mp) { E('قسمةُ النماذجِ (WRQ_N أو wrqPart) غيرُ مقروءةٍ — فلا يُوثَق بشيءٍ من هذا الفحص'); return out; }
+  const N = +mn[1];
+  const pbox = {};
+  vm.createContext(pbox);
+  try { vm.runInContext('var WRQ_N = ' + N + '; f = function(len, i, off){' + mp[1] + '\n};', pbox); }
+  catch(e){ E('wrqPart لا تُشغَّل: ' + e.message); return out; }
+  const part = pbox.f;
+
+  const KEYS = Object.keys(P.bank);
+  const seen = {}, perPaper = [];
+  for (let i = 0; i < N; i++) {
+    let m = 0;
+    KEYS.forEach(function(k, t){
+      const r = part(P.bank[k].length, i, t);
+      if (!r || r[1] < r[0]) { E('شريحةٌ مقلوبةٌ في النموذج ' + (i + 1) + ' بابِ ' + k); return; }
+      m += r[1] - r[0];
+      for (let x = r[0]; x < r[1]; x++) seen[k + '#' + x] = (seen[k + '#' + x] || 0) + 1;
+    });
+    const ep = part((P.essay ? KEYS.reduce((a, k) => a + (P.essay[k] || []).length, 0) : 0), i, 0);
+    perPaper.push({ mcq:m, es:ep[1] - ep[0] });
+  }
+  const total = KEYS.reduce((a, k) => a + P.bank[k].length, 0);
+  const got = Object.keys(seen).length;
+  const dup = Object.keys(seen).filter(k => seen[k] > 1);
+  if (got !== total)
+    E('النماذجُ لا تستوعب البنكَ: ' + got + ' من ' + total + ' سؤالًا — ' + (total - got) + ' سؤالًا يسقط، والصفحةُ تَعِد بأنّها تستوعبه كلَّه');
+  if (dup.length)
+    E('سؤالٌ يتكرّر في أكثرَ من نموذج (' + dup.length + ') — فيُحسَب مرّتَين ويضيع غيرُه: ' + dup.slice(0, 3).join(' · '));
+
+  /* وورقةٌ تُجلَس: لا تتجاوز خمسين درجةً ولا تنزل عن خمسَ عشرة */
+  perPaper.forEach(function(p, i){
+    const marks = p.mcq + p.es * 3;
+    if (marks > 50) E('النموذج ' + (i + 1) + ' ' + marks + ' درجةً — ورقةٌ لا تُجلَس في جلسةٍ واحدة');
+    if (marks < 15) E('النموذج ' + (i + 1) + ' ' + marks + ' درجةً فقط — ورقةٌ أقصرُ من أن تقيس');
+  });
+  /* ولا يُعَدُّ في رأسِ الورقةِ غيرُ ما يُرسَم: الرسمُ يأخذ رقمَ البابِ كذلك */
+  if (!/muthSlice\(S\.bank\[k\], S\.slice, t\)/.test(src))
+    E('الرسمُ لا يُمرِّر رقمَ البابِ إلى الشريحة — فيُرسَم غيرُ ما عُدَّ في رأسِ الورقة');
+  if (!/var p = wrqPart\(WRQ\.bank\[k\]\.length, i, t\)/.test(src))
+    E('العدُّ لا يُمرِّر رقمَ البابِ إلى الشريحة');
+  /* والمقاليّاتُ تُقسَم ولا تُؤخَذ من كلِّ بابٍ في كلِّ ورقة */
+  if (!/essays:eL\.map\(function\(x\)\{ return \[x\]; \}\)/.test(src))
+    E('المقاليّاتُ تُؤخَذ من كلِّ بابٍ في كلِّ ورقة — فتطول الورقةُ بعددِ الأبواب');
   return out;
 }
 

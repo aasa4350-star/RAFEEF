@@ -13,6 +13,7 @@
 <script src="attempts-queue.js?v=9b84f60d"></script>
 <script src="fatri-save.js?v=42db2dbe"></script>
 <script src="sci9-papers.js?v=9b69bddf"></script>
+<script src="sci9-papers2.js?v=acdc87fc"></script>
 <style>
   :root{
     --accent:#0891b2; --accent-deep:#0e7490;
@@ -59,7 +60,7 @@
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
   .locked{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 18px;text-align:center;color:var(--muted)}
 </style>
-<script src="build-check.js?v=e2cffd941a" defer></script>
+<script src="build-check.js?v=dcc1b57948" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -1467,31 +1468,56 @@ if(!NAMES[who]){
      ولكلِّ نموذجٍ اسمُه في تقريرِ الأب، فيُعرَف أيُّها أتمَّه. */
   var WRQ       = window.SCI9_PAPERS || { bank:{}, essay:{}, label:{}, per:{} };
   var WRQ_KEYS  = Object.keys(WRQ.bank);
-  var WRQ_N     = 7;                      /* عددُ النماذجِ المرقَّمة */
+  /* ⚠️ وعددُ النماذجِ يتبع حجمَ البنكِ لا العكس — ٢١ ديسمبرَ ٢٠٢٦:
+     وصلت دفعةٌ ثانيةٌ من أوراقِ المعلّمِ (sci9-papers2.js) فصار البنكُ
+     ثلاثَ مئةٍ وستّةً وثلاثين سؤالَ اختيارٍ وثلاثةً وستّين مقاليًّا في
+     ثلاثةَ عشرَ بابًا. ولو بقيت سبعةً لصار النموذجُ ثمانيةً وثمانين
+     درجةً في جلسةٍ واحدة — ورقةٌ لا تُجلَس. فصارت ستَّ عشرةَ ورقةً، كلُّ
+     واحدةٍ نحوَ ثلاثٍ وثلاثين درجة. */
+  var WRQ_N     = 16;                     /* عددُ النماذجِ المرقَّمة */
   var WRQ_EMARK = 3;
   var WRQ_QN    = WRQ_KEYS.reduce(function(a,k){ return a + WRQ.bank[k].length; }, 0);
   var arNum = function(n){ return String(n).split("").map(function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d] || d; }).join(""); };
 
   /* قسمةٌ متوازنةٌ تستوعب البنكَ كلَّه: أجزاءٌ تتفاوت بواحدٍ على
      الأكثر، وآخرُها ينتهي عند آخرِ سؤالٍ في البنكِ بالضبط. */
-  function wrqPart(len, i){
+  /* ⚠️ وتُدار بقيّةُ القسمةِ على النماذجِ ولا تُلقى كلُّها على أوائلِها:
+     ثلاثةَ عشرَ بابًا لكلٍّ منها بقيّةٌ، فلو بدأ كلُّ بابٍ من النموذجِ
+     الأوّلِ لاجتمعت البقايا كلُّها فيه — قِيس: النموذجُ الأوّلُ ستّةٌ
+     وعشرون سؤالًا والأخيرُ أربعةَ عشر. فلكلِّ بابٍ مبدأٌ يدور (off)،
+     فتتوزّع الزيادةُ ويبقى كلُّ سؤالٍ في نموذجٍ واحدٍ بلا تكرار. */
+  function wrqPart(len, i, off){
     var b = Math.floor(len / WRQ_N), r = len % WRQ_N;
-    var s = i * b + Math.min(i, r);
-    return [s, s + b + (i < r ? 1 : 0)];
+    var k = ((i - (off || 0)) % WRQ_N + WRQ_N) % WRQ_N;
+    var s = k * b + Math.min(k, r);
+    return [s, s + b + (k < r ? 1 : 0)];
   }
   function wrqCount(i){
-    return WRQ_KEYS.reduce(function(a, k){
-      var p = wrqPart(WRQ.bank[k].length, i); return a + (p[1] - p[0]);
+    return WRQ_KEYS.reduce(function(a, k, t){
+      var p = wrqPart(WRQ.bank[k].length, i, t); return a + (p[1] - p[0]);
     }, 0);
   }
+  /* ═══ والمقاليّاتُ تُقسَم كما تُقسَم الاختياراتُ ═══════════════════
+     كانت كلُّ ورقةٍ تأخذ مقاليًّا من كلِّ بابٍ بالدوران، فلمّا صارت
+     الأبوابُ ثلاثةَ عشرَ صارت الورقةُ ثلاثةَ عشرَ مقاليًّا — تسعًا
+     وثلاثين درجةً من المقاليِّ وحدَه. والقسمةُ أعدلُ: ثلاثةٌ وستّون
+     مقاليًّا على ستَّ عشرةَ ورقةً، فلا يتكرّر مقاليٌّ ولا يسقط. */
+  var WRQ_ES = [];
+  WRQ_KEYS.forEach(function(k){
+    (WRQ.essay[k] || []).forEach(function(it){ WRQ_ES.push(it); });
+  });
   function wrqSpec(i){
-    var mcq = wrqCount(i), es = WRQ_KEYS.length * WRQ_EMARK;
+    var mcq = wrqCount(i);
+    var ep  = wrqPart(WRQ_ES.length, i);
+    var eL  = WRQ_ES.slice(ep[0], ep[1]);
+    var es  = eL.length * WRQ_EMARK;
     return {
-      key:"wrq" + (i + 1), bank:WRQ.bank, ar:WRQ.label, slice:i, eIdx:i,
-      essays:WRQ_KEYS.map(function(k){ return WRQ.essay[k]; }),
+      key:"wrq" + (i + 1), bank:WRQ.bank, ar:WRQ.label, slice:i, eIdx:0,
+      /* كلُّ مقاليٍّ في بنكٍ من عنصرٍ واحد، فيأخذه الراسمُ كما هو */
+      essays:eL.map(function(x){ return [x]; }),
       mcq:mcq, emark:WRQ_EMARK, essay:es, total:mcq + es,
       title:"📄 أوراق المعلّم — النموذج " + arNum(i + 1),
-      head:"<b>" + arNum(mcq) + " سؤالًا و" + arNum(WRQ_KEYS.length) +
+      head:"<b>" + arNum(mcq) + " سؤالًا و" + arNum(eL.length) +
            " مقاليّات · " + arNum(mcq + es) + " درجة</b> — درجةٌ لكلّ سؤالِ اختيار، وثلاثٌ لكلّ مقاليّ.",
       note:"النموذج " + arNum(i + 1) + " من " + arNum(WRQ_N) +
            " — أسئلتُه ثابتةٌ بعينِها، فمن أتمَّ النماذجَ كلَّها مرَّ على كلِّ سؤالٍ في أوراقِ معلّمك.",
@@ -1736,8 +1762,8 @@ if(!NAMES[who]){
   /* شريحةُ النموذجِ المرقَّم: أسئلةٌ بعينِها لا تُسحَب عشوائيًّا —
      فلا يفوت سؤالٌ ولا يتكرّر. والخياراتُ تُخلَط كعادتِها، فالثابتُ
      ما يُسأل لا موضعُ جوابِه. */
-  function muthSlice(bank, i){
-    var r = wrqPart(bank.length, i);
+  function muthSlice(bank, i, off){
+    var r = wrqPart(bank.length, i, off);
     return bank.slice(r[0], r[1]).map(function(q){
       var o = q[1].slice();
       shuffle(o);
@@ -1761,8 +1787,10 @@ if(!NAMES[who]){
   function renderExam(S){
     var sec = panelOf(S.key);
     var items = [];
-    Object.keys(S.per || S.bank).forEach(function(k){
-      (S.slice == null ? muthPick(S.bank[k], S.per[k]) : muthSlice(S.bank[k], S.slice))
+    /* ⚠️ ويُمرَّر رقمُ البابِ (t) مع الشريحة: هو مبدأُ دورانِ البقيّة،
+       ولولاه لاختلف ما يُرسَم عمّا عُدَّ في رأسِ الورقة. */
+    Object.keys(S.per || S.bank).forEach(function(k, t){
+      (S.slice == null ? muthPick(S.bank[k], S.per[k]) : muthSlice(S.bank[k], S.slice, t))
         .forEach(function(q){ q.__lesson = S.ar[k]; items.push(q); });
     });
     shuffle(items);
