@@ -94,7 +94,7 @@
     font-family:"Comic Sans MS","Chalkboard SE","Comic Neue",cursive;
   }
 </style>
-<script src="build-check.js?v=dcc1b57948" defer></script>
+<script src="build-check.js?v=41967d80f2" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -4482,9 +4482,19 @@ function genN(gens, n){
   keys.forEach(function(k){ ordered = ordered.concat(byCount[k]); });
   out = ordered.slice(0, n);
   SC_RESET = (keys[0] > 0);
-  try{ SeenCap.markShown(out.map(function(q){ return [q[0], q[1]]; }), null); }catch(e){}
+  /* ═══ الوسمُ يقع عند الحفظِ لا عند الرسم — ٢١ ديسمبرَ ٢٠٢٦ ═════════
+     قال الأبُ قبل اختبارِ حسنٍ بثلاثةَ عشرَ يومًا: «فحصْ أسئلةَ المنهجِ
+     الإنجليزيِّ، تكرارَها وغيرَها». ووجدتُ العلّةَ هنا: كان كلُّ رسمٍ
+     يَسِم عشرةَ أسئلةٍ «معروضة» وإن لم يُجِب عنها واحدًا — فمن فتح
+     تبويبَ الوحدةِ خمسَ مرّاتٍ وهو يتصفّح أحرق خمسين سؤالًا من بنكِه،
+     ثمّ يُقال له «خلّصت أسئلةَ هذا الدرس» وهو لم يَحُلّ.
+     وهي العلّةُ بعينِها التي عولجت في القراءةِ والإملاءِ هذا الأسبوع،
+     وبقيت ههنا. فتُعلَّق الأسئلةُ على اللوحةِ وتُوسَم ساعةَ الحفظ. */
+  try{ var __hold = out.map(function(q){ return [q[0], q[1]]; }); genN._hold = __hold; }catch(e){}
   return out;
 }
+/* ما عُلِّق في آخرِ رسمٍ — تأخذه اللوحةُ لنفسِها فور بنائِها */
+genN._hold = null;
 
 /* وسمٌ عربيٌّ لكلِّ مولّدٍ — يُخزَّن مع النتيجةِ فيصير التقريرُ على
    مستوى المهارةِ داخلَ الدرسِ لا الدرسِ كلِّه. وأُلِّف من نصِّ كلِّ
@@ -4829,15 +4839,36 @@ var RV6 = [rv6Gram, rv6Gram, rv6Gram, rv6Vocab];
        العرضِ تُبقي الأكملَ منهما (RR.usable) فتسقط القُصاصةُ وحدَها. */
     var pid = (sec._pid && sec._frag) ? sec._pid : newPid();
     sec._pid = pid; sec._frag = true;
+    /* واللوحةُ تأخذ ما عُلِّق في رسمِها هي، لا ما عُلِّق في رسمِ لوحةٍ
+       أخرى: من فتح وحدةً ثمّ أخرى ثمّ رجع إلى الأولى فأجاب، وُسِم له
+       ما في يدِه لا ما مرّ عليه في غيرِها. */
+    sec._scHold = genN._hold || null; genN._hold = null;
+    sec._scDone = false; sec._scKeys = null;
     var answered={}, correct=0, total=items.length, saved=false, savedN=0;
     /* تفصيلُ المهارات: لكلِّ سؤالٍ وسمُه وأصاب أم أخطأ وكم مكث. والعتبةُ
        حدٌّ أدنى صريحٌ لا رقمٌ معاير — المعياريّةُ تُحسَب عند التحليلِ من
        تاريخِ الطفلِ نفسِه (كما شُرح في math9.html). */
     var RG_MS = 2000;
     var SKILLS={}, ITEMS=[], __t0=Date.now(), __lastTs=__t0, __fastN=0;
+    /* ═══ ويُرفَع ما وُسِم إلى الخادمِ مع الصفّ ═════════════════════
+       قِيس في ٢١ ديسمبرَ ٢٠٢٦: ثلاثُ مئةٍ وخمسةٌ وأربعون صفًّا إنجليزيًّا
+       لحسنٍ، وفي كلِّها seenKeys فارغة. فذاكرةُ «ما رآه» كانت في
+       متصفّحِ جهازِه وحدَه: إن بدّل الجهازَ أو مُسِح المخزونُ عادت
+       الأسئلةُ كلُّها كأنّها جديدة. وSeenCap تدمج من صفوفِ الخادمِ إن
+       وجدت — فتُرفَع، ويُعلَن المعرّفُ (claim) فلا تُعَدُّ الجلسةُ
+       مرّتَين: مرّةً على الجهازِ ومرّةً عند الدمج. */
+    function __scCommit(){
+      if(sec._scDone) return sec._scKeys || [];
+      sec._scDone = true; sec._scKeys = [];
+      try{
+        if(window.SeenCap && sec._scHold && sec._scHold.length)
+          sec._scKeys = SeenCap.markShown(sec._scHold, pid) || [];
+      }catch(e){}
+      return sec._scKeys;
+    }
     function __meta(n){
       var m = { dur: Math.round((Date.now()-__t0)/1000), fast: __fastN,
-                skills: SKILLS, items: ITEMS, rgMs: RG_MS };
+                skills: SKILLS, items: ITEMS, rgMs: RG_MS, seenKeys: __scCommit() };
       /* ═══ حارسُ التأنّي ═══════════════════════════════════════════════
          طلبُ الأب (٩ أكتوبر ٢٠٢٦): «حطّ له نفس فهد في مادة الرياضيات
          والإنجليزي». والقاعدةُ في pace.js — موضعٌ واحدٌ للصفحتَين، وفيه

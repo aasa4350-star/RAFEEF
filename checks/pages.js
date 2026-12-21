@@ -444,6 +444,7 @@ function run(){
   issues.push(...stepPlanPath());
   issues.push(...cleanVsOpenPath());
   issues.push(...sciPapersPath());
+  issues.push(...en9SeenPath());
   issues.push(...vocShownPath());
   issues.push(...gdosePath());
   issues.push(...stepWeightedPath());
@@ -17117,6 +17118,78 @@ function sciPapersPath(){
   /* والمقاليّاتُ تُقسَم ولا تُؤخَذ من كلِّ بابٍ في كلِّ ورقة */
   if (!/essays:eL\.map\(function\(x\)\{ return \[x\]; \}\)/.test(src))
     E('المقاليّاتُ تُؤخَذ من كلِّ بابٍ في كلِّ ورقة — فتطول الورقةُ بعددِ الأبواب');
+  return out;
+}
+
+/* ═══ ما رآه الولدُ يُوسَم عند الحفظِ ويُرفَع إلى الخادم ═════════════
+   قال الأبُ (٢١ ديسمبرَ ٢٠٢٦) قبل اختبارِ حسنٍ الإنجليزيِّ بثلاثةَ عشرَ
+   يومًا: «افحص أسئلةَ المنهجِ الإنجليزيِّ، تكرارَها وغيرَها». فوُجِد
+   عطبان في ذاكرةِ «ما رآه»:
+
+   ١) الوسمُ عند الرسمِ لا عند الحفظ: كلُّ فتحةٍ للصفحةِ كانت تَسِم
+      أسئلةَ اللوحةِ «معروضة» وإن لم يُجِب عنها واحدًا — قِيس على
+      النسخةِ القديمةِ فإذا فتحةٌ واحدةٌ تَسِم ستّةً وثلاثين سؤالًا قبل
+      أن يُجيب شيئًا. وبنكُ الوحدةِ الخامسةِ مئةٌ واثنان وعشرون سؤالًا،
+      فثلاثُ فتحاتٍ تحرقه كلَّه. وهي العلّةُ بعينِها التي عولجت في
+      القراءةِ والإملاءِ، وبقيت ههنا.
+   ٢) المفاتيحُ لا تُرفَع إلى الخادم: قِيس فإذا ثلاثُ مئةٍ وخمسةٌ
+      وأربعون صفًّا إنجليزيًّا لحسنٍ وفي كلِّها seenKeys فارغة. فذاكرةُ
+      ما رآه في متصفّحِ جهازِه وحدَه، تضيع بتبديلِ جهازٍ أو مسحِ مخزون.
+
+   والفحصُ يمسك الاثنين، فهما يَعُودان بصمتٍ: الصفحةُ تعمل، والدرجةُ
+   تُحفَظ، ويُقال للولدِ «خلّصت أسئلةَ هذا الدرس» وهو لم يَحُلّ. */
+function en9SeenPath(){
+  const out = [];
+  const F = 'english9.html';
+  const E = m => out.push({ sev:'خطأ', file:F, msg:m });
+  const src = fs.readFileSync(path.join(ROOT, F), 'utf8');
+
+  /* ١) لا وسمَ داخلَ genN — جسدُها وحدَه يُقرأ */
+  const a = src.indexOf('function genN(gens, n){');
+  const b = src.indexOf('\ngenN._hold = null;', a);
+  const body = (a >= 0 && b > a) ? src.slice(a, b) : '';
+  if (!body) { E('تعذَّر قراءةُ genN أو مُعلَّقِها — فلا يُوثَق بشيءٍ من هذا الفحص'); return out; }
+  if (/SeenCap\.markShown/.test(body))
+    E('الوسمُ يقع داخلَ genN أي عند الرسم — ففتحةُ الصفحةِ وحدَها تحرق أسئلةَ اللوحة، ثمّ يُقال له «خلّصت أسئلةَ الدرس» وهو لم يَحُلّ');
+  if (!/genN\._hold = __hold;/.test(body))
+    E('أسئلةُ اللوحةِ لا تُعلَّق لتُوسَم عند الحفظ — فلا يُعرَف ما عُرِض');
+
+  /* ٢) واللوحةُ تأخذ مُعلَّقَها هي */
+  if (!/sec\._scHold = genN\._hold \|\| null; genN\._hold = null;/.test(src))
+    E('اللوحةُ لا تأخذ مُعلَّقَ رسمِها — فيُوسَم لها ما عُرِض في لوحةٍ أخرى');
+  if (!/sec\._scDone = false; sec\._scKeys = null;/.test(src))
+    E('حالةُ الوسمِ لا تُصفَّر عند إعادةِ بناءِ اللوحة');
+
+  /* ٣) والوسمُ مرّةً واحدةً عند الحفظ، ومعه المعرّف */
+  if (!/if\(sec\._scDone\) return sec\._scKeys \|\| \[\];/.test(src))
+    E('الوسمُ يقع أكثرَ من مرّةٍ للورقةِ الواحدة — فيُعَدُّ السؤالُ مرّتَين وهو عُرِض مرّة');
+  if (!/SeenCap\.markShown\(sec\._scHold, pid\)/.test(src))
+    E('الوسمُ بلا معرّفِ الجلسة — فتُعَدُّ الجلسةُ مرّتَين: على الجهازِ وعند الدمجِ من الخادم');
+
+  /* ٤) والمفاتيحُ تُرفَع مع الصفّ */
+  if (!/seenKeys: __scCommit\(\)/.test(src))
+    E('مفاتيحُ ما عُرِض لا تُرفَع مع الصفّ — فذاكرةُ «ما رآه» في جهازٍ واحدٍ تضيع بتبديلِه');
+
+  /* ٥) ويُشغَّل حسابُ الوسمِ نفسُه: ورقةٌ من عشرةٍ تَسِم عشرةً لا أكثر */
+  {
+    const box = { window:{}, localStorage:(function(){ const m = {}; return {
+      getItem:k => (k in m ? m[k] : null), setItem:(k, v) => { m[k] = String(v); }, removeItem:k => { delete m[k]; } }; })() };
+    box.globalThis = box;
+    vm.createContext(box);
+    try { vm.runInContext(fs.readFileSync(path.join(ROOT, 'seen-cap.js'), 'utf8'), box); }
+    catch(e){ E('تعذَّر تشغيلُ seen-cap.js: ' + e.message); return out; }
+    const SC = box.window.SeenCap;
+    if (!SC || !SC.markShown) { E('SeenCap.markShown غيرُ مكشوفة'); return out; }
+    SC.init('فحص');
+    const paper = Array.from({ length:10 }, (_, i) => ['سؤال ' + i, ['أ', 'ب', 'ج']]);
+    SC.markShown(paper, 'p1');
+    SC.markShown(paper, 'p1');            /* النداءُ الثاني للورقةِ نفسِها */
+    const c1 = SC.count(paper[0]);
+    if (c1 !== 2)
+      E('عدُّ العرضِ لا يزيد بالنداء كما يَنتظِر الصفحة (خرج ' + c1 + ') — فترتيبُ «الأقلُّ عرضًا أوّلًا» لا يعمل');
+    const fresh = SC.count(['سؤالٌ لم يُعرَض', ['أ', 'ب', 'ج']]);
+    if (fresh !== 0) E('سؤالٌ لم يُعرَض يُحسَب معروضًا');
+  }
   return out;
 }
 
