@@ -442,6 +442,7 @@ function run(){
   issues.push(...writePath());
   issues.push(...examPlanPath());
   issues.push(...stepPlanPath());
+  issues.push(...cleanVsOpenPath());
   issues.push(...vocShownPath());
   issues.push(...gdosePath());
   issues.push(...stepWeightedPath());
@@ -3575,6 +3576,13 @@ function quicknessPath(){
     const mmin = /var __minSec = ([^;]+);/.exec(psrc);
     const mt = /function __timing\(\)\s*\{([\s\S]*?)\n  \}/.exec(psrc);
     const mpm = EXTRACT.literalAfter(psrc, /function paperMinSec\(items\)\s*/, '{', '}');
+    /* ⚠️ ويُحمَل مع __timing ما تقرؤه من متغيّراتِ راسمِها: زِيد في
+       ٢١ ديسمبرَ ٢٠٢٦ تسجيلُ زمنِ كلِّ سؤالٍ (__QMS) في ورقتَي القياس،
+       فصارت __timing تقرؤه — ولو لم يُحمَل هنا لَرمَت في الفحصِ وحدَه
+       وهي سليمةٌ في الصفحة. ويُقرأ تعريفُه من المصدرِ لا يُؤلَّف، وإلّا
+       فُحِص شيءٌ غيرُ الذي يعمل. */
+    const mq = /var __QMS = \[\], __QMS_ON = ([^;]+);/.exec(psrc);
+    if (!mq) E(PF, 'تسجيلُ زمنِ كلِّ سؤالٍ غائبٌ عن راسمِ الورقة — فورقةُ القياسِ تحفظ زمنَها كلَّه ولا تحفظ أسئلتَها');
     if (!mmin) E(PF, 'وزنُ الورقةِ لا يُحسَب في راسمِها — فلا يُحمَل في التوقيت');
     if (!mr) E(PF, 'لا يُعرَف أيُّ ورقةٍ يُحكَم عليها بحدِّ الربع');
     else if (!mt) E(PF, '__timing غائبةٌ — فلا زمنَ ولا عدَّ متسرّعة');
@@ -3590,6 +3598,7 @@ function quicknessPath(){
                         'function paperMinSec(items)' + (mpm || '{ return 0; }') + ';' +
                         'var RUSH_ON = ' + mr[1] + ';' +
                         'var __minSec = ' + (mmin ? mmin[1] : '0') + ';' +
+                        'var __QMS = [], __QMS_ON = ' + (mq ? mq[1] : 'false') + ';' +
                         'f = function(){' + mt[1] + '\n};', b);
         fn = b.f;
       } catch(e){}
@@ -16931,6 +16940,89 @@ function stepPlanPath(){
     if (P.stepBuild(rows, 'saud', 'فهد').plan.length)
       E('بُنيت خطّةُ ستيبَ لمن لا موعدَ ستيبَ له');
   }
+  return out;
+}
+
+/* ═══ ورقةُ القياسِ تُعرَض بانقسامِها، لا برقمٍ واحد ═══════════════════
+   سأل الأب (٢١ ديسمبرَ ٢٠٢٦): «شف نتيجة حسن في ستيب»، فإذا في أوراقِه
+   رقمان متناقضان: النموذجُ الكاملُ ٩٣٪ وورقةُ القياسِ ٥٤٪ — والفرقُ
+   بابٌ واحد: الأوّلُ يسحب من بنكٍ رآه والثاني لا يسحب إلّا ما لم يُعرَض.
+   وداخلَ ورقةِ القياسِ انقسامٌ أهمُّ: القراءةُ ٩٢٪ والتراكيبُ ٢٨٪.
+
+   فثلاثةُ مواضعَ تَعطَب صامتةً:
+   ١) يُعرَض الرقمُ الواحدُ فيُخفي البابَين، فيُقال «أربعةٌ وخمسون» وهو
+      قارئٌ ممتازٌ ضعيفُ التراكيب — وعلاجُهما مختلف.
+   ٢) تُجمَع أوراقُ القياسِ بالصفِّ لا بالورقة، فالورقةُ الواحدةُ
+      صفّان (الجزئيُّ والأوفى) فتُعَدُّ مرّتَين وتنقلب النسبة.
+   ٣) بندٌ أُجيب ولم تُسجَّل مهارتُه يسقط من الحساب — وقع فعلًا في
+      أوّلِ ورقةٍ (ثلاثون بندًا بلا وسم)، فيُنسَب بالطرحِ لا يُهمَل.
+   ويُفحَص الحسابُ بتشغيلِ الدالّةِ نفسِها على صفوفٍ مصنوعة. */
+function cleanVsOpenPath(){
+  const out = [];
+  const RF = 'report.html';
+  const E = (m, f) => out.push({ sev:'خطأ', file:f || RF, msg:m });
+  const src = fs.readFileSync(path.join(ROOT, RF), 'utf8');
+
+  const n = (src.match(/cleanVsOpenHtml\(current\)/g) || []).length;
+  if (n < 2) { E('بطاقةُ ورقةِ القياسِ مُستدعاةٌ في ' + n + ' من مسارَي التقرير'); if (!n) return out; }
+
+  /* والدالّةُ تُشغَّل بصفوفٍ مصنوعة: ورقتان، إحداهما صفّان بمعرِّفٍ واحد */
+  const a = src.indexOf('function cleanVsOpenHtml(student){');
+  const b = src.indexOf('\nfunction dictWordCardHtml(student){', a);
+  if (a < 0 || b < a) { E('تعذَّر قراءةُ cleanVsOpenHtml — فلا يُوثَق بشيءٍ من هذا الفحص'); return out; }
+  const body = src.slice(a, b);
+  const box = {};
+  vm.createContext(box);
+  const CLEAN = 'STEP — ورقةُ قياسٍ 🔬';
+  const mk = (test, c, t, pid, at, skills, dur) => ({ student:'ط', created_at:at,
+    meta:{ kind:'practice', test:test, correct:c, total:t, pid:pid, skills:skills, dur:dur } });
+  const ALLrows = [
+    /* ورقةٌ واحدةٌ صفّان: الجزئيُّ ثمّ الأوفى — يجب أن تُعَدَّ مرّةً */
+    mk(CLEAN, 5, 10, 'p1', '2026-12-19T09:00:00Z', { 'فهم المقروء':{c:4,t:5}, 'Grammar — X':{c:1,t:5} }, 600),
+    mk(CLEAN, 19, 40, 'p1', '2026-12-19T09:24:00Z',
+       { 'فهم المقروء':{c:15,t:18}, 'Grammar — X':{c:4,t:22} }, 3148),
+    /* وورقةٌ بلا وسمِ مهارةٍ لثلاثين بندًا: تُنسَب بالطرح */
+    mk(CLEAN, 9, 40, 'p2', '2026-12-16T09:24:00Z', { 'فهم المقروء':{c:9,t:10} }, 158),
+    mk('STEP — نموذج كامل ⏱️', 78, 80, 'o1', '2026-12-16T07:00:00Z', {}, 399),
+    mk('رياضيات م٣ — 1-1', 10, 10, 'x1', '2026-12-16T07:00:00Z', {}, 100)
+  ];
+  let html = null;
+  try {
+    vm.runInContext('var ALL = ' + JSON.stringify(ALLrows) + ';' +
+      'function pct(c,t){ return t ? Math.round(c/t*100) : 0; }' +
+      'function cls(p){ return p<60 ? "lo" : (p<80 ? "mid" : "hi"); }' +
+      'function saDate(x){ return String(x).slice(0,10); }' +
+      'function esc(x){ return String(x); }' +
+      body + '; out = cleanVsOpenHtml("ط");', box);
+    html = box.out;
+  } catch(e){ E('بطاقةُ ورقةِ القياسِ ترمي على صفوفٍ سليمة: ' + e.message); return out; }
+  if (!html) { E('بطاقةُ ورقةِ القياسِ لا تُرسَم وله أوراقُ قياس'); return out; }
+
+  /* ١) الورقتان اثنتان لا ثلاثٌ — والطيُّ بالمعرِّف */
+  const li = (html.match(/<li>/g) || []).length;
+  if (li !== 2)
+    E('أوراقُ القياسِ تُعَدُّ بالصفِّ لا بالورقة — خرجت ' + li + ' أسطرٍ من ورقتَين، فالجزئيُّ يُعَدُّ ورقةً');
+  /* ٢) الانقسامُ معروضٌ ومحسوبٌ صحيحًا: قراءةٌ ٢٤/٢٨ وتراكيبُ ٤/٥٢ */
+  if (!/القراءة <b>86%<\/b> \(24\/28\)/.test(html))
+    E('نسبةُ القراءةِ في ورقةِ القياسِ غيرُ صحيحةٍ أو غيرُ معروضة — والمنتظَرُ ٢٤/٢٨');
+  if (!/التراكيب <b[^>]*>8%<\/b> \(4\/52\)/.test(html))
+    E('نسبةُ التراكيبِ غيرُ صحيحةٍ أو غيرُ معروضة — والمنتظَرُ ٤/٥٢، وفيها ٣٠ بندًا بلا وسمٍ تُنسَب بالطرح');
+  /* ٣) والورقةُ المفتوحةُ تُقابَل بها، ولا تُخلَط موادُّ المدرسة */
+  if (!/98%<\/b> من 80 سؤال/.test(html))
+    E('الورقةُ المفتوحةُ لا تُقابَل بورقةِ القياس — فلا يَبين فرقُ ما حفظه عمّا يعرفه');
+  if (/رياضيات/.test(html))
+    E('مادّةُ المدرسةِ دخلت حسابَ ورقةِ القياس');
+  if (!/الفرق \d+ نقطة/.test(html))
+    E('الفرقُ بين الورقتَين لا يُقال بالرقم — وهو الخبرُ كلُّه');
+
+  /* ٤) وزمنُ كلِّ سؤالٍ يُحفَظ في ورقتَي القياسِ وحدَهما */
+  const psrc = fs.readFileSync(path.join(ROOT, 'practice.html'), 'utf8');
+  if (!/__QMS_ON = \(id === "cl" \|\| id === "sf"\)/.test(psrc))
+    E('زمنُ كلِّ سؤالٍ لا يُحفَظ في ورقتَي القياس — فلا يُعرَف أهي ساعةُ عملٍ أم ساعةُ غياب', 'practice.html');
+  if (!/if\(__QMS_ON\) __QMS\.push\(\{ i:i, ms:__gap, ok:\(ok\?1:0\)/.test(psrc))
+    E('زمنُ السؤالِ لا يُسجَّل عند الإجابة', 'practice.html');
+  if (!/if\(__QMS_ON && __QMS\.length\) o\.qms = __QMS;/.test(psrc))
+    E('زمنُ الأسئلةِ يُجمَع ولا يُرفَع مع الصفّ — فيضيع عند الإغلاق', 'practice.html');
   return out;
 }
 

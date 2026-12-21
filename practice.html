@@ -84,7 +84,7 @@
 <!-- عزلُ العباراتِ الرياضيّةِ في نصٍّ عربيّ — نسخةٌ واحدةٌ للصفحتَين -->
 <script src="bidi-iso.js?v=8e5a5879"></script>
 <script src="void-rows.js?v=4e960ed4"></script>
-<script src="build-check.js?v=67a8d0115e" defer></script>
+<script src="build-check.js?v=f5ca2d6b21" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -2654,9 +2654,21 @@ function renderSet(id, items, intro, regen, label){
      (أربعون بالمئةِ مقابلَ تسعة).
      وRUSH_ON و__minSec معرَّفان فوقَ مع بناءِ الورقةِ، لأنّ وزنَها
      يُعرَض فيها فلا يُحسَب بعدَ رسمِها. */
+  /* ═══ زمنُ كلِّ سؤالٍ على حدة — ورقتا القياسِ وحدَهما ═══════════════
+     سأل الأب (٢١ ديسمبرَ ٢٠٢٦): «شف نتيجة حسن في ستيب». ووجدتُ في
+     أوراقِه ما لا أستطيع الحكمَ فيه: ورقةُ قياسٍ درجتُها ١٩ من ٤٠ في
+     ٣١٤٨ ثانيةً (٥٢ دقيقة)، وأخرى ٣٨ من ٤٠ في ٨٣٢. والمحفوظُ زمنُ
+     الورقةِ كلِّها لا زمنُ أسئلتِها، فلا يُعرَف: أهي اثنتان وخمسون
+     دقيقةَ عملٍ أم خمسُ دقائقَ عملٍ وسبعٌ وأربعون غيابًا؟
+     فتُحفَظ الآن ثوانيُّ كلِّ سؤالٍ وبابُه وأصاب أم أخطأ — في ورقةِ
+     القياسِ والنموذجِ الكاملِ وحدَهما، فهما موضعُ الحكم، وبقيّةُ
+     الأقسامِ تدريبٌ لا يُثقَل صفُّها بثمانين بندًا. */
+  var __QMS = [], __QMS_ON = (id === "cl" || id === "sf");
   function __timing(){
-    return { dur: Math.round((Date.now()-__t0)/1000), fast: __fastN,
-             minSec: __minSec, allot: (RUSH_ON && secsAll) ? secsAll : 0 };
+    var o = { dur: Math.round((Date.now()-__t0)/1000), fast: __fastN,
+              minSec: __minSec, allot: (RUSH_ON && secsAll) ? secsAll : 0 };
+    if(__QMS_ON && __QMS.length) o.qms = __QMS;
+    return o;
   }
   var skills = {};   /* تسجيل تفصيلي: صح/خطأ لكل مهارة على حدة */
   function mark(i, ok){
@@ -2677,6 +2689,10 @@ function renderSet(id, items, intro, regen, label){
         qEl.querySelectorAll(".opts button").forEach(function(b){ b.disabled=true; });
         var ok = (+btn.dataset.j===ans);
         mark(i, ok);
+        /* ويُسجَّل بعد mark لا قبلَه: البابُ من skillOf نفسِها التي تَعُدُّ
+           المهارة، فلا يتخالف السطرانِ في اسمِ الباب. */
+        if(__QMS_ON) __QMS.push({ i:i, ms:__gap, ok:(ok?1:0),
+          d: String(skillOf(items[i])).replace(/^📘\s*/, "").slice(0, 40) });
         if(ok){ btn.classList.add("correct"); correct++; }
         else{ btn.classList.add("wrong"); qEl.querySelectorAll(".opts button")[ans].classList.add("correct"); wrongs.push(items[i][0]); }
         qEl.querySelector(".explain").classList.add("show");

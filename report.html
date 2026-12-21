@@ -53,7 +53,7 @@
   #copyBox{width:100%;min-height:150px;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-size:.85rem;line-height:1.7;display:none}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
 </style>
-<script src="build-check.js?v=67a8d0115e" defer></script>
+<script src="build-check.js?v=f5ca2d6b21" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -497,6 +497,82 @@ function stepPlanCardHtml(student){
     '): بعدها تُعاد على ما بقي ضعيفًا، وتُحسَب كلَّ يومٍ من أوراقه من جديد.</p>' : '')+
   '</div>';
   return h;
+}
+
+/* ═══ 🔬 ورقةُ القياسِ مقابلَ الورقةِ المفتوحة — ٢١ ديسمبرَ ٢٠٢٦ ═══
+   سأل الأب: «شف نتيجة حسن في ستيب». وفي أوراقِه رقمان متناقضان:
+   النموذجُ الكاملُ ٩٣٪ وورقةُ القياسِ ٥٤٪. والفرقُ بينهما بابٌ واحد:
+   النموذجُ يسحب من بنكٍ رآه (١٠٦٧ سؤالًا، وقد أجاب ١٠٦٨ إجابة)، وورقةُ
+   القياسِ لا تسحب إلّا ما لم يُعرَض عليه قطُّ.
+
+   فتُعرَض الورقتان جنبًا إلى جنبٍ ومعهما انقسامُ ورقةِ القياسِ إلى
+   قراءةٍ وتراكيب — فهو موضعُ الخبرِ كلِّه: عند حسنٍ القراءةُ ٩٢٪
+   والتراكيبُ ٢٨٪ على ما لم يرَه، فالرقمُ الواحدُ يُخفي الاثنين.
+
+   ولا تُقارَن نسبةُ ابنٍ بأخيه هنا: كلُّ بطاقةٍ أوراقُ صاحبِها وحدَه. */
+function cleanVsOpenHtml(student){
+  var CLEAN = "STEP — ورقةُ قياسٍ 🔬", OPEN = { "STEP — نموذج كامل ⏱️":1, "STEP إنجليزي":1 };
+  var byPid = {}, open = { c:0, t:0, n:0 };
+  ALL.forEach(function(r){
+    var m = r.meta;
+    if(r.student !== student || !m || m.kind === "activity") return;
+    var c = +m.correct, t = +m.total;
+    if(!(t > 0)) return;
+    if(m.test === CLEAN){
+      var k = m.pid || r.created_at;
+      var cur = byPid[k];
+      if(!cur || t > cur.t) byPid[k] = { c:(c||0), t:t, dur:+m.dur || 0,
+        at: Date.parse((m.at || r.created_at) || "") || 0, skills:(m.skills || {}), qms:(m.qms || null) };
+    } else if(OPEN[m.test]){ open.c += (c || 0); open.t += t; open.n++; }
+  });
+  var papers = Object.keys(byPid).map(function(k){ return byPid[k]; });
+  if(!papers.length) return "";
+  papers.sort(function(a, b){ return b.at - a.at; });
+
+  /* القراءةُ بابٌ واحدٌ باسمِه، وما سواه تراكيب — والحسابُ من المهارات
+     نفسِها، فإن لم تُسجَّل مهارةُ بندٍ حُسِب بالطرح لا بالتخمين. */
+  function split(p){
+    var rc = 0, rt = 0, gc = 0, gt = 0;
+    Object.keys(p.skills).forEach(function(k){
+      var v = p.skills[k] || {};
+      if(/فهم المقروء|قراءة/.test(k)){ rc += (v.c || 0); rt += (v.t || 0); }
+      else { gc += (v.c || 0); gt += (v.t || 0); }
+    });
+    /* بندٌ أُجيب ولم تُسجَّل مهارتُه: يُنسَب إلى التراكيب بالطرح —
+       وقع في أوّلِ ورقةٍ (٣٠ بندًا بلا وسم) فلا يُترَك مجهولًا. */
+    var miss = p.t - (rt + gt);
+    if(miss > 0){ gt += miss; gc += Math.max(0, p.c - rc - gc); }
+    return { rc:rc, rt:rt, gc:gc, gt:gt };
+  }
+  var sum = { rc:0, rt:0, gc:0, gt:0, c:0, t:0 };
+  var rows = papers.map(function(p){
+    var sp = split(p);
+    sum.rc += sp.rc; sum.rt += sp.rt; sum.gc += sp.gc; sum.gt += sp.gt; sum.c += p.c; sum.t += p.t;
+    var spq = p.t ? Math.round(p.dur / p.t) : 0;
+    return '<li><span class="pill '+cls(pct(p.c, p.t))+'">'+pct(p.c, p.t)+'%</span>'+
+      '<span class="nm">'+(p.at ? saDate(new Date(p.at).toISOString()) : '')+
+        '<span style="display:block;font-weight:400;font-size:.78rem;color:var(--muted)">'+
+        (sp.rt ? '📖 قراءة '+sp.rc+'/'+sp.rt : '')+(sp.gt ? ' · ✏️ تراكيب <b>'+sp.gc+'/'+sp.gt+'</b>' : '')+
+        ' · ⏱️ '+Math.round(p.dur/60)+' دقيقة ('+spq+'ث/سؤال)'+
+        (p.qms ? ' · ⏲️ فيها زمنُ كلِّ سؤال' : '')+'</span></span>'+
+      '<span class="frac">'+p.c+'/'+p.t+'</span></li>';
+  }).join("");
+
+  return '<div class="card"><h2>🔬 ورقة القياس — ما لم يره قطُّ</h2>'+
+    '<p class="note">ورقةُ القياس لا تسحب إلّا أسئلةً لم تُعرَض عليه من قبل، وتُقفل خياراتِ كلِّ سؤال حتى يمضي أدنى زمنٍ لقراءته. '+
+    'وهي الرقم الذي يُبنى عليه.</p>'+
+    '<ul class="sk">'+rows+'</ul>'+
+    '<p class="note"><b>المجموع على ما لم يره:</b> '+
+      (sum.rt ? '📖 القراءة <b>'+pct(sum.rc, sum.rt)+'%</b> ('+sum.rc+'/'+sum.rt+')' : '')+
+      (sum.gt ? ' · ✏️ التراكيب <b style="color:'+(pct(sum.gc,sum.gt)<60?'var(--bad)':'var(--good)')+'">'+pct(sum.gc, sum.gt)+'%</b> ('+sum.gc+'/'+sum.gt+')' : '')+
+    '</p>'+
+    (open.t ? '<p class="note">وفي الورقة المفتوحة (النموذج الكامل وأوراق ستيب — تسحب من بنكٍ رآه): '+
+      '<b>'+pct(open.c, open.t)+'%</b> من '+open.t+' سؤال في '+open.n+' ورقة. '+
+      (pct(open.c, open.t) - pct(sum.c, sum.t) >= 15
+        ? '<b style="color:var(--bad)">والفرق '+(pct(open.c, open.t) - pct(sum.c, sum.t))+' نقطة</b> — '+
+          'وهو فرقُ ما حفظه عمّا يعرفه: الأعلى يُقاس على أسئلةٍ مرّت عليه، والأدنى على ما لم يمرّ.'
+        : 'والرقمان متقاربان.')+'</p>' : '')+
+    '</div>';
 }
 
 function dictWordCardHtml(student){
@@ -1073,6 +1149,7 @@ function render(){
       sc+
       examPlanCardHtml(current)+
       stepPlanCardHtml(current)+
+      cleanVsOpenHtml(current)+
       studyCardHtml(current)+
       vocabCardHtml(current)+
       dictWordCardHtml(current)+
@@ -1114,6 +1191,7 @@ function render(){
     sessionsCardHtml(current)+
     examPlanCardHtml(current)+
     stepPlanCardHtml(current)+
+    cleanVsOpenHtml(current)+
     studyCardHtml(current)+
     vocabCardHtml(current)+
     dictWordCardHtml(current)+
