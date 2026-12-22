@@ -57,7 +57,7 @@
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
   .locked{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 18px;text-align:center;color:var(--muted)}
 </style>
-<script src="build-check.js?v=7c146e958a" defer></script>
+<script src="build-check.js?v=4e96556eac" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -719,6 +719,13 @@ if(!NAMES[who]){
   };
 
   var curCh = "tw", curId = "t1";
+  /* ودرسُ الخطّةِ يُفتَح بعينِه من الرابط (?tab=). والوسمُ من العنوانِ
+     فلا يُركَّب منه مُحدِّدٌ إلّا بعد حصرِه في حروفٍ وأرقام. */
+  (function(){
+    var t = qs("tab"); if(!t || !/^[a-z0-9_]+$/i.test(t)) return;
+    var c = chapOf(t); if(!c) return;
+    curCh = c; curId = t;
+  })();
 
 
   function panelOf(id){

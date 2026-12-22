@@ -17427,6 +17427,15 @@ function termLessonsPath(){
       if (!ent.ids){ E('جدولُ «' + subj + '» بلا نمطِ معرّفاتِ دروسِه — فلا يُعرَف ما نقص منه'); return; }
       let rx = null;
       try { rx = new RegExp(ent.ids); } catch(e){ E('نمطُ معرّفاتِ «' + subj + '» غيرُ صالح'); return; }
+      /* ⚠️ والنمطُ يجب أن يشمل معرّفاتِ دروسِ الجدولِ نفسِها: نمطٌ لا
+         يطابق شيئًا يُعطِّل فحصَ «درسٌ في الصفحةِ وليس في الجدول» في
+         صمتٍ — جُرِّب بـ"^zzz$" فمرَّ، فصار يُفحَص. */
+      {
+        const off = labels.filter(L => !rx.test(lessons[L]));
+        if (off.length)
+          E('نمطُ معرّفاتِ «' + subj + '» لا يشمل ' + off.length + ' من معرّفاتِ دروسِه (مثلًا «' +
+            lessons[off[0]] + '») — فلا يُكشَف درسٌ في الصفحةِ غائبٌ عن الجدول');
+      }
 
       labels.forEach(L => {
         if (!cfg[L]) E('«' + L + '» في الجدولِ وليس في ' + page +
@@ -17550,8 +17559,11 @@ function termLessonsPath(){
             setAttribute(k, v){ if(k === 'aria-selected') this.sel = v; },
             classList:{ add:function(c){ this.o.cls.push(c); }, remove:function(c){
               this.o.cls = this.o.cls.filter(x => x !== c); } } });
-          const btns = ['w', 'u1', 'u2', 'u3', 'u4'].map(mk);
-          const pans = ['w', 'u1', 'u2', 'u3', 'u4'].map(mk);
+          /* والمعرّفاتُ المصطنَعةُ من الجدولِ نفسِه لا قائمةٌ مكتوبة:
+             كلُّ صفحةٍ ومعرّفاتُها، فلو كُتِبت لصفحةٍ بعينِها مرَّ غيرُها. */
+          const ids = [want, 'zzz_other'];
+          const btns = ids.map(mk);
+          const pans = ids.map(mk);
           btns.concat(pans).forEach(o => { o.classList.o = o; });
           const ctx2 = {
             qs: k => (k === 'tab' ? want : null),
@@ -17577,9 +17589,17 @@ function termLessonsPath(){
           const body = ph.slice(i1, ph.indexOf('})();', i1));
           /* وبعضُ الصفحاتِ تسأل أقسامَها لا chapOf: يُصطنَع لها قسمٌ
              يضمُّ المعرّفَ المطلوبَ وآخرُ لا يضمُّه. */
+          /* ⚠️ وdocument.getElementById يُرجِع فارغًا دائمًا هنا عمدًا:
+             لوحاتُ بعضِ الصفحاتِ تُنشَأ عند العرضِ لا عند التحميل،
+             ومعرّفُها «p_» + الاسم. وكان الفحصُ يُصطنِع عنصرًا موجودًا
+             فمرَّ سطرٌ يسأل عن اللوحةِ — وفي المتصفّحِ لا يفتح شيئًا
+             (قِيس في لغتي خ٥: فُتِحت «اختبار الغد» لا النحو). فالصفحةُ
+             تُسأل عن إعدادِها (CFG) لا عن عنصرٍ لم يُولَد بعد. */
           const ctx3 = { qs: k => (k === 'tab' ? want : null), chapOf: () => 'c1',
                          CHAP_KEYS:['cA', 'cB'],
-                         CHAPS:{ cA:{ ids:['zzz'] }, cB:{ ids:[want] } },
+                         CHAPS:{ cA:{ ids:['zzz_other'] }, cB:{ ids:[want] } },
+                         CFG:{ [want]:{}, zzz_other:{} },
+                         document:{ getElementById: () => null },
                          curCh:null, curId:null };
           vm.createContext(ctx3);
           try { vm.runInContext('var curCh = null, curId = null;(function(){' + body + '})(); out = [curCh, curId];', ctx3); }
