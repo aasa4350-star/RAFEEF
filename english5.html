@@ -84,7 +84,7 @@ window.STUDY_TAG  = "en5";
   .prow .en{direction:ltr;unicode-bidi:isolate;font-weight:700}
   .prow .pfb{font-weight:700;font-size:.9rem}
 </style>
-<script src="build-check.js?v=3516db24d6" defer></script>
+<script src="build-check.js?v=36699171cc" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -1164,6 +1164,19 @@ if(!NAMES[who]){
   /* نبدأ بالتبويب المختار في الأزرار لا باسمٍ مكتوب — وإلّا تخلّفت
      اللوحة عن الترتيب كما وقع حين صار «الشامل» آخرًا. */
   (function(){
+    /* ودرسُ الخطّةِ يُفتَح بعينِه: «english5.html?who=osama&tab=u4». والوسمُ
+       من العنوانِ فيُقصَر على حروفٍ وأرقام: لا يُركَّب منه مُحدِّد. */
+    var want = qs("tab");
+    if(want && /^[a-z0-9_]+$/i.test(want)){
+      var btn = document.querySelector('.tabs [data-tab="' + want + '"]');
+      var pan = document.getElementById(want);
+      if(btn && pan){
+        document.querySelectorAll(".tabs button").forEach(function(x){ x.setAttribute("aria-selected", "false"); });
+        btn.setAttribute("aria-selected", "true");
+        document.querySelectorAll(".panel").forEach(function(x){ x.classList.remove("active"); });
+        pan.classList.add("active");
+      }
+    }
     var first = (document.querySelector('.tabs [aria-selected="true"]')||{dataset:{tab:"all"}}).dataset.tab;
     render(first);
   })();
