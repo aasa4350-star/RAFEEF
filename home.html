@@ -11,7 +11,7 @@
 <script src="gate.js?v=0c9e80d4"></script>
 <script src="void-rows.js?v=4e960ed4"></script>
 <script src="report-rules.js?v=cd2bcc9b"></script>
-<script src="exam-plan.js?v=819dcb09"></script>
+<script src="exam-plan.js?v=65fd0882"></script>
 <script src="step-months.js?v=2b53914f"></script>
 <script src="gram-rules.js?v=06c0a5f2"></script>
 <script src="attempts-queue.js?v=9b84f60d"></script>
@@ -79,7 +79,7 @@
   @keyframes sp{to{transform:rotate(360deg)}}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:28px}
 </style>
-<script src="build-check.js?v=49dcf9fc52" defer></script>
+<script src="build-check.js?v=bb80e03dcb" defer></script>
 </head>
 <body>
 <div class="wrap"><div id="app"></div><div id="report"></div><footer id="foot"></footer></div>
@@ -812,10 +812,13 @@ async function loadReport(){
             (r.why ? '<div style="color:var(--muted);font-size:.86rem;margin-top:2px">↳ '+esc(r.why)+'</div>' : '')+
             '</li>';
         }
-        /* ولا يُعرَض من الفائتِ إلّا أقدمُ ثلاثة: جدارٌ من عشرةِ أسطرٍ
-           «فاتك» يُقرأ عتابًا فيُغلَق، وثلاثةٌ تُعمَل. والبقيّةُ في
-           تقريرِ الأبِ كاملةً لا تُحذَف. */
-        var late3 = D.late.slice(0, 3);
+        /* ولا يُعرَض من الفائتِ إلّا أقدمُ ثلاثةٍ لكلِّ مادّة: جدارٌ من
+           عشرينَ سطرَ «فاتك» يُقرأ عتابًا فيُغلَق، وثلاثةٌ تُعمَل.
+           ولكلِّ مادّةٍ حصّتُها وإلّا ابتلعت الرياضياتُ سطورَ الإنجليزيِّ
+           كلَّها لأنّ تواريخَها أسبقُ ترتيبًا. والبقيّةُ في تقريرِ الأبِ
+           كاملةً لا تُحذَف. */
+        var cnt = {}, late3 = D.late.filter(function(r){
+          cnt[r.subj] = (cnt[r.subj] || 0) + 1; return cnt[r.subj] <= 3; });
         var inner = D.now.map(function(r){ return row(r, false); }).join('') +
                     late3.map(function(r){ return row(r, true); }).join('');
         h += '<div style="margin-top:10px;font-weight:800">💊 جرعةُ يومِك '+

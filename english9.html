@@ -94,7 +94,7 @@
     font-family:"Comic Sans MS","Chalkboard SE","Comic Neue",cursive;
   }
 </style>
-<script src="build-check.js?v=49dcf9fc52" defer></script>
+<script src="build-check.js?v=bb80e03dcb" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -5614,6 +5614,20 @@ var RV6 = [rv6Gram, rv6Gram, rv6Gram, rv6Vocab];
     var c = chapOf(id); if(c) curCh = c;
     curId = id; drawChap(); drawTabs(); showPanel(id);
   }
+
+  /* ═══ ويُفتَح البابُ من الرابط — ٢٣ ديسمبرَ ٢٠٢٦ ══════════════════════
+     صار لحسنٍ جدولُ منهجٍ في exam-plan.js وجرعةٌ بتواريخِها، وكلاهما
+     يُرسِل إلى «english9.html?who=hasan&tab=u3». وكانت الصفحةُ لا تقرأ
+     الوسمَ البتّة فتفتح أوّلَ بابٍ في الشريطِ مهما كان الرابط — أي أنّ
+     الخطّةَ تَعِد بدرسٍ وتُجلِسه على غيرِه، وهو أسوأُ من ألّا يكون رابط.
+     ويُضبَط القسمُ مع البابِ (chapOf) وإلّا ظهر الشريطُ على قسمٍ وفُتِح
+     بابٌ من قسمٍ آخر. ويُضبَط قبل أوّلِ رسمٍ لا بعدَه، فلا يُرسَم بابان. */
+  (function(){
+    var t = qs("tab"); if(!t) return;
+    if(!CFG[t]) return;                 /* وسمٌ لا لوحةَ له: تُترَك كما هي */
+    var c = chapOf(t); if(!c) return;
+    curCh = c; curId = t;
+  })();
 
   drawChap(); drawTabs(); showPanel(curId);   // يتبع curId لا اسمًا مكتوبًا
   document.addEventListener("visibilitychange", function(){ if(document.hidden){ leaveCur(); } });
