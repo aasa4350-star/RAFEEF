@@ -11,7 +11,7 @@
 <script src="gate.js?v=0c9e80d4"></script>
 <script src="void-rows.js?v=4e960ed4"></script>
 <script src="report-rules.js?v=cd2bcc9b"></script>
-<script src="exam-plan.js?v=a0629166"></script>
+<script src="exam-plan.js?v=0cc8fcb8"></script>
 <script src="step-months.js?v=2b53914f"></script>
 <script src="gram-rules.js?v=06c0a5f2"></script>
 <script src="attempts-queue.js?v=9b84f60d"></script>
@@ -79,7 +79,7 @@
   @keyframes sp{to{transform:rotate(360deg)}}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:28px}
 </style>
-<script src="build-check.js?v=d6d7c4744a" defer></script>
+<script src="build-check.js?v=76879dcfde" defer></script>
 </head>
 <body>
 <div class="wrap"><div id="app"></div><div id="report"></div><footer id="foot"></footer></div>
@@ -797,7 +797,9 @@ async function loadReport(){
       h += '<div style="margin-top:10px;font-weight:800">اليوم:</div><ul class="weak">'+
         t0.items.map(function(x){
           var tail = x.fresh ? (x.lesson + ' — <b style="color:var(--bad)">' +
-              (x.freshTest ? 'ما جرَّبتَها قطُّ' : 'ما فُتِح قطُّ') + '</b>')
+              (x.freshTest ? 'ما جرَّبتَها قطُّ'
+                : x.untrusted ? 'فُتِح ولم تُحتسَب ورقتُه — أعِدها بهدوء'
+                : 'ما فُتِح قطُّ') + '</b>')
             : x.cold ? x.lesson
             : (x.lesson + ' — <b style="color:'+(x.pct<60?'var(--bad)':x.pct<80?'#b45309':'var(--good)')+'">'+x.pct+'%</b>'+
                (x.days ? ' · آخرُ عهدٍ به '+x.days+' يومًا' : ' · اليوم'));

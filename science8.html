@@ -62,7 +62,7 @@
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
   .locked{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 18px;text-align:center;color:var(--muted)}
 </style>
-<script src="build-check.js?v=d6d7c4744a" defer></script>
+<script src="build-check.js?v=76879dcfde" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -908,6 +908,14 @@ if(!NAMES[who]){
   };
 
   var curCh = "c1", curId = "n1";
+  /* ودرسُ الخطّةِ يُفتَح بعينِه: «science8.html?who=rafeef&tab=e1». وستّةُ
+     دروسٍ من فصولِ الرابعِ والخامسِ والسادسِ لم تُفتَح قطُّ، فمن أُرسِل
+     إليها ووقع على أوّلِ الصفحةِ بحثَ عنها في ستّةِ فصول. */
+  (function(){
+    var t = qs("tab"); if(!t) return;
+    var c = chapOf(t); if(!c) return;
+    curCh = c; curId = t;
+  })();
 
   function panelOf(id){
     var pan = document.getElementById("p_"+id);

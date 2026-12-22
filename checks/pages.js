@@ -17458,12 +17458,35 @@ function termLessonsPath(){
           ' وليس في جدولِ الفصل — فإن لم يفتحه لم يُذكَر، وإن فتحه لم يُوجَّه إليه');
       });
 
-      /* ويُشغَّل: ورقةٌ لكلِّ درسٍ إلّا الأخيرَ، فالأخيرُ يجب أن يَظهر */
+      /* ويُشغَّل: ورقةٌ لكلِّ درسٍ من موادِّ هذا الابنِ كلِّها إلّا واحدًا،
+         فالواحدُ يجب أن يَظهر. ⚠️ وكانت الأوراقُ تُصطنَع لمادّةٍ واحدةٍ
+         والاشتقاقُ يمسح موادَّه كلَّها، فعُدَّت دروسُ المادّةِ الأخرى
+         مهجورةً وصاح الحارسُ على سلامة. */
+      const allLessons = [], allTests = [];
+      Object.keys(T[who] || {}).forEach(sj2 => {
+        const e2 = T[who][sj2] || {};
+        Object.keys(e2.lessons || {}).forEach(L => allLessons.push(L));
+        Object.keys(e2.tests || {}).forEach(L => allTests.push(L));
+      });
       const miss = labels[labels.length - 1];
-      const rows = labels.filter(L => L !== miss).map((L, i) => ({
+      const rows = allLessons.filter(L => L !== miss).map((L, i) => ({
         student:'س', created_at:new Date(Date.now() - 86400000).toISOString(),
         meta:{ kind:'practice', test:L, correct:9, total:10, pid:'p' + i,
                at:new Date(Date.now() - 86400000).toISOString() } }));
+      /* ═══ وفَرقُ «لم يُفتَح» عن «فُتِح ولم يُحتسَب» يُشتَقُّ ═══════════
+         صفٌّ موسومٌ trusted=false لا تحتسبه fold، فإن قيل عنه «ما فُتِح
+         قطُّ» كان كذبًا يعرفه الأبُ. */
+      {
+        const t0 = new Date(Date.now() - 86400000).toISOString();
+        const rows2 = rows.concat([{ student:'س', created_at:t0,
+          meta:{ kind:'practice', test:miss, correct:9, total:10, pid:'pu', at:t0, trusted:false } }]);
+        let un2 = null;
+        try { un2 = EP.untouched(rows2, who, 'س'); } catch(e){ un2 = null; }
+        const it3 = (un2 || []).find(x => x.test === miss);
+        if (!it3) E('الصفُّ غيرُ المحتسَبِ أخرج الدرسَ من الاشتقاقِ — فلا يُذكَر وهو غيرُ مقيس');
+        else if (!it3.untrusted)
+          E('درسٌ له صفٌّ غيرُ محتسَبٍ يُقال عنه «ما فُتِح قطُّ» — والأبُ يعرف أنّه فتحه فيرتاب في البقيّة');
+      }
       /* وصفٌّ باسمٍ لا بابَ له: يجب ألّا يدخل الخطّةَ البتّة */
       const ghost = subj + ' خ٩';
       rows.push({ student:'س', created_at:new Date(Date.now() - 60 * 86400000).toISOString(),
@@ -17475,13 +17498,17 @@ function termLessonsPath(){
       const names = (un || []).map(x => x.test);
       if (names.indexOf(miss) < 0)
         E('درسٌ بلا ورقةٍ لا يُشتَقُّ غيرَ مفتوح («' + miss + '») — فيبقى غائبًا عن الخطّةِ كما كان');
-      /* والاختباراتُ غيرُ المجرَّبةِ تُشتَقُّ معها، فالعددُ المنتظَرُ
-         درسٌ واحدٌ وكلُّ اختبارٍ لم تُصطنَع له ورقة. */
-      const want = 1 + Object.keys(tests).length;
+      /* والاختباراتُ غيرُ المجرَّبةِ تُشتَقُّ معها، فالمنتظَرُ درسٌ واحدٌ
+         وكلُّ اختبارٍ لم تُصطنَع له ورقة. */
+      const want = 1 + allTests.length;
       if (names.length !== want)
         E('اشتقاقُ غيرِ المفتوحِ أخرج ' + names.length + ' بندًا والمنتظَرُ ' + want +
           ' — فدرسٌ عَمِل فيه يُعَدُّ مهجورًا، أو اختبارٌ لم يُجرَّب لا يُذكَر');
-      Object.keys(tests).forEach(L => {
+      allLessons.filter(L => L !== miss).forEach(L => {
+        if (names.indexOf(L) >= 0)
+          E('درسٌ له ورقةٌ يُعَدُّ مهجورًا («' + L + '») — فيُقال له «ما فُتِح قطُّ» وقد فتحه');
+      });
+      allTests.forEach(L => {
         const it2 = (un || []).find(x => x.test === L);
         if (!it2) E('اختبارٌ شاملٌ لم يُجرَّب قطُّ لا يدخل الخطّةَ («' + L + '») — والمركزيُّ شاملٌ، ونسبةُ الدروسِ المفرَّقةِ لا تَقيسه');
         else if (!it2.freshTest) E('الاختبارُ غيرُ المجرَّبِ لا يُفرَّق عن الدرسِ الذي لم يُفتَح — ولا يستوي البيانان');
@@ -17629,8 +17656,12 @@ function termLessonsPath(){
 
   /* والبطاقتان تُظهِرانه */
   const hh = fs.readFileSync(path.join(ROOT, 'home.html'), 'utf8');
-  if (!/x\.fresh \? \(x\.lesson \+ ' — <b style="color:var\(--bad\)">' \+\s*\n?\s*\(x\.freshTest \? 'ما جرَّبتَها قطُّ' : 'ما فُتِح قطُّ'\)/.test(hh))
-    E('بطاقةُ الصفحةِ الأولى لا تقول «ما فُتِح قطُّ» — فيُقرأ البندُ كأنّه درسٌ ضعيف', 'home.html');
+  /* والعباراتُ الثلاثُ موجودةٌ في البطاقةِ: درسٌ لم يُفتَح، واختبارٌ لم
+     يُجرَّب، وورقةٌ لم تُحتسَب — ولا يستوي بيانُ واحدٍ منها ببيانِ الآخر. */
+  ['ما فُتِح قطُّ', 'ما جرَّبتَها قطُّ', 'فُتِح ولم تُحتسَب ورقتُه'].forEach(t => {
+    if (hh.indexOf(t) < 0)
+      E('بطاقةُ الصفحةِ الأولى لا تقول «' + t + '» — فيُقرأ البندُ على غيرِ حالِه', 'home.html');
+  });
   if (!/x\.link \|\| \(x\.href/.test(hh))
     E('بطاقةُ الصفحةِ الأولى لا تستعمل رابطَ اللوحة', 'home.html');
   const rh2 = fs.readFileSync(path.join(ROOT, 'report.html'), 'utf8');

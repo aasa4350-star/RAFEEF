@@ -9,7 +9,7 @@
 <script src="gate.js?v=0c9e80d4"></script>
 <script src="void-rows.js?v=4e960ed4"></script>
 <script src="step-months.js?v=2b53914f"></script>
-<script src="exam-plan.js?v=a0629166"></script>
+<script src="exam-plan.js?v=0cc8fcb8"></script>
 <script src="report-rules.js?v=cd2bcc9b"></script>
 <style>
   :root{
@@ -53,7 +53,7 @@
   #copyBox{width:100%;min-height:150px;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-size:.85rem;line-height:1.7;display:none}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
 </style>
-<script src="build-check.js?v=d6d7c4744a" defer></script>
+<script src="build-check.js?v=76879dcfde" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -445,7 +445,8 @@ function examPlanCardHtml(student){
   var h = head;
   if(fresh.length)
     h += '<p class="note" style="color:var(--bad)">🆕 <b>دروسٌ من منهج الفصل ما فُتِحت قطُّ ('+fresh.length+'):</b> '+
-      fresh.map(function(x){ return esc(x.subj)+' · '+esc(x.lesson); }).join(' · ')+
+      fresh.map(function(x){ return esc(x.subj)+' · '+esc(x.lesson)+
+        (x.untrusted ? ' <span style="color:var(--muted)">(فُتِح ولم تُحتسَب ورقتُه)</span>' : ''); }).join(' · ')+
       ' — لا نسبةَ لها لأنّها لم تُقَس، وهي أوّلُ الخطّة.</p>';
   if(freshT.length)
     h += '<p class="note" style="color:#b45309">🧪 <b>اختباراتٌ شاملةٌ ما جُرِّبت قطُّ ('+freshT.length+'):</b> '+
