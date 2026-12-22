@@ -453,6 +453,7 @@ function run(){
   issues.push(...genLivePath());
   issues.push(...gdWaitPath());
   issues.push(...termLessonsPath());
+  issues.push(...sciBankGrowPath());
   issues.push(...guardNamesPath());
   issues.push(...reportChapPath());
   issues.push(...osamaReadPath());
@@ -17667,6 +17668,58 @@ function termLessonsPath(){
   const rh2 = fs.readFileSync(path.join(ROOT, 'report.html'), 'utf8');
   if (!/R\.lessons\.filter\(function\(x\)\{ return x\.fresh && !x\.freshTest; \}\)/.test(rh2))
     E('تقريرُ الأبِ لا يُفرِد دروسًا لم تُفتَح قطُّ', 'report.html');
+  return out;
+}
+
+/* ═══ بنوكُ العلومِ تُلحَق ولا تُنقَص — ٢٢ ديسمبرَ ٢٠٢٦ ═════════════════
+   مفتاحُ السؤالِ في تقريرِ رفيفَ رقمُه في بنكِه («M2#17»): هكذا يكتبه
+   bankGen وهكذا يُقرَأ عند عرضِ «أيَّ سؤالٍ أخطأت». فحذفُ بندٍ من وسطِ
+   البنكِ أو إعادةُ ترتيبِه يُزحزِح أرقامَ ما بعدَه، فتصير سجلّاتُها
+   القديمةُ على غيرِ أسئلتِها — ولا شيءَ يصيح، لأنّ الرقمَ ما زال صالحًا.
+
+   فالقاعدةُ: يُلحَق في آخرِ البنكِ ولا يُنقَص منه. وهذا الحارسُ يحفظ
+   أطوالَ البنوكِ كما بلغت اليومَ، فإن نقصَ طولٌ صاح. ومن أراد حذفًا
+   حقيقيًّا فليُنقِص العددَ هنا عمدًا ويُراجِع أثرَه في التقرير.
+
+   وأدنى طولٍ يُطلَب أربعون بندًا: ورقةُ الدرسِ عشرةُ أسئلةٍ، وحدُّ
+   العرضِ مرّتان — فأربعون تكفي أربعَ أوراقٍ قبل أن يُعاد عليها شيء. */
+function sciBankGrowPath(){
+  const out = [];
+  const F = 'science8.html';
+  const E = m => out.push({ sev:'خطأ', file:F, msg:m });
+  const MIN = { N1:42, N2:43, S1:44, S2:44, M1:43, M2:43, M3:43,
+                E1:44, E2:43, D1:43, D2:43, G1:43, G2:44 };
+  const src = fs.readFileSync(path.join(ROOT, F), 'utf8');
+  const box = { en:x => x, shuffle:a => a };
+  vm.createContext(box);
+  let read = 0;
+  Object.keys(MIN).forEach(k => {
+    const m = new RegExp('var ' + k + ' = \\[[\\s\\S]*?\\n\\];').exec(src);
+    if (!m){ E('بنكُ ' + k + ' لا يُنتزَع — فلا يُعرَف أنقَصَ أم زاد'); return; }
+    let arr = null;
+    try { vm.runInContext(m[0], box); arr = vm.runInContext(k, box); } catch(e){}
+    if (!Array.isArray(arr)){ E('بنكُ ' + k + ' لا يُقوَّم'); return; }
+    read++;
+    if (arr.length < MIN[k])
+      E('بنكُ ' + k + ' صار ' + arr.length + ' بندًا وكان ' + MIN[k] +
+        ' — والنقصُ يُزحزِح أرقامَ الأسئلةِ فتصير سجلّاتُ ابنتِك على غيرِ أسئلتِها');
+    if (arr.length < 40)
+      E('بنكُ ' + k + ' ' + arr.length + ' بندًا — ودون الأربعين لا يكفي أربعَ أوراقٍ بلا تكرار');
+    /* والشكلُ: ثلاثةُ خياراتٍ متمايزةٌ والصوابُ أوّلُها وشرحٌ بالعربيّة */
+    let bad = 0, noAr = 0;
+    arr.forEach(q => {
+      const o = (Array.isArray(q) && Array.isArray(q[1])) ? q[1].map(x => String(x).trim()) : [];
+      if (o.length !== 3 || new Set(o).size !== 3 || o.some(x => !x)) bad++;
+      if (!/[؀-ۿ]/.test(String((q && q[2]) || ''))) noAr++;
+    });
+    if (bad) E('في ' + k + ' ' + bad + ' بندًا خياراتُه ليست ثلاثةً متمايزة — فحظُّ التخمينِ غيرُ ما يُظَنّ');
+    if (noAr) E('في ' + k + ' ' + noAr + ' شرحًا بلا عربيّة — والبنتُ تقرأ الشرحَ لا الصيغة');
+  });
+  if (read < Object.keys(MIN).length)
+    E('لم يُقرَأ من البنوكِ إلّا ' + read + ' — فلا يُوثَق بهذا الفحص');
+  /* ولا يُسحَب السؤالُ بلا وسمِ بنكِه: به يُعرَف أيُّ سؤالٍ أخطأت */
+  if (!/r\.__bk = \(key\|\|""\)\+"#"\+i;/.test(src))
+    E('السؤالُ يخرج بلا وسمِ بنكِه ورقمِه — فيعود التقريرُ «بلا تفصيل مهارات»');
   return out;
 }
 
