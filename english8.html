@@ -70,7 +70,7 @@ window.STUDY_TAG  = "en8";
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
   .locked{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 18px;text-align:center;color:var(--muted)}
 </style>
-<script src="build-check.js?v=36699171cc" defer></script>
+<script src="build-check.js?v=d6d7c4744a" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -1283,6 +1283,15 @@ if(!NAMES[who]){
     return !CHAPS[c].only || CHAPS[c].only === who;
   });
   var curCh = CHAP_KEYS[0], curId = CHAPS[curCh].ids[0];
+  /* ودرسُ الخطّةِ يُفتَح بعينِه: «english8.html?who=rafeef&tab=u5». والوسمُ
+     يُطلَب في أقسامِ الصفحةِ نفسِها، فمعرّفٌ لا قسمَ له يُترَك ولا يُكسَر
+     به الفتح. وCHAP_KEYS وحدَها تُسأل: قسمٌ لغيرِ صاحبتِه لا يُفتَح. */
+  (function(){
+    var t = qs("tab"); if(!t) return;
+    for(var i = 0; i < CHAP_KEYS.length; i++){
+      if((CHAPS[CHAP_KEYS[i]].ids || []).indexOf(t) >= 0){ curCh = CHAP_KEYS[i]; curId = t; return; }
+    }
+  })();
 
   function panelOf(id){
     var pan = document.getElementById("p_"+id);

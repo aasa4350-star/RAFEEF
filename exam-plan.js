@@ -297,6 +297,23 @@
         "رياضيات م٣ — شامل ف٥":"alls5", "رياضيات م٣ — مراجعة اختبار ف٤ 🌙":"rev4"
       } }
     },
+    rafeef: {
+      /* إنجليزيُّ ثانٍ متوسط: الوحداتُ الثمانُ ومراجعتاها، وكلُّها
+         معروضةٌ في صفحتِها (لا فصلَ مخفيّ). */
+      "إنجليزي": { page:"english8.html", ids:"^(u[1-9]|exp[1-9])$", lessons:{
+        "إنجليزي م٢ — Unit 1":"u1", "إنجليزي م٢ — Unit 2":"u2",
+        "إنجليزي م٢ — Unit 3":"u3", "إنجليزي م٢ — Unit 4":"u4",
+        "إنجليزي م٢ — مراجعة 1-4":"exp1",
+        "إنجليزي م٢ — Unit 5":"u5", "إنجليزي م٢ — Unit 6":"u6",
+        "إنجليزي م٢ — Unit 7":"u7", "إنجليزي م٢ — Unit 8":"u8",
+        "إنجليزي م٢ — مراجعة 5-8":"exp2"
+      }, tests:{
+        "إنجليزي م٢ — شامل و1-4":"all1", "إنجليزي م٢ — شامل و5-8":"all2",
+        "إنجليزي م٢ — اختبار الوحدات 4-6 📝":"allx",
+        "إنجليزي م٢ — اختبار مؤقَّت · الوحدات 1–4 ⏱️":"qz1",
+        "إنجليزي م٢ — اختبار مؤقَّت · الوحدات 5–8 ⏱️":"qz2"
+      } }
+    },
     osama: {
       /* إنجليزيُّ خامسٍ ابتدائي: الترحيبُ والوحداتُ ١–٤، وهي كلُّ ما في
          صفحتِه (لا فصلَ ثانٍ مخفيٌّ فيها). */
@@ -364,15 +381,28 @@
     var map = (TERM_LESSONS[who] || {}), out = [];
     var done = {};
     fold(rows, student).forEach(function(p){ done[p.t] = 1; });
+    function add(label, isTest){
+      if(done[label]) return;
+      out.push({ test:label, subj:subjOf(label), lesson:lessonOf(label),
+                 fresh:true, freshTest:!!isTest, pct:null, n:0, t:0, days:null,
+                 href:pageOf(who, label), link:hrefOf(who, label),
+                 /* درسٌ لم يُفتَح أعلى من أبردِ مادّةٍ: الصمتُ قبل اختبارٍ
+                    أثقلُ من ضَعفٍ مقيس. والاختبارُ الشاملُ دونَه رتبةً:
+                    تركُه ليس كتركِ درسٍ، غيرَ أنّه يبقى فوق المقيسِ
+                    القويّ — ومن لم يُجرِّب شاملًا لم يُقَس بما يُقاس به. */
+                 score:(isTest ? 85 : 105) });
+    }
     Object.keys(map).forEach(function(sj){
-      Object.keys((map[sj] && map[sj].lessons) || {}).forEach(function(label){
-        if(done[label]) return;
-        out.push({ test:label, subj:subjOf(label), lesson:lessonOf(label),
-                   fresh:true, pct:null, n:0, t:0, days:null,
-                   href:pageOf(who, label), link:hrefOf(who, label),
-                   /* أعلى من أبردِ مادّةٍ: الصمتُ قبل اختبارٍ أثقلُ من ضَعفٍ مقيس */
-                   score:105 });
-      });
+      var e = map[sj] || {};
+      Object.keys(e.lessons || {}).forEach(function(L){ add(L, false); });
+      /* ═══ والاختبارُ الشاملُ الذي لم يُجرَّب قطُّ ═════════════════════
+         قِيس إنجليزيُّ رفيفَ في ٢٢ ديسمبرَ ٢٠٢٦: ٨٩ ورقةً · ٨٧٪،
+         ووحداتُها الثمانُ كلُّها مفتوحةٌ — غير أنّ «شامل و5-8» لم
+         تُجرَّب قطُّ، والمؤقَّتَين كذلك، وأوفى ما عندها في وحدةٍ ثلاثون
+         سؤالًا. فالنسبةُ عاليةٌ وليست قياسًا، والاختبارُ شاملٌ لثمانِ
+         وحدات. والخطّةُ لا ترى ما لا صفَّ له، فيُقابَل جدولُ
+         اختباراتِها بما جرَّبت. */
+      Object.keys(e.tests || {}).forEach(function(L){ add(L, true); });
     });
     return out;
   }

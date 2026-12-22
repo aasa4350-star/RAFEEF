@@ -9,7 +9,7 @@
 <script src="gate.js?v=0c9e80d4"></script>
 <script src="void-rows.js?v=4e960ed4"></script>
 <script src="step-months.js?v=2b53914f"></script>
-<script src="exam-plan.js?v=e5514037"></script>
+<script src="exam-plan.js?v=a0629166"></script>
 <script src="report-rules.js?v=cd2bcc9b"></script>
 <style>
   :root{
@@ -53,7 +53,7 @@
   #copyBox{width:100%;min-height:150px;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-size:.85rem;line-height:1.7;display:none}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
 </style>
-<script src="build-check.js?v=36699171cc" defer></script>
+<script src="build-check.js?v=d6d7c4744a" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -438,12 +438,19 @@ function examPlanCardHtml(student){
   var cold = R.plan.reduce(function(a, d){ return a.concat(d.items.filter(function(x){ return x.cold; })); }, []);
   /* ودروسٌ من منهجِ الفصلِ لم تُفتَح قطُّ تُقال قبل كلِّ شيءٍ: الضعفُ
      المقيسُ يُراجَع، وهذا لم يُقَس أصلًا — ٢٢ ديسمبرَ ٢٠٢٦. */
-  var fresh = R.lessons.filter(function(x){ return x.fresh; });
+  var fresh = R.lessons.filter(function(x){ return x.fresh && !x.freshTest; });
+  /* والاختبارُ الشاملُ الذي لم يُجرَّب يُفرَد عن الدرسِ الذي لم يُفتَح:
+     تركُه ليس كتركِ درسٍ، ولا يستوي البيانان — ٢٢ ديسمبرَ ٢٠٢٦. */
+  var freshT = R.lessons.filter(function(x){ return x.freshTest; });
   var h = head;
   if(fresh.length)
     h += '<p class="note" style="color:var(--bad)">🆕 <b>دروسٌ من منهج الفصل ما فُتِحت قطُّ ('+fresh.length+'):</b> '+
       fresh.map(function(x){ return esc(x.subj)+' · '+esc(x.lesson); }).join(' · ')+
       ' — لا نسبةَ لها لأنّها لم تُقَس، وهي أوّلُ الخطّة.</p>';
+  if(freshT.length)
+    h += '<p class="note" style="color:#b45309">🧪 <b>اختباراتٌ شاملةٌ ما جُرِّبت قطُّ ('+freshT.length+'):</b> '+
+      freshT.map(function(x){ return esc(x.subj)+' · '+esc(x.lesson); }).join(' · ')+
+      ' — والاختبارُ المركزيُّ شاملٌ، فنسبةُ الدروسِ المفرَّقةِ لا تَقيسه.</p>';
   if(cold.length)
     h += '<p class="note" style="color:var(--bad)">🚪 <b>موادُّ بلا قياسٍ حديث:</b> '+
       cold.map(function(x){ return esc(x.subj)+' ('+(x.days === null ? 'ما فُتِحت قطُّ' : 'منذ '+x.days+' يومًا')+')'; }).join(' · ')+

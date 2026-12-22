@@ -17475,8 +17475,26 @@ function termLessonsPath(){
       const names = (un || []).map(x => x.test);
       if (names.indexOf(miss) < 0)
         E('درسٌ بلا ورقةٍ لا يُشتَقُّ غيرَ مفتوح («' + miss + '») — فيبقى غائبًا عن الخطّةِ كما كان');
-      if (names.length !== 1)
-        E('اشتقاقُ غيرِ المفتوحِ أخرج ' + names.length + ' بندًا والمنتظَرُ واحدٌ — فدرسٌ عَمِل فيه يُعَدُّ مهجورًا');
+      /* والاختباراتُ غيرُ المجرَّبةِ تُشتَقُّ معها، فالعددُ المنتظَرُ
+         درسٌ واحدٌ وكلُّ اختبارٍ لم تُصطنَع له ورقة. */
+      const want = 1 + Object.keys(tests).length;
+      if (names.length !== want)
+        E('اشتقاقُ غيرِ المفتوحِ أخرج ' + names.length + ' بندًا والمنتظَرُ ' + want +
+          ' — فدرسٌ عَمِل فيه يُعَدُّ مهجورًا، أو اختبارٌ لم يُجرَّب لا يُذكَر');
+      Object.keys(tests).forEach(L => {
+        const it2 = (un || []).find(x => x.test === L);
+        if (!it2) E('اختبارٌ شاملٌ لم يُجرَّب قطُّ لا يدخل الخطّةَ («' + L + '») — والمركزيُّ شاملٌ، ونسبةُ الدروسِ المفرَّقةِ لا تَقيسه');
+        else if (!it2.freshTest) E('الاختبارُ غيرُ المجرَّبِ لا يُفرَّق عن الدرسِ الذي لم يُفتَح — ولا يستوي البيانان');
+      });
+      /* ورتبتُه دونَ رتبةِ الدرسِ الذي لم يُفتَح: تركُ اختبارٍ ليس كتركِ درس */
+      {
+        const lu = (un || []).find(x => x.test === miss) || {};
+        const tu = (un || []).find(x => x.freshTest) || {};
+        if (tu.test && !(lu.score > tu.score))
+          E('الاختبارُ الذي لم يُجرَّب برتبةِ الدرسِ الذي لم يُفتَح أو فوقَه (' +
+            Math.round(tu.score) + ' مقابل ' + Math.round(lu.score) +
+            ') — فيُزاحِم الصمتَ التامَّ عن درسٍ لم يُقرَأ');
+      }
       const all = (R && R.plan || []).reduce((a, d) => a.concat(d.items), []);
       if (!(R && R.plan && R.plan[0] && R.plan[0].items || []).some(x => x.test === miss))
         E('غيرُ المفتوحِ ليس في يومِ الخطّةِ الأوّلِ — والضعفُ المقيسُ يسبقه وهو لم يُقَس أصلًا');
@@ -17529,7 +17547,11 @@ function termLessonsPath(){
         } else if (i1 >= 0){
           /* شكلُ math9.html: يُضبَط curCh وcurId من الوسم */
           const body = ph.slice(i1, ph.indexOf('})();', i1));
+          /* وبعضُ الصفحاتِ تسأل أقسامَها لا chapOf: يُصطنَع لها قسمٌ
+             يضمُّ المعرّفَ المطلوبَ وآخرُ لا يضمُّه. */
           const ctx3 = { qs: k => (k === 'tab' ? want : null), chapOf: () => 'c1',
+                         CHAP_KEYS:['cA', 'cB'],
+                         CHAPS:{ cA:{ ids:['zzz'] }, cB:{ ids:[want] } },
                          curCh:null, curId:null };
           vm.createContext(ctx3);
           try { vm.runInContext('var curCh = null, curId = null;(function(){' + body + '})(); out = [curCh, curId];', ctx3); }
@@ -17593,18 +17615,26 @@ function termLessonsPath(){
     }
     const hh = fs.readFileSync(path.join(ROOT, 'home.html'), 'utf8');
     if (!/x\.how \? '<div/.test(hh)) E('بطاقةُ الابنِ لا تعرض إرشادَ البداية', 'home.html');
+    if (!/x\.freshTest \? 'ما جرَّبتَها قطُّ'/.test(hh))
+      E('بطاقةُ الابنِ تقول عن اختبارٍ شاملٍ «ما فُتِح قطُّ» كأنّه درس', 'home.html');
+    const rh4 = fs.readFileSync(path.join(ROOT, 'report.html'), 'utf8');
+    /* ⚠️ والمطابَقةُ على السطرِ بعينِه: «x.freshTest; })» يقع في سطرِ
+       الدروسِ أيضًا (fresh && !freshTest)، فكان الفحصُ يمرُّ وسطرُ
+       الاختباراتِ محذوف. */
+    if (!/var freshT = R\.lessons\.filter\(function\(x\)\{ return x\.freshTest; \}\);/.test(rh4))
+      E('تقريرُ الأبِ لا يُفرِد الاختباراتِ التي لم تُجرَّب', 'report.html');
     const rh3 = fs.readFileSync(path.join(ROOT, 'report.html'), 'utf8');
     if (!/x\.how \? '<div/.test(rh3)) E('تقريرُ الأبِ لا يعرض إرشادَ البداية', 'report.html');
   }
 
   /* والبطاقتان تُظهِرانه */
   const hh = fs.readFileSync(path.join(ROOT, 'home.html'), 'utf8');
-  if (!/x\.fresh \? \(x\.lesson \+ ' — <b style="color:var\(--bad\)">ما فُتِح قطُّ<\/b>'\)/.test(hh))
+  if (!/x\.fresh \? \(x\.lesson \+ ' — <b style="color:var\(--bad\)">' \+\s*\n?\s*\(x\.freshTest \? 'ما جرَّبتَها قطُّ' : 'ما فُتِح قطُّ'\)/.test(hh))
     E('بطاقةُ الصفحةِ الأولى لا تقول «ما فُتِح قطُّ» — فيُقرأ البندُ كأنّه درسٌ ضعيف', 'home.html');
   if (!/x\.link \|\| \(x\.href/.test(hh))
     E('بطاقةُ الصفحةِ الأولى لا تستعمل رابطَ اللوحة', 'home.html');
   const rh2 = fs.readFileSync(path.join(ROOT, 'report.html'), 'utf8');
-  if (!/R\.lessons\.filter\(function\(x\)\{ return x\.fresh; \}\)/.test(rh2))
+  if (!/R\.lessons\.filter\(function\(x\)\{ return x\.fresh && !x\.freshTest; \}\)/.test(rh2))
     E('تقريرُ الأبِ لا يُفرِد دروسًا لم تُفتَح قطُّ', 'report.html');
   return out;
 }
