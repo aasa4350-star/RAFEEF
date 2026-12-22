@@ -9,7 +9,7 @@
 <script src="gate.js?v=0c9e80d4"></script>
 <script src="void-rows.js?v=4e960ed4"></script>
 <script src="step-months.js?v=2b53914f"></script>
-<script src="exam-plan.js?v=7b19dac3"></script>
+<script src="exam-plan.js?v=04a618a1"></script>
 <script src="report-rules.js?v=cd2bcc9b"></script>
 <style>
   :root{
@@ -53,7 +53,7 @@
   #copyBox{width:100%;min-height:150px;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-size:.85rem;line-height:1.7;display:none}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
 </style>
-<script src="build-check.js?v=7cbd783a21" defer></script>
+<script src="build-check.js?v=3bd5d29362" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -421,13 +421,13 @@ function examPlanCardHtml(student){
   if(!window.ExamPlan) return "";
   var KEY = { "حسن":"hasan", "رفيف":"rafeef", "أسامة":"osama", "سعود":"saud", "فهد":"fahad" };
   var who = KEY[student];
-  var n = ExamPlan.daysLeft();
+  var n = ExamPlan.daysLeft(who);
   if(!who || n === null || n <= 0) return "";
   var rows = ALL.filter(function(r){ return r.student === student && r.meta && r.meta.kind === "practice"; });
   var R = ExamPlan.build(rows, who, student);
   var col = n <= 7 ? "var(--bad)" : n <= 14 ? "#b45309" : "var(--good)";
   var head = '<div class="card"><h2>📅 خطّة الاختبار النهائي — بقي <span style="color:'+col+'">'+n+'</span> يومًا</h2>'+
-    '<p class="note">تبدأ <span dir="ltr">'+ExamPlan.date+'</span>. '+
+    '<p class="note">تبدأ <span dir="ltr">'+((ExamPlan.dateOf && ExamPlan.dateOf(who)) || ExamPlan.date)+'</span>. '+
     'والخطّة مبنيّة على أوراقه هو: الأضعف والأبرد أوّلًا، وتتغيّر كلّما حلّ شيئًا — '+
     'ليست ورقةً مكتوبةً تَقدُم.</p>';
   if(!R.plan.length)
@@ -436,7 +436,14 @@ function examPlanCardHtml(student){
         'فإن كانت اختباراته النهائيّة في موادّ المدرسة فقل لي أيَّ مادّةٍ أبني.'
         : ' خلّه يفتح أيَّ مادّةٍ ويحلّ، وترجع الخطّة في نفس اليوم.')+'</p></div>';
   var cold = R.plan.reduce(function(a, d){ return a.concat(d.items.filter(function(x){ return x.cold; })); }, []);
+  /* ودروسٌ من منهجِ الفصلِ لم تُفتَح قطُّ تُقال قبل كلِّ شيءٍ: الضعفُ
+     المقيسُ يُراجَع، وهذا لم يُقَس أصلًا — ٢٢ ديسمبرَ ٢٠٢٦. */
+  var fresh = R.lessons.filter(function(x){ return x.fresh; });
   var h = head;
+  if(fresh.length)
+    h += '<p class="note" style="color:var(--bad)">🆕 <b>دروسٌ من منهج الفصل ما فُتِحت قطُّ ('+fresh.length+'):</b> '+
+      fresh.map(function(x){ return esc(x.subj)+' · '+esc(x.lesson); }).join(' · ')+
+      ' — لا نسبةَ لها لأنّها لم تُقَس، وهي أوّلُ الخطّة.</p>';
   if(cold.length)
     h += '<p class="note" style="color:var(--bad)">🚪 <b>موادُّ بلا قياسٍ حديث:</b> '+
       cold.map(function(x){ return esc(x.subj)+' ('+(x.days === null ? 'ما فُتِحت قطُّ' : 'منذ '+x.days+' يومًا')+')'; }).join(' · ')+
@@ -445,7 +452,7 @@ function examPlanCardHtml(student){
     var day = d.d === 0 ? "اليوم" : (d.d === 1 ? "غدًا" : d.date.slice(5));
     return '<li><span class="pill '+(d.d === 0 ? 'lo' : 'mid')+'" style="min-width:52px">'+day+'</span>'+
       '<span class="nm">'+d.items.map(function(x){
-        return '<b>'+esc(x.subj)+'</b> — '+esc(x.lesson)+
+        return '<b>'+esc(x.subj)+'</b> — '+esc(x.lesson)+(x.fresh?' 🆕':'')+
           (x.pct !== null ? ' <span style="color:'+(x.pct<60?'var(--bad)':x.pct<80?'#b45309':'var(--good)')+'">'+x.pct+'%</span>' : '')+
           /* وعددُ أوراقِه يُقال: «صفرٌ في المئة» من ورقةٍ واحدةٍ غيرُ
              «صفرٍ» من عشر، والأبُ هو الذي يزن — ٢٠ ديسمبرَ ٢٠٢٦. */

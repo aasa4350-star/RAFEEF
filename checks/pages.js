@@ -452,6 +452,7 @@ function run(){
   issues.push(...listenLongPath());
   issues.push(...genLivePath());
   issues.push(...gdWaitPath());
+  issues.push(...termLessonsPath());
   issues.push(...guardNamesPath());
   issues.push(...reportChapPath());
   issues.push(...osamaReadPath());
@@ -16782,13 +16783,25 @@ function examPlanPath(){
   const E = (m, f) => out.push({ sev:'خطأ', file:f || F, msg:m });
   const src = fs.readFileSync(path.join(ROOT, F), 'utf8');
 
-  /* ١) التاريخُ في موضعٍ واحد */
-  const hits = [...src.matchAll(/202\d-\d\d-\d\d/g)].map(m => m[0]);
-  if (hits.length !== 1 || hits[0] !== '2027-01-03')
-    E('تاريخُ الاختبارِ ليس في موضعٍ واحدٍ بعينِه — وهو العيبُ الذي كلّف مواعيدَ ستيبَ شهرًا كاملًا');
+  /* ١) المواعيدُ في كتلةِ المواعيدِ وحدَها.
+     صار لرياضياتِ حسنٍ موعدٌ أسبقُ (٢ يناير، قولُ الأبِ ٢٢ ديسمبر)،
+     فما عادت «تاريخٌ واحد» هي القاعدة. والقاعدةُ التي تحتها: كلُّ
+     تاريخٍ في هذا الملفِّ إمّا FINALS وإمّا داخلَ جدولِ BY_SUBJ، ولا
+     يُكتَب في صفحةٍ تاريخٌ البتّة — فالموضعُ واحدٌ وإن تعدّدت المواعيد. */
+  const mFin = /var FINALS = "(202\d-\d\d-\d\d)";/.exec(src);
+  const mBy = EXTRACT.literalAfter(src, /var BY_SUBJ\s*=\s*/, '{', '}');
+  if (!mFin) E('FINALS غيرُ معرَّفٍ بتاريخٍ صريح — فلا يُعرَف الموعدُ العامّ');
+  if (mBy === null) E('جدولُ BY_SUBJ غيرُ منتزَعٍ — فمواعيدُ الموادِّ لا تُحصى');
+  const dates = [...src.matchAll(/202\d-\d\d-\d\d/g)].map(m => m[0]);
+  const inBlock = new Set([...(mFin ? [mFin[1]] : []),
+    ...[...String(mBy || '').matchAll(/202\d-\d\d-\d\d/g)].map(m => m[0])]);
+  const stray = dates.filter(d => !inBlock.has(d));
+  if (stray.length)
+    E('تاريخٌ خارجَ كتلةِ المواعيد («' + stray[0] + '») — وهو العيبُ الذي كلّف مواعيدَ ستيبَ شهرًا كاملًا');
   for (const f of ['home.html', 'report.html'])
-    if (/202\d-01-03/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')))
-      E('التاريخُ مكتوبٌ هنا أيضًا — فمتى تأجّل الاختبارُ تفرّق الموضعان', f);
+    { const t = fs.readFileSync(path.join(ROOT, f), 'utf8');
+      const bad = [...inBlock].filter(d => t.indexOf(d) >= 0);
+      if (bad.length) E('الموعدُ «' + bad[0] + '» مكتوبٌ هنا أيضًا — فمتى تأجّل الاختبارُ تفرّق الموضعان', f); }
 
   /* ٢) والبنكُ محمَّلٌ حيث يُعرَض */
   for (const f of ['home.html', 'report.html'])
@@ -17352,6 +17365,107 @@ function gdWaitPath(){
     E('بيانُ التخطّي بلا رصيدِ البابِ — فلا يُعرَف أقريبٌ هو من الفتحِ أم بعيد');
   if (/جافّ/.test(html) && /عامر/.test(html))
     E('بيانُ التخطّي يسمّي بابًا مفتوحًا — فيُخلَط المتجاوَزُ بالمُدرَّب');
+  return out;
+}
+
+/* ═══ درسٌ من المنهجِ لم يُفتَح قطُّ يجب أن يُرى — ٢٢ ديسمبرَ ٢٠٢٦ ══════
+   خطّةُ النهائيِّ مبنيّةٌ على صفوفِ الابن، فما لم يعمل فيه لا صفَّ له ولا
+   ترتيبَ فلا ذكرَ له — وهو أوْلى ما يُذكَر. قِيس عند حسنٍ: أربعةُ دروسٍ
+   من الفصلِ الخامسِ لم تُفتَح قطُّ والاختبارُ بعد أحدَ عشرَ يومًا،
+   والخطّةُ تُرشِده إلى الفصلِ الثاني ولا تذكر الخامسَ بحرف.
+
+   والعلاجُ جدولٌ بعناوينِ دروسِ الفصل، وعطبُه أنّه نسخةٌ: يُعاد تسميةُ
+   درسٍ في صفحتِه فيبقى هنا باسمِه القديمِ «لم يُفتَح قطُّ» أبدًا، أو
+   يُكتَب هنا درسٌ لا وجودَ له فيُرسَل الابنُ إلى بابٍ مغلق. فيُطابَق
+   الجدولُ بعناوينِ الصفحةِ نفسِها حرفًا، ويُشغَّل الاشتقاقُ: درسٌ بلا
+   ورقةٍ يجب أن يَظهر في يومِ الخطّةِ الأوّلِ ومعه رابطُ لوحتِه. */
+function termLessonsPath(){
+  const out = [];
+  const F = 'exam-plan.js';
+  const E = (m, f) => out.push({ sev:'خطأ', file:f || F, msg:m });
+
+  const box = { window:{}, console:{ log(){}, warn(){}, error(){} } };
+  box.globalThis = box;
+  vm.createContext(box);
+  try {
+    ['void-rows.js', 'report-rules.js', 'step-months.js', 'exam-plan.js'].forEach(f =>
+      vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), box));
+  } catch(e){ E('لا يُشغَّل في الفحص: ' + String(e.message).slice(0, 70)); return out; }
+  const EP = box.window.ExamPlan;
+  if (!EP || !EP.TERM_LESSONS || !EP.untouched || !EP.build){
+    E('ExamPlan لا يُصدِّر جدولَ دروسِ الفصلِ ولا اشتقاقَه — فلا يُرى درسٌ لم يُفتَح'); return out; }
+
+  const T = EP.TERM_LESSONS, TABS = EP.TERM_TABS || {};
+  const kids = Object.keys(T);
+  if (!kids.length){ E('جدولُ دروسِ الفصلِ فارغٌ — فالحارسُ يحرس لا شيء'); return out; }
+
+  kids.forEach(who => {
+    Object.keys(T[who] || {}).forEach(subj => {
+      const list = T[who][subj] || [];
+      if (list.length < 2){ E('دروسُ «' + subj + '» عند ' + who + ' أقلُّ من اثنين'); return; }
+      const page = EP.pageOf(who, list[0]);
+      if (!page){ E('لا صفحةَ لمادّةِ «' + subj + '» عند ' + who + ' — فالروابطُ معطَّلة'); return; }
+      const ph = fs.readFileSync(path.join(ROOT, page), 'utf8');
+
+      /* عناوينُ الصفحةِ ومعرّفاتُ لوحاتِها من CFG نفسِها */
+      const cfg = {};
+      [...ph.matchAll(/\n\s{2,6}(\w+)\s*:\s*\{tab:[\s\S]*?label:"([^"]*)"/g)]
+        .forEach(m => { cfg[m[2]] = m[1]; });
+      const pageLessons = Object.keys(cfg).filter(L =>
+        L.indexOf(subj) === 0 && /\d\s*-\s*\d/.test(L));
+      if (pageLessons.length < 2){
+        E('لم تُنتزَع عناوينُ دروسِ ' + page + ' — فلا يُوثَق بهذه المطابقة', page); return; }
+
+      list.forEach(L => {
+        if (!cfg[L]) E('«' + L + '» في الجدولِ وليس في ' + page +
+          ' — فيُقال «لم يُفتَح قطُّ» أبدًا، أو يُرسَل إلى بابٍ مغلق');
+        else if (TABS[L] && TABS[L] !== cfg[L])
+          E('معرّفُ لوحةِ «' + L + '» هنا «' + TABS[L] + '» وفي الصفحةِ «' + cfg[L] + '»');
+        else if (!TABS[L]) E('«' + L + '» بلا معرّفِ لوحةٍ — فيُفتَح أوّلُ الصفحةِ ويبحث عن درسِه');
+      });
+      pageLessons.forEach(L => {
+        if (list.indexOf(L) < 0)
+          E('درسُ «' + L + '» في ' + page + ' وليس في جدولِ الفصل — فإن لم يفتحه لم يُذكَر');
+      });
+
+      /* ويُشغَّل: ورقةٌ لكلِّ درسٍ إلّا الأخيرَ، فالأخيرُ يجب أن يَظهر */
+      const miss = list[list.length - 1];
+      const rows = list.filter(L => L !== miss).map((L, i) => ({
+        student:'س', created_at:new Date(Date.now() - 86400000).toISOString(),
+        meta:{ kind:'practice', test:L, correct:9, total:10, pid:'p' + i,
+               at:new Date(Date.now() - 86400000).toISOString() } }));
+      let un = null, R = null;
+      try { un = EP.untouched(rows, who, 'س'); R = EP.build(rows, who, 'س'); }
+      catch(e){ E('اشتقاقُ غيرِ المفتوحِ يرمي: ' + String(e.message).slice(0, 60)); return; }
+      const names = (un || []).map(x => x.test);
+      if (names.indexOf(miss) < 0)
+        E('درسٌ بلا ورقةٍ لا يُشتَقُّ غيرَ مفتوح («' + miss + '») — فيبقى غائبًا عن الخطّةِ كما كان');
+      if (names.length !== 1)
+        E('اشتقاقُ غيرِ المفتوحِ أخرج ' + names.length + ' بندًا والمنتظَرُ واحدٌ — فدرسٌ عَمِل فيه يُعَدُّ مهجورًا');
+      const day0 = (R && R.plan && R.plan[0] && R.plan[0].items) || [];
+      if (!day0.some(x => x.test === miss))
+        E('غيرُ المفتوحِ ليس في يومِ الخطّةِ الأوّلِ — والضعفُ المقيسُ يسبقه وهو لم يُقَس أصلًا');
+      const it = (un || [])[0] || {};
+      if (!it.fresh) E('بندُ غيرِ المفتوحِ بلا علامةٍ تُميّزه — فيُعرَض كأنّه نسبةٌ منخفضة');
+      if (it.pct !== null) E('بندُ غيرِ المفتوحِ يحمل نسبةً وهو لم يُقَس');
+      if (!it.link || it.link.indexOf('tab=') < 0)
+        E('رابطُ غيرِ المفتوحِ بلا معرّفِ لوحةٍ — فيُفتَح أوّلُ الصفحة');
+
+      /* والصفحةُ تقبل المعرّفَ فعلًا */
+      if (!/qs\("tab"\)/.test(ph) || !/curId = t;/.test(ph))
+        E(page + ' لا تفتح اللوحةَ المطلوبةَ من الرابط — فالرابطُ يَعِد بما لا يقع', page);
+    });
+  });
+
+  /* والبطاقتان تُظهِرانه */
+  const hh = fs.readFileSync(path.join(ROOT, 'home.html'), 'utf8');
+  if (!/x\.fresh \? \(x\.lesson \+ ' — <b style="color:var\(--bad\)">ما فُتِح قطُّ<\/b>'\)/.test(hh))
+    E('بطاقةُ الصفحةِ الأولى لا تقول «ما فُتِح قطُّ» — فيُقرأ البندُ كأنّه درسٌ ضعيف', 'home.html');
+  if (!/x\.link \|\| \(x\.href/.test(hh))
+    E('بطاقةُ الصفحةِ الأولى لا تستعمل رابطَ اللوحة', 'home.html');
+  const rh2 = fs.readFileSync(path.join(ROOT, 'report.html'), 'utf8');
+  if (!/R\.lessons\.filter\(function\(x\)\{ return x\.fresh; \}\)/.test(rh2))
+    E('تقريرُ الأبِ لا يُفرِد دروسًا لم تُفتَح قطُّ', 'report.html');
   return out;
 }
 

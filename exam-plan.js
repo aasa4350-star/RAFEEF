@@ -25,11 +25,36 @@
   /* تاريخٌ واحدٌ في موضعٍ واحد: متى تغيّر الموعدُ غُيِّر هنا ولا يُكتَب
      عددُ أيّامٍ في موضعٍ آخرَ البتّة. */
   var FINALS = "2027-01-03";
+  /* ═══ ومادّةٌ موعدُها أسبقُ تُكتَب هنا باسمِها ═══════════════════════
+     قال الأبُ (٢٢ ديسمبرَ ٢٠٢٦): «اختباره النهائي في 2 يناير» عن
+     رياضياتِ حسن. فالموعدُ العامُّ يبقى ٣ يناير، ولهذه المادّةِ موعدُها.
+     والمفتاحُ اسمُ المادّةِ كما يراه subjOf (أوّلُ كلمةٍ من اسمِ الجلسة). */
+  var BY_SUBJ = { hasan: { "رياضيات": "2027-01-02" } };
 
-  function daysLeft(){
-    var t = Date.parse(FINALS + "T00:00:00+03:00");
+  function dateFor(who, subj){
+    var m = BY_SUBJ[who] || {};
+    return (subj && m[subj]) || FINALS;
+  }
+  function daysTo(date){
+    var t = Date.parse(date + "T00:00:00+03:00");
     if(isNaN(t)) return null;
     return Math.ceil((t - Date.now()) / DAY);
+  }
+  /* بلا وسيطٍ: الموعدُ العامّ (كما كانت تُنادى). وباسمِ ابنٍ: أسبقُ
+     مواعيدِه — فالعدُّ المعروضُ له هو عدُّ أوّلِ ورقةٍ يجلسها لا آخرِها. */
+  function daysLeft(who, subj){
+    if(who && subj) return daysTo(dateFor(who, subj));
+    if(who){
+      var m = BY_SUBJ[who] || {}, best = FINALS;
+      Object.keys(m).forEach(function(k){ if(m[k] < best) best = m[k]; });
+      return daysTo(best);
+    }
+    return daysTo(FINALS);
+  }
+  function dateOf(who){
+    var m = BY_SUBJ[who] || {}, best = FINALS;
+    Object.keys(m).forEach(function(k){ if(m[k] < best) best = m[k]; });
+    return best;
   }
 
   /* صفحةُ كلِّ مادّةٍ لكلِّ ابن — ليفتحَ الدرسَ من الخطّةِ مباشرةً.
@@ -175,11 +200,112 @@
     return out;
   }
 
+  /* ═══ درسٌ لم يُفتَح قطُّ لا يُرى في خطّةٍ مبنيّةٍ على الصفوف ══════════
+     وهذا عيبٌ في أصلِ البناء، لا في بياناتِ ابنٍ بعينِه: lessons تُرتِّب
+     ما عَمِلَ فيه، فما لم يَعمل فيه ليس له صفٌّ فليس له ترتيبٌ فلا يُذكَر
+     — وهو أوْلى ما يُذكَر قبل اختبارٍ نهائيّ. وcoldSubjects تُمسِك
+     المادّةَ كلَّها إذا بَرَدت ولا تُمسِك درسًا داخلَ مادّةٍ عامرة.
+
+     قِيس عند حسنٍ في ٢٢ ديسمبرَ ٢٠٢٦ (رياضيات م٣، والاختبارُ ٢ يناير):
+     الفصلُ الخامسُ خمسةُ دروسٍ، له في أوّلِها أربعُ أوراقٍ، و**أربعةٌ
+     لم تُفتَح قطُّ** — ٥-٢ و٥-٣ و٥-٤ و٥-٥. والخطّةُ كانت ترشده إلى
+     الفصلِ الثاني (أضعفُ ما قِيس) ولا تذكر الخامسَ بحرفٍ، لأنّ الصمتَ
+     لا صفَّ له. فيُقابَل منهجُ المادّةِ بما عَمِل.
+
+     ⚠️ والجدولُ أدناه نسخةٌ من عناوينِ الصفحةِ نفسِها، فإن أُعيدت
+     تسميةُ درسٍ هناك ولم يُنقَل هنا صار «لم يُفتَح قطُّ» أبدًا وهو
+     يُحَلُّ كلَّ يوم. فيحرسه checks/pages.js: ينتزع عناوينَ الصفحةِ
+     ويُطابقها حرفًا. ولا يُكتَب هنا إلّا منهجُ فصلٍ أكّده الأبُ. */
+  var TERM_LESSONS = {
+    hasan: {
+      "رياضيات": [
+        "رياضيات م٣ — 1-1 المعادلات",
+        "رياضيات م٣ — 1-2 ذات الخطوة الواحدة",
+        "رياضيات م٣ — 1-3 متعدّدة الخطوات",
+        "رياضيات م٣ — 1-4 متغيّر في الطرفين",
+        "رياضيات م٣ — 1-5 القيمة المطلقة",
+        "رياضيات م٣ — 2-1 العلاقات",
+        "رياضيات م٣ — 2-2 الدوال",
+        "رياضيات م٣ — 2-3 تمثيل المعادلات",
+        "رياضيات م٣ — 2-4 الحل بيانيًّا",
+        "رياضيات م٣ — 2-5 معدّل التغيّر والميل",
+        "رياضيات م٣ — 2-6 المتتابعات الحسابية",
+        "رياضيات م٣ — 3-1 تمثيل المعادلات بيانيًّا",
+        "رياضيات م٣ — 3-2 كتابة المعادلات (ميل ومقطع)",
+        "رياضيات م٣ — 3-3 كتابة المعادلات (ميل ونقطة)",
+        "رياضيات م٣ — 3-4 التوازي والتعامد",
+        "رياضيات م٣ — 4-1 الجمع والطرح",
+        "رياضيات م٣ — 4-2 الضرب والقسمة",
+        "رياضيات م٣ — 4-3 المتعددة الخطوات",
+        "رياضيات م٣ — 4-4 المتباينات المركبة",
+        "رياضيات م٣ — 4-5 القيمة المطلقة",
+        "رياضيات م٣ — 5-1 الحل بيانيًّا",
+        "رياضيات م٣ — 5-2 الحل بالتعويض",
+        "رياضيات م٣ — 5-3 الحذف بالجمع أو الطرح",
+        "رياضيات م٣ — 5-4 الحذف بالضرب",
+        "رياضيات م٣ — 5-5 تطبيقات"
+      ]
+    }
+  };
+  /* ومعرّفُ لوحةِ الدرسِ في صفحتِه، ليَفتحَ «افتح ↩» الدرسَ بعينِه لا
+     أوّلَ الصفحة. والمفتاحُ العنوانُ كما هو، فلا يُشتَقُّ من رقمٍ. */
+  var TERM_TABS = {
+    "رياضيات م٣ — 1-1 المعادلات":"h1", "رياضيات م٣ — 1-2 ذات الخطوة الواحدة":"h2",
+    "رياضيات م٣ — 1-3 متعدّدة الخطوات":"h3", "رياضيات م٣ — 1-4 متغيّر في الطرفين":"h4",
+    "رياضيات م٣ — 1-5 القيمة المطلقة":"h5",
+    "رياضيات م٣ — 2-1 العلاقات":"r1", "رياضيات م٣ — 2-2 الدوال":"r2",
+    "رياضيات م٣ — 2-3 تمثيل المعادلات":"r3", "رياضيات م٣ — 2-4 الحل بيانيًّا":"r4",
+    "رياضيات م٣ — 2-5 معدّل التغيّر والميل":"r5", "رياضيات م٣ — 2-6 المتتابعات الحسابية":"r6",
+    "رياضيات م٣ — 3-1 تمثيل المعادلات بيانيًّا":"t1",
+    "رياضيات م٣ — 3-2 كتابة المعادلات (ميل ومقطع)":"t2",
+    "رياضيات م٣ — 3-3 كتابة المعادلات (ميل ونقطة)":"t3",
+    "رياضيات م٣ — 3-4 التوازي والتعامد":"t4",
+    "رياضيات م٣ — 4-1 الجمع والطرح":"v1", "رياضيات م٣ — 4-2 الضرب والقسمة":"v2",
+    "رياضيات م٣ — 4-3 المتعددة الخطوات":"v3", "رياضيات م٣ — 4-4 المتباينات المركبة":"v4",
+    "رياضيات م٣ — 4-5 القيمة المطلقة":"v5",
+    "رياضيات م٣ — 5-1 الحل بيانيًّا":"s1", "رياضيات م٣ — 5-2 الحل بالتعويض":"s2",
+    "رياضيات م٣ — 5-3 الحذف بالجمع أو الطرح":"s3", "رياضيات م٣ — 5-4 الحذف بالضرب":"s4",
+    "رياضيات م٣ — 5-5 تطبيقات":"s5"
+  };
+  function hrefOf(who, test){
+    var pg = pageOf(who, test);
+    if(!pg) return null;
+    var tab = TERM_TABS[test];
+    return tab ? (pg + "?who=" + who + "&tab=" + tab) : (pg + "?who=" + who);
+  }
+
+  function untouched(rows, who, student){
+    var map = (TERM_LESSONS[who] || {}), out = [];
+    var done = {};
+    fold(rows, student).forEach(function(p){ done[p.t] = 1; });
+    Object.keys(map).forEach(function(sj){
+      (map[sj] || []).forEach(function(label){
+        if(done[label]) return;
+        out.push({ test:label, subj:subjOf(label), lesson:lessonOf(label),
+                   fresh:true, pct:null, n:0, t:0, days:null,
+                   href:pageOf(who, label), link:hrefOf(who, label),
+                   /* أعلى من أبردِ مادّةٍ: الصمتُ قبل اختبارٍ أثقلُ من ضَعفٍ مقيس */
+                   score:105 });
+      });
+    });
+    return out;
+  }
+
   /* ═══ الخطّة: يومان بندان، ولا تجتمع مادّةٌ مرّتَين في يوم ═══════ */
   function build(rows, who, student, perDay){
-    var L = coldSubjects(rows, who, student).concat(lessons(rows, who, student));
+    var L = untouched(rows, who, student)
+      .concat(coldSubjects(rows, who, student))
+      .concat(lessons(rows, who, student));
+    /* ومادّةٌ موعدُها أسبقُ تتقدَّم قليلًا: زيادةٌ تُرتِّب بين متساويَين
+       ولا تطمس الضعفَ المقيس. */
+    L.forEach(function(e){
+      e.date = dateFor(who, e.subj);
+      e.dleft = daysTo(e.date);
+      if(e.dleft !== null) e.score += Math.max(0, 12 - e.dleft) * 2;
+      if(!e.link) e.link = hrefOf(who, e.test);
+    });
     L.sort(function(a, b){ return b.score - a.score; });
-    var n = daysLeft();
+    var n = daysLeft(who);
     if(n === null || n <= 0 || !L.length) return { days:n, lessons:L, plan:[] };
     var per = perDay || 2;
     var pool = L.slice(), plan = [], today = new Date();
@@ -329,6 +455,8 @@
   g.EXAM_FINALS = FINALS;
   g.examDaysLeft = daysLeft;
   g.ExamPlan = { date:FINALS, daysLeft:daysLeft, lessons:lessons, build:build,
+                 dateFor:dateFor, dateOf:dateOf, untouched:untouched, hrefOf:hrefOf,
+                 TERM_LESSONS:TERM_LESSONS, TERM_TABS:TERM_TABS,
                  cold:coldSubjects, pageOf:pageOf, subjOf:subjOf, lessonOf:lessonOf,
                  stepBuild:stepBuild, stepLessons:stepLessons, stepCold:stepCold,
                  stepDays:stepDays, stepHref:stepHref, STEP_MAT:STEP_MAT };

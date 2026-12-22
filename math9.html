@@ -89,7 +89,7 @@
   .fr .frn{padding:0 5px;border-bottom:1.7px solid currentColor}
   .fr .frd{padding:0 5px}
 </style>
-<script src="build-check.js?v=7cbd783a21" defer></script>
+<script src="build-check.js?v=3bd5d29362" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -3789,6 +3789,15 @@ if(!NAMES[who]){
   var EXAM_V4 = (who === "hasan") && Date.now() <= Date.parse("2026-12-06T23:59:59+03:00");
   var curCh = EXAM_V4 ? "c4" : (DOSE_ON ? "dose" : "c1");
   var curId = EXAM_V4 ? "rev4" : (DOSE_ON ? "dose" : "h1");
+  /* ودرسُ الخطّةِ يُفتَح بعينِه: «math9.html?who=hasan&tab=s2». وبطاقةُ
+     الخطّةِ تَصِل إلى درسٍ لم يُفتَح قطُّ، فلو فتحت أوّلَ الصفحةِ كان
+     على الابنِ أن يبحث عنه في خمسةِ فصولٍ — ومن بحثَ قد لا يَجد.
+     والوسمُ يُتحقَّق منه: معرّفٌ لا لوحةَ له يُترَك ولا يُكسَر به الفتح. */
+  (function(){
+    var t = qs("tab"); if(!t) return;
+    var c = chapOf(t); if(!c) return;
+    curCh = c; curId = t;
+  })();
 
   function panelOf(id){
     var pan = document.getElementById("p_"+id);
