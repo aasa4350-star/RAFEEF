@@ -53,7 +53,7 @@
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
   .locked{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 18px;text-align:center;color:var(--muted)}
 </style>
-<script src="build-check.js?v=4e96556eac" defer></script>
+<script src="build-check.js?v=7c654eb7ee" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -1121,10 +1121,36 @@ if(!NAMES[who]){
   }
   /* نبدأ بالتبويب المختار في الأزرار لا باسمٍ مكتوب — وإلّا تخلّفت
      اللوحة عن الترتيب كما وقع حين صار «الشامل» آخرًا. */
+  /* ═══ الوحدةُ والدرسُ من الرابط — ٢٢ ديسمبرَ ٢٠٢٦ ═══════════════════
+     صفحةُ لغتي م٣ ثلاثُ وحداتٍ تشترك في معرّفاتِ دروسِها (imla · ismf ·
+     qasam · hal · adab)، فالدرسُ لا يُعرَف بوسمٍ واحد: يلزم
+     «?unit=u2&tab=hal». وخطّةُ الاختبارِ تَصِل إلى درسٍ بعينِه في وحدةٍ
+     بعينِها، فلو فُتِحت الوحدةُ الأولى دائمًا لبحث عنه في ثلاثٍ.
+     ⚠️ والوحدةُ تُضبَط قبل applyUnit لا بعدَها: applyUnit هي التي تقرأ
+     CFGU[UNIT] وتُخفي الأدبيَّ وتكتب سطرَ الوحدة. */
+  (function(){
+    var u = qs("unit");
+    if(u && /^[a-z0-9_]+$/i.test(u) && CFGU[u]) UNIT = u;
+  })();
   applyUnit();
   /* الرسمُ الأوّلُ من صفِّ الدروسِ وحده: صفُّ الوحداتِ يحمل
      aria-selected أيضًا، فلولا التقييدُ بـ[data-tab] جاءت «u1»
      اسمَ درسٍ لا وجودَ له فلم يُرسم شيء. */
+  (function(){
+    /* والدرسُ بعد الوحدة: CFG صار وحدةَ الرابطِ فيُسأل عنها هي */
+    var t = qs("tab");
+    if(!t || !/^[a-z0-9_]+$/i.test(t) || !CFG[t]) return;
+    document.querySelectorAll('.tabs [data-tab]').forEach(function(x){ x.setAttribute("aria-selected", "false"); });
+    var b = document.querySelector('.tabs [data-tab="' + t + '"]');
+    if(b) b.setAttribute("aria-selected", "true");
+    /* ⚠️ واللوحةُ تُنقَل مع الزرّ: في هذه الصفحةِ لا يَنقُل صفَّ «active»
+       إلّا معالِجُ الضغطِ على الزرّ، وهو يُربَط بعد هذا الموضع. فاختيارُ
+       الزرِّ وحدَه كان يُبقي «الإملاء» مفتوحةً والزرُّ على «النحو» —
+       قِيس في المتصفّحِ بعد أن مرَّ على فحصٍ يكتفي بالزرّ. */
+    document.querySelectorAll(".panel").forEach(function(x){ x.classList.remove("active"); });
+    var pan = document.getElementById(t);
+    if(pan) pan.classList.add("active");
+  })();
   render((document.querySelector('.tabs [data-tab][aria-selected="true"]')||{dataset:{tab:"imla"}}).dataset.tab);
 
   /* ═══ الوحدةُ تُبدَّل فتُمحى اللوحاتُ وتُعاد بأسئلةِ وحدتِها ═══

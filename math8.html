@@ -69,7 +69,7 @@
   .fr .frn{padding:0 5px;border-bottom:1.7px solid currentColor}
   .fr .frd{padding:0 5px}
 </style>
-<script src="build-check.js?v=4e96556eac" defer></script>
+<script src="build-check.js?v=7c654eb7ee" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -1529,6 +1529,13 @@ if(!NAMES[who]){
     return !CHAPS[c].only || CHAPS[c].only === who;
   });
   var curCh = CHAP_KEYS[0], curId = CHAPS[curCh].ids[0];
+  /* ودرسُ الخطّةِ يُفتَح بعينِه: ?tab= ، ويُسأل عن أقسامِ الصفحةِ هي. */
+  (function(){
+    var t = qs("tab"); if(!t || !/^[a-z0-9_]+$/i.test(t)) return;
+    for(var i = 0; i < CHAP_KEYS.length; i++){
+      if((CHAPS[CHAP_KEYS[i]].ids || []).indexOf(t) >= 0){ curCh = CHAP_KEYS[i]; curId = t; return; }
+    }
+  })();
 
   function panelOf(id){
     var pan = document.getElementById("p_"+id);

@@ -60,7 +60,7 @@
   .fr .frn{padding:0 5px;border-bottom:1.7px solid currentColor}
   .fr .frd{padding:0 5px}
 </style>
-<script src="build-check.js?v=4e96556eac" defer></script>
+<script src="build-check.js?v=7c654eb7ee" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -1138,6 +1138,19 @@ if(!NAMES[who]){
     });
   });
   (function(){
+  /* ودرسُ الخطّةِ يُفتَح بعينِه من الرابط (?tab=)، والوسمُ من العنوانِ
+     فيُحصَر في حروفٍ وأرقامٍ قبل أن يُركَّب منه مُحدِّد. */
+    var want = qs("tab");
+    if(want && /^[a-z0-9_]+$/i.test(want)){
+      var btn = document.querySelector('.tabs [data-tab="' + want + '"]');
+      var pan = document.getElementById(want);
+      if(btn && pan){
+        document.querySelectorAll(".tabs button").forEach(function(x){ x.setAttribute("aria-selected", "false"); });
+        btn.setAttribute("aria-selected", "true");
+        document.querySelectorAll(".panel").forEach(function(x){ x.classList.remove("active"); });
+        pan.classList.add("active");
+      }
+    }
     var first = (document.querySelector('.tabs [aria-selected="true"]')||{dataset:{tab:"all"}}).dataset.tab;
     render(first);
   })();

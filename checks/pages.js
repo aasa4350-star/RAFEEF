@@ -16833,28 +16833,31 @@ function examPlanPath(){
     const DAY = 86400000, now = Date.now();
     const row = (test, c, t, dAgo, pid) => ({ student:'حسن', created_at:new Date(now - dAgo*DAY).toISOString(),
       meta:{ kind:'practice', test:test, correct:c, total:t, pid:pid || (test + dAgo) } });
+    /* ⚠️ والأسماءُ من جداولِ المنهجِ نفسِها لا مُختلَقةً: منذ صار الاسمُ
+       الذي لا تبويبَ له يسقط من الخطّة (openable) صارت الأسماءُ
+       المُختلَقةُ تسقط كلُّها، فيُفحَص ترتيبٌ خالٍ ويُقال «مقلوب». */
     const rows = [
-      row('رياضيات م٣ — 1-1 المعادلات', 10, 10, 2),      /* أتقنه أمسِ تقريبًا */
-      row('رياضيات م٣ — 1-2 الكسور',     3, 10, 3),      /* أخفق فيه */
-      row('إنجليزي م٣ — Unit 1',         9, 10, 40),      /* جيّدٌ لكنّه بارد */
-      row('علوم م٣ — 1-1 الخلية',        5, 10, 40)       /* ضعيفٌ وباردٌ معًا */
+      row('رياضيات م٣ — 1-1 المعادلات',      10, 10, 2),  /* أتقنه أمسِ تقريبًا */
+      row('رياضيات م٣ — 1-5 القيمة المطلقة',  3, 10, 3),  /* أخفق فيه */
+      row('إنجليزي م٣ — Unit 1',              9, 10, 40), /* جيّدٌ لكنّه بارد */
+      row('علوم م٣ — 2-1 الزلازل',            5, 10, 40)  /* ضعيفٌ وباردٌ معًا */
     ];
     const R = P.build(rows, 'hasan', 'حسن');
     if (R.days === null || R.days <= 0) { E('الخطّةُ لا تَحسِب أيّامًا باقية — أو مضى الموعدُ ولم يُحدَّث'); return out; }
     const order = R.lessons.map(x => x.lesson);
-    const iw = order.indexOf('1-1 الخلية'), ig = order.indexOf('1-1 المعادلات');
+    const iw = order.indexOf('2-1 الزلازل'), ig = order.indexOf('1-1 المعادلات');
     if (!(iw >= 0 && ig >= 0 && iw < ig))
       E('ترتيبُ الأولويّةِ مقلوب: الضعيفُ الباردُ لا يتقدَّم على المُتقَنِ الحديث — وهو كلُّ معنى الخطّة');
-    if (order.indexOf('1-2 الكسور') > order.indexOf('Unit 1'))
+    if (order.indexOf('1-5 القيمة المطلقة') > order.indexOf('Unit 1'))
       E('الضعفُ لا يُرجَّح على البرودة: درسٌ ثلاثون في المئةِ تأخَّر عن درسٍ تسعين');
 
     /* ولا تجتمع مادّةٌ مرّتَين في يومٍ واحد — ويُقاس على صفوفٍ أعلاها
        درسانِ من مادّةٍ واحدة، وإلّا مرَّ الكسرُ لأنّ المادّتَين مختلفتان
        أصلًا: جُرِّب فأفلت. */
     {
-      const two = [row('رياضيات م٣ — 1-9 أولى', 1, 10, 44, 'p1'),
-                   row('رياضيات م٣ — 1-8 ثانية', 1, 10, 43, 'p2'),
-                   row('إنجليزي م٣ — Unit 9', 9, 10, 1, 'p3')];
+      const two = [row('رياضيات م٣ — 2-1 العلاقات', 1, 10, 44, 'p1'),
+                   row('رياضيات م٣ — 2-2 الدوال',   1, 10, 43, 'p2'),
+                   row('إنجليزي م٣ — Unit 2',       9, 10, 1,  'p3')];
       const R2 = P.build(two, 'hasan', 'حسن');
       const bad = R2.plan.filter(function(d){
         const ss = d.items.map(x => x.subj);
@@ -16875,7 +16878,7 @@ function examPlanPath(){
     const cold = P.cold(rows, 'hasan', 'حسن');
     if (!cold.some(x => x.subj === 'لغتي'))
       E('مادّةٌ لم تُفتَح قطُّ لا تظهر في الخطّة — فالفراغُ يُحسَب إتقانًا');
-    const hot = P.cold([row('لغتي م٣ — نحو', 9, 10, 1)].concat(rows), 'hasan', 'حسن');
+    const hot = P.cold([row('لغتي م٣ — نحو: الحال', 9, 10, 1)].concat(rows), 'hasan', 'حسن');
     if (hot.some(x => x.subj === 'لغتي'))
       E('مادّةٌ قِيست أمسِ تُعَدّ باردةً — فتزاحم ما يحتاجه حقًّا');
 
@@ -16888,9 +16891,10 @@ function examPlanPath(){
       E('بطاقةُ فهدٍ الفارغةُ بلا سبب — فيظنُّها الأبُ عطلًا لا فراغًا', 'report.html');
 
     /* والنسبةُ من أحدثِ الأوراقِ لا من الفصلِ كلِّه */
-    const many = [row('علوم م٣ — 2-1 المادة', 0, 10, 80, 'a'), row('علوم م٣ — 2-1 المادة', 0, 10, 75, 'b'),
-                  row('علوم م٣ — 2-1 المادة', 10, 10, 3, 'c'), row('علوم م٣ — 2-1 المادة', 10, 10, 2, 'd'),
-                  row('علوم م٣ — 2-1 المادة', 10, 10, 1, 'e')];
+    const NM = 'علوم م٣ — 2-1 الزلازل';
+    const many = [row(NM, 0, 10, 80, 'a'), row(NM, 0, 10, 75, 'b'),
+                  row(NM, 10, 10, 3, 'c'), row(NM, 10, 10, 2, 'd'),
+                  row(NM, 10, 10, 1, 'e')];
     const L2 = P.lessons(many, 'hasan', 'حسن');
     if (!L2.length || L2[0].pct !== 100)
       E('النسبةُ تُحسَب من أوراقِ الفصلِ كلِّها لا من أحدثِها — فمن رفع درسَه هذا الأسبوعَ يبقى في رأسِ الخطّة (خرجت ' +
@@ -17431,21 +17435,24 @@ function termLessonsPath(){
          يطابق شيئًا يُعطِّل فحصَ «درسٌ في الصفحةِ وليس في الجدول» في
          صمتٍ — جُرِّب بـ"^zzz$" فمرَّ، فصار يُفحَص. */
       {
-        const off = labels.filter(L => !rx.test(lessons[L]));
+        const off = labels.filter(L => !rx.test(lessons[L]) && !rx.test(tabPart(lessons[L])));
         if (off.length)
           E('نمطُ معرّفاتِ «' + subj + '» لا يشمل ' + off.length + ' من معرّفاتِ دروسِه (مثلًا «' +
             lessons[off[0]] + '») — فلا يُكشَف درسٌ في الصفحةِ غائبٌ عن الجدول');
       }
 
+      /* ومعرّفٌ مركَّبٌ («u2:hal») لصفحةٍ وحداتُها تشترك في معرّفاتِ
+         دروسِها: الصفحةُ تعرف الجزءَ الأخيرَ، والوحدةُ تُضبَط بـ?unit=. */
+      const tabPart = v => { const i = String(v).indexOf(':'); return i > 0 ? String(v).slice(i + 1) : String(v); };
       labels.forEach(L => {
         if (!cfg[L]) E('«' + L + '» في الجدولِ وليس في ' + page +
           ' — فيُقال «لم يُفتَح قطُّ» أبدًا، أو يُرسَل إلى بابٍ مغلق');
-        else if (lessons[L] !== cfg[L])
+        else if (tabPart(lessons[L]) !== cfg[L])
           E('معرّفُ لوحةِ «' + L + '» هنا «' + lessons[L] + '» وفي الصفحةِ «' + cfg[L] + '»');
       });
       Object.keys(tests).forEach(L => {
         if (!cfg[L]) E('اختبارُ «' + L + '» في الجدولِ وليس في ' + page);
-        else if (tests[L] !== cfg[L])
+        else if (tabPart(tests[L]) !== cfg[L])
           E('معرّفُ لوحةِ اختبارِ «' + L + '» هنا «' + tests[L] + '» وفي الصفحةِ «' + cfg[L] + '»');
       });
       /* ═══ وفصلُ الصفحةِ الثاني ليس من منهجِ اليوم ═════════════════
@@ -17459,7 +17466,8 @@ function termLessonsPath(){
       if (t2 && t2[1] === 'false' && del)
         hidden = [...del[1].matchAll(/"([^"]+)"/g)].map(m => m[1]);
       Object.keys(cfg).forEach(L => {
-        if (!rx.test(cfg[L])) return;                 /* ليس درسًا بنمطِ الصفحة */
+        /* ونمطُ الجدولِ قد يكون على المعرّفِ المركَّب، فيُجرَّب الوجهان */
+        if (!rx.test(cfg[L]) && !Object.keys(lessons).some(k => tabPart(lessons[k]) === cfg[L] && rx.test(lessons[k]))) return;
         if (hidden.indexOf(cfg[L]) >= 0){
           if (lessons[L]) E('«' + L + '» في جدولِ الفصلِ وصفحتُها تُخفيه (فصلٌ ثانٍ) — فيُرسَل إلى بابٍ لا يُفتَح');
           return;
@@ -17548,13 +17556,28 @@ function termLessonsPath(){
          كلَّه والنصُّ قائمٌ كما هو. فالقاعدةُ التي يعرفها هذا الملفُّ:
          الحارسُ يُشغّل شِفرةَ الصفحةِ لا يقرؤها. */
       {
-        const want = lessons[labels[1]];
+        /* ⚠️ والمطلوبُ من وحدةٍ غيرِ وحدةِ الصفحةِ الافتراضيّة: جُرِّب
+           إهمالُ ?unit= فمرَّ، لأنّ الدرسَ المختارَ كان من الوحدةِ
+           الأولى أصلًا — فلا يُقاس بها شيء. */
+        let wantRaw = lessons[labels[1]];
+        if (String(wantRaw).indexOf(':') > 0){
+          const u0 = String(lessons[labels[0]]).split(':')[0];
+          const alt = labels.find(L => String(lessons[L]).split(':')[0] !== u0);
+          if (alt) wantRaw = lessons[alt];
+        }
+        const wantUnit = wantRaw.indexOf(':') > 0 ? wantRaw.slice(0, wantRaw.indexOf(':')) : null;
+        const want = wantUnit ? wantRaw.slice(wantRaw.indexOf(':') + 1) : wantRaw;
         const i0 = ph.indexOf('var want = qs("tab");');
         const i1 = ph.indexOf('var t = qs("tab");');
         let ran = null;
         if (i0 >= 0){
-          /* شكلُ english*.html: يُنقَل الاختيارُ إلى زرِّ الوسمِ ولوحتِه */
-          const body = ph.slice(i0, ph.indexOf('var first =', i0));
+          /* شكلُ english*.html: يُنقَل الاختيارُ إلى زرِّ الوسمِ ولوحتِه.
+             ⚠️ ونهايةُ المقطعِ تختلف بين الصفحات: منها ما يليه «var first»
+             ومنها «var id = (document» ومنها إغلاقُ الدالّة — فيُؤخَذ
+             أقربُها، وإلّا قُطِع المقطعُ في غيرِ موضعِه فلم يُقوَّم. */
+          const ends = ['var first =', 'var id = (document', '})();']
+            .map(k => ph.indexOf(k, i0)).filter(x => x > i0);
+          const body = ph.slice(i0, ends.length ? Math.min.apply(null, ends) : i0);
           const mk = id => ({ id:id, sel:'false', cls:[], dataset:{ tab:id },
             setAttribute(k, v){ if(k === 'aria-selected') this.sel = v; },
             classList:{ add:function(c){ this.o.cls.push(c); }, remove:function(c){
@@ -17566,7 +17589,7 @@ function termLessonsPath(){
           const pans = ids.map(mk);
           btns.concat(pans).forEach(o => { o.classList.o = o; });
           const ctx2 = {
-            qs: k => (k === 'tab' ? want : null),
+            qs: k => (k === 'tab' ? want : (k === 'unit' ? wantUnit : null)),
             document: {
               querySelector: sel => { const m = /data-tab="([^"]+)"/.exec(sel);
                 return m ? (btns.find(b => b.id === m[1]) || null) : null; },
@@ -17584,6 +17607,42 @@ function termLessonsPath(){
               E(page + ' لا تفتح اللوحةَ المطلوبةَ من الرابط (اختِيرَ [' + on.join(' ') +
                 '] وفُتِح [' + act.join(' ') + '] والمطلوبُ ' + want + ') — فالرابطُ يَعِد بما لا يقع', page);
           }
+        } else if (ph.indexOf('var u = qs("unit");') >= 0){
+          /* شكلُ لغتي م٣: وحدةٌ ثمّ درس. والوحدةُ تُضبَط قبل applyUnit،
+             والدرسُ يُختار بعدها لأنّ CFG يصير CFGU[UNIT]. */
+          const iu = ph.indexOf('var u = qs("unit");');
+          const ub = ph.slice(iu, ph.indexOf('})();', iu));
+          const it = ph.indexOf('var t = qs("tab");', iu);
+          const tb = ph.slice(it, ph.indexOf('})();', it));
+          /* ⚠️ ولا يُكتفى بالزرّ: صفُّ «active» على اللوحةِ هو الذي يُعرَض،
+             وفي هذه الصفحةِ لا يَنقُله إلّا معالِجُ الضغط. فمرَّ على هذا
+             الفحصِ سطرٌ يختار الزرَّ ويترك اللوحةَ الأولى مفتوحة. فصار
+             يُصطنَع لوحٌ وتُطلَب الحركةُ فيه هو أيضًا. */
+          let picked = null, opened = null;
+          const fake = { setAttribute:(k, v) => { if (k === 'aria-selected' && v === 'true') picked = want; } };
+          const pane = id => ({ id:id, classList:{ add:c => { if (c === 'active') opened = id; },
+                                                  remove:() => {} } });
+          const panes = [pane(want), pane('zzz_other')];
+          const ctx4 = { qs: k => (k === 'tab' ? want : (k === 'unit' ? wantUnit : null)),
+            CFGU:{ u1:{}, u2:{}, u3:{} }, CFG:(function(){ const o = {}; o[want] = {}; return o; })(),
+            document:{ querySelectorAll:sel => (/\.panel/.test(sel) ? panes : []),
+                       querySelector:() => fake,
+                       getElementById:id => panes.find(x => x.id === id) || null },
+            UNIT:'u1', out:null };
+          vm.createContext(ctx4);
+          try {
+            vm.runInContext('var UNIT = "u1";(function(){' + ub + '})();(function(){' + tb + '})();' +
+                            'out = [UNIT, this.__picked];', ctx4);
+          } catch(e){ E(page + ': سطرُ قَبولِ الوسمِ لا يُشغَّل — ' + String(e.message).slice(0, 50), page); }
+          const gotUnit = ctx4.out ? ctx4.out[0] : null;
+          if (gotUnit !== wantUnit)
+            E(page + ' لا تفتح وحدةَ الدرسِ من الرابط (خرج ' + gotUnit + ' والمطلوبُ ' + wantUnit +
+              ') — فيُفتَح درسٌ باسمِه من وحدةٍ أخرى', page);
+          if (picked !== want)
+            E(page + ' لا تختار زرَّ الدرسِ من الرابط (المطلوبُ ' + want + ') — فيُفتَح أوّلُ دروسِ الوحدة', page);
+          if (opened !== want)
+            E(page + ' تختار زرَّ الدرسِ ولا تفتح لوحتَه (فُتِح ' + opened + ' والمطلوبُ ' + want +
+              ') — فيقرأ الزرَّ على درسٍ والسؤالَ من درسٍ آخر', page);
         } else if (i1 >= 0){
           /* شكلُ math9.html: يُضبَط curCh وcurId من الوسم */
           const body = ph.slice(i1, ph.indexOf('})();', i1));
@@ -17595,7 +17654,7 @@ function termLessonsPath(){
              فمرَّ سطرٌ يسأل عن اللوحةِ — وفي المتصفّحِ لا يفتح شيئًا
              (قِيس في لغتي خ٥: فُتِحت «اختبار الغد» لا النحو). فالصفحةُ
              تُسأل عن إعدادِها (CFG) لا عن عنصرٍ لم يُولَد بعد. */
-          const ctx3 = { qs: k => (k === 'tab' ? want : null), chapOf: () => 'c1',
+          const ctx3 = { qs: k => (k === 'tab' ? want : (k === 'unit' ? wantUnit : null)), chapOf: () => 'c1',
                          CHAP_KEYS:['cA', 'cB'],
                          CHAPS:{ cA:{ ids:['zzz_other'] }, cB:{ ids:[want] } },
                          CFG:{ [want]:{}, zzz_other:{} },
