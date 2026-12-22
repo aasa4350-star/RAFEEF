@@ -17395,45 +17395,80 @@ function termLessonsPath(){
   if (!EP || !EP.TERM_LESSONS || !EP.untouched || !EP.build){
     E('ExamPlan لا يُصدِّر جدولَ دروسِ الفصلِ ولا اشتقاقَه — فلا يُرى درسٌ لم يُفتَح'); return out; }
 
-  const T = EP.TERM_LESSONS, TABS = EP.TERM_TABS || {};
+  const T = EP.TERM_LESSONS;
   const kids = Object.keys(T);
   if (!kids.length){ E('جدولُ دروسِ الفصلِ فارغٌ — فالحارسُ يحرس لا شيء'); return out; }
+  let checked = 0;
 
   kids.forEach(who => {
     Object.keys(T[who] || {}).forEach(subj => {
-      const list = T[who][subj] || [];
-      if (list.length < 2){ E('دروسُ «' + subj + '» عند ' + who + ' أقلُّ من اثنين'); return; }
-      const page = EP.pageOf(who, list[0]);
+      const ent = T[who][subj] || {};
+      const lessons = ent.lessons || {}, tests = ent.tests || {};
+      const labels = Object.keys(lessons);
+      if (labels.length < 2){ E('دروسُ «' + subj + '» عند ' + who + ' أقلُّ من اثنين'); return; }
+      const page = EP.pageOf(who, labels[0]);
       if (!page){ E('لا صفحةَ لمادّةِ «' + subj + '» عند ' + who + ' — فالروابطُ معطَّلة'); return; }
+      if (ent.page && ent.page !== page)
+        E('جدولُ «' + subj + '» يقول ' + ent.page + ' وPAGES تقول ' + page + ' — موضعان لصفحةٍ واحدة');
       const ph = fs.readFileSync(path.join(ROOT, page), 'utf8');
+      checked++;
 
       /* عناوينُ الصفحةِ ومعرّفاتُ لوحاتِها من CFG نفسِها */
       const cfg = {};
-      [...ph.matchAll(/\n\s{2,6}(\w+)\s*:\s*\{tab:[\s\S]*?label:"([^"]*)"/g)]
+      /* ولا يُجاوِز المدخلُ مدخلَه: label:DOSE_LABEL ليس نصًّا صريحًا،
+         فكان المطابِقُ يَعبُر إلى عنوانِ المدخلِ الذي يليه فينسبه إليه. */
+      [...ph.matchAll(/\n\s{2,8}(\w+)\s*:\s*\{(?:tab:|gens:|pick:)(?:(?!\n\s{2,8}\w+\s*:\s*\{)[\s\S])*?label:"([^"]*)"/g)]
         .forEach(m => { cfg[m[2]] = m[1]; });
-      const pageLessons = Object.keys(cfg).filter(L =>
-        L.indexOf(subj) === 0 && /\d\s*-\s*\d/.test(L));
-      if (pageLessons.length < 2){
-        E('لم تُنتزَع عناوينُ دروسِ ' + page + ' — فلا يُوثَق بهذه المطابقة', page); return; }
+      if (Object.keys(cfg).length < 3){
+        E('لم تُنتزَع عناوينُ ' + page + ' — فلا يُوثَق بهذه المطابقة', page); return; }
+      /* ونمطُ معرّفاتِ الدروسِ مكتوبٌ في الجدولِ نفسِه، فيُعرَف الدرسُ من
+         الاختبارِ الشاملِ ومن الجرعةِ بلا تخمينٍ من الحارس. */
+      if (!ent.ids){ E('جدولُ «' + subj + '» بلا نمطِ معرّفاتِ دروسِه — فلا يُعرَف ما نقص منه'); return; }
+      let rx = null;
+      try { rx = new RegExp(ent.ids); } catch(e){ E('نمطُ معرّفاتِ «' + subj + '» غيرُ صالح'); return; }
 
-      list.forEach(L => {
+      labels.forEach(L => {
         if (!cfg[L]) E('«' + L + '» في الجدولِ وليس في ' + page +
           ' — فيُقال «لم يُفتَح قطُّ» أبدًا، أو يُرسَل إلى بابٍ مغلق');
-        else if (TABS[L] && TABS[L] !== cfg[L])
-          E('معرّفُ لوحةِ «' + L + '» هنا «' + TABS[L] + '» وفي الصفحةِ «' + cfg[L] + '»');
-        else if (!TABS[L]) E('«' + L + '» بلا معرّفِ لوحةٍ — فيُفتَح أوّلُ الصفحةِ ويبحث عن درسِه');
+        else if (lessons[L] !== cfg[L])
+          E('معرّفُ لوحةِ «' + L + '» هنا «' + lessons[L] + '» وفي الصفحةِ «' + cfg[L] + '»');
       });
-      pageLessons.forEach(L => {
-        if (list.indexOf(L) < 0)
-          E('درسُ «' + L + '» في ' + page + ' وليس في جدولِ الفصل — فإن لم يفتحه لم يُذكَر');
+      Object.keys(tests).forEach(L => {
+        if (!cfg[L]) E('اختبارُ «' + L + '» في الجدولِ وليس في ' + page);
+        else if (tests[L] !== cfg[L])
+          E('معرّفُ لوحةِ اختبارِ «' + L + '» هنا «' + tests[L] + '» وفي الصفحةِ «' + cfg[L] + '»');
+      });
+      /* ═══ وفصلُ الصفحةِ الثاني ليس من منهجِ اليوم ═════════════════
+         english.html تحمل وحداتِ الفصلِ الثاني ولا تعرضها: TERM2=false
+         ثمّ «delete CFG[k]» لمعرّفاتٍ بعينِها. والحذفُ يقع وقتَ التشغيل
+         فلا يراه ماسحُ النصّ، فكان الحارسُ يطالب بإدخالِ وحداتٍ لم
+         تُدرَّس. فيُقرأ المفتاحُ من الصفحةِ نفسِها لا يُخمَّن. */
+      let hidden = [];
+      const t2 = /var TERM2 = (true|false);/.exec(ph);
+      const del = /if\(!TERM2\)\{\s*\[([^\]]*)\]/.exec(ph);
+      if (t2 && t2[1] === 'false' && del)
+        hidden = [...del[1].matchAll(/"([^"]+)"/g)].map(m => m[1]);
+      Object.keys(cfg).forEach(L => {
+        if (!rx.test(cfg[L])) return;                 /* ليس درسًا بنمطِ الصفحة */
+        if (hidden.indexOf(cfg[L]) >= 0){
+          if (lessons[L]) E('«' + L + '» في جدولِ الفصلِ وصفحتُها تُخفيه (فصلٌ ثانٍ) — فيُرسَل إلى بابٍ لا يُفتَح');
+          return;
+        }
+        if (!lessons[L]) E('درسُ «' + L + '» في ' + page +
+          ' وليس في جدولِ الفصل — فإن لم يفتحه لم يُذكَر، وإن فتحه لم يُوجَّه إليه');
       });
 
       /* ويُشغَّل: ورقةٌ لكلِّ درسٍ إلّا الأخيرَ، فالأخيرُ يجب أن يَظهر */
-      const miss = list[list.length - 1];
-      const rows = list.filter(L => L !== miss).map((L, i) => ({
+      const miss = labels[labels.length - 1];
+      const rows = labels.filter(L => L !== miss).map((L, i) => ({
         student:'س', created_at:new Date(Date.now() - 86400000).toISOString(),
         meta:{ kind:'practice', test:L, correct:9, total:10, pid:'p' + i,
                at:new Date(Date.now() - 86400000).toISOString() } }));
+      /* وصفٌّ باسمٍ لا بابَ له: يجب ألّا يدخل الخطّةَ البتّة */
+      const ghost = subj + ' خ٩';
+      rows.push({ student:'س', created_at:new Date(Date.now() - 60 * 86400000).toISOString(),
+        meta:{ kind:'practice', test:ghost, correct:1, total:10, pid:'pg',
+               at:new Date(Date.now() - 60 * 86400000).toISOString() } });
       let un = null, R = null;
       try { un = EP.untouched(rows, who, 'س'); R = EP.build(rows, who, 'س'); }
       catch(e){ E('اشتقاقُ غيرِ المفتوحِ يرمي: ' + String(e.message).slice(0, 60)); return; }
@@ -17442,20 +17477,101 @@ function termLessonsPath(){
         E('درسٌ بلا ورقةٍ لا يُشتَقُّ غيرَ مفتوح («' + miss + '») — فيبقى غائبًا عن الخطّةِ كما كان');
       if (names.length !== 1)
         E('اشتقاقُ غيرِ المفتوحِ أخرج ' + names.length + ' بندًا والمنتظَرُ واحدٌ — فدرسٌ عَمِل فيه يُعَدُّ مهجورًا');
-      const day0 = (R && R.plan && R.plan[0] && R.plan[0].items) || [];
-      if (!day0.some(x => x.test === miss))
+      const all = (R && R.plan || []).reduce((a, d) => a.concat(d.items), []);
+      if (!(R && R.plan && R.plan[0] && R.plan[0].items || []).some(x => x.test === miss))
         E('غيرُ المفتوحِ ليس في يومِ الخطّةِ الأوّلِ — والضعفُ المقيسُ يسبقه وهو لم يُقَس أصلًا');
+      if (all.some(x => x.test === ghost))
+        E('اسمٌ لا تبويبَ له دخل الخطّةَ («' + ghost + '») — فيُقال له «افتح» ولا شيءَ يُفتَح');
       const it = (un || [])[0] || {};
       if (!it.fresh) E('بندُ غيرِ المفتوحِ بلا علامةٍ تُميّزه — فيُعرَض كأنّه نسبةٌ منخفضة');
       if (it.pct !== null) E('بندُ غيرِ المفتوحِ يحمل نسبةً وهو لم يُقَس');
       if (!it.link || it.link.indexOf('tab=') < 0)
         E('رابطُ غيرِ المفتوحِ بلا معرّفِ لوحةٍ — فيُفتَح أوّلُ الصفحة');
 
-      /* والصفحةُ تقبل المعرّفَ فعلًا */
-      if (!/qs\("tab"\)/.test(ph) || !/curId = t;/.test(ph))
-        E(page + ' لا تفتح اللوحةَ المطلوبةَ من الرابط — فالرابطُ يَعِد بما لا يقع', page);
+      /* ═══ والصفحةُ تقبل المعرّفَ فعلًا: يُنتزَع سطرُها ويُشغَّل ═══════
+         كان هذا فحصَ نصٍّ، فمرَّت طفرةُ «if(false)» وهي تُبطِل الفتحَ
+         كلَّه والنصُّ قائمٌ كما هو. فالقاعدةُ التي يعرفها هذا الملفُّ:
+         الحارسُ يُشغّل شِفرةَ الصفحةِ لا يقرؤها. */
+      {
+        const want = lessons[labels[1]];
+        const i0 = ph.indexOf('var want = qs("tab");');
+        const i1 = ph.indexOf('var t = qs("tab");');
+        let ran = null;
+        if (i0 >= 0){
+          /* شكلُ english*.html: يُنقَل الاختيارُ إلى زرِّ الوسمِ ولوحتِه */
+          const body = ph.slice(i0, ph.indexOf('var first =', i0));
+          const mk = id => ({ id:id, sel:'false', cls:[], dataset:{ tab:id },
+            setAttribute(k, v){ if(k === 'aria-selected') this.sel = v; },
+            classList:{ add:function(c){ this.o.cls.push(c); }, remove:function(c){
+              this.o.cls = this.o.cls.filter(x => x !== c); } } });
+          const btns = ['w', 'u1', 'u2', 'u3', 'u4'].map(mk);
+          const pans = ['w', 'u1', 'u2', 'u3', 'u4'].map(mk);
+          btns.concat(pans).forEach(o => { o.classList.o = o; });
+          const ctx2 = {
+            qs: k => (k === 'tab' ? want : null),
+            document: {
+              querySelector: sel => { const m = /data-tab="([^"]+)"/.exec(sel);
+                return m ? (btns.find(b => b.id === m[1]) || null) : null; },
+              querySelectorAll: sel => (/\.tabs button/.test(sel) ? btns : pans),
+              getElementById: id => pans.find(x => x.id === id) || null
+            }
+          };
+          vm.createContext(ctx2);
+          try { vm.runInContext('(function(){' + body + '})();', ctx2); ran = true; }
+          catch(e){ E(page + ': سطرُ قَبولِ الوسمِ لا يُشغَّل — ' + String(e.message).slice(0, 50), page); ran = false; }
+          if (ran){
+            const on = btns.filter(b => b.sel === 'true').map(b => b.id);
+            const act = pans.filter(x => x.cls.indexOf('active') >= 0).map(x => x.id);
+            if (on.join() !== want || act.join() !== want)
+              E(page + ' لا تفتح اللوحةَ المطلوبةَ من الرابط (اختِيرَ [' + on.join(' ') +
+                '] وفُتِح [' + act.join(' ') + '] والمطلوبُ ' + want + ') — فالرابطُ يَعِد بما لا يقع', page);
+          }
+        } else if (i1 >= 0){
+          /* شكلُ math9.html: يُضبَط curCh وcurId من الوسم */
+          const body = ph.slice(i1, ph.indexOf('})();', i1));
+          const ctx3 = { qs: k => (k === 'tab' ? want : null), chapOf: () => 'c1',
+                         curCh:null, curId:null };
+          vm.createContext(ctx3);
+          try { vm.runInContext('var curCh = null, curId = null;(function(){' + body + '})(); out = [curCh, curId];', ctx3); }
+          catch(e){ E(page + ': سطرُ قَبولِ الوسمِ لا يُشغَّل — ' + String(e.message).slice(0, 50), page); }
+          if (!ctx3.out || ctx3.out[1] !== want)
+            E(page + ' لا تفتح اللوحةَ المطلوبةَ من الرابط (خرج ' + JSON.stringify(ctx3.out) +
+              ' والمطلوبُ ' + want + ') — فالرابطُ يَعِد بما لا يقع', page);
+        } else {
+          E(page + ' لا تقرأ وسمَ اللوحةِ من العنوان — فرابطُ الخطّةِ يفتح أوّلَ الصفحة', page);
+        }
+      }
     });
   });
+  if (checked < 2)
+    E('لم يُفحَص إلّا ' + checked + ' جدولًا — والمنهجُ يُقابَل بالعملِ في أكثرَ من مادّة');
+
+  /* ═══ ومن أين الخطأُ في الدرسِ يُشتَقُّ ويُعرَض ═══════════════════════ */
+  {
+    const mk = (test, voc, gram) => ({ student:'س', created_at:new Date().toISOString(),
+      meta:{ kind:'practice', test:test, correct:voc[0] + gram[0], total:voc[1] + gram[1],
+             pid:'x' + Math.random(), at:new Date().toISOString(),
+             skills:{ 'مفردات: كلمات':{ c:voc[0], t:voc[1] }, 'قواعد: قاعدة':{ c:gram[0], t:gram[1] } } } });
+    const L = Object.keys((T.saud && T.saud['إنجليزي'] && T.saud['إنجليزي'].lessons) || {});
+    if (!L.length) E('لا جدولَ لإنجليزيِّ سعودٍ — ومنه قِيس أثرُ المفردات');
+    else {
+      let got = null;
+      try { got = EP.lessons([mk(L[1], [6, 40], [34, 40])], 'saud', 'س'); } catch(e){ got = null; }
+      const e0 = (got || [])[0] || {};
+      if (!e0.how) E('ضعفُ المفرداتِ مع قوّةِ القاعدةِ لا يُقال للطفلِ من أين يبدأ');
+      else if (!/ثبّت/.test(e0.how)) E('إرشادُ البدايةِ لا يسمّي بابَ الحفظ');
+      let same = null;
+      /* وضَعفٌ في البابَين معًا ليس ضعفَ حفظٍ: الدرسُ كلُّه يُعاد، فلا
+         يُقال «ابدأ بالحفظ» وقاعدتُه مثلُ مفرداتِه. */
+      try { same = EP.lessons([mk(L[1], [6, 40], [6, 40])], 'saud', 'س'); } catch(e){ same = null; }
+      if (((same || [])[0] || {}).how)
+        E('الإرشادُ يظهر ومفرداتُه كقواعدِه — فيُقال «احفظ» لمن ليس الحفظُ موضعَ خطئه');
+    }
+    const hh = fs.readFileSync(path.join(ROOT, 'home.html'), 'utf8');
+    if (!/x\.how \? '<div/.test(hh)) E('بطاقةُ الابنِ لا تعرض إرشادَ البداية', 'home.html');
+    const rh3 = fs.readFileSync(path.join(ROOT, 'report.html'), 'utf8');
+    if (!/x\.how \? '<div/.test(rh3)) E('تقريرُ الأبِ لا يعرض إرشادَ البداية', 'report.html');
+  }
 
   /* والبطاقتان تُظهِرانه */
   const hh = fs.readFileSync(path.join(ROOT, 'home.html'), 'utf8');
