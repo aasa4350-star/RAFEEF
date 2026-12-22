@@ -12714,6 +12714,56 @@ function cleanBankPath(){
   if (doors < 18)
     E(LF, 'المحجوزُ يغطّي ' + doors + ' بابًا من ١٨ — فأبوابٌ لا تُقاس في ورقةِ القياسِ أصلًا');
 
+  /* ٣·٥) والكفايةُ تُقاس بمنطقِ السحبِ لا بالعدد — ٢٢ ديسمبرَ ٢٠٢٦
+     ورقةٌ واحدةٌ شرطٌ لا كفاية: الابنُ يجلس أسبوعيًّا حتّى موعدِه،
+     وبندٌ رآه في قياسٍ سابقٍ لا يُعاد. فقِيس في ٢٢ ديسمبرَ فإذا فهدٌ
+     بندان طازجان من مئةٍ واثنَي عشرَ — أي لا ورقةَ واحدة، والفحوصُ
+     راضيةٌ لأنّ البنكَ في الملفِّ كبير. فتُحاكى الأوراقُ المتتاليةُ
+     بخوارزميّةِ cleanMix نفسِها (سحبٌ بالدَّورِ على الأبواب، فإن
+     تغيّرت تَبِعَها الحارس) ويُشترَط ثلاثٌ: أسبوعيّةٌ شهرًا.
+     ⚠️ والمحاكاةُ على البنكِ كلِّه لا على ما بقي عند ابنٍ بعينِه:
+     سجلُّ العرضِ على جهازِه وفي صفوفِه لا في المستودع. فهذا حدٌّ
+     أعلى — من بلغَ البنكُ عندَه حدَّه لا يُنقِذه إلّا بنكٌ أوسع. */
+  {
+    const NEED_PAPERS = 3;
+    let pool = C.slice(), papers = 0;
+    for (let guard = 0; guard < 40; guard++){
+      const byDoor = {};
+      pool.forEach(q => {
+        const m = /^<b>Grammar — ([^:<]+):<\/b>/.exec(String(q[0] || ''));
+        const d = m ? m[1].trim() : '?';
+        (byDoor[d] = byDoor[d] || []).push(q);
+      });
+      const doors = Object.keys(byDoor), took = [];
+      let spin = 0;
+      while (took.length < NEED && spin++ < NEED * 40){
+        let got = 0;
+        for (let i = 0; i < doors.length && took.length < NEED; i++){
+          const L = byDoor[doors[i]];
+          if (L && L.length){ took.push(L.shift()); got++; }
+        }
+        if (!got) break;
+      }
+      if (took.length < NEED) break;
+      const t = new Set(took);
+      pool = pool.filter(q => !t.has(q));
+      papers++;
+    }
+    if (papers < NEED_PAPERS)
+      E(LF, 'المحجوزُ يبني ' + papers + ' ورقةً لا ' + NEED_PAPERS + ' (' + C.length +
+        ' بندًا بمنطقِ cleanMix) — وورقةٌ أو اثنتانِ تنفدانِ قبل الموعدِ، فيُفاجأ بتبويبٍ يرفض البناء');
+    /* وقطعُ القراءةِ بالمثل: كلُّ ورقةٍ تأكل قطعتَين */
+    const RL = 'step-reading-long.js', rp = path.join(ROOT, RL);
+    if (fs.existsSync(rp)){
+      const rb = { window:{} }; vm.createContext(rb);
+      try { vm.runInContext(fs.readFileSync(rp, 'utf8'), rb, { timeout: 8000 }); } catch(e){}
+      const held = (rb.window.STEP_READING_LONG || []).filter(x => x[2] === 'clean').length;
+      if (held < NEED_PAPERS * 2)
+        out.push({ sev:'خطأ', file:RL, msg:'القطعُ المحجوزةُ ' + held + ' وورقةُ القياسِ تأكل قطعتَين — فلا تكفي ' +
+          NEED_PAPERS + ' أوراقٍ، وأوّلُ ما ينفد يوقف الورقةَ كلَّها' });
+    }
+  }
+
   /* ٤) ولا يتسرَّب إلى التدريب */
   const PF = 'practice.html';
   const ph = fs.readFileSync(path.join(ROOT, PF), 'utf8');
