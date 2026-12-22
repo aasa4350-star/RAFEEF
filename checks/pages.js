@@ -454,6 +454,7 @@ function run(){
   issues.push(...gdWaitPath());
   issues.push(...termLessonsPath());
   issues.push(...sciBankGrowPath());
+  issues.push(...lg9BankGrowPath());
   issues.push(...guardNamesPath());
   issues.push(...reportChapPath());
   issues.push(...osamaReadPath());
@@ -8961,7 +8962,8 @@ function micLevelPath(){
       (ص١٤٤ و٢٣٢) — لا معروضًا فارغًا.
    ٤) ألّا يُحَلَّ سؤالٌ بالطول: أن يكون الصوابُ أطولَ من مشتّتَيه طولًا
       يُفرزه به مَن لا يعرف القاعدة. وقعتُ فيها في خمسةٍ وثلاثين سؤالًا
-      من مئةٍ واثني عشر، فأُصلحت، وهذا يمنع رجوعَها.
+      من مئةٍ واثني عشر، ثمّ في أربعةٍ وخمسين من ستّمئةٍ وثمانيةٍ يومَ
+      وُسِّعت البنوك، فأُصلحت كلُّها، وهذا يمنع رجوعَها.
    ══════════════════════════════════════════════════════════════════ */
 function lughati9UnitsPath(){
   const out = [];
@@ -8988,9 +8990,10 @@ function lughati9UnitsPath(){
   };
   /* اسمُ البنكِ في الوسمِ قد يُختصر (MUB عن MUBALAGHA)، فنحتاج اسمَ
      المتغيّرِ أيضًا لنقرأ أسئلتَه. */
-  const VAR = { IMLA2:'IMLA2', ISMF2:'ISMF2', SHART:'SHART', TAMYIZ:'TAMYIZ',
+  const VAR = { IMLA:'IMLA',   ISMF:'ISMF',   QASAM:'QASAM', HAL:'HAL',
+                IMLA2:'IMLA2', ISMF2:'ISMF2', SHART:'SHART', TAMYIZ:'TAMYIZ',
                 IMLA3:'IMLA3', MUB:'MUBALAGHA', TAFDIL:'TAFDIL', IST:'ISTITHNA',
-                ADAB2:'ADAB2', ADAB3:'ADAB3' };
+                ADAB:'ADAB',   ADAB2:'ADAB2', ADAB3:'ADAB3' };
   const MIN = 14;                     /* أقلُّ ما يُقبَل لئلّا يُحفَظ البنك */
 
   const CFGU = ctx.CFGU, REMU = ctx.REMTOPICS_U, REM1 = ctx.REMTOPICS;
@@ -9010,9 +9013,11 @@ function lughati9UnitsPath(){
 
   const key = t => String(t).replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
 
-  /* ═══ البنوكُ الثمانيةُ الجديدةُ: بنيةٌ سليمةٌ ولا دلالةَ طول ═══ */
+  /* ═══ البنوكُ الخمسةَ عشرَ: بنيةٌ سليمةٌ ولا دلالةَ طول ═══
+     وكانت الوحدةُ الأولى خارجَ هذا الفحصِ حتّى ٢٢ ديسمبرَ ٢٠٢٦، فاختبأ
+     فيها تسعةٌ وعشرون سؤالًا يُحَلُّ بالطول. فدخلت معهنّ. */
   const seen = {};
-  ['u2','u3'].forEach(u => {
+  ['u1','u2','u3'].forEach(u => {
     Object.keys(MAP[u]).forEach(id => {
       const tag = MAP[u][id];
       if (!tag) return;
@@ -17852,5 +17857,102 @@ function dictRepeatPath(){
   /* والمعدودُ على وجهِه */
   if (!/dFixed === 2 \? "بندَين"/.test(src))
     E('عدّادُ التثبيتِ لا يُثنّي المعدود — «٢ بنودٍ» لحنٌ يقرؤه الابن');
+  return out;
+}
+
+/* ═══ لغتي ثالث متوسط: بنوكُها تكبر ولا تصغر ═════════════════════════
+   خمسةَ عشرَ بنكًا في `lughati9.html`، ومفتاحُ السؤالِ في التقريرِ رقمُه
+   في بنكِه («IMLA#7») يصنعه `bankGen`. فالحذفُ من وسطِ بنكٍ — أو حتّى
+   من آخرِه — يُزحزِح الأرقامَ فتصير سجلّاتُ حسنٍ القديمةُ على غيرِ
+   أسئلتِها، ولا يصيح لذلك أحد. فهذه الأطوالُ مُجمَّدةٌ كما بلغت في
+   ٢٢ ديسمبرَ ٢٠٢٦؛ من أراد حذفًا حقيقيًّا فليُنقِص العددَ هنا عمدًا.
+
+   ويُفحَص مع الطولِ شيئان: أنّ الصوابَ أوّلُ الخيارات (فعليه يعتمد
+   `bankGen` في حساب موضعِ الصوابِ بعد الخلط)، وأنّ الوسمَ يخرج مع
+   السؤال — وإلّا عاد تقريرُ الأبِ «بلا تفصيلِ مهارات». */
+function lg9BankGrowPath(){
+  const out = [];
+  const F = 'lughati9.html';
+  const E = m => out.push({ sev:'خطأ', file:F, msg:m });
+  const MIN = { IMLA:39, ISMF:39, QASAM:41, HAL:41, ADAB:41,
+                IMLA2:39, ISMF2:39, SHART:41, TAMYIZ:41, ADAB2:40,
+                IMLA3:39, MUBALAGHA:39, TAFDIL:41, ISTITHNA:41, ADAB3:41 };
+  const src = fs.readFileSync(path.join(ROOT, F), 'utf8');
+  const box = { en:x => x };
+  vm.createContext(box);
+  const banks = {};
+  let read = 0, total = 0;
+  Object.keys(MIN).forEach(k => {
+    const m = new RegExp('var ' + k + ' = \\[[\\s\\S]*?\\n\\];').exec(src);
+    if (!m){ E('بنكُ ' + k + ' لا يُنتزَع — فلا يُعرَف أنقَصَ أم زاد'); return; }
+    let arr = null;
+    try { vm.runInContext(m[0], box); arr = vm.runInContext(k, box); } catch(e){}
+    if (!Array.isArray(arr)){ E('بنكُ ' + k + ' لا يُقوَّم'); return; }
+    read++; total += arr.length; banks[k] = arr;
+    if (arr.length < MIN[k])
+      E('بنكُ ' + k + ' صار ' + arr.length + ' بندًا وكان ' + MIN[k] +
+        ' — والنقصُ يُزحزِح أرقامَ الأسئلةِ فتصير سجلّاتُ حسنٍ على غيرِ أسئلتِها');
+    if (arr.length < 40)
+      E('بنكُ ' + k + ' ' + arr.length + ' بندًا — ودون الأربعين لا يكفي أربعَ أوراقٍ بلا تكرار');
+    let bad = 0, noAr = 0;
+    arr.forEach(q => {
+      const o = (Array.isArray(q) && Array.isArray(q[1])) ? q[1].map(x => String(x).trim()) : [];
+      if (o.length !== 3 || new Set(o).size !== 3 || o.some(x => !x)) bad++;
+      if (!/[؀-ۿ]/.test(String((q && q[2]) || ''))) noAr++;
+    });
+    if (bad) E('في ' + k + ' ' + bad + ' بندًا خياراتُه ليست ثلاثةً متمايزة — فحظُّ التخمينِ غيرُ ما يُظَنّ');
+    if (noAr) E('في ' + k + ' ' + noAr + ' شرحًا بلا عربيّة — والولدُ يقرأ الشرحَ لا الصيغة');
+  });
+  if (read < Object.keys(MIN).length)
+    E('لم يُقرَأ من بنوكِ لغتي إلّا ' + read + ' — فلا يُوثَق بهذا الفحص');
+  /* ولا يكفي تجميدُ ما نعرف: كلُّ بنكٍ تسحب منه الصفحةُ عبر `bankGen`
+     يجب أن يكون في الجدولِ أعلاه، وإلّا كبِر بنكٌ جديدٌ ثمّ صغُر ولا
+     صائح. (`total` يبقى للتقريرِ لا للحكم.) */
+  const wired = new Set();
+  let wm, wre = /bankGen\(\s*([A-Za-z_$][\w$]*)\s*,/g;
+  while ((wm = wre.exec(src)))
+    if (new RegExp('var ' + wm[1] + ' = \\[').test(src)) wired.add(wm[1]);
+  const loose = [...wired].filter(k => !(k in MIN));
+  if (loose.length)
+    E('بنوكٌ تسحب منها الصفحةُ وليست في جدولِ الأطوالِ المُجمَّدة: ' +
+      loose.join(' · ') + ' — فلو صغُرت لم يصِح أحد');
+  if (wired.size && wired.size < Object.keys(MIN).length)
+    E('الصفحةُ لم تعد تسحب إلّا من ' + wired.size + ' بنكًا من ' +
+      Object.keys(MIN).length + ' — فدرسٌ فقَد بنكَه');
+
+  /* ولا يكفي النظرُ في الشكل: يُستخرَج `bankGen` من الصفحةِ ويُشغَّل،
+     فإن لم يَدُلَّ على موضعِ الصوابِ بعد الخلطِ صِيحَ به. */
+  const gm = /function bankGen\(bank, key\)\{[\s\S]*?\n\}/.exec(src);
+  if (!gm) E('`bankGen` لا يُنتزَع من الصفحة — فلا يُدرى أيُّ سؤالٍ يُسحَب');
+  else {
+    const gbox = { Math:Math, shuffle:a => { a.reverse(); return a; } };
+    vm.createContext(gbox);
+    let gen = null;
+    try { vm.runInContext(gm[0] + '\nvar __g = bankGen;', gbox); gen = gbox.__g; } catch(e){}
+    if (typeof gen !== 'function') E('`bankGen` لا يُشغَّل');
+    else {
+      const probe = banks.IMLA || banks.HAL;
+      if (!probe) E('لا بنكَ يُجرَّب عليه `bankGen`');
+      else {
+        const f = gen(probe, 'IMLA');
+        let wrongIdx = 0, noTag = 0, badLen = 0;
+        for (let i = 0; i < 400; i++){
+          const r = f();
+          if (!Array.isArray(r) || r.length !== 4){ badLen++; continue; }
+          if (!/^IMLA#\d+$/.test(String(r.__bk || ''))) noTag++;
+          const n = Number(String(r.__bk).split('#')[1]);
+          const src0 = probe[n];
+          if (!src0 || r[1][r[2]] !== src0[1][0]) wrongIdx++;
+        }
+        if (badLen) E('`bankGen` يُخرِج سؤالًا ناقصَ الأجزاء ' + badLen + ' مرّة');
+        if (noTag) E('السؤالُ يخرج بلا وسمِ بنكِه ورقمِه ' + noTag + ' مرّة — فيعود التقريرُ «بلا تفصيل مهارات»');
+        if (wrongIdx)
+          E('`bankGen` يدلّ على غيرِ الصوابِ بعد الخلط ' + wrongIdx +
+            ' مرّة — فالصوابُ يجب أن يكون أوّلَ الخيارات في البنك');
+      }
+    }
+  }
+  if (!/r\.__bk = \(key\|\|""\)\+"#"\+i;/.test(src))
+    E('سطرُ الوسمِ في `bankGen` تغيّر — والتقريرُ يقرأ `__bk` ليعرف أيَّ سؤالٍ أخطأ');
   return out;
 }
