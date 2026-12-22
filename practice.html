@@ -84,19 +84,19 @@
 <!-- عزلُ العباراتِ الرياضيّةِ في نصٍّ عربيّ — نسخةٌ واحدةٌ للصفحتَين -->
 <script src="bidi-iso.js?v=8e5a5879"></script>
 <script src="void-rows.js?v=4e960ed4"></script>
-<script src="build-check.js?v=3fb1d88c91" defer></script>
+<script src="build-check.js?v=7cbd783a21" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
 <script src="practice-bank.js?v=66833fdc"></script>
 <script src="gat-quant.js?v=5ec2e283"></script>
 <script src="gat-verbal.js?v=e6a8cf7d"></script>
-<script src="step-bank.js?v=78b07337"></script>
+<script src="step-bank.js?v=7bb2740e"></script>
 <!-- بنكُ التراكيبِ المحجوزُ لورقةِ القياس: مفصولٌ عن STEP_BANK عمدًا
      فلا يصل إليه سحبُ التدريبِ من أيِّ بابٍ — انظر صدرَ step-clean.js -->
 <script src="step-clean.js?v=7157321d"></script>
 <script src="rep-stages.js?v=03842c7f"></script>
-<script src="gram-rules.js?v=82ded959"></script>
+<script src="gram-rules.js?v=06c0a5f2"></script>
 <script src="gram-passive.js?v=bc78f317"></script>
 <script src="tahsili-math.js?v=4b4353ac"></script>
 <script src="tahsili-chem.js?v=9a059f57"></script>
@@ -335,6 +335,28 @@ var GD_BY_CHILD = {
      لكلٍّ في step-bank.js (٤٧ ⇒ ٦٧)، وبها يُفتَح الصدرُ الجديدُ من
      يومِه بلا انتظارِ دورةٍ جديدة. والترتيبُ بلا الزيادةِ كان يُقدِّم
      أبوابًا تُتجاوَز صامتةً فيعود إلى المستهلَكِ نفسِه. */
+  /* ═══ وأُعيد القياسُ في ٢٢ ديسمبرَ ٢٠٢٦ — ١٩ يومًا قبل موعدِه ═══════
+     على عملِه كلِّه بعد الاستبعاد (٣١٣٧ صفًّا)، بحدِّ ويلسونَ الأدنى
+     لثقةِ ٩٥٪ كما بُنيت القائمةُ أوّلَ مرّة:
+       الربطُ الزمنيُّ ١١٠/٢٤٧ ⇐ ٣٨٪ · الوصفيّةُ ١١٢/٢٤٧ ⇐ ٣٩٪
+       المعدودُ ٦١/١٢٧ ⇐ ٤٠٪ · الناقصةُ ١٧٢/٣٨٣ ⇐ ٤٠٪
+       المضارعُ ١٠٥/٢٢٦ ⇐ ٤٠٪ · الترتيبُ ٨١/١٦٧ ⇐ ٤١٪
+       الفعلُ الثاني ١٧٩/٣٨٢ ⇐ ٤٢٪ · الماضي ١٠٨/٢٢٣ ⇐ ٤٢٪
+       … والترقيمُ ٩٣/١٣٣ ⇐ ٦٢٪ · التطابقُ ٢٠٢/٢٢٣ ⇐ ٨٦٪
+
+     والترتيبُ لم يُغيَّر، وهذا موضعُ الاجتهاد: الفرقُ بين الأوّلِ
+     والتاسعِ أربعُ نقاطٍ على حدودِ ثقةٍ متداخلة — أي لا فرقَ يُعتَدُّ به،
+     وإعادةُ الترتيبِ عليه تحريكٌ للأسماءِ لا تحسينٌ للجرعة. المتمايزُ
+     وحدَه بابان: الترقيمُ والتطابقُ، وهما آخرُ القائمةِ أصلًا.
+
+     ⚠️ والعطبُ الذي وجدتُه لم يكن في الترتيبِ بل في الرصيد: خمسةٌ من
+     أوائلِ هذه القائمةِ كان بنكُها جافًّا في سجلِّه (الفعلُ الثاني ٠
+     من ٤٧، والشرطُ ١، والناقصةُ ٦، والربطُ الزمنيُّ ٧، والوصفيّةُ ٩)،
+     والنافذةُ لا تفتح بابًا دون عشرين — فكانت جرعتُه تُدرِّبه على
+     المعدودِ والمضارعِ وتترك أضعفَ أبوابِه بلا تدريبٍ أصلًا. فزِيد
+     مئةُ بندٍ في step-bank.js (عشرون لكلٍّ) فصار الطازجُ فيها ٢٠–٢٩،
+     وصار المتجاوَزُ يُسمَّى في الواجهةِ (gdWaitingHtml) فلا يعود
+     يُتخطّى بابٌ في صمت. */
   fahad: ["Relative Clauses", "Time Connectors", "Countable / Uncountable",
           "Present Tenses", "Modal Auxiliaries", "Word Order / Error ID",
           "Prepositions / Articles", "Verb + to / ing / base", "Past Tenses",
@@ -3058,7 +3080,7 @@ function gdMastered(en){
   if(repIs(en) && REP && repStage().st.n < REP.list.length) return false;
   return true;
 }
-var _gdActive = null, _gdPassed = [];
+var _gdActive = null, _gdPassed = [], _gdWaiting = [];
 function gdActive(){
   if(_gdActive) return _gdActive;
   if(!GD_WINDOW) return (_gdActive = GD6.slice());
@@ -3066,10 +3088,19 @@ function gdActive(){
   /* ⚠️ والمُتقَنُ يُجمَع في اللحظةِ نفسِها لا يُقرأ ثانيةً عند العرض:
      gdFetch يكتب سجلَّ الإتقانِ حين يصل الخادمُ، فلو قُرئ مرّتَين
      لاختلف ما يُقال عمّا يُسأل في الجلسةِ الواحدة. رأيتُه في المتصفّح. */
-  _gdPassed = [];
+  _gdPassed = []; _gdWaiting = [];
   for(var i = 0; i < GD6.length && out.length < GD_WINDOW; i++){
     if(gdMastered(GD6[i])){ _gdPassed.push(GD6[i]); continue; }   /* خرج من ضعفِه */
-    if(gdFresh(GD6[i]) >= GD_MIN_FRESH) out.push(GD6[i]);
+    var fr = gdFresh(GD6[i]);
+    if(fr >= GD_MIN_FRESH) out.push(GD6[i]);
+    /* ⚠️ وما تُجووِز لقلّةِ رصيدِه يُسمَّى ولا يُترَك صامتًا — ٢٢ ديسمبرَ
+       ٢٠٢٦. قِيس بنكُ فهدٍ في ذلك اليومِ فإذا خمسةُ أبوابٍ من أوائلِ
+       ترتيبِه جافّةٌ (الفعلُ الثاني صفرٌ من ٤٧، والشرطُ ١، والناقصةُ ٦،
+       والربطُ الزمنيُّ ٧، والوصفيّةُ ٩) — فكانت جرعتُه تتخطّى أضعفَ
+       أبوابِه إلى ما بعدَها، والصفحةُ تقول «هاتان من ترتيبٍ أضعفُه
+       أوّلًا» فيُفهَم أنّ هاتَين هما الأضعف. والزيادةُ تُصلِح اليومَ
+       ولا تمنع عودتَه، فالبيانُ هو الذي يمنع. */
+    else _gdWaiting.push([GD6[i], fr]);
   }
   /* فرغ الترتيبُ كلُّه: تُفتَح أضعفُ قاعدتَين وتُعلَن الدورةُ الجديدةُ
      كما كانت تُعلَن — فلا يُكرَّر عليه في صمت. */
@@ -3318,10 +3349,26 @@ function gdPassedHtml(){
     'padding:9px 12px;line-height:1.9">✅ <b>خرجت من ضعفِك</b>: '+names.join(' · ')+
     ' — بلغتَ فيها ثمانين بالمئةِ فأكثرَ في ثلاثِ جلساتٍ فصاعدًا، فانتقلنا إلى ما بعدَها.</div>';
 }
+/* والمتجاوَزُ لقلّةِ الرصيدِ يُسمَّى هو الآخر: فرقٌ بين بابٍ خرج منه
+   لإتقانِه وبابٍ لم يدخله لأنّ بنكَه جفّ، ولا يستوي البيانان. */
+function gdWaitingHtml(){
+  if(!GD_WINDOW) return '';
+  gdActive();                       /* القرارُ واحدٌ: ما تخطّته النافذةُ هو ما يُقال */
+  if(!_gdWaiting.length) return '';
+  var names = _gdWaiting.map(function(x){
+    var g = gdRule(x[0]);
+    return (g ? g.ar : x[0]) + ' (' + x[1] + ')';
+  });
+  return '<div style="margin-top:8px;background:#1e3a8a;color:#dbeafe;border-radius:11px;'+
+    'padding:9px 12px;line-height:1.9">⏳ <b>تخطّيناها اليومَ لا لإتقانِك</b>: '+names.join(' · ')+
+    ' — بنكُ كلٍّ منها دون '+GD_MIN_FRESH+' سؤالًا لم ترَه مرّتَين، فلا يُفتَح بابٌ يفرغ في جلستِه. '+
+    'والرقمُ بين القوسَين ما بقي فيه.</div>';
+}
 function gdIntro(){
   var n = 0; gdActive().forEach(function(en){ n += (gdPools()[en] || []).length; });
   return '<div data-gdose-banner>'+gdBanner()+'</div>'+
     gdPassedHtml()+
+    gdWaitingHtml()+
     (gdoseItems.reset ? '<div style="margin-top:8px;background:#78350f;color:#fde68a;border-radius:11px;padding:9px 12px">'+
        '🔄 خلصتَ بنكَ كلِّ قاعدةٍ من '+gdRulesGen()+' مرّتَين، فبدأنا دورةً جديدةً — فما يتكرّر عليك شيءٌ في صمت.</div>' : '')+
     '<div style="margin-top:10px"><b>📖 اقرأ أوّلًا — '+gdRulesNom()+':</b>'+gdLessons()+'</div>'+

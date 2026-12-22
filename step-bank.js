@@ -1385,5 +1385,124 @@ S("count","Did you bring ___ water for the trip?",["enough","too","many","a few"
 S("count","Were there ___ seats for all of them?",["enough","too","much","a little"],"‏enough قبل الاسمِ المعدودِ الجمع.")
 );
 
+/* ═══ زيادةُ ٢٢ ديسمبرَ ٢٠٢٦ — أبوابُ جرعةِ فهدٍ التي جفَّ رصيدُها ═══════
+   قِيس بنكُ فهدٍ هذا اليومَ بابًا بابًا (الطازجُ = ما لم يبلغ حدَّ
+   العرضَين في سجلِّه هو):
+     Verb + to / ing / base   ٠ من ٤٧      If Conditions      ١ من ٤٧
+     Modal Auxiliaries        ٦ من ٥٣      Time Connectors    ٧ من ٦٩
+     Relative Clauses         ٩ من ٦٨
+   والنافذةُ لا تفتح بابًا دون عشرينَ بندًا طازجًا (GD_MIN_FRESH)، فهذه
+   الخمسةُ كانت تُتجاوَز في صمتٍ — وهي أوائلُ ترتيبِه: الربطُ الزمنيُّ
+   ٤٥٪ والوصفيّةُ ٤٥٪ والناقصةُ ٤٥٪. أي أنّ جرعتَه كانت تُدرِّبه على
+   المعدودِ والمضارعِ (٤٨٪ و٤٦٪) وتترك أضعفَ أبوابِه بلا تدريبٍ أصلًا.
+   فزِيد عشرون بندًا لكلٍّ منها: أربعُ جلساتٍ لكلِّ بابٍ على الأقلّ. */
+B.push(
+/* ═══ الفعل الثاني ═══ */
+S("vform","He promised ___ the form before Thursday.",["to send","sending","send","sent"],"‏promise + to + مصدر."),
+S("vform","Do you recall ___ the receipt in the folder?",["putting","to put","put","puts"],"التذكُّرُ بمعنى الاستحضارِ يُتبَع بالمصدرِ الصريح: recall + v-ing."),
+S("vform","The manager allowed us ___ early.",["to leave","leaving","leave","left"],"‏allow + مفعولٌ + to + مصدر."),
+S("vform","I am used to ___ with noise around me.",["working","work","to work","worked"],"‏be used to + v-ing: الاعتيادُ على حال."),
+S("vform","We postponed ___ until Sunday.",["deciding","to decide","decide","decided"],"التأجيلُ يُتبَع بالمصدرِ الصريح: postpone + v-ing."),
+S("vform","They risked ___ the whole session.",["losing","to lose","lose","lost"],"المخاطرةُ تُتبَع بالمصدرِ الصريح: risk + v-ing."),
+S("vform","He seems ___ the point.",["to understand","understanding","understand","understood"],"‏seem + to + مصدر."),
+S("vform","Please remember ___ the lights.",["to switch off","switching off","switch off","switched off"],"‏remember + to = تذكُّرُ واجبٍ لم يُفعَل بعد."),
+S("vform","I regret ___ you that the seat is taken.",["to tell","telling","tell","told"],"‏regret + to + مصدرٌ لإبلاغِ خبرٍ الآن، وregret + v-ing للندمِ على ما مضى."),
+S("vform","The children were made ___ their shoes.",["to remove","remove","removing","removed"],"‏make في المجهولِ تستردُّ to: were made to + مصدر."),
+S("vform","She kept ___ the same mistake.",["making","to make","make","made"],"‏keep + v-ing: الاستمرارُ على الفعل."),
+S("vform","It is no use ___ about it now.",["complaining","to complain","complain","complained"],"لا جدوى من كذا: it is no use + v-ing."),
+S("vform","We had better ___ now.",["leave","to leave","leaving","left"],"‏had better + مصدرٌ مجرَّدٌ بلا to."),
+S("vform","He failed ___ the deadline.",["to meet","meeting","meet","met"],"‏fail + to + مصدر."),
+S("vform","I would rather ___ at home tonight.",["stay","to stay","staying","stayed"],"‏would rather + مصدرٌ مجرَّد."),
+S("vform","Imagine ___ in that queue for an hour.",["standing","to stand","stand","stood"],"التخيُّلُ يُتبَع بالمصدرِ الصريح: imagine + v-ing."),
+S("vform","They encouraged him ___ again.",["to apply","applying","apply","applied"],"‏encourage + مفعولٌ + to + مصدر."),
+S("vform","She finished ___ the report at noon.",["writing","to write","write","wrote"],"الفراغُ من فعلٍ يُتبَع بالمصدرِ الصريح: finish + v-ing."),
+S("vform","You need ___ twice before you sign.",["to read","reading","read","reads"],"‏need في الإثباتِ الشخصيِّ + to + مصدر."),
+S("vform","He is capable of ___ the whole list.",["memorising","to memorise","memorise","memorised"],"بعد حرفِ الجرِّ of مصدرٌ صريحٌ: capable of + v-ing."),
+/* ═══ الأفعال الناقصة ═══ */
+S("modal","You ___ take an umbrella; it looks like rain.",["should","would","may not","can't"],"نصيحةٌ ⇐ should."),
+S("modal","He ___ speak three languages when he was young.",["could","can","may","must"],"قدرةٌ في الماضي ⇐ could."),
+S("modal","___ I borrow your pen for a moment?",["May","Will","Shall","Would"],"استئذانٌ ⇐ May I."),
+S("modal","We ___ hurry; the gate closes in five minutes.",["must","may","could","would"],"ضرورةٌ عاجلةٌ ⇐ must."),
+S("modal","She ___ be in the office; the lights are off.",["can't","mustn't","shouldn't","needn't"],"نفيُ الاستنتاجِ ⇐ can't be."),
+S("modal","You ___ have waited; the form was already signed.",["needn't","mustn't","couldn't","shouldn't"],"‏needn't have + تصريفٌ ثالث: فعلَ ما لا لزومَ له."),
+S("modal","He ___ have taken the early bus; he was here at seven.",["must","should","can","would"],"استنتاجٌ شبهُ يقينٍ عن الماضي ⇐ must have."),
+S("modal","Students ___ not use a phone during the test.",["must","have","need","are"],"نهيٌ قاطعٌ ⇐ must not + مصدرٌ مجرَّد."),
+S("modal","___ you mind if I opened the window?",["Would","Will","Should","May"],"استئذانٌ مؤدَّبٌ بصيغةِ الماضي ⇐ Would you mind."),
+S("modal","I ___ rather you did not mention it.",["would","should","could","might"],"‏would rather + جملةٌ بالماضي للتفضيل."),
+S("modal","You ___ to check the date before booking.",["ought","should","must","had"],"‏to بعد الفراغِ تُلزِم ought to وحدَها."),
+S("modal","He ___ well have left already.",["may","can","shall","will"],"‏may well have + تصريفٌ ثالث: ترجيحٌ قويّ."),
+S("modal","___ we start, or do you want to wait?",["Shall","Will","Do","Would"],"عرضٌ واستشارةٌ بالمتكلِّمين ⇐ Shall we."),
+S("modal","You ___ not have carried it alone; I was there.",["should","must","can","will"],"لومٌ على ما مضى ⇐ should not have + تصريفٌ ثالث."),
+S("modal","The letter ___ arrive tomorrow if we post it today.",["should","must","can","shall"],"توقُّعٌ مرجَّحٌ ⇐ should."),
+S("modal","She ___ to have told us earlier.",["ought","should","must","had"],"‏ought to have + تصريفٌ ثالث، وto تعيّنها."),
+S("modal","___ you be able to come on Friday?",["Will","Do","Shall","May"],"الاستقبالُ مع be able to ⇐ Will."),
+S("modal","Nobody ___ enter without a pass.",["may","might","would","could"],"منعُ الإذنِ العامِّ ⇐ may not/may في الإثباتِ المقنَّن."),
+S("modal","We ___ have to pay a fee next year.",["might","must","ought","should"],"احتمالُ لزومٍ في المستقبلِ ⇐ might have to."),
+S("modal","He ___ be tired; he has been driving all day.",["must","can","may not","shouldn't"],"استنتاجٌ من قرينةٍ حاضرةٍ ⇐ must be."),
+/* ═══ أدوات الربط الزمنيّة ═══ */
+S("time","___ the bell rang, the hall emptied.",["As soon as","As soon","So soon as","Soon as"],"‏as soon as ثلاثُ كلماتٍ لا تُنقَص."),
+S("time","I will wait here ___ you finish.",["until","since","by","during"],"‏until لنهايةِ انتظارٍ مستمرّ."),
+S("time","___ the repairs, the road was closed.",["During","While","Although","When"],"‏During + اسمٌ، وWhile + جملة."),
+S("time","He left ___ the meeting had ended.",["after","after that","afterwards","later than"],"‏after + جملةٌ كاملة، وافterwards ظرفٌ لا يربط."),
+S("time","___ you are ready, we will begin.",["When","While","During","Since"],"‏When لنقطةِ بدءٍ مشروطةٍ بالزمن."),
+S("time","She has not called ___ last Thursday.",["since","for","from","by"],"‏since + نقطةُ بدايةٍ في الماضي."),
+S("time","___ he was reading, the power went out.",["While","During","Meanwhile","Although"],"‏While + جملةٌ ممتدّةٌ قطعَها حدثٌ قصير."),
+S("time","We will leave ___ the rain stops.",["as soon as","as soon","so soon","by soon"],"‏as soon as تربط جملتَين بلا فاصل."),
+S("time","___ arriving, he asked for the file.",["On","In","At","By"],"‏on + v-ing بمعنى «فور أن»."),
+S("time","The shop stays open ___ midnight.",["until","since","during","by"],"‏until لامتدادٍ إلى وقتٍ، وby لإنجازٍ قبلَه."),
+S("time","___ the time we arrived, the gate was locked.",["By","Until","Since","During"],"‏by the time + جملةٌ: عند حلولِ ذلك الوقت."),
+S("time","He waited ___ an hour before leaving.",["for","since","during","by"],"‏for + مدّةٌ معدودة."),
+S("time","___ she finished the course, she found work.",["After","Afterwards","Later","Then"],"‏After + جملةٌ كاملة، والثلاثةُ الباقيةُ ظروفٌ لا تربط."),
+S("time","___ the exam is over, we will travel.",["Once","During","Despite","Unless"],"‏Once بمعنى «متى ما» تربط جملتَين."),
+S("time","Hardly had the train stopped ___ the doors opened.",["when","than","that","while"],"‏hardly … when قرينتان لا تُفارِق إحداهما الأخرى."),
+S("time","No sooner had he sat down ___ the phone rang.",["than","when","that","then"],"‏no sooner … than قرينتان."),
+S("time","I have not seen him ___ ages.",["for","since","from","during"],"‏for + مدّةٌ ولو كانت مبهمةً (ages)."),
+S("time","___ finishing the test, check the page numbers.",["Before","Beforehand","Early","Prior"],"‏before + v-ing، والباقي ظروفٌ أو تحتاج to."),
+S("time","He read the notice ___ signing it.",["before","before that","beforehand","previously"],"‏before + v-ing، ولا تربط الظروفُ فعلًا بفعل."),
+S("time","___ the whole week she said nothing.",["Throughout","While","Although","Whenever"],"‏Throughout + اسمُ مدّةٍ بمعنى «طوالَ»."),
+/* ═══ الجمل الوصفيّة ═══ */
+S("rel","The book ___ I borrowed is on the shelf.",["that","what","who","whose"],"مفعولٌ غيرُ عاقلٍ ⇐ that، وwhat لا تقع وصفيّة."),
+S("rel","The woman ___ answered the phone was helpful.",["who","which","whom","whose"],"فاعلٌ عاقلٌ ⇐ who."),
+S("rel","Riyadh, ___ is the capital, lies inland.",["which","that","where","what"],"جملةٌ غيرُ مُعرِّفةٍ بين فاصلتَين ⇐ which، وthat ممنوعةٌ فيها."),
+S("rel","The house ___ roof was damaged has been repaired.",["whose","which","that","who"],"ملكيّةٌ ⇐ whose + اسمٌ بلا أداةِ تعريف."),
+S("rel","This is the shop ___ I bought the lamp.",["where","which","that","who"],"ظرفُ مكانٍ وبعده جملةٌ تامّةٌ ⇐ where."),
+S("rel","The reason ___ he resigned is unclear.",["why","which","what","where"],"بعد reason نستعمل why."),
+S("rel","The day ___ we arrived was very hot.",["when","which","what","where"],"ظرفُ زمانٍ بعد اسمِ زمانٍ ⇐ when."),
+S("rel","Students ___ finish early may leave.",["who","which","whom","whose"],"فاعلٌ عاقلٌ جمعٌ ⇐ who."),
+S("rel","The letter, ___ was sent in May, never arrived.",["which","that","what","who"],"غيرُ مُعرِّفةٍ بين فاصلتَين ⇐ which."),
+S("rel","He is the only one ___ knows the password.",["who","which","whom","what"],"بعد the only one نستعمل who للعاقلِ الفاعل."),
+S("rel","The man to ___ I spoke was the manager.",["whom","who","which","whose"],"بعد حرفِ الجرِّ المتقدِّمِ نستعمل whom."),
+S("rel","Everything ___ he said was recorded.",["that","what","which","who"],"بعد everything نستعمل that لا what."),
+S("rel","The car ___ was parked outside has gone.",["that","who","whose","what"],"فاعلٌ غيرُ عاقلٍ ⇐ that."),
+S("rel","My uncle, ___ car you borrowed, is here.",["whose","which","who","whom"],"ملكيّةٌ لعاقلٍ ⇐ whose + اسم."),
+S("rel","The village ___ he grew up has changed.",["where","which","that","what"],"مكانٌ وبعده جملةٌ تامّةٌ ⇐ where."),
+S("rel","I met a girl ___ brother studies with me.",["whose","who","which","whom"],"ملكيّةٌ ⇐ whose + اسمٌ (brother)."),
+S("rel","The office ___ we visited was closed.",["that","where","what","whose"],"‏visit فعلٌ متعدٍّ فالاسمُ مفعولُه ⇐ that لا where."),
+S("rel","The hall was full, ___ surprised us.",["which","that","what","who"],"‏which تعود على الجملةِ كلِّها بعد فاصلة."),
+S("rel","Anyone ___ wants a copy should ask.",["who","which","whom","whose"],"بعد anyone نستعمل who."),
+S("rel","The period ___ the shop was closed cost them money.",["during which","which","that","where"],"مدّةٌ تحتاج حرفَ جرٍّ قبل الموصول: during which."),
+/* ═══ الشرط ═══ */
+S("cond","If you heat ice, it ___.",["melts","will melt","melted","would melt"],"النوعُ الصفريُّ لحقيقةٍ ثابتةٍ: مضارعٌ بسيطٌ في الطرفَين."),
+S("cond","If it rains tomorrow, we ___ indoors.",["will stay","stay","would stay","stayed"],"النوعُ الأوّل: if + مضارعٌ، والجوابُ will + مصدر."),
+S("cond","If I were taller, I ___ reach the shelf.",["could","can","will","shall"],"النوعُ الثاني: الجوابُ would/could + مصدر."),
+S("cond","If they had asked, we ___ them.",["would have helped","will help","would help","had helped"],"النوعُ الثالث: would have + تصريفٌ ثالث."),
+S("cond","___ you need help, call me.",["If","Unless","Although","Whether"],"شرطٌ مثبَتٌ ⇐ If."),
+S("cond","If he ___ harder, he would pass.",["worked","works","will work","has worked"],"النوعُ الثاني: if + ماضٍ بسيط."),
+S("cond","We will miss the flight ___ we leave now.",["unless","if","although","whether"],"‏unless = if not: لن نلحقَ إلّا أن نخرجَ الآن."),
+S("cond","If the file ___ saved, the work is lost.",["is not","will not be","were not","had not been"],"النوعُ الأوّلُ/الصفريُّ: مضارعٌ بعد if ولو كان منفيًّا."),
+S("cond","If I had known, I ___ differently.",["would have acted","will act","would act","had acted"],"النوعُ الثالث: would have + تصريفٌ ثالث."),
+S("cond","She would come ___ she were invited.",["if","unless","although","whether"],"جوابُ النوعِ الثاني يتقدّم، وif تُدخِل شرطَه."),
+S("cond","If you ___ me earlier, I could have come.",["had told","told","tell","would tell"],"النوعُ الثالث: if + had + تصريفٌ ثالث."),
+S("cond","The plant dies if it ___ water.",["does not get","will not get","did not get","had not got"],"النوعُ الصفريُّ: مضارعٌ بسيطٌ في الطرفَين."),
+S("cond","If the road is closed, we ___ the long way.",["will take","take","would take","took"],"النوعُ الأوّل: will + مصدرٌ في الجواب."),
+S("cond","___ I known the answer, I would have said so.",["Had","If","Have","Should"],"قلبُ النوعِ الثالث: Had + فاعلٌ + تصريفٌ ثالثٌ بلا if."),
+S("cond","If he were here, he ___ what to do.",["would know","will know","knows","knew"],"النوعُ الثاني: الجوابُ would + مصدرٌ لا ماضٍ."),
+S("cond","You will not finish ___ you start now.",["unless","if","though","whether"],"‏unless بمعنى if not: لن تفرغَ إلّا أن تبدأَ الآن."),
+S("cond","If the lid ___ tightly, nothing spills.",["is closed","closes it","were closed","had been closed"],"مجهولٌ في النوعِ الصفريِّ: is + تصريفٌ ثالث."),
+S("cond","If we had left earlier, we ___ the traffic.",["would have avoided","would avoid","will avoid","had avoided"],"النوعُ الثالث: would have + تصريفٌ ثالث."),
+S("cond","___ you should see him, give him this note.",["If","Unless","Whether","Although"],"‏if you should: احتمالٌ ضعيفٌ مع أمرٍ في الجواب."),
+S("cond","If I ___ you, I would check the dates.",["were","am","will be","have been"],"النصيحةُ بصيغةِ النوعِ الثاني: if I were you.")
+);
+
 window.STEP_BANK = B;
 })();

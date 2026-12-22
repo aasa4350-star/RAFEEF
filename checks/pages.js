@@ -451,6 +451,7 @@ function run(){
   issues.push(...stepFullPath());
   issues.push(...listenLongPath());
   issues.push(...genLivePath());
+  issues.push(...gdWaitPath());
   issues.push(...guardNamesPath());
   issues.push(...reportChapPath());
   issues.push(...osamaReadPath());
@@ -17299,6 +17300,58 @@ function genLivePath(){
       });
     });
   });
+  return out;
+}
+
+/* ═══ البابُ المتجاوَزُ يُسمَّى — ٢٢ ديسمبرَ ٢٠٢٦ ═════════════════════
+   نافذةُ الجرعةِ تأخذ أوّلَ بابَين فيهما رصيدٌ طازجٌ عشرون فأكثرُ،
+   وتتخطّى ما دونَه. وكان التخطّي صامتًا: قِيس بنكُ فهدٍ فإذا خمسةٌ من
+   أوائلِ ترتيبِه جافّةٌ (الفعلُ الثاني صفرٌ من ٤٧)، فكانت جرعتُه
+   تُدرِّبه على البابَين السادسِ والسابعِ والصفحةُ تقول «أضعفُها أوّلًا»
+   — فيُفهَم أنّ المعروضَ هو الأضعف. والزيادةُ في البنكِ تُصلِح اليومَ
+   ولا تمنع عودتَه بعد جلساتٍ، فالبيانُ هو الذي يمنع.
+   ويُشغَّل الحسابُ نفسُه لا نصُّه: بابٌ جافٌّ يجب أن يُسمَّى. */
+function gdWaitPath(){
+  const out = [];
+  const F = 'practice.html';
+  const E = m => out.push({ sev:'خطأ', file:F, msg:m });
+  const ph = fs.readFileSync(path.join(ROOT, F), 'utf8');
+
+  const act = EXTRACT.literalAfter(ph, /function gdActive\(\)\s*/, '{', '}');
+  const wait = EXTRACT.literalAfter(ph, /function gdWaitingHtml\(\)\s*/, '{', '}');
+  if (!act || !wait){ E('gdActive أو gdWaitingHtml لا تُنتزَع — فلا يُوثَق بهذا الفحص'); return out; }
+  if (!/gdWaitingHtml\(\)\+/.test(ph.replace(/\s+/g, '')))
+    E('gdWaitingHtml معرَّفةٌ ولا تُعرَض في مقدّمةِ الجرعة — فالبيانُ مكتوبٌ لا يُقرأ');
+
+  const box = { window:{} };
+  vm.createContext(box);
+  let fn = null;
+  try {
+    vm.runInContext(
+      'var GD_WINDOW = 2, GD_MIN_FRESH = 20;' +
+      'var GD6 = ["جافّ أ", "جافّ ب", "عامر أ", "عامر ب", "عامر ج"];' +
+      'var FRESH = { "جافّ أ":0, "جافّ ب":7, "عامر أ":40, "عامر ب":40, "عامر ج":40 };' +
+      'function gdFresh(en){ return FRESH[en]; }' +
+      'function gdMastered(){ return false; }' +
+      'function gdRule(en){ return { ar:en }; }' +
+      'var _gdActive = null, _gdPassed = [], _gdWaiting = [];' +
+      'function gdActive()' + act +
+      '\nfunction gdWaitingHtml()' + wait +
+      '\n; f = function(){ return [gdActive(), gdWaitingHtml()]; };', box);
+    fn = box.f;
+  } catch(e){ E('حسابُ النافذةِ لا يُشغَّل في الفحص: ' + String(e.message).slice(0, 70)); return out; }
+
+  let got = null;
+  try { got = fn(); } catch(e){ E('حسابُ النافذةِ يرمي: ' + String(e.message).slice(0, 70)); return out; }
+  const active = got[0] || [], html = String(got[1] || '');
+  if (active.join('|') !== 'عامر أ|عامر ب')
+    E('النافذةُ فتحت [' + active.join(' · ') + '] والمنتظَرُ البابَين العامرَين — فحسابُ الرصيدِ تغيّر');
+  if (!/جافّ أ/.test(html) || !/جافّ ب/.test(html))
+    E('البابُ الجافُّ لا يُسمَّى للطفل — فتُتخطّى أضعفُ قواعدِه في صمتٍ وهو يقرأ «أضعفُها أوّلًا»');
+  if (!/0/.test(html) || !/7/.test(html))
+    E('بيانُ التخطّي بلا رصيدِ البابِ — فلا يُعرَف أقريبٌ هو من الفتحِ أم بعيد');
+  if (/جافّ/.test(html) && /عامر/.test(html))
+    E('بيانُ التخطّي يسمّي بابًا مفتوحًا — فيُخلَط المتجاوَزُ بالمُدرَّب');
   return out;
 }
 
