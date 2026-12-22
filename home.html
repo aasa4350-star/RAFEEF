@@ -11,7 +11,7 @@
 <script src="gate.js?v=0c9e80d4"></script>
 <script src="void-rows.js?v=4e960ed4"></script>
 <script src="report-rules.js?v=cd2bcc9b"></script>
-<script src="exam-plan.js?v=ddb1515c"></script>
+<script src="exam-plan.js?v=819dcb09"></script>
 <script src="step-months.js?v=2b53914f"></script>
 <script src="gram-rules.js?v=06c0a5f2"></script>
 <script src="attempts-queue.js?v=9b84f60d"></script>
@@ -79,7 +79,7 @@
   @keyframes sp{to{transform:rotate(360deg)}}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:28px}
 </style>
-<script src="build-check.js?v=b297aa4e13" defer></script>
+<script src="build-check.js?v=49dcf9fc52" defer></script>
 </head>
 <body>
 <div class="wrap"><div id="app"></div><div id="report"></div><footer id="foot"></footer></div>
@@ -793,6 +793,38 @@ async function loadReport(){
         html += h; return;
       }
       h += ' · وهذه خطّتُك من أوراقِك أنت: الأضعفُ والأبردُ أوّلًا.</div>';
+      /* ═══ جرعةُ اليومِ المثبَّتة — ٢٢ ديسمبرَ ٢٠٢٦ ═════════════════════
+         طلبُ الأبِ بعد أن عُرِضت عليه جرعةُ رياضياتِ حسنٍ مقيسةً: «نعم»
+         — أي ثبّتها حتّى يفتح كلَّ يومٍ درسَ يومِه. فتُعرَض فوق الخطّةِ
+         المشتقّةِ لا بدلًا منها، ولا يُطوى ما فات: ما لم يجلسه في يومِه
+         يبقى معروضًا باسمِ يومِه حتّى يجلسه. انظر ExamPlan.doseDays. */
+      (function(){
+        if(!ExamPlan.doseDays) return;
+        var D = ExamPlan.doseDays(practice, who, name);
+        if(!D || (!D.now.length && !D.late.length)) return;
+        function row(r, lateFlag){
+          return '<li>'+(r.done ? '✅' : lateFlag ? '⌛' : '💊')+' '+
+            (lateFlag ? '<b dir="ltr" style="unicode-bidi:isolate">'+esc(r.date)+'</b> — ' : '')+
+            r.items.map(function(x){
+              return (x.done ? '<s>' : '')+'<b>'+esc(x.lesson || x.id)+'</b>'+(x.done ? '</s> ✔' : '')+
+                (x.link && !x.done ? ' <a href="'+x.link+'" style="text-decoration:none;font-weight:800">افتح ↩</a>' : '');
+            }).join('  ·  ')+
+            (r.why ? '<div style="color:var(--muted);font-size:.86rem;margin-top:2px">↳ '+esc(r.why)+'</div>' : '')+
+            '</li>';
+        }
+        /* ولا يُعرَض من الفائتِ إلّا أقدمُ ثلاثة: جدارٌ من عشرةِ أسطرٍ
+           «فاتك» يُقرأ عتابًا فيُغلَق، وثلاثةٌ تُعمَل. والبقيّةُ في
+           تقريرِ الأبِ كاملةً لا تُحذَف. */
+        var late3 = D.late.slice(0, 3);
+        var inner = D.now.map(function(r){ return row(r, false); }).join('') +
+                    late3.map(function(r){ return row(r, true); }).join('');
+        h += '<div style="margin-top:10px;font-weight:800">💊 جرعةُ يومِك '+
+          '<span dir="ltr" style="unicode-bidi:isolate;color:var(--muted);font-weight:600">'+
+          esc(D.today)+'</span></div><ul class="weak">'+inner+'</ul>'+
+          (D.late.length ? '<div style="color:var(--bad);font-size:.86rem">⌛ وما فوق بتاريخِه فاتك ولم يُطوَ — اجلسه ولو متأخّرًا'+
+            (D.late.length > late3.length ? ' (ومعه '+(D.late.length - late3.length)+' أُخرى)' : '')+'.</div>' : '')+
+          (D.left ? '<div style="color:var(--muted);font-size:.86rem">وبقي بعد اليومِ '+D.left+' يومًا مرسومًا.</div>' : '');
+      })();
       var t0 = R.plan[0];
       h += '<div style="margin-top:10px;font-weight:800">اليوم:</div><ul class="weak">'+
         t0.items.map(function(x){

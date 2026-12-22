@@ -9,7 +9,7 @@
 <script src="gate.js?v=0c9e80d4"></script>
 <script src="void-rows.js?v=4e960ed4"></script>
 <script src="step-months.js?v=2b53914f"></script>
-<script src="exam-plan.js?v=ddb1515c"></script>
+<script src="exam-plan.js?v=819dcb09"></script>
 <script src="report-rules.js?v=cd2bcc9b"></script>
 <style>
   :root{
@@ -53,7 +53,7 @@
   #copyBox{width:100%;min-height:150px;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-size:.85rem;line-height:1.7;display:none}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
 </style>
-<script src="build-check.js?v=b297aa4e13" defer></script>
+<script src="build-check.js?v=49dcf9fc52" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -452,6 +452,29 @@ function examPlanCardHtml(student){
     h += '<p class="note" style="color:#b45309">🧪 <b>اختباراتٌ شاملةٌ ما جُرِّبت قطُّ ('+freshT.length+'):</b> '+
       freshT.map(function(x){ return esc(x.subj)+' · '+esc(x.lesson); }).join(' · ')+
       ' — والاختبارُ المركزيُّ شاملٌ، فنسبةُ الدروسِ المفرَّقةِ لا تَقيسه.</p>';
+  /* ═══ 💊 الجرعةُ المثبَّتةُ بتواريخِها — ٢٢ ديسمبرَ ٢٠٢٦ ════════════════
+     عُرِضت على الأبِ جرعةُ رياضياتِ حسنٍ مقيسةً من صفوفِه فقال «نعم».
+     فتُعرَض له هنا كاملةً: ما جلسه مشطوبٌ، وما فاته بتاريخِه، وما بقي.
+     وهي فوق الخطّةِ المشتقّةِ لا بدلَها — فالمشتقّةُ تبقى أسفلَ البطاقة. */
+  if(ExamPlan.doseDays){
+    var D = ExamPlan.doseDays(rows, who, student);
+    if(D && D.rows.length){
+      var ndone = D.rows.filter(function(r){ return r.done; }).length;
+      h += '<p class="note">💊 <b>الجرعةُ المثبَّتة</b> (<span dir="ltr">'+esc(D.today)+'</span>) — '+
+        'تمَّ منها '+ndone+' من '+D.rows.length+' يومًا'+
+        (D.late.length ? '، و<b style="color:var(--bad)">فات '+D.late.length+'</b>' : '')+'.</p>'+
+        '<ul class="sk">'+D.rows.map(function(r){
+          var cls = r.done ? 'lo' : (r.when === 'past' ? 'hi' : r.when === 'today' ? 'mid' : 'mid');
+          return '<li><span class="pill '+cls+'" style="min-width:52px" dir="ltr">'+esc(r.date.slice(5))+'</span>'+
+            '<span class="nm">'+(r.done ? '✅ ' : r.when === 'past' ? '⌛ ' : r.when === 'today' ? '💊 ' : '')+
+            r.items.map(function(x){
+              return (x.done ? '<s>' : '<b>')+esc(x.lesson || x.id)+(x.done ? '</s>' : '</b>');
+            }).join(' · ')+
+            (r.why ? '<div style="color:var(--muted);font-size:.82rem">↳ '+esc(r.why)+'</div>' : '')+
+            '</span></li>';
+        }).join('')+'</ul>';
+    }
+  }
   if(cold.length)
     h += '<p class="note" style="color:var(--bad)">🚪 <b>موادُّ بلا قياسٍ حديث:</b> '+
       cold.map(function(x){ return esc(x.subj)+' ('+(x.days === null ? 'ما فُتِحت قطُّ' : 'منذ '+x.days+' يومًا')+')'; }).join(' · ')+

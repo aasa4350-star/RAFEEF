@@ -441,6 +441,7 @@ function run(){
   issues.push(...pairPath());
   issues.push(...writePath());
   issues.push(...examPlanPath());
+  issues.push(...doseDatedPath());
   issues.push(...stepPlanPath());
   issues.push(...cleanVsOpenPath());
   issues.push(...sciPapersPath());
@@ -16796,11 +16797,20 @@ function examPlanPath(){
      يُكتَب في صفحةٍ تاريخٌ البتّة — فالموضعُ واحدٌ وإن تعدّدت المواعيد. */
   const mFin = /var FINALS = "(202\d-\d\d-\d\d)";/.exec(src);
   const mBy = EXTRACT.literalAfter(src, /var BY_SUBJ\s*=\s*/, '{', '}');
+  /* وصارت كتلةٌ ثالثةٌ لها تواريخُها: جدولُ الجرعةِ المثبَّتةِ (DOSE،
+     طلبُ الأبِ ٢٢ ديسمبرَ ٢٠٢٦). وهي كتلةٌ لا تخالف القاعدةَ: التواريخُ
+     ما زالت في مواضعَ معدودةٍ في هذا الملفِّ وحدَه، ولا يُكتَب في صفحةٍ
+     تاريخٌ البتّة. وحدودُها (أن تكون بين الابتداءِ والموعد، مرتَّبةً بلا
+     تكرار) يفحصها dosePath. */
+  const mDose = EXTRACT.literalAfter(src, /var DOSE\s*=\s*/, '{', '}');
   if (!mFin) E('FINALS غيرُ معرَّفٍ بتاريخٍ صريح — فلا يُعرَف الموعدُ العامّ');
   if (mBy === null) E('جدولُ BY_SUBJ غيرُ منتزَعٍ — فمواعيدُ الموادِّ لا تُحصى');
+  if (mDose === null) E('جدولُ DOSE غيرُ منتزَعٍ — فتواريخُ الجرعةِ لا تُحصى');
   const dates = [...src.matchAll(/202\d-\d\d-\d\d/g)].map(m => m[0]);
+  const doseDates = [...String(mDose || '').matchAll(/202\d-\d\d-\d\d/g)].map(m => m[0]);
   const inBlock = new Set([...(mFin ? [mFin[1]] : []),
-    ...[...String(mBy || '').matchAll(/202\d-\d\d-\d\d/g)].map(m => m[0])]);
+    ...[...String(mBy || '').matchAll(/202\d-\d\d-\d\d/g)].map(m => m[0]),
+    ...doseDates]);
   const stray = dates.filter(d => !inBlock.has(d));
   if (stray.length)
     E('تاريخٌ خارجَ كتلةِ المواعيد («' + stray[0] + '») — وهو العيبُ الذي كلّف مواعيدَ ستيبَ شهرًا كاملًا');
@@ -17954,5 +17964,136 @@ function lg9BankGrowPath(){
   }
   if (!/r\.__bk = \(key\|\|""\)\+"#"\+i;/.test(src))
     E('سطرُ الوسمِ في `bankGen` تغيّر — والتقريرُ يقرأ `__bk` ليعرف أيَّ سؤالٍ أخطأ');
+  return out;
+}
+
+/* ═══ الجرعةُ المثبَّتةُ: مشدودةٌ إلى تواريخِها ومسؤولةٌ أمامَ السجلّ ═══
+   عُرِضت على الأبِ جرعةُ رياضياتِ حسنٍ مقيسةً من صفوفِه (٢٢ ديسمبرَ
+   ٢٠٢٦) فقال «نعم»، فصار في exam-plan.js جدولٌ مكتوبٌ بيدٍ — وهو ما
+   يحذّر منه رأسُ ذلك الملفِّ نفسُه. والذي يجعله مقبولًا شرطان:
+
+   ١) أن يكون كلُّ سطرٍ مشدودًا إلى يومٍ بعينِه بين الابتداءِ والموعد،
+      مرتَّبًا بلا تكرار — فلا يستطيع أن يبقى «درسَ اليوم» بعد شهر.
+   ٢) ألّا يُصدَّق على عِلّاته: يُسأل سجلُّ الولدِ هل جلسه، فما جلسه
+      يُشطَب. ولا يُحتسَب ورقٌ أقدمُ من الابتداءِ — وإلّا شُطِب سطرُ
+      «الدوالّ» لحظةَ كتابتِه بأوراقِ أكتوبرَ وهي سببُ كتابتِه.
+
+   وهذا الحارسُ يُشغّل doseDays من الملفِّ نفسِه على كلِّ يومٍ من أيّامِه
+   ويصنع له صفوفًا، فما يُفحَص سلوكٌ لا نصّ. وثلاثةٌ تَعطَب صامتةً:
+   معرّفٌ لا تبويبَ له في الصفحةِ (فيُقال «افتح» ما لا يُفتَح)، وسطرٌ
+   بعد الموعد (فيُطالَب بعد فواتِ الأوان)، وجدارُ «فاتك» بعد الاختبار. */
+function doseDatedPath(){
+  const out = [];
+  const F = 'exam-plan.js';
+  const E = m => out.push({ sev:'خطأ', file:F, msg:m });
+  const ctx = makeCtx();
+  try { vm.runInContext(fs.readFileSync(path.join(ROOT, 'step-months.js'), 'utf8'), ctx); } catch(e){}
+  try { vm.runInContext(fs.readFileSync(path.join(ROOT, F), 'utf8'), ctx); }
+  catch(e){ E('الملفُّ لا يُشغَّل: ' + e.message); return out; }
+  const EP = ctx.window.ExamPlan || ctx.ExamPlan;
+  if (!EP || !EP.DOSE || !EP.doseDays){ E('DOSE أو doseDays غيرُ مكشوفٍ — فالجرعةُ لا تُفحَص'); return out; }
+  const TL = EP.TERM_LESSONS || {};
+  let seen = 0;
+
+  Object.keys(EP.DOSE).forEach(who => {
+    Object.keys(EP.DOSE[who]).forEach(sj => {
+      const spec = EP.DOSE[who][sj] || {};
+      const days = spec.days || [];
+      const exam = EP.dateFor(who, sj);
+      const tag = who + '/' + sj;
+      if (!/^202\d-\d\d-\d\d$/.test(String(spec.from || '')))
+        { E('جرعةُ ' + tag + ' بلا تاريخِ ابتداءٍ صريح — فلا يُعرَف أيُّ ورقٍ يُشطَب به'); return; }
+      if (!days.length){ E('جرعةُ ' + tag + ' بلا أيّام'); return; }
+      if (!(TL[who] || {})[sj]){ E('جرعةُ ' + tag + ' لمادّةٍ ليست في جدولِ الفصل'); return; }
+      seen++;
+
+      /* ١) التواريخُ: صاعدةٌ بلا تكرار، بين الابتداءِ والموعدِ حصرًا */
+      let prev = '';
+      days.forEach(r => {
+        if (!/^202\d-\d\d-\d\d$/.test(String(r.d || '')))
+          return E('سطرٌ في جرعةِ ' + tag + ' بلا تاريخٍ صحيح');
+        if (prev && r.d <= prev)
+          E('تواريخُ جرعةِ ' + tag + ' ليست صاعدةً («' + prev + '» ثمّ «' + r.d + '») — ويومٌ مكرَّرٌ يُعرَض مرّتَين');
+        if (r.d < spec.from)
+          E('سطرُ «' + r.d + '» في جرعةِ ' + tag + ' قبل ابتدائها — فيُولَد «فاتك» يومَ كتابتِه');
+        if (exam && r.d >= exam)
+          E('سطرُ «' + r.d + '» في جرعةِ ' + tag + ' يومَ الاختبارِ («' + exam + '») أو بعدَه — ومطالبةٌ بعد الأوانِ عبث');
+        if (!(r.ids || []).length) E('سطرُ «' + r.d + '» في جرعةِ ' + tag + ' بلا دروس');
+        if (!/[؀-ۿ]/.test(String(r.why || '')))
+          E('سطرُ «' + r.d + '» في جرعةِ ' + tag + ' بلا سببٍ بالعربيّة — والأبُ يقرأ لِمَ هذا اليومُ لهذا الدرس');
+        prev = r.d;
+      });
+
+      /* ٢) ويُشغَّل الجدولُ على كلِّ يومٍ من أيّامِه: اليومُ هو سطرُه،
+            ومعرّفاتُه هي معرّفاتُه، ولكلِّ بندٍ عنوانٌ ورابطٌ يُفتَح. */
+      days.forEach((r, i) => {
+        const D = EP.doseDays([], who, '—لا أحد—', r.d);
+        if (!D){ E('doseDays لا تُرجِع شيئًا لـ' + tag); return; }
+        const now = D.now.filter(x => x.subj === sj);
+        if (now.length !== 1)
+          return E('يومُ «' + r.d + '» في ' + tag + ' يُرجِع ' + now.length + ' سطرًا لا سطرًا واحدًا');
+        if (now[0].date !== r.d)
+          E('يومُ «' + r.d + '» يُرجِع سطرَ «' + now[0].date + '»');
+        const got = now[0].items.map(x => x.id).join(',');
+        if (got !== (r.ids || []).join(','))
+          E('يومُ «' + r.d + '» يُرجِع «' + got + '» والمكتوبُ «' + (r.ids || []).join(',') + '»');
+        now[0].items.forEach(x => {
+          if (!x.test || !/[؀-ۿ]/.test(String(x.test)))
+            E('المعرّفُ «' + x.id + '» في يومِ «' + r.d + '» بلا عنوانٍ يُعرَف به صفُّه — فلا يُشطَب أبدًا');
+          if (!x.link || !/\?who=/.test(String(x.link)) || !/[&?]tab=/.test(String(x.link)))
+            E('المعرّفُ «' + x.id + '» في يومِ «' + r.d + '» بلا رابطٍ يفتح تبويبَه — فيُقال «افتح» ما لا يُفتَح');
+        });
+        /* وما مضى من الأيّامِ ولم يُجلَس يُقال «فاتك» ولا يُطوى */
+        if (D.late.length !== i)
+          E('يومُ «' + r.d + '» يَعُدُّ الفائتَ ' + D.late.length + ' والمتوقَّعُ ' + i + ' — فإمّا طُوِي وإمّا كُرِّر');
+      });
+
+      /* ٣) الشطبُ يعمل: ورقةٌ بعد الابتداءِ تشطُب، وورقةٌ قبلَه لا */
+      const first = days[0];
+      const lab = (EP.doseDays([], who, '—لا أحد—', first.d).now
+        .filter(x => x.subj === sj)[0] || { items:[] }).items[0];
+      if (lab && lab.test){
+        const mk = iso => ([{ student:'ص', created_at:iso, meta:{
+          test:lab.test, kind:'practice', pid:'p' + iso, at:iso, total:10,
+          items:Array.from({ length:10 }, () => ({ ok:1, ms:9000, g:'g' })) } }]);
+        const after = EP.doseDays(mk(first.d + 'T10:00:00+03:00'), who, 'ص', first.d);
+        const a0 = (after && after.now.filter(x => x.subj === sj)[0]) || null;
+        if (!a0 || !a0.items[0].done)
+          E('ورقةٌ جُلِست في يومِها لا تَشطُب البندَ — فيُطالَب بما عمله');
+        const d0 = new Date(Date.parse(spec.from + 'T00:00:00+03:00') - 86400000)
+          .toISOString().slice(0, 10);
+        const before = EP.doseDays(mk(d0 + 'T10:00:00+03:00'), who, 'ص', first.d);
+        const b0 = (before && before.now.filter(x => x.subj === sj)[0]) || null;
+        if (!b0 || b0.items[0].done)
+          E('ورقٌ أقدمُ من ابتداءِ الجرعةِ يَشطُب بندَها — فتُشطَب أسطرُ الضعفِ بالأوراقِ التي أثبتت الضعف');
+      } else E('أوّلُ بندٍ في جرعةِ ' + tag + ' بلا عنوانٍ — فالشطبُ لا يُفحَص');
+
+      /* ٤) ومتى مضى الموعدُ سكتت المطالبة */
+      if (exam){
+        const aft = new Date(Date.parse(exam + 'T00:00:00+03:00') + 3 * 86400000)
+          .toISOString().slice(0, 10);
+        const Z = EP.doseDays([], who, '—لا أحد—', aft);
+        if (!Z || !Z.over || Z.now.length || Z.late.length)
+          E('بعد موعدِ ' + tag + ' («' + aft + '») ما زالت الجرعةُ تُطالِب — جدارُ «فاتك» إلى الأبد');
+        if (!Z.rows.length)
+          E('بعد الموعدِ ضاع جدولُ ' + tag + ' كلُّه — والأبُ يريد أن يرى ما تمَّ منه');
+      }
+    });
+  });
+
+  if (!seen) E('ما فُحِصت جرعةٌ واحدة — فلا يُوثَق بهذا الفحص');
+  /* ولا تُعرَض الجرعةُ إلّا حيث تُقرَأ: صفحةُ الابنِ وتقريرُ الأب.
+     والتعليقاتُ تُنزَع أوّلًا: جرَّبتُ نزعَ النداءِ من home.html فمرَّ
+     الفحصُ، لأنّ في تعليقي «انظر ExamPlan.doseDays» — فكان الحارسُ
+     يحرس تعليقًا. فيُطلَب النداءُ نفسُه بوسيطِه، وأن يُقرَأ منه
+     سطرُ اليومِ وسطرُ الفائتِ — وإلّا نودِيَ وطُرِح جوابُه. */
+  const strip = x => String(x).replace(/\/\*[\s\S]*?\*\//g, ' ');
+  for (const f of ['home.html', 'report.html']){
+    const t = strip(fs.readFileSync(path.join(ROOT, f), 'utf8'));
+    if (!/ExamPlan\.doseDays\s*\(\s*[A-Za-z_$]/.test(t))
+      out.push({ sev:'خطأ', file:f, msg:'الجرعةُ المثبَّتةُ لا تُنادى هنا — فجدولٌ لا يراه أحدٌ كأنّه ليس' });
+    else if (!/\.now\b/.test(t) || !/\.late\b/.test(t))
+      out.push({ sev:'خطأ', file:f, msg:'الجرعةُ تُنادى هنا ولا يُقرَأ منها يومُها ولا فائتُها — فالنداءُ بلا أثر' });
+  }
   return out;
 }

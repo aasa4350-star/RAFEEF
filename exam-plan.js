@@ -640,6 +640,125 @@
     return out;
   }
 
+  /* ═══ جرعةٌ مشدودةٌ إلى تواريخِها — ٢٢ ديسمبرَ ٢٠٢٦ ═══════════════════
+     عُرِضت على الأبِ جرعةُ رياضياتِ حسنٍ مقيسةً من صفوفِه (٣١١ ورقةً ·
+     ٧٩٪؛ فصلٌ خامسٌ أربعةُ دروسٍ منه لم تُفتَح قطُّ وشاملُه لم يُجرَّب؛
+     وفصلٌ ثانٍ كلُّه بين ٥٥٪ و٧٣٪ وباردٌ نحوَ شهرَين؛ وجرعتُه المركّزةُ
+     أمسِ ٣٣٪) فقال: «نعم» — أي: ثبِّتها حتّى يفتح كلَّ يومٍ درسَ يومِه.
+
+     ⚠️ وفي رأسِ هذا الملفِّ «ولِمَ لا تُكتَب الخطّةُ بيدٍ»، وهذا ليس
+     نقضًا له: الذي كذَب يومَها رقمٌ مطلَقٌ بلا تاريخ («بقي أربعةُ
+     أشهر») بقي مكتوبًا شهرًا بعد ما نقص. وكلُّ سطرٍ هنا مشدودٌ إلى
+     يومٍ بعينِه، فلا يستطيع أن يكذب: إمّا أن يأتيَ يومُه أو يمضي.
+
+     ومع ذلك لا يُصدَّق السطرُ على عِلّاته — يُسأل سجلُّ الولدِ: هل جلس
+     ذلك الدرسَ في يومِه أو بعدَه؟ فما جلسه يُشطَب، وما فاته يُقال
+     «فاتك» ولا يُطوى. والخطّةُ المشتقّةُ تبقى تحتَها كما كانت، فإن
+     فرغت الجرعةُ أو جاء يومٌ ليس فيها عادت هي وحدَها.
+
+     والمعرّفاتُ معرّفاتُ TERM_LESSONS نفسُها — دروسًا وشواملَ وتبويبَ
+     الجرعةِ المركّزة — وحارسُ dosePath يأبى معرّفًا لا وجودَ له، أو
+     تاريخًا بعد موعدِ المادّة، أو تاريخَين على غيرِ ترتيب. */
+  var DOSE = {
+    hasan: { "رياضيات": { from:"2026-12-23", days:[
+      { d:"2026-12-23", ids:["s2"],
+        why:"فصلٌ خامسٌ لم يُفتَح قطُّ، والاختبارُ شاملُ الفصولِ كلِّها" },
+      { d:"2026-12-24", ids:["s3"],
+        why:"بقيّةُ البياض — وهو أخطرُ من ضَعفٍ مقيس" },
+      { d:"2026-12-25", ids:["s4"], why:"بقيّةُ البياض" },
+      { d:"2026-12-26", ids:["s5", "alls5"],
+        why:"آخرُ دروسِ الفصلِ ثمّ شاملُه — أوّلُ قياسٍ للفصلِ الخامس" },
+      { d:"2026-12-27", ids:["r2", "r1"],
+        why:"الدوالُّ ٦٠٪ من ٢٠٠ سؤالٍ، والعلاقاتُ ٧١٪ — وكلاهما باردٌ ٦٢ يومًا" },
+      { d:"2026-12-28", ids:["r3"], why:"تمثيلُ المعادلاتِ ٥٩٪" },
+      { d:"2026-12-29", ids:["r5", "r6"],
+        why:"الميلُ ٦٦٪ والمتتابعاتُ ٥٥٪ — وفيهما سقطت جرعتُه أمس" },
+      { d:"2026-12-30", ids:["h3", "h5"],
+        why:"٤٧٢ سؤالًا عليهما وما تجاوزا ٦٩٪، و١-٥ نزلت من ٨٠٪ إلى ٥٧٪" },
+      { d:"2026-12-31", ids:["dose"],
+        why:"المهاراتُ الخمسُ التي سقط فيها بعينِها: منحنى الزمنِ وخطُّ الأعدادِ والحدُّ النونيّ" },
+      { d:"2027-01-01", ids:["allh1", "allr2", "allt3", "allv4", "alls5"],
+        why:"ورقةٌ شاملةٌ لكلِّ فصلٍ — في اليومِ الذي قبل الاختبار" }
+    ] } }
+  };
+
+  /* واليومُ يُقرأ بتوقيتِ الرياضِ لا بتوقيتِ الجهاز: الصفحةُ قد تُفتَح
+     من جهازٍ على توقيتٍ آخرَ فيُقال له درسُ أمسِ أو درسُ غد. */
+  function riyadhToday(){
+    try { return new Date().toLocaleDateString("en-CA", { timeZone:"Asia/Riyadh" }); }
+    catch(e){ return new Date(Date.now() + 3 * 3600000).toISOString().slice(0, 10); }
+  }
+  function doseFor(who, subj){ return ((DOSE[who] || {})[subj] || null); }
+
+  /* وتبويبُ الجرعةِ المركّزةِ ليس درسًا في TERM_LESSONS ولا شاملًا: هو
+     خمسُ مهاراتٍ من فصولٍ شتّى، ولو أُدخِل في جدولِ الفصلِ لَعُدَّ درسًا
+     سادسًا وعشرين لا وجودَ له في الكتاب. فعنوانُه — وهو العنوانُ الذي
+     تُحفَظ به صفوفُه في القاعدة — مكتوبٌ هنا وحدَه. */
+  var DOSE_TAB = {
+    hasan: { "رياضيات": { dose:"رياضيات م٣ — جرعة مركّزة 💊" } }
+  };
+  /* والرابطُ يُبنى من المعرّفِ نفسِه لا من العنوان: المعرّفُ هو مَعلَمةُ
+     التبويبِ في الصفحةِ أصلًا، فيُفتَح به ما ليس في الجدولِ كما يُفتَح
+     ما فيه. وشكلُ «وحدة:تبويب» يُفَكُّ كما يفكُّه hrefOf. */
+  function doseHref(who, subj, id){
+    var pg = (PAGES[who] || {})[subj];
+    if(!pg) return null;
+    var i = String(id).indexOf(":");
+    if(i > 0) return pg + "?who=" + who + "&unit=" + id.slice(0, i) + "&tab=" + id.slice(i + 1);
+    return pg + "?who=" + who + "&tab=" + id;
+  }
+
+  /* todayStr وسيطٌ للفحصِ وحدَه: به يُشغَّل الجدولُ على كلِّ يومٍ من
+     أيّامِه دون انتظارِ مجيئِه. وفي الصفحةِ لا يُمرَّر. */
+  function doseDays(rows, who, student, todayStr){
+    var subjs = DOSE[who];
+    if(!subjs) return null;
+    var today = todayStr || riyadhToday();
+    var map = TERM_LESSONS[who] || {}, out = [];
+    var at = {};
+    fold(rows, student).forEach(function(p){ if(!at[p.t] || p.at > at[p.t]) at[p.t] = p.at; });
+    Object.keys(subjs).forEach(function(sj){
+      var cfg = map[sj] || {}, byId = {};
+      Object.keys(cfg.lessons || {}).forEach(function(k){ byId[cfg.lessons[k]] = k; });
+      Object.keys(cfg.tests   || {}).forEach(function(k){ byId[cfg.tests[k]]   = k; });
+      var spec = subjs[sj], from = spec.from || "0000-00-00";
+      var extra = ((DOSE_TAB[who] || {})[sj] || {});
+      Object.keys(extra).forEach(function(id){ byId[id] = extra[id]; });
+      /* ═══ ومتى يُشطَب البند ═════════════════════════════════════
+         بيومِ ابتداءِ الجرعةِ لا بيومِ سطرِه: من قدَّم درسَ الخميسِ إلى
+         الأربعاءِ فقد جلسه، ولا يُطالَب به ثانيةً. ولا يُحتسَب ورقٌ
+         أقدمُ من الابتداء — وإلّا لَشُطِبت أسطرُ الدوالِّ و١-٣ لحظةَ
+         كتابتِها بأوراقِ أكتوبرَ، وهي ما كُتِبت إلّا لضعفِها فيها. */
+      (spec.days || []).forEach(function(row){
+        var items = (row.ids || []).map(function(id){
+          var label = byId[id] || null;
+          var t = label ? (at[label] || 0) : 0;
+          /* ويُقارَن يومُ جلوسِه بتوقيتِ الرياضِ أيضًا */
+          var sat = t ? new Date(t + 3 * 3600000).toISOString().slice(0, 10) : null;
+          return { id:id, subj:sj, test:label, lesson:(label ? lessonOf(label) : id),
+                   link:doseHref(who, sj, id),
+                   done:!!(sat && sat >= from), lastAt:sat };
+        });
+        out.push({ date:row.d, subj:sj, why:(row.why || ""), items:items,
+                   done:(items.length > 0 && items.every(function(x){ return x.done; })),
+                   when:(row.d < today ? "past" : row.d > today ? "future" : "today") });
+      });
+    });
+    out.sort(function(a, b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+    /* ═══ وجرعةٌ مضى موعدُها لا تُطالِب ═══════════════════════════════
+       لولا هذا لَبقيت بعد الاختبارِ جدارًا من عشرةِ أسطرٍ «فاتك» إلى
+       الأبدِ، وهو عتابٌ على ما لا يُدرَك. فمتى مضى موعدُ المادّةِ سكتت
+       المطالبةُ وبقي الجدولُ للنظرِ في التقريرِ وحدَه. */
+    var over = Object.keys(subjs).every(function(sj){
+      var dd = dateFor(who, sj);
+      return !!dd && today > dd;
+    });
+    return { today:today, rows:out, over:over,
+             now:over ? [] : out.filter(function(r){ return r.when === "today"; }),
+             late:over ? [] : out.filter(function(r){ return r.when === "past" && !r.done; }),
+             left:out.filter(function(r){ return r.when === "future"; }).length };
+  }
+
   /* ═══ الخطّة: يومان بندان، ولا تجتمع مادّةٌ مرّتَين في يوم ═══════ */
   function build(rows, who, student, perDay){
     var L = untouched(rows, who, student)
@@ -807,6 +926,7 @@
                  dateFor:dateFor, dateOf:dateOf, untouched:untouched, hrefOf:hrefOf,
                  TERM_LESSONS:TERM_LESSONS, termOf:termOf, tabOf:tabOf,
                  cold:coldSubjects, pageOf:pageOf, subjOf:subjOf, lessonOf:lessonOf,
+                 DOSE:DOSE, doseFor:doseFor, doseDays:doseDays, riyadhToday:riyadhToday,
                  stepBuild:stepBuild, stepLessons:stepLessons, stepCold:stepCold,
                  stepDays:stepDays, stepHref:stepHref, STEP_MAT:STEP_MAT };
 })(window);
