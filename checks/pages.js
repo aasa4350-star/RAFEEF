@@ -444,6 +444,7 @@ function run(){
   issues.push(...doseDatedPath());
   issues.push(...planTopPath());
   issues.push(...optionTellPath());
+  issues.push(...typedTellPath());
   issues.push(...stepPlanPath());
   issues.push(...cleanVsOpenPath());
   issues.push(...sciPapersPath());
@@ -18234,5 +18235,77 @@ function optionTellPath(){
   if (tell)  E('في ' + tell + ' من ' + n + ' سؤالًا زوجُ أرقامٍ يتفرَّد بالتكرار — فيُعرَف الجوابُ بلا حساب (بلاغُ الأبِ ٢٣ ديسمبر)');
   if (多)    E('في ' + 多 + ' من ' + n + ' سؤالًا عددُ ما يُرضي معادلةَ المبيعاتِ ليس واحدًا — فالسؤالُ بلا جوابٍ أو بجوابَين');
   if (badRev) E('في ' + badRev + ' من ' + n + ' سؤالًا الخيارُ الموسومُ صحيحًا لا يُرضي معادلةَ المبيعات');
+  return out;
+}
+
+/* ═══ سؤالٌ يُكتب جوابُه ولا دليلَ فيه على الجواب ═══════════════════
+   بلاغ الأب (٢٣ ديسمبرَ ٢٠٢٦) بصورةِ شاشةٍ من ورقةِ رفيف: كتبت
+   «works» في «My father ___ every day.» فحُسِبت خطأً، والمنتظَرُ
+   «teaches». وسؤالُه: «هل لازم نفسِ اللي أنت حاط؟» — والجوابُ: لا،
+   وهي محقّة. الجملةُ لا تدلّ على الفعلِ أصلًا.
+
+   وفي الاختيارِ من متعدّدٍ لا ضَيرَ: الخياراتُ تحدّد الفعلَ. لكنّ
+   typed.js يحوّل سؤالَين في كلِّ جولةٍ إلى كتابة، فما لم تحدّده
+   جملتُه صار لغزًا لا امتحانًا.
+
+   ويُكشَف ميكانيكيًّا: يُشغَّل كلُّ مولّدٍ مرّاتٍ، وتُجمَع الصيغُ
+   المتطابقةُ نصًّا ممّا يصلح للكتابة — فإن كان لصيغةٍ واحدةٍ جوابان
+   صحيحان مختلفان فهي غيرُ محدَّدة. وُجِد بهذا أربعةُ مولّدات
+   (u3Pres · u5Count · u6PastQ · gChoreV) فأُصلِحت.
+
+   ⚠️ وحدُّه معروف: لا يرى غموضًا لا يظهر في التوليد. «My father ___
+   every day» جوابُها عند المولّدِ واحدٌ أبدًا («teaches») وإنّما
+   غموضُها لغويّ — إنّما انكشفت لأنّ صيغتَها الجمعيّةَ («They ___»)
+   تختلف أجوبتُها. فهذا الحارسُ يمنع عودةَ ما يُرى، ولا يُغني عن
+   النظرِ في نصِّ السؤال. */
+function typedTellPath(){
+  const out = [];
+  const PAGES = ['english8.html', 'english9.html', 'english5.html', 'english.html'];
+  const ROUNDS = 90;
+  PAGES.forEach(f => {
+    const p = path.join(ROOT, f);
+    if (!fs.existsSync(p)) return;
+    const E = m => out.push({ sev:'خطأ', file:f, msg:m });
+    const html = fs.readFileSync(p, 'utf8');
+    const ctx = makeCtx();
+    const { inline, srcs } = scripts(html);
+    for (const s of srcs){
+      const q = path.join(ROOT, s);
+      if (fs.existsSync(q)) { try { vm.runInContext(fs.readFileSync(q, 'utf8'), ctx); } catch(e){} }
+    }
+    for (const src of inline){ try { vm.runInContext(src, ctx); } catch(e){} }
+    const T = ctx.TYPED || (ctx.window && ctx.window.TYPED);
+    if (!T || typeof T.eligible !== 'function'){ E('typed.js غيرُ محمَّلٍ هنا — فلا يُعرَف أيُّ سؤالٍ يُكتب جوابُه'); return; }
+    const names = Object.keys(ctx).filter(k => typeof ctx[k] === 'function' && /^[a-z]\w*[A-Z]/.test(k));
+    const map = new Map();
+    let seen = 0;
+    names.forEach(nm => {
+      for (let i = 0; i < ROUNDS; i++){
+        let q = null;
+        try { q = ctx[nm](); } catch(e){ break; }
+        if (!Array.isArray(q) || q.length < 3 || !Array.isArray(q[1])) continue;
+        const correct = q[1][q[2]];
+        let ok = false;
+        try { ok = T.eligible(correct, 'en', q[0], q); } catch(e){}
+        if (!ok) continue;
+        seen++;
+        const stem = String(q[0]).replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+        const ans = String(correct).replace(/<[^>]*>/g, '').trim().toLowerCase();
+        const k = nm + '|' + stem;
+        if (!map.has(k)) map.set(k, new Set());
+        map.get(k).add(ans);
+      }
+    });
+    if (seen < 40){ E('لم يُعثَر إلّا على ' + seen + ' سؤالًا يصلح للكتابة — سقط التحميلُ فالفحصُ يمرُّ ولا يفحص'); return; }
+    const bad = [...map.entries()].filter(x => x[1].size > 1);
+    bad.slice(0, 6).forEach(x => {
+      const [nm, stem] = x[0].split('|');
+      E('«' + nm + '»: جملةٌ واحدةٌ لها ' + x[1].size + ' جوابًا صحيحًا مختلفًا وتُحوَّل إلى كتابة — «' +
+        stem.slice(0, 54) + '» (' + [...x[1]].slice(0, 4).join(' / ') +
+        ') — فيُخطَّأ الصوابُ كما خُطِّئت «works» لرفيف');
+    });
+    if (bad.length > 6)
+      E('وفي ' + f + ' ' + (bad.length - 6) + ' صيغةً أخرى مثلَها');
+  });
   return out;
 }

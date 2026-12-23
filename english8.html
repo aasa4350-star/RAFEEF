@@ -8,7 +8,7 @@
 <title>الإنجليزي — ثاني متوسط</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="config.js?v=908aa183"></script>
-<script src="typed.js?v=706fc266"></script>
+<script src="typed.js?v=e4bc3c0b"></script>
 <script src="gate.js?v=0c9e80d4"></script>
 <script src="rules-print.js?v=176ae217"></script>
 <script src="attempts-queue.js?v=9b84f60d"></script>
@@ -70,7 +70,7 @@ window.STUDY_TAG  = "en8";
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
   .locked{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 18px;text-align:center;color:var(--muted)}
 </style>
-<script src="build-check.js?v=4f14abbfbc" defer></script>
+<script src="build-check.js?v=ab75baef3c" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -457,7 +457,13 @@ function u3Pres(){
   var right = plural ? x.v : x.f;
   var o = eOpts(right, [plural ? x.f : x.v, x.v+"ing", "to "+x.v]);
   if(!o) return null;
-  return ["Simple Present — choose the correct one: "+blank(subj+" _ every day."), o[0].map(en), o[1],
+  /* ═══ بلاغ الأب (٢٣ ديسمبرَ ٢٠٢٦) ═══════════════════════════════
+     رفيفُ كتبت «works» في «My father ___ every day.» فحُسِبت خطأً،
+     والمنتظَرُ «teaches». وهي محقّة: الجملةُ لا تدلّ على الفعلِ أصلًا،
+     فكلُّ فعلٍ بصيغتِه الصحيحةِ جوابٌ صحيح. والمقيسُ هنا إضافةُ s لا
+     اختيارُ المهنة. فيُذكَر الفعلُ مجرّدًا بين قوسَين كما في الكتب،
+     فيصير للسؤالِ جوابٌ واحدٌ في الاختيارِ والكتابةِ جميعًا. */
+  return ["Simple Present — "+blank(subj+" _ ("+x.v+") every day."), o[0].map(en), o[1],
     "في المضارع البسيط نضيف <span class=ltr>s</span> مع <span class=ltr>he/she/it</span> والمفرد فقط، ولا نضيفها مع <span class=ltr>I/we/you/they</span> والجمع. والفاعل هنا <span class=ltr>"+subj+"</span>.",
     "u3pres:"+subj+":"+x.v];
 }
@@ -685,10 +691,15 @@ function u5Count(){
   shuffle(others);
   var o = eOpts(right, others);
   if(!o) return null;
-  return ["Which noun is "+(wantC?"<b>countable</b> (we can count it: one, two…)":"<b>uncountable</b> (we cannot count it with numbers)")+"?",
+  /* وهذا ممّا خياراتُه هي سؤالُه: «أيُّ اسمٍ معدود؟» جوابُه كلُّ اسمٍ
+     معدودٍ في اللغة، فلا يُكتب — ويُعرَف بخياراتِه. والنقاطُ في
+     «one, two…» كانت تُقرَأ فراغًا فيُحوَّل. */
+  var q5c = ["Which noun is "+(wantC?"<b>countable</b> (we can count it: one, two…)":"<b>uncountable</b> (we cannot count it with numbers)")+"?",
     o[0].map(en), o[1],
     "المعدود يُجمع ويُعدّ: <span class=ltr>an apple, two apples</span>. وغير المعدود لا يُجمع ولا يُعدّ: <span class=ltr>rice, milk, bread</span> — نعدّه بوحدةٍ مثل <span class=ltr>a glass of milk</span>.",
     "u5c:"+right];
+  q5c.mcqOnly = 1;
+  return q5c;
 }
 
 /* some / any */
@@ -860,9 +871,13 @@ function u6PastQ(){
   var x = gp(IRR);
   var o = eOpts(x.v, [x.p, x.v+"ed", "to "+x.v]);
   if(!o) return null;
-  return ["Choose the correct one: "+blank("What did you _ yesterday?"), o[0].map(en), o[1],
+  /* و«ماذا فعلتَ أمس؟» يصحّ فيه كلُّ فعلٍ مجرَّد، فلا يُكتب جوابُه:
+     المقيسُ أنّ ما بعد did يبقى مجرَّدًا، ويُعرَف ذلك بالخيارات. */
+  var q6q = ["Choose the correct one: "+blank("What did you _ yesterday?"), o[0].map(en), o[1],
     "بعد <span class=ltr>did</span> يبقى الفعل <b>مجرّدًا</b> دائمًا، لأنّ <span class=ltr>did</span> حملت الماضي: <span class=ltr>Did you go?</span> لا <span class=ltr>Did you went?</span>",
     "u6pq:"+x.v];
+  q6q.mcqOnly = 1;
+  return q6q;
 }
 
 /* المُقوِّيات مع الصفات */

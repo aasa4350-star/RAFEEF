@@ -96,8 +96,14 @@
   var EN_BLANK = /_{2,}|…|\.{3,}/;
   var EN_OPEN  = /\bmean(s|ing)?\b|\bsynonym\b|\bopposite\b|\bwhich word\b|معنى|مرادف|عكس|ترجم/i;
 
-  /* هل يصلح هذا السؤال لأن يُكتب جوابُه؟ */
-  function eligible(correctText, kind, stem){
+  /* هل يصلح هذا السؤال لأن يُكتب جوابُه؟
+     ⚠️ وشرطٌ ثالثٌ زِيد في ٢٣ ديسمبرَ ٢٠٢٦ (بلاغُ الأبِ على رفيف):
+     ألّا يكون السؤالُ ممّا خياراتُه هي سؤالُه. «أيُّ اسمٍ معدود؟» جوابُه
+     في قائمةِ الخيارات، و«ماذا فعلتَ أمس؟» يصحّ فيه كلُّ فعل — فإذا
+     حُوِّلا إلى كتابةٍ صارا لغزًا بلا دليل. والمولّدُ أعلمُ بنفسِه من
+     أيِّ قاعدةٍ تُخمَّن من النصّ، فيَسِمُ ما لا يصلح بـmcqOnly. */
+  function eligible(correctText, kind, stem, item){
+    if(item && item.mcqOnly) return false;
     var raw = stripTags(correctText).trim();
     if(!raw) return false;
     if(kind === "en"){
@@ -127,7 +133,7 @@
   function pick(items, n, kind, getCorrect){
     var fit = [];
     for(var i = 0; i < items.length; i++){
-      try{ if(eligible(getCorrect(items[i]), kind, items[i] && items[i][0])) fit.push(i); }catch(e){}
+      try{ if(eligible(getCorrect(items[i]), kind, items[i] && items[i][0], items[i])) fit.push(i); }catch(e){}
     }
     if(!fit.length) return {};
     var want = Math.min(n, fit.length), out = {};

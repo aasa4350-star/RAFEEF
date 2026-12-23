@@ -8,7 +8,7 @@
 <title>الإنجليزي — الصف الرابع</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="config.js?v=908aa183"></script>
-<script src="typed.js?v=706fc266"></script>
+<script src="typed.js?v=e4bc3c0b"></script>
 <script src="gate.js?v=0c9e80d4"></script>
 <script src="rules-print.js?v=176ae217"></script>
 <script src="mic-help.js?v=cc8c1c1c"></script>
@@ -81,7 +81,7 @@
   .prow .en{direction:ltr;unicode-bidi:isolate;font-weight:700}
   .prow .pfb{font-weight:700;font-size:.9rem}
 </style>
-<script src="build-check.js?v=4f14abbfbc" defer></script>
+<script src="build-check.js?v=ab75baef3c" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -462,7 +462,11 @@ var TOOLS = [["broom","المكنسة","you sweep the floor with it"],["bucket",
   ["mop","الممسحة","you wash the floor with it"],["sponge","الإسفنجة","soft and soaks up water"],["soap","الصابون","you wash with it to remove dirt"],["towel","المنشفة","you dry yourself with it"],
   ["vacuum cleaner","المكنسة الكهربائية","an electric machine that sucks up dust"],["duster","منفضة الغبار","you clean dust off shelves with it"],["rubbish bin","سلّة المهملات","you throw waste into it"],
   ["gloves","القفازات","you wear them on your hands"],["brush","الفرشاة","it has stiff hairs for cleaning"],["water hose","خرطوم الماء","a long tube that water runs through"],["cloth","قطعة القماش","a small piece of material for wiping"]];
-function gChoreV(){ var p=gp(CHORE); var o=opt(p[0], dist(CHORE,p,0)); return ["Complete: "+en("___ "+p[1]), o[0], o[1], en(p[0]+" "+p[1])+"."]; }
+/* و«‪___ the table‬» يصحّ فيها set وclear جميعًا، فلا يُكتب جوابُها:
+   تُعرَف بخياراتِها — بلاغُ الأبِ ٢٣ ديسمبرَ ٢٠٢٦ على نظيرتِها. */
+function gChoreV(){ var p=gp(CHORE); var o=opt(p[0], dist(CHORE,p,0));
+  var q = ["Complete: "+en("___ "+p[1]), o[0], o[1], en(p[0]+" "+p[1])+"."];
+  q.mcqOnly = 1; return q; }
 function gChoreO(){ var p=gp(CHORE); var o=opt(p[1], dist(CHORE,p,1)); return ["Complete: "+en(p[0]+" ___"), o[0], o[1], en(p[0]+" "+p[1])+"."]; }
 function gTool(){ var p=gp(TOOLS); var o=opt(p[0], dist(TOOLS,p,0)); return ["Which word means: <b>"+p[2]+"</b>?", o[0].map(en), o[1], en(p[0])+" — "+p[2]+"."]; }
 /* ⚠️ والمجهولان لا يُسألان في سؤالٍ واحد: «‪you sweep the floor with it‬» ⇐
