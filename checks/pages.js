@@ -445,6 +445,7 @@ function run(){
   issues.push(...planTopPath());
   issues.push(...optionTellPath());
   issues.push(...typedTellPath());
+  issues.push(...factNumPath());
   issues.push(...stepPlanPath());
   issues.push(...cleanVsOpenPath());
   issues.push(...sciPapersPath());
@@ -18307,5 +18308,76 @@ function typedTellPath(){
     if (bad.length > 6)
       E('وفي ' + f + ' ' + (bad.length - 6) + ' صيغةً أخرى مثلَها');
   });
+  return out;
+}
+
+/* ═══ رقمٌ في السؤالِ يخالف رقمَ شرحِه ═══════════════════════════════
+   طلبُ الأب (٢٣ ديسمبرَ ٢٠٢٦) بعد أن صحّح حسنٌ مدّةَ تجاربِ مندل:
+   «شوف باقي أسئلة العلوم إذا فيها غلط ثاني». فقُرئت الخمسُمئةِ
+   واثنتان وثلاثون سؤالًا سؤالًا سؤالًا، ووُجِد فيها تسعةُ مواضع.
+
+   وواحدٌ منها كان يُمسَك آليًّا: سؤالُ زلزالِ اليابان كان نصُّه يقول
+   «٩٫٩» وشرحُه يقول «٨٫٩» — رقمان في سؤالٍ واحد، وأحدُهما لا وجودَ
+   له في التاريخ (أعنفُ زلزالٍ سُجِّل ٩٫٥، تشيلي ١٩٦٠).
+
+   فالقاعدةُ هنا: متى ذُكِر في نصِّ السؤالِ رقمٌ عشريٌّ وذُكِر في شرحِه
+   رقمٌ عشريٌّ، فلا بدّ أن يكون رقمُ النصِّ من أرقامِ الشرح — وإلّا
+   فأحدُهما خطأٌ ولا يُدرى أيُّهما. والأعدادُ الصحيحةُ تُترَك: الشرحُ
+   يذكر أعدادًا كثيرةً مشروعةً (صفحاتٍ وسنواتٍ ونسبًا) فلا تصلح قاعدةً.
+   وقِيست على الحالِ السليمةِ فكانت تنبيهاتُها صفرًا. */
+function factNumPath(){
+  const out = [];
+  /* ⚠️ والأرقامُ العربيّةُ تُحوَّل أوّلًا: `\d` في جافاسكربت لا يطابق
+     «٣٫٨»، فكان الحارسُ يمرّ على أوراقِ المعلّمِ كلِّها — وهي بالأرقامِ
+     العربيّةِ وحدَها — ولا يفحص منها حرفًا. جُرِّب بتغييرِ «٣٫٨ أيام»
+     في سؤالِ الرادونِ فمرَّ، فانكشف العمى. والفاصلةُ العربيّةُ «٫»
+     نقطةٌ عشريّة. */
+  const AR = { '٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9' };
+  const dec = x => (String(x).replace(/<[^>]*>/g, '')
+      .replace(/[٠-٩]/g, d => AR[d]).replace(/٫/g, '.')
+      .match(/\d+(?:[.,]\d+)?/g) || [])
+    .map(z => z.replace(/,/, '.')).filter(z => z.indexOf('.') >= 0);
+  let total = 0;
+  function scan(file, tag, items){
+    (items || []).forEach((q, i) => {
+      if (!Array.isArray(q) || q.length < 3) return;
+      total++;
+      const S = dec(q[0]), E = dec(q[2]);
+      if (!S.length || !E.length) return;
+      const miss = S.filter(z => E.indexOf(z) < 0);
+      if (miss.length)
+        out.push({ sev:'خطأ', file:file,
+          msg:'«' + tag + '#' + i + '»: في نصِّ السؤالِ «' + miss[0] + '» وفي شرحِه «' + E.join('، ') +
+              '» — رقمان في سؤالٍ واحدٍ وأحدُهما خطأ (كزلزالِ اليابان ٩٫٩/٨٫٩)' });
+    });
+  }
+  /* ١) بنوكُ صفحةِ العلوم */
+  const F = 'science9.html', p = path.join(ROOT, F);
+  if (fs.existsSync(p)){
+    const src = fs.readFileSync(p, 'utf8');
+    const box = { en:x => x, E:x => x };
+    vm.createContext(box);
+    ['L1','L2','L3','L2X','L3X','EQ','EQX','VOLC','VOLCX','PLATE','CELL',
+     'MUTH_SCI','MUTH_EQ','MUTH_VOLC','MUTH_PLATE','MUTH_CELL'].forEach(n => {
+      const m = new RegExp('var ' + n + ' = \\[[\\s\\S]*?\\n\\];').exec(src);
+      if (!m) return;
+      let a = null;
+      try { vm.runInContext(m[0], box); a = vm.runInContext(n, box); } catch(e){}
+      if (Array.isArray(a)) scan(F, n, a);
+    });
+  }
+  /* ٢) وأوراقُ المعلّم */
+  const PP = path.join(ROOT, 'sci9-papers.js');
+  if (fs.existsSync(PP)){
+    try {
+      const w = {};
+      new Function('window', fs.readFileSync(PP, 'utf8'))(w);
+      const B = (w.SCI9_PAPERS || {}).bank || {};
+      Object.keys(B).forEach(k => scan('sci9-papers.js', k, B[k]));
+    } catch(e){ out.push({ sev:'خطأ', file:'sci9-papers.js', msg:'لا يُشغَّل في فحصِ الأرقام: ' + e.message }); }
+  }
+  if (total < 400)
+    out.push({ sev:'خطأ', file:F,
+      msg:'لم يُفحَص من أسئلةِ العلومِ إلّا ' + total + ' والمعروفُ أكثرُ من خمسِمئة — سقط التحميلُ فالفحصُ يمرُّ ولا يفحص' });
   return out;
 }
