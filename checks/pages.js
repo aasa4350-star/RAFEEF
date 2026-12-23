@@ -461,6 +461,7 @@ function run(){
   issues.push(...termLessonsPath());
   issues.push(...sciBankGrowPath());
   issues.push(...lg9BankGrowPath());
+  issues.push(...genCrashPath());
   issues.push(...guardNamesPath());
   issues.push(...reportChapPath());
   issues.push(...osamaReadPath());
@@ -18461,5 +18462,101 @@ function paceWhyPath(){
   if (!/\/تحصيلي\|STEP\/i\.test/.test(fs.readFileSync(PH, 'utf8')))
     out.push({ sev:'خطأ', file:'practice.html',
       msg:'بابُ القاعدةِ الأشدِّ (paceOn) تغيّر — فإمّا عمَّ أوراقَ الدروسِ وإمّا سقط عن ستيب' });
+  return out;
+}
+
+/* ═══ مولّدٌ ينهار في بعضِ السحبات — ٢٣ ديسمبرَ ٢٠٢٦ ══════════════════
+   طلبُ الأب: «امسح الرياضيات ولغتي مثل ما مسحت العلوم». ومن المسحِ
+   العميقِ (خمسُ مئةٍ وثلاثةٌ وعشرون مولّدًا × عشرين ألفَ سحبة) خرج عطبٌ
+   لم يكن يظهر في أيِّ فحص: **ثُقبٌ في مصفوفةِ بنك**.
+
+   فاصلةٌ زائدةٌ في جافاسكربت (`],,` أو فاصلةٌ وحدَها في سطر) لا تُخطئ
+   التحليل: تُخلّف خانةً فارغةً (`undefined`) في وسطِ المصفوفة. فإذا
+   سحبها المولّدُ رمى استثناءً، فسقط السؤالُ أو سقطت الورقة. وكان في
+   lughati9.html تسعةُ ثقوبٍ (٢٫٥٪ من سحباتِ تسعةِ بنوك) وفي
+   english8.html ثُقبان (٦٪ من سحبَتَي مولّدَين).
+
+   ولماذا لم يُمسَك قبلُ: الفحصُ الأقدمُ يبتلع الاستثناءَ بـ`continue`
+   ولا يُبلّغ إلّا عمّن يرمي في **كلِّ** محاولة؛ والثُّقبُ يُنقِص عدَّ
+   البنكِ الحقيقيَّ واحدًا بينما `length` يعدُّه، فمرَّ حارسُ الطولِ
+   أيضًا (بنكٌ فيه تسعٌ وثلاثون يُحسَب أربعين).
+
+   فهذا الحارسُ يعمل على كلِّ صفحةٍ فيها مولّدات:
+     · كلُّ مصفوفةٍ عامّةٍ فيها خانةٌ فارغة ⇐ خطأ (وهو أصلُ العطب).
+     · كلُّ دالّةٍ في مصفوفةِ دوالٍّ تُشغَّل، فإن رمت **Error** مرّةً
+       واحدةً فخطأ. ويُستثنى `throw 0` وحدَه: اصطلاحٌ مكتوبٌ في
+       math9.html يردُّ به المولّدُ توليدةً لا تصلح وgenN تُعيد السحب.
+   ويجمع الدوالَّ من كلِّ مصفوفةٍ عامّةٍ كلُّ عناصرِها دوالّ — لا من
+   أسماءٍ بعينها: مجموعاتُ لغتي («ALLG»، «IMLA2G») ومجموعاتُ الرياضيّات
+   («H1»، «V3») لم تكن في قائمةِ الأسماءِ الأقدمِ أصلًا.
+
+   ══ وحدُّه معلومٌ لا مكتوم ════════════════════════════════════════
+   قُيس بثلاثةِ تخريبات: فاصلةٌ زائدةٌ في lughati9 ⇐ أُمسِكت، وفاصلةٌ
+   وحدَها في english8 ⇐ أُمسِكت، ومولّدٌ ينهار في ٢٪ من سحباتِه ⇐
+   أُمسِك (٥ من ٣٠٠). وأمّا الانهيارُ النادرُ — كـgDomainRange الذي
+   كان ينهار تسعَ مرّاتٍ في عشرين ألفًا (٠٫٠٥٪) — فثلاثُ مئةِ سحبةٍ
+   لا تراه، وهو مقصود: الفحصُ يُشغَّل عند كلِّ نشرٍ فلا يُثقَل. ومن
+   أراد القاعَ شغّله هكذا:  CRASH_TRIALS=20000 node checks/run.js
+   وبه وُجِد ذلك العطبُ أصلًا. */
+function genCrashPath(){
+  const out = [];
+  const E = (f, m) => out.push({ sev:'خطأ', file:f, msg:m });
+  const N = +(process.env.CRASH_TRIALS || 300);
+  const files = fs.readdirSync(ROOT).filter(f => f.endsWith('.html')).sort();
+  let pages = 0, gens = 0;
+  for (const f of files){
+    const html = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    const { inline, srcs } = scripts(html);
+    if (!inline.length) continue;
+    const ctx = makeCtx();
+    for (const s of srcs){
+      const p = path.join(ROOT, s);
+      if (fs.existsSync(p)) { try { vm.runInContext(fs.readFileSync(p, 'utf8'), ctx); } catch(e){} }
+    }
+    for (const src of inline){ try { vm.runInContext(src, ctx); } catch(e){} }
+
+    /* الأسماءُ من المصدرِ لا من مفاتيحِ البيئة: ما أُعلن بـconst/let لا
+       يصير خاصّيةً على العالميّ، فلا تراه Object.keys. */
+    const declared = [...new Set([...inline.join('\n')
+      .matchAll(/\b(?:var|let|const)\s+([A-Za-z_$][\w$]*)\s*=\s*\[/g)].map(m => m[1]))];
+    const groups = [];
+    for (const k of declared){
+      let v; try { v = vm.runInContext(k, ctx); } catch(e){ continue; }
+      if (!Array.isArray(v) || !v.length) continue;
+      const holes = [];
+      for (let i = 0; i < v.length; i++) if (v[i] === undefined) holes.push(i);
+      if (holes.length)
+        E(f, 'مصفوفةُ ' + k + ' فيها خانةٌ فارغةٌ (فاصلةٌ زائدة) عند ' +
+             holes.join('، ') + ' — المولّدُ يرميها فيسقط السؤال، وطولُها يَعُدُّها');
+      if (v.every(x => typeof x === 'function')) groups.push([k, v]);
+    }
+    if (!groups.length) continue;
+    pages++;
+    const fns = new Map();
+    for (const [k, v] of groups) for (const fn of v) if (!fns.has(fn)) fns.set(fn, (fn.name || k));
+    for (const [fn, nm] of fns){
+      /* ═══ مولّدُ سؤالٍ لا كلُّ دالّةٍ في مصفوفة ══════════════════════
+         بعضُ المصفوفاتِ دوالُّ بَناءٍ لا توليد (تبني ورقةً كاملةً أو
+         تُحدِّث واجهة)، وتشغيلُها مئاتِ المرّاتِ يُطيل الفحصَ دقائقَ بلا
+         طائل. فتُجرَّب كلُّ دالّةٍ مرّةً: من أعاد مصفوفةً خياراتُها في
+         موضعِها الثاني فهو مولّدُ سؤالٍ ويُفحَص، وما سواه يُترَك. */
+      let shape = null;
+      try { shape = fn(); } catch(e){ shape = (e instanceof Error) ? 'ERR' : null; }
+      if (shape !== 'ERR' && !(Array.isArray(shape) && Array.isArray(shape[1]))) continue;
+      gens++;
+      let hit = 0, msg = null;
+      for (let r = 0; r < N; r++){
+        try { fn(); }
+        catch(e){
+          /* `throw 0` اصطلاحُ ردِّ توليدةٍ لا تصلح — وما سواه عطب */
+          if (!(e instanceof Error)) continue;
+          hit++; if (!msg) msg = String(e.message).slice(0, 70);
+        }
+      }
+      if (hit)
+        E(f, 'المولّدُ ' + nm + ' ينهار في ' + hit + ' من ' + N + ' سحبةً: ' + msg);
+    }
+  }
+  if (!pages) out.push({ sev:'تنبيه', file:'checks', msg:'لم تُجمَع مولّداتٌ للفحصِ العميق — تغيّر شكلُ المجموعات؟' });
   return out;
 }

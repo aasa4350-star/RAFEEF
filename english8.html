@@ -70,7 +70,7 @@ window.STUDY_TAG  = "en8";
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
   .locked{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 18px;text-align:center;color:var(--muted)}
 </style>
-<script src="build-check.js?v=7842881181" defer></script>
+<script src="build-check.js?v=21434c2754" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -576,7 +576,10 @@ function u4FreqPos(){
 var FREQEX = [
   { n:1, e:"once a week" }, { n:2, e:"twice a week" }, { n:3, e:"three times a week" },
   { n:4, e:"four times a month" }, { n:5, e:"five times a year" },
-,
+  /* كانت هنا فاصلةٌ وحدَها في سطرٍ خلّفت خانةً فارغة، فكان gp يسحبها
+     فيرمي u4FreqExpr استثناءً ويسقط السؤال — ٦٪ من السحبات. ومفتاحُ
+     المهارةِ هنا نصٌّ («u4fe:»+العبارة) لا رقمُ خانة، فحذفُها لا
+     يُزحزِح سجلًّا. ٢٣ ديسمبرَ ٢٠٢٦. */
   { n:1, e:"once a month" }, { n:2, e:"twice a month" }, { n:3, e:"three times a day" },
   { n:1, e:"once a day" },   { n:2, e:"twice a year" },  { n:4, e:"four times a week" },
   { n:5, e:"five times a month" }, { n:3, e:"three times a year" },
@@ -1040,7 +1043,7 @@ var WHEN8 = [
   { s:"I drink warm water _ I have a sore throat.", r:"when" },
   { s:"_ she feels tired, she goes to bed early.",  r:"When" },
   { s:"He stays at home _ he has a fever.",         r:"when" },
-,
+  /* فاصلةٌ وحدَها كانت هنا — انظر FREQEX أعلاه. ٢٣ ديسمبرَ ٢٠٢٦. */
   { s:"_ the weather is cold, I wear a coat.",      r:"When" },
   { s:"I call the doctor _ the pain is bad.",       r:"when" },
   { s:"_ he finishes his homework, he plays.",      r:"When" },
