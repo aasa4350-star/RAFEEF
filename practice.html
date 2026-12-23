@@ -84,7 +84,7 @@
 <!-- عزلُ العباراتِ الرياضيّةِ في نصٍّ عربيّ — نسخةٌ واحدةٌ للصفحتَين -->
 <script src="bidi-iso.js?v=8e5a5879"></script>
 <script src="void-rows.js?v=4e960ed4"></script>
-<script src="build-check.js?v=42fa0224d9" defer></script>
+<script src="build-check.js?v=50c9bb86da" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -2766,10 +2766,23 @@ function renderSet(id, items, intro, regen, label){
       if(per && Q.any){
         var mn = function(s){ return Math.round(s/60*10)/10; };
         box.innerHTML = '<div style="background:var(--bad-bg);border:1.5px solid var(--bad);color:var(--bad);border-radius:14px;padding:13px 15px;margin:10px 0;font-weight:800;line-height:1.9">'+
+          /* ═══ اعتراضُ حسن (٢٣ ديسمبرَ ٢٠٢٦): «كذاب — أنا جالس كثير» ═════
+             وكان محقًّا في الاعتراضِ لا في الرقم. فالرقمُ صحيح، لكنّ
+             الرسالةَ أعطته **سببًا غيرَ السببِ الذي أسقط الجولة**:
+             تفرّعت على `Q.slow` فعرضت معدّلَ الثواني، وبابُ البطءِ
+             وحدَه لا يُسقِط شيئًا (درجتُه ٨٣٪ فوق حدِّ الضعف). الذي
+             أسقطها بابُ `third`: اثنتان وستّون إجابةً من ثمانين تحت
+             ثلاثِ ثوانٍ في ورقةٍ محتواها سبعٌ وعشرون دقيقةَ قراءة.
+             فاعترض على حجّةٍ لم تكن حجّةً، وبحقّ.
+
+             وpace.js تتفرّع على `J.why` — فتفرّقت النسختان كما تفرّقتا
+             من قبلُ في بابِ `>= ceil(total/2)`. فصار المعيارُ واحدًا،
+             ويُعرَض الرقمانِ معًا حين يصدُقان ليُحاكَم الحكمُ لا يُصدَّق. */
           '⚠️ <b>هذي الجولة ما تُحسب لك.</b><br>'+
-          (Q.slow
-            ? 'حلّيت '+total+' سؤال في <b dir="ltr" style="unicode-bidi:isolate">'+T.dur+'</b> ثانية — <b dir="ltr" style="unicode-bidi:isolate">'+(Math.round(per*10)/10)+'</b> ثانية للسؤال.'
-            : '<b dir="ltr" style="unicode-bidi:isolate">'+T.fast+'</b> سؤالًا من '+total+' جاوبتها في أقلّ من ٣ ثوانٍ — ما قرأتها.')+
+          (Q.why === "burst"
+            ? '<b dir="ltr" style="unicode-bidi:isolate">'+T.fast+'</b> سؤالًا من '+total+' جاوبتها في أقلّ من ٣ ثوانٍ — ما قرأتها.'+
+              (Q.slow ? '<br><span style="font-weight:600">(ووقتُك كلُّه <b dir="ltr" style="unicode-bidi:isolate">'+T.dur+'</b> ثانية — <b dir="ltr" style="unicode-bidi:isolate">'+(Math.round(per*10)/10)+'</b> للسؤال، من ساعةِ ما فتحتَ الورقة لا من أوّلِ إجابة.)</span>' : '')
+            : 'حلّيت '+total+' سؤال في <b dir="ltr" style="unicode-bidi:isolate">'+T.dur+'</b> ثانية — <b dir="ltr" style="unicode-bidi:isolate">'+(Math.round(per*10)/10)+'</b> ثانية للسؤال.')+
           '<div style="font-weight:600;margin-top:6px">'+
           'والاختبار الحقيقي يعطيك <b>٧٥ ثانية</b> للسؤال. اللي تحت ٨ ثوانٍ يعني ما قرأت السؤال.'+
           (T.minSec ? ' ومحتوى هذي الورقة يحتاج <b dir="ltr" style="unicode-bidi:isolate">'+mn(T.minSec)+'</b> دقيقة قراءةً بتأنٍّ، وأعطيتها <b dir="ltr" style="unicode-bidi:isolate">'+mn(T.dur)+'</b>.' : '')+'</div>'+

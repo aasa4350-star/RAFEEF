@@ -446,6 +446,7 @@ function run(){
   issues.push(...optionTellPath());
   issues.push(...typedTellPath());
   issues.push(...factNumPath());
+  issues.push(...paceWhyPath());
   issues.push(...stepPlanPath());
   issues.push(...cleanVsOpenPath());
   issues.push(...sciPapersPath());
@@ -18379,5 +18380,86 @@ function factNumPath(){
   if (total < 400)
     out.push({ sev:'خطأ', file:F,
       msg:'لم يُفحَص من أسئلةِ العلومِ إلّا ' + total + ' والمعروفُ أكثرُ من خمسِمئة — سقط التحميلُ فالفحصُ يمرُّ ولا يفحص' });
+  return out;
+}
+
+/* ═══ سببُ الاستبعادِ المعروضُ هو السببُ الذي أسقط الجولة ═══════════
+   اعتراضُ حسن (٢٣ ديسمبرَ ٢٠٢٦) على ورقةِ ستيب: «كذاب — أنا جالس
+   كثير». وكان محقًّا في الاعتراضِ لا في الرقم:
+
+     ٨٠ سؤالًا · ٢٨٠ ثانية · ٦٢ إجابةً تحت ٣ ثوانٍ · ٦٦/٨٠ = ٨٣٪
+
+   بابُ البطءِ (slow) مفتوحٌ لكنّه لا يُسقِط وحدَه — درجتُه فوق حدِّ
+   الضعف. والذي أسقطها بابُ `third`: أكثرُ من ثلثِ الورقةِ تحت ثلاثِ
+   ثوانٍ في ورقةٍ محتواها سبعٌ وعشرون دقيقةَ قراءة. لكنّ الرسالةَ في
+   practice.html كانت تتفرّع على `Q.slow` فتعرض معدّلَ الثواني — أي
+   تحتجُّ بحجّةٍ ليست هي الحجّة. فاعترض الولدُ على ما لا يُحتَجُّ به،
+   وصدَق.
+
+   وpace.js تتفرّع على `J.why`. فتفرّقت النسختان — وهي ثالثُ مرّةٍ
+   تتفرّق فيها نسختا هذه القاعدة. فيُفحَص الأمران:
+   ١) أنّ الرسالةَ تتفرّع على `Q.why` لا على `Q.slow`.
+   ٢) وأنّ `quickness` نفسَها — تُشغَّل من pace.js — تُسمّي حالةَ حسنٍ
+      «burst» لا «fast». */
+function paceWhyPath(){
+  const out = [];
+  const PJ = path.join(ROOT, 'pace.js');
+  const PH = path.join(ROOT, 'practice.html');
+  if (!fs.existsSync(PJ) || !fs.existsSync(PH)) return out;
+
+  /* ١) المعيارُ في الرسالة */
+  const ph = fs.readFileSync(PH, 'utf8');
+  const i = ph.indexOf('هذي الجولة ما تُحسب لك');
+  if (i < 0) out.push({ sev:'خطأ', file:'practice.html',
+    msg:'لوحةُ الاستبعادِ غيرُ موجودة — فالجولةُ تُستبعَد بصمتٍ ولا يدري الولدُ لِمَ' });
+  else {
+    const blk = ph.slice(i, i + 1400);
+    if (!/Q\.why\s*===\s*"burst"/.test(blk))
+      out.push({ sev:'خطأ', file:'practice.html',
+        msg:'رسالةُ الاستبعادِ لا تتفرّع على «Q.why» — فتُعطي الولدَ سببًا غيرَ السببِ الذي أسقط جولتَه (اعتراضُ حسن ٢٣ ديسمبر)' });
+    if (/\(\s*Q\.slow\s*$|\(\s*Q\.slow\s*\n\s*\?/.test(blk))
+      out.push({ sev:'خطأ', file:'practice.html',
+        msg:'رسالةُ الاستبعادِ عادت تتفرّع على «Q.slow» — وبابُ البطءِ وحدَه لا يُسقِط جولةً درجتُها فوق الحدّ' });
+  }
+
+  /* ٢) والقاعدةُ نفسُها تُشغَّل لا تُقرَأ */
+  const box = { window:{} };
+  vm.createContext(box);
+  try { vm.runInContext(fs.readFileSync(PJ, 'utf8'), box); } catch(e){
+    out.push({ sev:'خطأ', file:'pace.js', msg:'لا يُشغَّل: ' + e.message }); return out; }
+  const P = box.window.PACE || box.PACE;
+  if (!P || typeof P.quickness !== 'function'){
+    out.push({ sev:'خطأ', file:'pace.js', msg:'PACE.quickness غيرُ مكشوفة — فالقاعدةُ لا تُفحَص' }); return out; }
+
+  /* حالةُ حسنٍ بعينِها، بأرقامِ صفِّه المحفوظ */
+  const H = P.quickness({ dur:280, total:80, fast:62, correct:66, minSec:1644 });
+  if (H.weak) out.push({ sev:'خطأ', file:'pace.js',
+    msg:'٦٦ من ٨٠ (٨٣٪) تُحسب ضعيفةً — فحدُّ الضعفِ انقلب' });
+  if (!H.third) out.push({ sev:'خطأ', file:'pace.js',
+    msg:'٦٢ إجابةً تحت ٣ ثوانٍ من ٨٠ في ورقةِ ٢٧ دقيقةً لا تفتح بابَ «third» — فالورقةُ المرميّةُ تمرّ' });
+  if (H.why !== 'burst') out.push({ sev:'خطأ', file:'pace.js',
+    msg:'سببُ استبعادِ حالةِ حسنٍ يخرج «' + H.why + '» والمنتظَرُ «burst» — فالرسالةُ ستحتجُّ بالمعدّلِ لا بعددِ النقرات' });
+  if (!H.any) out.push({ sev:'خطأ', file:'pace.js', msg:'حالةُ حسنٍ لا تُستبعَد أصلًا' });
+
+  /* ═══ وخطُّ الأبِ الأحمر (٧ أكتوبرَ ٢٠٢٦) ═══════════════════════════
+     «١٣/١٣ في ٤٧ ثانية — ما تُحسب لك» أرسلها وقال: «شِلّ الخاصّية منهم
+     كلّهم ما عدا فهد». فالسريعُ الصحيحُ في صفحاتِ الدروسِ يُحسب.
+
+     ⚠️ ولا يُفحَص هذا بـ`any`: `any` يعني أنّ بابًا مفتوحٌ لا أنّ
+     الجولةَ سقطت — جرّبتُه أوّلَ مرّةٍ فصاح بلا عطب. الحكمُ في
+     `judge`، وهي التي تحكم في صفحاتِ الدروس. وأمّا practice.html
+     فقاعدتُها أشدُّ عمدًا (ستيب والتحصيليّ: ورقةٌ طويلةٌ فيها قراءة)،
+     وبابُها مكتوبٌ في paceOn. */
+  const R = P.judge(47, 13, 13, 13);
+  if (!R.trusted) out.push({ sev:'خطأ', file:'pace.js',
+    msg:'«١٣/١٣ في ٤٧ ثانية» تُستبعَد في صفحاتِ الدروس — وهو عينُ ما رفضه الأبُ في ٧ أكتوبر' });
+  /* وضعيفٌ سريعٌ يسقط: ٦ من ١٢ في ٣٠ ثانية */
+  const W = P.judge(30, 12, 0, 6);
+  if (W.trusted) out.push({ sev:'خطأ', file:'pace.js',
+    msg:'جولةٌ ٥٠٪ في ٢٫٥ ثانيةٍ للسؤال تُحسب — فبابُ البطءِ انغلق' });
+  /* والقاعدةُ الأشدُّ محصورةٌ في ستيبَ والتحصيليِّ لا تعمّ صفحاتِ الدروس */
+  if (!/\/تحصيلي\|STEP\/i\.test/.test(fs.readFileSync(PH, 'utf8')))
+    out.push({ sev:'خطأ', file:'practice.html',
+      msg:'بابُ القاعدةِ الأشدِّ (paceOn) تغيّر — فإمّا عمَّ أوراقَ الدروسِ وإمّا سقط عن ستيب' });
   return out;
 }
