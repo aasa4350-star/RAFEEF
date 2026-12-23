@@ -79,7 +79,7 @@
   @keyframes sp{to{transform:rotate(360deg)}}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:28px}
 </style>
-<script src="build-check.js?v=5af5d517a2" defer></script>
+<script src="build-check.js?v=fbac5b4286" defer></script>
 </head>
 <body>
 <div class="wrap"><div id="app"></div><div id="report"></div><footer id="foot"></footer></div>
@@ -301,6 +301,17 @@ var head = ''+
     '<p class="sub">اختر المادة الي تبي تتدرّب عليها</p>'+
     '<div class="big" id="hpct"><small>… جارٍ تحميل نتيجتك</small></div>'+
   '</header>'+
+  /* ═══ موضعُ الخطّةِ: بين التحيّةِ والبطاقات — ٢٣ ديسمبرَ ٢٠٢٦ ═════════
+     بلاغ الأب: «دخلت صفحة حسن ماحصلت خطته قدامه». وقِيس فكان صادقًا:
+     بطاقةُ الخطّةِ كانت البطاقةَ التاسعةَ داخلَ «نتيجتك وتقريرك» على
+     بُعدِ ٧٢٥٢ بكسلًا — تسعُ شاشاتِ جوّالٍ من الأعلى في صفحةٍ طولُها
+     سبعٌ وثلاثون شاشة، بين «القسم العلاجي» و«القواعد المركّزة». وهي
+     أوّلُ ما يحتاجه في ثمانيةِ أيّامٍ باقية، فصارت أوّلَ ما يرى.
+     وتُملأ ريثما يصل التقريرُ بسطرِ انتظارٍ لا بفراغ: الفراغُ يُقرأ
+     «ما فيه خطّة» وهو كذب — التقريرُ يستغرق ثماني ثوانٍ في القياس. */
+  '<div id="plan"><div class="card" style="border-right:4px solid var(--line)">'+
+    '<span class="spin"></span> <span style="color:var(--muted)">جارٍ تحميلُ خطّتِك…</span>'+
+  '</div></div>'+
   '<div class="grid">';
 list.forEach(function(s){
   var cls = 'tile'+(s.hero?' hero':'')+(s.wide?' wide':'');
@@ -772,14 +783,20 @@ async function loadReport(){
 
        ⚠️ وليست هي اختبارَ ستيب: ذاك موعدُه آخرُ ومعه بطاقتُه تحتَها. */
     (function(){
-      if(!window.ExamPlan) return;
+      /* والموضعُ يُفرَّغ على كلِّ مخرجٍ من هذه الكتلة: سطرُ الانتظارِ
+         «جارٍ تحميلُ خطّتِك…» لو بقي بلا خطّةٍ صار كذبةً دائمةً أمامه
+         (فهدٌ لا خطّةَ له أصلًا، ومن مضى موعدُه كذلك). */
+      var slot = document.getElementById("plan");
+      function put(x){ if(slot) slot.innerHTML = x; else html += x; }
+      function none(){ put(""); }
+      if(!window.ExamPlan){ none(); return; }
       /* واسمُ الدرسِ يُهرَّب: مصدرُه صفٌّ في القاعدةِ لا نصٌّ في الصفحة،
          وهذه الصفحةُ ليس فيها esc أصلًا — فكان النداءُ يرمي. */
       function esc(x){ return String(x == null ? "" : x)
         .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
       var R = ExamPlan.build(practice, who, name);
       var n = R.days;
-      if(n === null || n <= 0) return;
+      if(n === null || n <= 0){ none(); return; }
       var col = n <= 7 ? "var(--bad)" : n <= 14 ? "var(--warn)" : "var(--good)";
       var dayTxt = (n===1?'يوم':n===2?'يومان':n<=10?'أيّام':'يومًا');
       var h = '<div class="card" style="border-right:4px solid '+col+'">'+
@@ -790,7 +807,7 @@ async function loadReport(){
         ((ExamPlan.dateOf && ExamPlan.dateOf(who)) || ExamPlan.date)+'</span>';
       if(!R.plan.length){
         h += ' · وما عندي أوراقٌ من موادِّك لأبني عليها خطّة — افتح أيَّ مادّةٍ وابدأ.</div></div>';
-        html += h; return;
+        put(h); return;
       }
       h += ' · وهذه خطّتُك من أوراقِك أنت: الأضعفُ والأبردُ أوّلًا.</div>';
       /* ═══ جرعةُ اليومِ المثبَّتة — ٢٢ ديسمبرَ ٢٠٢٦ ═════════════════════
@@ -853,7 +870,7 @@ async function loadReport(){
                 (x.fresh?' 🆕':'')+(x.pct!==null?' ('+x.pct+'%)':'');
             }).join('  ·  ')+'</li>';
           }).join("")+'</ul></details>';
-      html += h + '</div>';
+      put(h + '</div>');
     })();
     /* ═══ ⏳ كم بقي على الاختبار — ١٩ ديسمبرَ ٢٠٢٦ ════════════════════
        قال الأبُ التاريخَ بعينِه: فهدٌ ١٠ يناير وحسنٌ ٢٥ يناير. والرقمُ
