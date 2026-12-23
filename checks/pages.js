@@ -443,6 +443,7 @@ function run(){
   issues.push(...examPlanPath());
   issues.push(...doseDatedPath());
   issues.push(...planTopPath());
+  issues.push(...optionTellPath());
   issues.push(...stepPlanPath());
   issues.push(...cleanVsOpenPath());
   issues.push(...sciPapersPath());
@@ -18164,5 +18165,74 @@ function planTopPath(){
       E('في كتلةِ الخطّةِ ' + bare.length + ' مخرجًا لا يُفرِّغ الموضعَ («' +
         bare[0].trim().slice(0, 44) + '») — فيبقى «جارٍ تحميلُ خطّتِك…» أمامَه أبدًا');
   }
+  return out;
+}
+
+/* ═══ خياراتٌ تدلُّ على الجوابِ بلا حساب ═════════════════════════════
+   بلاغ الأب (٢٣ ديسمبرَ ٢٠٢٦) على سؤالِ «٥-٢ الحلُّ بالتعويض»: «حسن
+   يشوف الخيارين نفس بعض، يعرف إن الحل واحد منهن». وقِيس على ٦٠٠ سؤالٍ
+   مولَّد: ١٠٠٪ منها تُحَلُّ إلى خيارَين **بلا حسابٍ البتّة**، لأنّ
+   مشتِّتًا كان دائمًا مقلوبَ الصحيحِ (فيتكرّر رقماه وحدَهما) ومشتِّتًا
+   آخرَ لا يحفظ مجموعَ القطع (فيُحذَف بجمعٍ بسيط). فدرسُ التعويضِ كان
+   يُجتاز بالفراسة.
+
+   ويُشغَّل المولّدُ من الصفحةِ نفسِها مئاتِ المرّات ويُفحَص ما يُخرِج:
+   ١) أربعةُ خيارات، ومجموعُ كلِّ زوجٍ هو مجموعُ القطع — فلا يُحذَف
+      خيارٌ إلّا بمعادلةِ المبيعات.
+   ٢) ولا زوجَ أرقامٍ يتفرَّد بالتكرار: إن كان المقلوبُ موجودًا فلزوجٍ
+      خاطئٍ مقلوبُه أيضًا، وإلّا دلَّ التكرارُ على الجواب.
+   ٣) وواحدٌ لا غيرُ يُرضي معادلةَ المبيعات، وهو الموسومُ صحيحًا. */
+function optionTellPath(){
+  const out = [];
+  const F = 'math9.html';
+  const E = m => out.push({ sev:'خطأ', file:F, msg:m });
+  const html = fs.readFileSync(path.join(ROOT, F), 'utf8');
+  const ctx = makeCtx();
+  const { inline, srcs } = scripts(html);
+  for (const s of srcs){
+    const q = path.join(ROOT, s);
+    if (fs.existsSync(q)) { try { vm.runInContext(fs.readFileSync(q, 'utf8'), ctx); } catch(e){} }
+  }
+  for (const src of inline){ try { vm.runInContext(src, ctx); } catch(e){} }
+  const gen = ctx.g52WordSub;
+  if (typeof gen !== 'function'){ E('مولّدُ «٥-٢ موقفٌ حياتيّ» لا يُشغَّل — فلا يُفحَص'); return out; }
+
+  /* ⚠️ وفاصلةُ الآلافِ تُنزَع قبل القراءة: «1,485» تُقرَأ عددَين لو
+     تُرِكت، فظهر في أوّلِ تشغيلٍ أنّ ٢٠٦ أسئلةٍ «بلا جواب» وهي سليمة —
+     والعيبُ في المسطرةِ لا في المقيس. والفاصلةُ العربيّةُ «،» تبقى:
+     هي التي تفصل عددَي الزوج. */
+  const plain = x => String(x).replace(/<[^>]*>/g, '')
+    .replace(/[−–—]/g, '-').replace(/,/g, '').replace(/&nbsp;|\u00a0/g, ' ');
+  const nums = x => (plain(x).match(/-?\d+/g) || []).map(Number);
+  let n = 0, bad4 = 0, badSum = 0, tell = 0, badRev = 0,多 = 0;
+  for (let i = 0; i < 4000 && n < 400; i++){
+    let q = null;
+    try { q = gen(); } catch(e){ E('المولّدُ يرمي: ' + String(e.message).slice(0, 50)); return out; }
+    if (!q) continue;
+    n++;
+    const st = nums(q[0]);
+    if (st.length < 4){ E('نصُّ السؤالِ لا يُقرَأ منه المجموعُ والسعران والمبيعات'); return out; }
+    const total = st[0], p1 = st[1], p2 = st[2], rev = st[3];
+    const opts = (q[1] || []).map(nums);
+    if (opts.length !== 4 || opts.some(x => x.length !== 2)){ bad4++; continue; }
+    if (opts.some(x => x[0] + x[1] !== total)) badSum++;
+    /* ولا زوجَ أرقامٍ يتفرَّد بالتكرار */
+    const key = x => [x[0], x[1]].sort((a, b) => a - b).join(',');
+    const cnt = {};
+    opts.forEach(x => { cnt[key(x)] = (cnt[key(x)] || 0) + 1; });
+    const vals = Object.keys(cnt).map(k => cnt[k]);
+    if (new Set(vals).size > 1) tell++;
+    /* وواحدٌ لا غيرُ يُرضي معادلةَ المبيعات، وهو الموسوم */
+    const fit = opts.filter(x => p1 * x[0] + p2 * x[1] === rev);
+    if (fit.length !== 1) 多++;
+    const right = opts[q[2]];
+    if (!right || p1 * right[0] + p2 * right[1] !== rev) badRev++;
+  }
+  if (n < 200) E('لم يُولَّد من «٥-٢ موقفٌ حياتيّ» إلّا ' + n + ' سؤالًا — فلا يُوثَق بهذا الفحص');
+  if (bad4)  E('في ' + bad4 + ' من ' + n + ' سؤالًا الخياراتُ ليست أربعةَ أزواج');
+  if (badSum) E('في ' + badSum + ' من ' + n + ' سؤالًا خيارٌ مجموعُه غيرُ مجموعِ القطع — يُحذَف بجمعٍ بلا تعويض');
+  if (tell)  E('في ' + tell + ' من ' + n + ' سؤالًا زوجُ أرقامٍ يتفرَّد بالتكرار — فيُعرَف الجوابُ بلا حساب (بلاغُ الأبِ ٢٣ ديسمبر)');
+  if (多)    E('في ' + 多 + ' من ' + n + ' سؤالًا عددُ ما يُرضي معادلةَ المبيعاتِ ليس واحدًا — فالسؤالُ بلا جوابٍ أو بجوابَين');
+  if (badRev) E('في ' + badRev + ' من ' + n + ' سؤالًا الخيارُ الموسومُ صحيحًا لا يُرضي معادلةَ المبيعات');
   return out;
 }
