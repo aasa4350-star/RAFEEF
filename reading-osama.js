@@ -39,7 +39,7 @@ window.READING_OSAMA = {
  [["What did Sami want to learn?",["to ride a bicycle","to swim in the sea","to cook"],0],
   ["What happened on the first day?",["he fell twice","he rode to the shop","he won a race"],0],
   ["Who encouraged him to keep trying?",["his sister","his teacher","his neighbour"],0],
-  ["What is the main idea of the story?",["learning something new takes practice and patience","bicycles are dangerous","sisters are always right about everything they say"],0]]],
+  ["What is the main idea of the story?",["learning something new takes practice and patience","bicycles are dangerous","sisters are right about everything they say"],0]]],
 
 ["The honey bee is a very busy insect. A single bee visits about two thousand flowers in one day, but it makes only a small drop of honey in its whole life. Bees live together in a hive, and each bee has a job. Some clean the hive, some guard the door, and some fly out to find flowers. When a bee finds a good field, it returns and dances in the air to tell the others where to go.",
  [["How many flowers does one bee visit in a day?",["about two thousand","about ten","about one million"],0],
@@ -69,7 +69,7 @@ window.READING_OSAMA = {
  [["What does the grandfather keep in his pocket?",["a small notebook","a radio","a hammer"],0],
   ["How long has he been doing this?",["forty years","four years","four months"],0],
   ["What was on the page from 1990?",["how to fix a broken chair","a shopping list for the market","a map"],0],
-  ["What did the grandfather believe?",["writing a thing once is better than reading it ten times","notebooks are expensive and should always be used with great care","chairs break easily"],0]]],
+  ["What did the grandfather believe?",["writing a thing once is better than reading it ten times","notebooks are expensive and should be used with great care","chairs break easily"],0]]],
 
 ["A ship is made of heavy steel, so why does it float? The answer is shape. A ball of steel sinks because it pushes very little water away. But a ship is wide and hollow, so it pushes a great amount of water to the side. The water pushes back, and that push holds the ship up. You can try this at home: a small piece of clay sinks, but if you press the same clay into the shape of a bowl, it will float.",
  [["What is a ship made of?",["heavy steel","light wood only","paper"],0],
@@ -132,7 +132,7 @@ window.READING_OSAMA = {
  [["ماذا يحدث للماء حين يتبخر؟",["يصعد ثم يبرد فيصير سحابا","يختفي نهائيا ولا يعود أبدا","يصير ملحا"],0],
   ["إلى أين يرجع ماء الأنهار؟",["إلى البحر","إلى السحاب مباشرة","إلى باطن الأرض فقط"],0],
   ["هل تتوقف هذه الدورة؟",["لا تتوقف أبدا","تتوقف في الشتاء","تتوقف كل مئة سنة"],0],
-  ["لماذا يضر تلويث نهر واحد؟",["لأن أثره يصل إلى أماكن بعيدة","لأن النهر صغير قليل الماء دائما","لأن الماء قليل"],0]]],
+  ["لماذا يضر تلويث نهر واحد؟",["لأن أثره يصل إلى أماكن بعيدة","لأن النهر صغير قليل الماء جدا","لأن الماء قليل"],0]]],
 
 ["في أول يوم من الاختبارات نسي فهد قلمه في البيت. فنظر حوله فإذا زميله معه قلمان، فأعطاه واحدا بلا أن يسأله. وبعد شهرين نسي ذلك الزميل دفتره، فأعطاه فهد دفترا جديدا من حقيبته. قال له الزميل: أنا أعطيتك قلما وأنت أعطيتني دفترا. فقال فهد: أنت لم تعطني قلما، أنت علمتني ما أفعل حين ينسى أحد شيئا.",
  [["ماذا نسي فهد في أول يوم؟",["قلمه","دفتره","حقيبته"],0],

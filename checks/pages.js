@@ -467,6 +467,7 @@ function run(){
   issues.push(...readLongPath());
   issues.push(...deepLongPath());
   issues.push(...cmpBalancePath());
+  issues.push(...absTellPath());
   issues.push(...guardNamesPath());
   issues.push(...reportChapPath());
   issues.push(...osamaReadPath());
@@ -18982,5 +18983,89 @@ function cmpBalancePath(){
     out.push({ sev:'خطأ', file:F, msg:'موضعُ جوابِ المقارنةِ مائل: ' +
       off.map(([i, x]) => AR[i] + ' ' + x.toFixed(1) + '٪').join(' · ') +
       ' — والمدى ١٨–٣٢٪ (' + n + ' مقارنةً في ' + PAPERS + ' ورقة). «اختر الثانية» تكفي للإجابة' });
+  return out;
+}
+
+/* ═══ والمطلقاتُ: حيلةٌ رابعةٌ تُحرَس ═══════════════════════════════
+   «الخيارُ الذي فيه دائمًا أو أبدًا أو مطلقًا غالبًا غلط» — حيلةٌ
+   معروفةٌ في كتبِ الاختبارات، وقِيست في الموقعِ في ٢٥ ديسمبرَ ٢٠٢٦
+   فإذا هي قائمة: من ثمانيةِ آلافٍ وخمسين سؤالًا كان في ٢٩٢ سؤالًا
+   مطلقٌ واحدٌ في مشتّتٍ ولا مطلقَ في صوابِه — فمن حذف الخيارَ المطلقَ
+   بلا قراءةٍ ربح. وأكثرُها من يدي: مسحُ الطولِ أمسِ أطال المشتّتاتِ
+   بـ«always» و«أبدًا» و«البتّة»، فصار العلاجُ داءً من وجهٍ آخر.
+
+   فأُصلِحت كلُّها إلى واحدٍ: يُعاد تأليفُ المشتّتِ فيصير خطؤه في
+   معناه لا في لفظِ الإطلاق، ويبقى طولُه في حدِّه فلا تعود حيلةُ
+   الطول. والمقياسُ هنا على الدعاوى لا على كلمةٍ مفردة: خيارٌ من
+   كلمتَين («must» في سؤالِ أفعالٍ ناقصة) ليس دعوى مطلقة، فلا يُعَدّ.
+
+   ⚠️ والواحدُ الباقي مقصود: سؤالُ «Relative Clauses» صوابُه «neither
+   of whom» ومشتّتُه «none of whom» — والفرقُ بينهما هو الدرسُ نفسُه،
+   فحذفُ «none» منه يمحو السؤال.                                      */
+function absTellPath(){
+  const out = [];
+  const CAP = { 'practice.html':1, 'reading.html':0, 'kangaroo.html':0, 'science9.html':0,
+                'lughati9.html':0, 'lughati8.html':0, 'bio10.html':0, 'license.html':0,
+                'khitaba.html':0, 'science8.html':0, 'chem10.html':0, 'islamic5.html':0 };
+  const P = s => String(s == null ? '' : s).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  const W = s => P(s).split(' ').filter(Boolean).length;
+  const norm = s => P(s).replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا')
+    .replace(/ة/g, 'ه').replace(/ى/g, 'ي').toLowerCase()
+    .replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).filter(x => x.length > 2);
+  const AR = ['دائما', 'ابدا', 'مطلقا', 'البته', 'مستحيل'];
+  const EN = ['always', 'never', 'none', 'impossible'];
+  const abs = o => { const w = norm(o);
+    return w.some(x => AR.indexOf(x) >= 0) || EN.some(e => new RegExp('\\b' + e + '\\b', 'i').test(P(o))); };
+  const isQ = q => Array.isArray(q) && typeof q[0] === 'string' && Array.isArray(q[1]) &&
+    q[1].length >= 3 && q[1].every(x => typeof x === 'string');
+  for (const f of Object.keys(CAP)){
+    const p = path.join(ROOT, f);
+    if (!fs.existsSync(p)){ out.push({ sev:'تنبيه', file:'checks', msg:'صفحةُ '+f+' في حارسِ المطلقاتِ وليست في المستودع' }); continue; }
+    const html = fs.readFileSync(p, 'utf8');
+    const { inline, srcs } = scripts(html);
+    const ctx = makeCtx('hasan');
+    for (const s of srcs){
+      const sp = path.join(ROOT, s.replace(/\?.*$/, ''));
+      if (fs.existsSync(sp)) { try { vm.runInContext(fs.readFileSync(sp, 'utf8'), ctx); } catch(e){} }
+    }
+    for (const src of inline){ try { vm.runInContext(src, ctx); } catch(e){} }
+    let tot = 0, hit = 0, worstQ = '', seen = new Set();
+    const walk = (v, d) => {
+      if (d > 6 || v == null) return;
+      if (isQ(v)){
+        const k = P(v[0]) + '|' + P(v[1][0]);
+        if (seen.has(k)) return;
+        seen.add(k);
+        const a = (typeof v[2] === 'number' ? v[2] : 0);
+        if (a >= v[1].length) return;
+        tot++;
+        if (v[1].some(x => W(x) < 3)) return;
+        const fl = v[1].map(abs);
+        if (fl.filter(Boolean).length !== 1 || fl[a]) return;
+        hit++; if (!worstQ) worstQ = P(v[0]).slice(0, 48) + ' ⚑ ' + P(v[1][fl.indexOf(true)]).slice(0, 40);
+        return;
+      }
+      if (Array.isArray(v)){ for (const x of v) walk(x, d + 1); return; }
+      if (typeof v === 'object'){
+        for (const k of Object.keys(v)){
+          let x; try { x = v[k]; } catch(e){ continue; }
+          if (x && typeof x === 'object') walk(x, d + 1);
+        }
+      }
+    };
+    const skip = new Set(['window','self','globalThis','document','localStorage','location','navigator','top','parent','frames']);
+    for (const k of Object.keys(ctx)){
+      if (skip.has(k)) continue;
+      let v; try { v = ctx[k]; } catch(e){ continue; }
+      if (v && typeof v === 'object') walk(v, 0);
+    }
+    if (!tot){ out.push({ sev:'تنبيه', file:f, msg:'حارسُ المطلقاتِ لم يقرأ سؤالًا واحدًا في '+f }); continue; }
+    if (hit > CAP[f])
+      out.push({ sev:'خطأ', file:f, msg:'مطلقٌ واحدٌ في مشتّتٍ ولا مطلقَ في الصواب: '+hit+' من '+tot+
+        ' — والمجمَّدُ '+CAP[f]+'. «احذف الخيارَ المطلق» تكفي للإجابة. أوّلُها: '+worstQ });
+    else if (hit < CAP[f])
+      out.push({ sev:'تنبيه', file:f, msg:'المطلقاتُ في '+f+' نزلت إلى '+hit+' من '+CAP[f]+
+        ' — يُحدَّث الرقمُ المجمَّدُ في absTellPath' });
+  }
   return out;
 }

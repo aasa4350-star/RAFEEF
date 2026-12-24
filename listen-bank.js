@@ -440,7 +440,7 @@ S("Excuse me, I am looking for the city library. Walk straight to the end of thi
    "‏opposite the post office — مقابلَ مكتبِ البريد."]]);
 
 S("I am afraid your parcel has not arrived yet. According to our system it left the warehouse on Monday and is now in the city, but the driver could not find your address. Could you confirm the building number for me?",
- [["What is the problem with the parcel?",["The driver could not find the address","It was never sent","It was damaged","It went to another city by mistake"],
+ [["What is the problem with the parcel?",["The driver could not find the address","It was sent to another branch","It was damaged","It went to another city by mistake"],
    "‏the driver could not find your address. — السائقُ لم يجد العنوان."],
   ["What does the speaker ask for?",["The building number","A new address","Payment","A signature at the end of the form"],
    "قال: confirm the building number."]]);
@@ -608,7 +608,7 @@ S("Excuse me, is this seat taken? I have a ticket for seat fourteen but someone 
    "‏one of us has yesterday's date. — يُرجّح أنّ إحدى التذكرتَين بتاريخِ أمس."]]);
 
 S("The shop opens at nine, but deliveries arrive at seven, so somebody must be here early. We take turns: one week each. If you cannot come on your week, swap with someone and tell me, and do not simply leave the door locked.",
- [["How is the early duty arranged?",["Each person takes a week in turn","The manager always comes in early by himself","Nobody comes early","Two people come together"],
+ [["How is the early duty arranged?",["Each person takes a week in turn","The manager comes in early by himself","Nobody comes early","Two people come together"],
    "‏We take turns: one week each. — بالتناوبِ أسبوعًا لكلِّ واحد."],
   ["What must someone do if they cannot come?",["Swap and tell the speaker","Stay at home","Call the delivery driver","Open the shop late"],
    "‏swap with someone and tell me. — يُبادِل غيرَه ويُخبِر المسؤول."]]);
@@ -1130,7 +1130,7 @@ S("The results will be published on the website on Sunday at noon, not in the bu
 S("Anyone who misses more than a quarter of the classes cannot sit the final exam, whatever his marks are. Medical absence does not count against you, but the paper from the clinic must reach the office within a week.",
  [["What stops a student sitting the exam?",["Missing more than a quarter of the classes","Low marks in the homework through the term","Arriving late once","Missing one class"],
    "‏misses more than a quarter of the classes cannot sit the final exam."],
-  ["What is said about medical absence?",["It does not count if the paper arrives within a week","It is never accepted","It needs no paper","It counts just like any other absence whatever the paper says"],
+  ["What is said about medical absence?",["It does not count if the paper arrives within a week","It is rarely accepted","It needs no paper","It counts just like any other absence whatever the paper says"],
    "‏Medical absence does not count against you, but the paper … within a week."]]);
 
 S("The lecture is at eight, but the hall is locked until ten to eight. Please wait in the corridor and do not knock on the door; another group is finishing a test inside and the noise disturbs them.",

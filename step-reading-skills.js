@@ -93,7 +93,7 @@
     ["within",       "inside",                   "outside",            "beyond",             "against"],
     ["faster",       "more quickly",             "more slowly",        "more loudly",        "more rarely"],
     ["expected",     "anticipated",              "forbidden",          "ignored",            "refused"],
-    ["several",      "more than two but not many", "exactly two and no more", "none at all in any case", "every one without exception"],
+    ["several",      "more than two but not many", "exactly two and no more", "not a single one of them", "every one without exception"],
     ["enough",       "sufficient",               "extra",              "missing",            "double"],
     ["wrong",        "incorrect",                "unusual",            "sudden",             "costly"],
     ["effect",       "a result",                 "a cause",            "a reason",           "a plan"],

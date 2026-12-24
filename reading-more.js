@@ -247,16 +247,16 @@
 
 ["My grandfather's watch stopped on the day he died, and the family treated this as a sign. My aunt kept it in a drawer and would not have it repaired. Years later I took it to a watchmaker, who opened the back, looked for a moment and said that the mainspring had simply run down: a mechanical watch must be wound, and nobody had wound it since. He offered to start it again. I asked him to wait, and I sat in his shop for ten minutes thinking about it. Then I said yes. It has kept good time for three years now, and the story has lost nothing: it is still the watch that stopped, and we are the ones who stopped winding it.",
  [["What did the family treat the stopped watch as?",["a sign","a fault","a joke","a warning"],0],
-  ["What had actually happened to the watch?",["its mainspring had run down","it was broken in a fall","it was never working","its glass had cracked"],0],
+  ["What had actually happened to the watch?",["its mainspring had run down","it was broken in a fall","it was working too fast","its glass had cracked"],0],
   ["Who had wound the watch after the grandfather died?",["nobody","the aunt","the watchmaker","the writer, once a year"],0],
   ["What did the writer do before answering?",["sat and thought for ten minutes","asked the aunt about the answer","left the shop","telephoned his family"],0],
-  ["What does the writer conclude?",["the story survives the explanation","the watchmaker was wrong","the watch should have stayed stopped","signs should never be believed"],0]]],
+  ["What does the writer conclude?",["the story survives the explanation","the watchmaker was wrong","the watch should have stayed stopped","signs should rarely be believed"],0]]],
 
 ["In the exam I read the question as asking which statement was true. It asked which was not true. I answered it carefully, completely and wrongly, and I lost six marks on a question whose content I knew well. Afterwards our teacher said something I have not forgotten: she said that she could teach us the chemistry, but she could not take the exam with us, and that half the marks lost in her subject were lost before any chemistry was needed. Now I read every question twice and underline the small words before I write anything at all, and I feel slightly foolish doing it in front of the others, which is a very cheap price to pay for six marks.",
  [["What did the question actually ask?",["which statement was not true","which statement was true","which statement was longest","which statement was clearest"],0],
   ["How many marks did the writer lose?",["six","two","sixteen","ten"],0],
-  ["Did the writer know the content?",["yes, she knew it well","no, she had not studied","only part of it","she had never seen it"],0],
-  ["What did the teacher say about lost marks?",["half of them are lost before any chemistry is needed","they cannot be avoided","they all come from the hard questions at the end","they are always given back"],0],
+  ["Did the writer know the content?",["yes, she knew it well","no, she had not studied","only part of it","she had seen it once"],0],
+  ["What did the teacher say about lost marks?",["half of them are lost before any chemistry is needed","they cannot be avoided","they all come from the hard questions at the end","they are usually given back"],0],
   ["What does the writer do now?",["reads each question twice and underlines small words","answers quickly","leaves hard questions","asks the teacher about the words during the exam"],0]]],
 
 ["Our bus leaves the stop at exactly half past six, and the driver has never waited for anybody. One morning a girl from the year below was running down the hill, perhaps forty metres away, with her bag open and papers falling out of it. The driver watched her in the mirror. Then he switched off the engine. Nobody on the bus said a word. She arrived, breathing hard, and picked up what she had dropped with the help of two boys who had got off the bus for her. We left three minutes late and we arrived on time anyway, because he had those three minutes in hand all along and had simply never spent them before.",
@@ -283,7 +283,7 @@
   ["ماذا تقيس اليد في الحقيقة؟",["سرعة خروج الحرارة منها","درجة الحرارة في الغرفة","وزن الشيء"],0],
   ["لماذا يبدو الخشب أدفأ؟",["لأنه ناقل رديء للحرارة","لأنه يخزن الحرارة","لأنه أخف"],0],
   ["ماذا يرينا ميزان الحرارة على المقعدين؟",["رقما واحدا","رقمين مختلفين","لا شيء"],0],
-  ["ما الفكرة الرئيسة؟",["اللمس يقيس انتقال الحرارة لا درجتها","الحديد بارد دائما في كل وقت","الموازين لا تصدق"],0]]],
+  ["ما الفكرة الرئيسة؟",["اللمس يقيس انتقال الحرارة لا درجتها","الحديد بارد في كل الفصول","الموازين لا تصدق"],0]]],
 
 ["تبلغ حرارة الصحراء نحو خمس وأربعين درجة ظهرا، ثم تقارب الصفر قبل الفجر، وهذا الفرق لا تعرفه مدينة ساحلية.\n\nوسببه أمران: بخار الماء، فالهواء الرطب يمسك الحرارة قرب الأرض كاللحاف ويطلقها في الليل رويدا، وهواء الصحراء جاف فتصعد حرارة النهار بعد الغروب بساعات.\n\nوالثاني الأرض نفسها: الرمل يسخن سريعا ولا يكاد يخزن شيئا، بخلاف البحر فإنه يأخذ حرارة عظيمة في النهار ثم يردها في الليل قليلا قليلا.\n\nفليس فوق الصحراء لحاف ولا تحتها خزان، ومن تهيأ لحر النهار وحده لقي في الليل ما لم يحسب له.",
  [["كم تقارب حرارة الصحراء قبل الفجر؟",["الصفر","عشرين درجة","خمسا وأربعين"],0],
@@ -294,7 +294,7 @@
 
 ["الترمس يحفظ الشاي حارا ساعات بلا كهرباء. وفيه إناء داخل إناء، وقد سحب الهواء من بينهما.\n\nوالحرارة تنتقل بثلاث طرق، وهذا الإناء يسد الثلاث: لا تحملها الهواء المتحرك لأنه لا هواء هناك تقريبا، ولا تمر بالملامسة لأن الجدارين لا يلتقيان إلا عند عنق ضيق، وجدرانه مطلية طلاء كالمرآة يرد الحرارة التي كانت تشع في الفراغ.\n\nوهذا التصميم عمره أكثر من قرن من الزمان ولم يكد يتغير منه شيء، لأنه لم يبق فيه ما يصلح: الطرق الثلاث كلها سدت من أوله.",
  [["ماذا سحب من بين الإناءين؟",["الهواء","الماء","الطلاء"],0],
-  ["لماذا لا تنتقل الحرارة بالملامسة؟",["لأن الجدارين لا يلتقيان إلا عند عنق ضيق","لأن الجدار سميك لا تنفذ منه الحرارة البتة","لأن الإناء بارد"],0],
+  ["لماذا لا تنتقل الحرارة بالملامسة؟",["لأن الجدارين لا يلتقيان إلا عند عنق ضيق","لأن الجدار سميك يمنع مرور الحرارة كلها","لأن الإناء بارد"],0],
   ["ما عمل الطلاء الذي كالمرآة؟",["يرد الحرارة المشعة","يزين الإناء","يقوي الزجاج"],0],
   ["كم طريقا للحرارة ذكرت القطعة؟",["ثلاثا","اثنتين","خمسا"],0],
   ["لماذا لم يتغير التصميم؟",["لأن الطرق الثلاث سدت من أوله","لأن أحدا لا يستعمله في البيوت","لقلة المواد"],0]]],

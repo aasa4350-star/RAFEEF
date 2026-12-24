@@ -88,7 +88,7 @@
  [["What had nobody closed?",["the back window","the front door","the cupboard"],0],
   ["Where did the sand reach?",["even inside the cups in the cupboard","only the garden that lies behind the house","only the roof"],0],
   ["What did Omar's mother hand him?",["a cloth","a broom","a cup of tea"],0],
-  ["What did Omar learn from that evening?",["to check the windows before a journey","to stay at home","never to open a window in the house"],0]]],
+  ["What did Omar learn from that evening?",["to check the windows before a journey","to stay at home","to keep every window open in the house"],0]]],
 
 ["Yazeed found a wallet beside the bakery with money inside it and a card showing a name. He could have kept it and nobody would have known. Instead he took it to the shopkeeper, who telephoned the number on the card. An hour later a worried man arrived; the money was his wages for the whole month. He offered Yazeed a reward, but Yazeed shook his head and went home. He told nobody at school, yet he walked all week feeling taller.",
  [["Where did Yazeed find the wallet?",["beside the bakery","inside the school","on the bus"],0],
@@ -98,7 +98,7 @@
 
 ["My aunt wrote to us in March, but her letter arrived in June. It had been carried to the wrong town, kept in a drawer, and sent on again with a small apology printed on the corner. By the time we read it, the news in it was old: the baby she described as new was already crawling. My mother still keeps that letter in a box. She says a letter that takes three months to arrive is worth more than a message that takes three seconds.",
  [["When did the aunt write her letter?",["in March","in June","in January"],0],
-  ["Why was the letter late?",["it was carried to the wrong town","it was lost in the sea","it was never posted"],0],
+  ["Why was the letter late?",["it was carried to the wrong town","it was lost in the sea","it was posted too late"],0],
   ["What had the baby begun to do?",["crawl","walk","speak"],0],
   ["Why does the mother keep the letter?",["she values it more than a quick message","it contains money","it is the only letter she has"],0]]],
 

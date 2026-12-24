@@ -150,7 +150,7 @@ window.READING_LONG = {
 ["Antibiotics changed medicine in the twentieth century. Infections that had regularly killed people became, for a time, minor inconveniences. That period is now ending in parts of the world, and the reason is not that bacteria have become cleverer. It is that we have been careless.\n\nWhen an antibiotic is taken, it kills the bacteria that are sensitive to it. Any bacterium that happens to survive passes its resistance to the next generation. Every unnecessary course of antibiotics, and every course stopped early, gives those resistant survivors a wider opening.\n\nDoctors now describe resistance as a problem of shared resources. A patient who takes antibiotics for a common cold — a viral illness that antibiotics cannot touch — affects not only himself but everyone who may later need that medicine to work.\n\nResearchers are developing new antibiotics, but slowly. Using the ones we already have carefully remains the cheapest and fastest defence available.",
  [["Why is resistance increasing?",["because antibiotics have been used carelessly","because bacteria became cleverer","because doctors stopped prescribing them","because new antibiotics are too strong"],0],
   ["What happens to a bacterium that survives a course?",["it passes its resistance to the next generation","it dies a few days later in any case","it becomes harmless","it stops reproducing"],0],
-  ["Why are antibiotics useless against a common cold?",["a cold is caused by a virus","colds are too mild","colds last too long","the dose is always too small"],0],
+  ["Why are antibiotics useless against a common cold?",["a cold is caused by a virus","colds are too mild","colds last too long","the dose is usually too small"],0],
   ["Why is resistance called a problem of shared resources?",["one person's misuse affects everyone who may need the medicine later","antibiotics are expensive","hospitals share their supplies","because the medicine runs out quickly in every pharmacy in town"],0],
   ["According to the passage, what is the cheapest defence?",["using existing antibiotics carefully","inventing new antibiotics quickly","avoiding all medicine","taking a longer course every time"],0]]],
 
@@ -169,7 +169,7 @@ window.READING_LONG = {
   ["Why is desalination unavoidable for Saudi Arabia?",["the country has no permanent rivers","the sea is very close","it is cheaper than wells","because thermal plants were banned"],0]]],
 
 ["The immune system learns. When a virus enters the body for the first time, the body needs days to identify it and build the right defence, and during those days a person can become seriously ill. If the same virus returns years later, the response takes hours instead of days, because the body kept a record of it.\n\nA vaccine supplies that record without the illness. It presents the immune system with a harmless version of the virus, or with a fragment of it — often a single protein from its surface — and the body prepares its defence in advance.\n\nThis also explains why vaccines protect people who have not received them. A virus needs a chain of people who can catch it in order to spread. When enough people in a community are immune, the chain breaks, and those who cannot be vaccinated, such as newborn babies or patients receiving certain treatments, are protected by everyone around them.",
- [["Why can a first infection be dangerous?",["the body needs days to build the right defence","the virus is always stronger on the first day","medicine does not exist yet","the body attacks its own cells first"],0],
+ [["Why can a first infection be dangerous?",["the body needs days to build the right defence","the virus is stronger on the first day","medicine does not exist yet","the body attacks its own cells first"],0],
   ["What does a vaccine supply?",["the body's record of the virus without the illness","a cure for every disease","a stronger virus","a medicine that kills the virus in the blood directly"],0],
   ["What is often used inside a vaccine?",["a harmless fragment such as a surface protein","a live and dangerous virus","an antibiotic","a small dose of plain salt water from the sea"],0],
   ["How are unvaccinated people protected?",["the chain of people who can catch the virus is broken","they receive the vaccine secretly","the virus disappears by itself","the virus becomes harmless by itself after some time has passed"],0],
@@ -200,7 +200,7 @@ window.READING_LONG = {
  [["How did Mr Sabri mark essays?",["in pencil","in red ink","with a stamp","with a coloured marker"],0],
   ["What did he say the difference was?",["ink is a verdict, pencil is a question","pencil is cheaper","pencil is a great deal easier to read","ink lasts longer on paper"],0],
   ["What could a student do within a week?",["defend an underlined sentence and have the comment erased","ask for a higher grade on the whole paper","rewrite the whole essay","choose a different essay title"],0],
-  ["How many comments had been erased in his last year?",["forty-one out of two hundred and six","two hundred and six out of four hundred","none at all","one hundred and three"],0],
+  ["How many comments had been erased in his last year?",["forty-one out of two hundred and six","two hundred and six out of four hundred","about half of them","one hundred and three"],0],
   ["What did Mr Sabri say the real effect was?",["students wrote as though they might have to defend it","students got higher marks","students stopped making mistakes","students argued with him a great deal less than before"],0]]],
 
 ["Leaves are green because of chlorophyll, a pigment that captures light and uses it to build sugar. What most people do not realise is that the other colours are already there all summer, hidden underneath.\n\nAs the days shorten, a tree faces a calculation. Keeping leaves through winter costs water the tree cannot replace from frozen ground, and broad leaves catch snow and break branches. So the tree withdraws its investment. It breaks down the chlorophyll and pulls the useful nitrogen back into the trunk and roots, and as the green disappears the yellows and oranges that were always present become visible.\n\nThe reds are different. Many of them are made fresh in autumn, which puzzled botanists for years. The leading explanation is that they act as a sunscreen, protecting the leaf long enough to finish recovering its nutrients.\n\nThen a layer of cells seals the stem, and the leaf falls without a wound.",
@@ -235,7 +235,7 @@ window.READING_LONG = {
  [["Why do many people live on volcanic slopes?",["the soil is unusually fertile","the land is cheap and empty","they do not know the danger","the climate there is cooler"],0],
   ["What makes volcanic ash fertile?",["it is rich in potassium, phosphorus and magnesium","it holds no water","it is very hard","it contains a great deal of salt"],0],
   ["How much more can a farmer grow there?",["two or three crops instead of one","the same amount","half as much","four or five crops instead of one"],0],
-  ["Why does the trade make sense?",["eruptions are rare but harvests are annual","eruptions never kill anyone","the government pays them","the soil warns them before an eruption"],0],
+  ["Why does the trade make sense?",["eruptions are rare but harvests are annual","eruptions rarely kill anyone","the government pays them","the soil warns them before an eruption"],0],
   ["What is the writer's attitude to these farmers?",["their choice is rational, not reckless","they are foolish","they should be moved by force","they have no other land available"],0]]],
 
 ["Every flat map of the world is wrong, and it has to be. A sphere cannot be flattened without stretching, tearing or squashing something, so a map maker must choose which error to accept.\n\nThe Mercator projection, drawn in 1569, preserves angles. A compass bearing drawn as a straight line on a Mercator map is the bearing a ship should actually steer, which is why it dominated navigation for four centuries. Its cost is area: land far from the equator is enlarged enormously. On a Mercator map Greenland looks the size of Africa, though Africa is about fourteen times larger.\n\nOther projections preserve area and distort shape instead, or preserve distance from a single point and distort everything else.\n\nThere is no correct world map, only a map that is correct for a purpose. The useful question is never whether a map is accurate, but what it was built to get right.",
@@ -303,7 +303,7 @@ window.READING_LONG = {
   ["لماذا ينكسر اللوح الحجري المستقيم من أسفله؟",["لأن أسفله يكون مشدودا","لأن أعلاه يكون مشدودا","لأنه رقيق"],0],
   ["ماذا يفعل القوس بثقل الجسر؟",["يحوله إلى ضغط ينتقل حتى الأرض","يوزعه على الهواء من حول الجسر","يخففه بالحديد"],0],
   ["بم يثبت حجر القفل البناء؟",["بمكانه لا بوزنه","بوزنه الكبير","بالإسمنت حوله"],0],
-  ["ما الذي يدل عليه بقاء جسور الرومان إلى اليوم؟",["أن فهم القوى يغني عن كثرة المواد","أن الرومان استعملوا حديدا خفيا داخل الحجارة","أن الحجر لا يتغير أبدا"],0]]],
+  ["ما الذي يدل عليه بقاء جسور الرومان إلى اليوم؟",["أن فهم القوى يغني عن كثرة المواد","أن الرومان استعملوا حديدا خفيا داخل الحجارة","أن الحجر لا يتأثر بالماء"],0]]],
 
 ["قبل أن تعرف الجزيرة المضخات، كان الناس يستخرجون الماء بطريقة لا تحتاج إلى طاقة أصلا: الأفلاج. والفلج قناة تحفر تحت الأرض من سفح جبل فيه ماء جوفي إلى القرية، وتميل ميلا خفيفا جدا حتى يجري الماء بثقله وحده.\n\nوالعمل فيه شاق ودقيق. تحفر على طول المسار آبار رأسية متقاربة لإخراج التراب ولتهوية العمال، ثم توصل بينها القناة تحت الأرض. وخطأ بسيط في الميل يوقف الماء أو يجعله يحفر مجراه ويهدم القناة.\n\nوكان للفلج نظام توزيع عادل يقاس بالوقت لا بالكمية: لكل مزرعة نوبة بعدد ساعات معلومة، يحسبها الناس أول الأمر بظل عمود، ثم بساعة مائية.\n\nوما زال بعض الأفلاج يجري منذ أكثر من ألف سنة.",
  [["ما الفلج؟",["قناة تحت الأرض تنقل الماء من سفح الجبل إلى القرية","بئر عميقة واسعة","سد يحجز ماء المطر خلف جدار عال من الحجر والطين"],0],
@@ -314,7 +314,7 @@ window.READING_LONG = {
 
 ["يظن كثير من الناس أن الذاكرة مثل صندوق: ما وضعته فيه بقي كما هو حتى تخرجه. والبحث يقول غير ذلك. فالذكرى تبنى من جديد في كل مرة تستدعى فيها، وتتأثر في أثناء ذلك بما تعرفه الآن وبالكلمات التي سئلت بها.\n\nوقد أجريت تجربة مشهورة عرض فيها على مجموعتين مقطع لحادث سيارتين. سئلت الأولى: كم كانت سرعتهما حين اصطدمتا؟ وسئلت الثانية: كم كانت سرعتهما حين تحطمتا؟ فقدرت المجموعة الثانية سرعة أعلى، وبعد أسبوع تذكر كثير منها زجاجا مكسورا لم يكن في المقطع أصلا.\n\nولهذا تؤخذ شهادة الشاهد بحذر، لا لأنه يكذب، ولكن لأن سؤالا واحدا قد يعيد تشكيل ما رآه.",
  [["بم يشبه كثير من الناس الذاكرة خطأ؟",["بالصندوق الذي يحفظ ما وضع فيه","بالمرآة التي تعكس كل ما أمامها","بالنهر"],0],
-  ["ما الذي يقوله البحث عن الذكرى؟",["أنها تبنى من جديد في كل استدعاء","أنها تختفي بسرعة","أنها لا تتغير أبدا بعد أول مرة"],0],
+  ["ما الذي يقوله البحث عن الذكرى؟",["أنها تبنى من جديد في كل استدعاء","أنها تختفي بسرعة","أنها تبقى كما هي بعد أول مرة"],0],
   ["بم اختلف سؤال المجموعتين؟",["بكلمة اصطدمتا وكلمة تحطمتا","بطول المقطع الذي عرض عليهم","بعدد المشاهدين"],0],
   ["ماذا تذكرت المجموعة الثانية بعد أسبوع؟",["زجاجا مكسورا لم يكن في المقطع","رقم السيارة الذي رأوه في المقطع","اسم السائق"],0],
   ["لماذا تؤخذ شهادة الشاهد بحذر؟",["لأن صياغة السؤال قد تعيد تشكيل ما رآه","لأن الشهود يكذبون عادة في مثل هذه القضايا","لأن الحوادث سريعة"],0]]],
@@ -324,7 +324,7 @@ window.READING_LONG = {
   ["كم مضى على الحكم قبل أن يعلم بالنقص؟",["ستة أشهر","ستة أيام","سنتان"],0],
   ["كيف علم القاضي بما ينقض حكمه؟",["من حديث عابر لرجل لا علاقة له بالقضية","من تظلم المحكوم عليه ورفعه الأمر إلى القاضي","من محكمة أعلى"],0],
   ["ماذا كان في وسعه أن يفعل؟",["أن يسكت فلا يعلم أحد","أن يرفع القضية إلى غيره","أن يعتزل القضاء"],0],
-  ["ما معنى قوله الأخير؟",["أن هيبة القاضي في اتباعه الحق لا في ثباته على خطئه","أن هيبة القاضي لا قيمة لها البتة عند أحد من الناس","أن الناس لا يفهمون الأحكام"],0]]],
+  ["ما معنى قوله الأخير؟",["أن هيبة القاضي في اتباعه الحق لا في ثباته على خطئه","أن هيبة القاضي في كثرة أحكامه لا في عدله بين الناس","أن الناس لا يفهمون الأحكام"],0]]],
 
 ["ترك رجل لابنه عند موته صندوقا مغلقا ووصية فيها سطر واحد: لا تفتحه إلا يوم تعجز. كان الابن في العشرين، فوضع الصندوق فوق خزانته.\n\nوفي السنة الأولى خسر تجارته، فمد يده إلى الصندوق ثم تراجع وقال: لم أعجز بعد، عندي صحة. فعمل أجيرا حتى قام من جديد.\n\nوبعد عشر سنين مرض مرضا طويلا، فنظر إلى الصندوق وقال: لم أعجز، عندي أهل يعينونني. وبعد عشرين سنة مات ابن له، فنظر إليه وقال: لم أعجز، عندي صبر.\n\nوفتحه وهو ابن سبعين، فوجد فيه ورقة واحدة مكتوبا فيها: إن قرأت هذا فقد مرت بك مصائب ولم تفتحه، وهذا كل ما كنت أريد أن أعلمك إياه.",
  [["ماذا ترك الرجل لابنه؟",["صندوقا مغلقا ووصية بسطر واحد","مالا كثيرا","دكانا صغيرا في وسط السوق"],0],
@@ -350,7 +350,7 @@ window.READING_LONG = {
 ["يرتفع ماء البحر وينخفض مرتين في اليوم تقريبا، وسبب ذلك جذب القمر للأرض. فالقمر يجذب الماء في الجهة المقابلة له فينتفخ، ويجذب الأرض نفسها بعيدا عن الماء في الجهة الأخرى فينتفخ هناك أيضا. ولهذا كان المد مرتين لا مرة واحدة.\n\nوللشمس أثر كذلك، ولكنه أقل من أثر القمر رغم عظمها، لأن الجذب يضعف مع البعد ضعفا شديدا. فإذا اصطفت الشمس والقمر والأرض على خط واحد اجتمع الجذبان فكان المد أعلى، وإذا تعامدا تعارضا فكان المد أضعف.\n\nوقد عرف البحارة هذا قبل أن يعرفوا سببه بقرون، فكانوا يدخلون الموانئ الضحلة في المد ويخرجون منها فيه، ويحسبون مواعيده بالقمر لا بالساعة.",
  [["كم مرة يرتفع ماء البحر في اليوم تقريبا؟",["مرتين","مرة واحدة","أربع مرات"],0],
   ["لماذا يحدث المد في الجهة البعيدة عن القمر أيضا؟",["لأن القمر يجذب الأرض نفسها بعيدا عن الماء هناك","لأن الماء يدور حول الأرض مرة في كل يوم","بسبب الرياح"],0],
-  ["لماذا أثر الشمس أقل من أثر القمر؟",["لأن الجذب يضعف مع البعد ضعفا شديدا","لأن الشمس أصغر","لأن الشمس لا تجذب ماء البحر البتة"],0],
+  ["لماذا أثر الشمس أقل من أثر القمر؟",["لأن الجذب يضعف مع البعد ضعفا شديدا","لأن الشمس أصغر","لأن الشمس أصغر من القمر حجما"],0],
   ["متى يكون المد أعلى؟",["حين تصطف الشمس والقمر والأرض على خط واحد","حين يغيب القمر عن السماء في آخر الشهر","في الشتاء"],0],
   ["بم كان البحارة يحسبون مواعيد المد؟",["بالقمر لا بالساعة","بالنجوم لا بالقمر","بالرياح"],0]]],
 
@@ -380,7 +380,7 @@ window.READING_LONG = {
   ["ما الذي يتغير حتى نرى أوجه القمر؟",["زاوية نظرنا إليه","كمية ضوء الشمس","حجم القمر"],0],
   ["متى يكون المحاق؟",["حين يكون القمر بيننا وبين الشمس","حين تكون الأرض بينه وبين الشمس","في الخسوف"],0],
   ["ما الخطأ الشائع الذي ذكرته القطعة؟",["أن ظل الأرض هو الذي يصنع أوجه القمر","أن القمر يدور حول الشمس لا حول الأرض","أن القمر لا يدور"],0],
-  ["لماذا لا نرى إلا جهة واحدة من القمر؟",["لأنه يدور حول نفسه في مدة دورانه حول الأرض","لأنه ثابت في مكانه لا يدور حول نفسه البتة","لأن الجهة الأخرى مظلمة"],0]]]
+  ["لماذا لا نرى إلا جهة واحدة من القمر؟",["لأنه يدور حول نفسه في مدة دورانه حول الأرض","لأنه يدور حول نفسه مرة واحدة في السنة","لأن الجهة الأخرى مظلمة"],0]]]
 
   ] }
  },
@@ -421,7 +421,7 @@ window.READING_LONG = {
  [["How did the grandmother store the seeds?",["folded in newspaper in a biscuit tin","in glass jars in the kitchen","in the garden soil","in paper bags on a high shelf"],0],
   ["How many packets did the family find?",["forty-three","nineteen","nine","thirty-four"],0],
   ["What did the uncle want to do?",["throw them away","plant them himself","sell them","give them to a neighbour"],0],
-  ["How many packets grew?",["nine","forty-three","none at all","nineteen"],0],
+  ["How many packets grew?",["nine","forty-three","about half of them","nineteen"],0],
   ["Why was one tomato special?",["it came down through three generations and is not sold anywhere","it was the largest","it grew fastest","it ripened a great deal earlier than all of the others"],0]]],
 
 ["On her first day at the new school, Lama took the wrong bus. She realised it twenty minutes later, when the buildings outside the window stopped looking familiar.\n\nShe had no credit on her phone. The driver, who was nearly at the end of his route, told her to stay in her seat. He finished the route, and then drove the empty bus all the way back across the city to her school. He was forty minutes late for his own break.\n\nLama never learned his name. Years later, when she became a teacher, she kept a note on her desk that read: someone drove the empty bus back.\n\nShe says it reminds her what to do when a student arrives late and frightened.",
@@ -429,7 +429,7 @@ window.READING_LONG = {
   ["Why could she not call anyone?",["she had no credit on her phone","she had no phone","nobody answered","the bus was far too noisy to hear"],0],
   ["What did the driver do?",["drove the empty bus back to her school","called her family","left her at a station","asked another driver to take her to the school"],0],
   ["What did it cost him?",["forty minutes of his break","his job","the bus fare","the price of the fuel"],0],
-  ["Why does Lama keep the note?",["to remind her how to treat a frightened latecomer","to remember the bus number","because the driver wrote it","to remind her never to take the bus"],0]]],
+  ["Why does Lama keep the note?",["to remind her how to treat a frightened latecomer","to remember the bus number","because the driver wrote it","to remind her to take an earlier bus"],0]]],
 
 ["Reem's science fair project was a model volcano. She had built it four times at home and it had worked four times. On the day, in front of the judges, nothing happened.\n\nShe checked the baking soda. She checked the vinegar. Then she noticed that the hall was cold, much colder than her kitchen, and she said so out loud: the reaction is slower at a lower temperature.\n\nThe judges asked her to prove it. She warmed the bottle of vinegar in her hands for three minutes and tried again, and the volcano erupted.\n\nShe did not win the prize for the best project. She won the prize for the best explanation, which her teacher said is the harder one, and the one scientists are actually given.",
  [["What happened on the day of the fair?",["nothing happened at first","the volcano broke","she arrived late","the judges arrived late"],0],
@@ -448,7 +448,7 @@ window.READING_LONG = {
 ["In a box of family photographs there was one that nobody could place: four women standing outside a door, with the date 1961 written on the back in faded ink.\n\nDalal took it to her great-aunt, who is ninety-one and does not always remember what she ate that morning. She looked at the photograph for a long time, then named all four women in order from left to right, including one who had died before Dalal's mother was born.\n\nThen she pointed at the door behind them and said that it was the first girls' school in the district, and that the photograph had been taken on the morning it opened.\n\nThe photograph is in a frame now. The names are on the back, in ink that will not fade.",
  [["What was written on the back of the photograph?",["the date 1961, in faded ink","the four names","nothing at all","the name of the photographer"],0],
   ["Who identified the women?",["Dalal's great-aunt, who is ninety-one","Dalal's mother","a neighbour","Dalal's teacher at school"],0],
-  ["What was surprising about her memory?",["she often forgets recent things but named all four in order","she had taken the photograph","she had never seen it","she remembered the exact time of day of every single visit"],0],
+  ["What was surprising about her memory?",["she often forgets recent things but named all four in order","she had taken the photograph","she had seen it once","she remembered the exact time of day of every single visit"],0],
   ["What was the door behind them?",["the first girls' school in the district","the old family home where she was born","a hospital","the district library"],0],
   ["Why were the names written again?",["so that they would not be lost a second time","because the old ink was wrong on every single name","to sell the photograph","because the frame needed a label"],0]]],
 
@@ -463,7 +463,7 @@ window.READING_LONG = {
  [["What is the hardest part of building the web?",["the first thread, carried by the wind","the centre","the last spiral","spacing the spokes evenly around the whole web"],0],
   ["How does the spider know the thread has caught?",["it tests the line by pulling","it sees it land","it waits for rain","it feels the wind drop"],0],
   ["Which spiral is sticky?",["the second one","the first one","both of them","neither of them"],0],
-  ["How does the spider avoid sticking to its own web?",["it walks on the dry spokes","it oils its legs","it never walks on the web","it eats the sticky threads first"],0],
+  ["How does the spider avoid sticking to its own web?",["it walks on the dry spokes","it oils its legs","it walks on the sticky threads","it eats the sticky threads first"],0],
   ["How long does the web take?",["about an hour","about a minute","about a week","about four hours"],0]]],
 
 ["Sunlight looks white, but it contains every colour, and the colours do not behave in the same way when they meet the air.\n\nAir is made of very small molecules. When light strikes something much smaller than its own wavelength it scatters, and short wavelengths scatter far more strongly than long ones. Blue is short; red is long. So blue light bounces around the sky in every direction, and when you look up, away from the sun, blue is what reaches your eye.\n\nAt sunset the light has to travel through far more air to reach you. By then most of the blue has been scattered away, and what is left to arrive is red and orange.\n\nThe sky is not coloured. The air is sorting the light.",
@@ -476,13 +476,13 @@ window.READING_LONG = {
 ["A dog's sense of smell is not simply better than ours; it works differently. A dog has about three hundred million scent receptors, and a passage in its nose that sends a separate stream of air to them, so it can smell and breathe at the same time.\n\nThis makes dogs useful in medicine. Trained dogs can identify certain illnesses from a sample, sometimes earlier than a laboratory test can, because a change inside the body can change the chemicals a person gives off long before anything is visible.\n\nThe dogs are not diagnosing anybody. They are reporting a smell they were taught to report, and a doctor decides what it means.\n\nThat division of work is the whole point: the dog finds, and the human judges.",
  [["How many scent receptors does a dog have?",["about three hundred million","about three hundred","about three million","about thirty thousand"],0],
   ["What can a dog's nose do that ours cannot?",["smell and breathe at the same time","smell colours","smell through glass","smell in complete darkness without any light"],0],
-  ["Why can a dog notice an illness early?",["a change in the body changes the chemicals given off","dogs can see inside the body","dogs are never wrong","dogs are trained to read the results of the tests"],0],
+  ["Why can a dog notice an illness early?",["a change in the body changes the chemicals given off","dogs can see inside the body","dogs are rarely wrong","dogs are trained to read the results of the tests"],0],
   ["Are the dogs diagnosing the illness?",["no, they report a smell they were trained to report","yes, they replace the doctor","yes, but only sometimes","no, they only find the people who are lost outdoors"],0],
   ["How is the work divided?",["the dog finds and the human judges","the human finds and the dog judges","both do the same thing","the dog finds and another dog checks"],0]]],
 
 ["Water alone cannot wash away oil, because water molecules stick to one another and oil molecules stick to one another, and the two refuse to mix.\n\nA soap molecule solves this by being two things at once. One end of it is attracted to water, and the other end is attracted to oil. When soap meets a greasy plate, the oil-loving ends bury themselves in the grease while the water-loving ends face outward.\n\nThe result is a tiny ball with oil trapped inside it and a water-friendly surface outside. Water can now carry the whole thing away.\n\nSoap does not dissolve dirt and it does not destroy it. It surrounds it and makes it portable, which is why rinsing matters as much as scrubbing.",
  [["Why can water alone not remove oil?",["water and oil refuse to mix","water is not strong enough","oil is too heavy","water evaporates too quickly"],0],
-  ["What is unusual about a soap molecule?",["one end is attracted to water and the other to oil","it is very large","it dissolves in oil only and never in any water at all","it changes shape when heated"],0],
+  ["What is unusual about a soap molecule?",["one end is attracted to water and the other to oil","it is very large","it dissolves in oil and in nothing else at all","it changes shape when heated"],0],
   ["What forms around the grease?",["a tiny ball with oil trapped inside","a hard crust","a layer of foam","a thin sheet that sinks to the bottom"],0],
   ["What does soap actually do to dirt?",["it surrounds it and makes it portable","it destroys it","it dries it out","it turns it into water and nothing else"],0],
   ["Why does rinsing matter so much?",["the dirt is carried away, not destroyed","soap is harmful if left","water finishes the cleaning alone","cold water works better than hot"],0]]],
@@ -504,7 +504,7 @@ window.READING_LONG = {
 ["A library does not store its books in the order it bought them. If it did, finding anything would mean searching every shelf in the building.\n\nInstead, most libraries give each book a number that describes its subject, and the numbers run in order along the shelves. A book about astronomy sits beside the other books about astronomy, even if they arrived twenty years apart.\n\nThis has a side effect that is more useful than the system itself. When you reach the shelf for the book you wanted, you are standing in front of every other book on that subject. Many readers find the book they needed next to the one they came for.\n\nA catalogue tells you where a book is. The shelf tells you what else exists.",
  [["Why are books not shelved in the order they were bought?",["finding anything would mean searching every shelf","old books would wear out much faster","the numbers would run out","readers prefer newer books first"],0],
   ["What does a book's number describe?",["its subject","its price","the year it arrived","how many times it was borrowed"],0],
-  ["What happens when you reach the right shelf?",["you stand in front of every book on that subject","you must ask a member of the staff for help","the book is always borrowed","you must sign a register"],0],
+  ["What happens when you reach the right shelf?",["you stand in front of every book on that subject","you must ask a member of the staff for help","the book is often borrowed","you must sign a register"],0],
   ["What is the difference between the catalogue and the shelf?",["one tells you where a book is, the other what else exists","one is older than the other","there is no difference","one is for the staff and the other is for the readers"],0],
   ["What is the useful side effect?",["readers find books they did not know to look for","books last longer","the library needs fewer staff","the shelves stay tidy by themselves without any work at all"],0]]],
 
@@ -520,13 +520,13 @@ window.READING_LONG = {
   ["Name a use besides the fruit.",["the leaves are woven into baskets and roofing","the fruit stones are eaten","the roots are used as a medicine for fever","the flowers are burned as incense"],0],
   ["Which trees bear fruit?",["only the female trees","only the male trees","all of them","the oldest trees only"],0],
   ["Why do farmers keep very few males?",["one male can pollinate dozens of females","males grow too tall","males need more water","males bear a smaller fruit of poor quality"],0],
-  ["What does the last sentence mean?",["the planter is often not the one who benefits","palms should always be planted in large groups together","palms are expensive to plant","palms must be planted in winter"],0]]],
+  ["What does the last sentence mean?",["the planter is often not the one who benefits","palms should be planted in large groups together","palms are expensive to plant","palms must be planted in winter"],0]]],
 
 ["The Hijaz Railway was built between 1900 and 1908 to carry pilgrims from Damascus toward Madinah. The journey had taken about forty days by camel; by train it took four.\n\nThe line ran for more than thirteen hundred kilometres, and it was built largely with donations from Muslims all over the world, which is one reason so many of its stations carry no company name.\n\nIt operated for less than a decade. Damage during the First World War closed the southern section, and it was never reopened.\n\nMuch of the track is still there, crossing empty country, with stone stations standing at intervals in the desert. Some have been restored as museums, and the line is better remembered than many that lasted longer.",
  [["When was the railway built?",["between 1900 and 1908","in the 1950s","before 1800","between 1930 and 1940"],0],
   ["How long was the journey before and after?",["forty days by camel, four by train","four days by camel, forty by train","the same either way","forty days by camel, fourteen by train"],0],
   ["How was the line paid for?",["largely by donations from Muslims around the world","by a European company","by ticket sales","by a tax taken from the pilgrims each year"],0],
-  ["Why did it close?",["damage during the First World War","the track was never finished","nobody used it","the trains became too slow"],0],
+  ["Why did it close?",["damage during the First World War","the track was finished too late","nobody used it","the trains became too slow"],0],
   ["What remains of it today?",["track and stone stations, some restored as museums","nothing at all","a working line that still runs to Madinah","only photographs in museums"],0]]]
 
   ] },
@@ -648,7 +648,7 @@ window.READING_LONG = {
 ["لا تتشابه بصمتا إصبعين قط، ولا حتى عند التوأمين المتطابقين اللذين تتفق جيناتهما.\n\nوسبب ذلك أن البصمة لا تحددها الجينات وحدها، وإنما تتكون في الشهور الأولى في بطن الأم بتأثير أمور دقيقة: موضع الجنين، وضغط السائل حوله، وسرعة نمو الجلد. وهذه الأمور لا تتكرر مرتين.\n\nوالبصمة تثبت بعد ذلك مدى العمر؛ فإن جرح الجلد جرحا سطحيا عاد الخط كما كان، لأن قالبه في الطبقة العميقة لا في السطح.\n\nولذلك استعملت في إثبات الهوية قبل أن يعرف الناس سبب تفردها بزمن طويل.",
  [["هل تتشابه بصمتا التوأمين المتطابقين؟",["لا تتشابهان","تتشابهان تماما","تتشابهان في يد دون يد"],0],
   ["ما الذي يكون البصمة؟",["أمور دقيقة في الشهور الأولى في بطن الأم","الجينات وحدها دون غيرها من سائر الأسباب الأخرى","العمل باليدين"],0],
-  ["لماذا لا تتكرر بصمة؟",["لأن تلك الظروف الدقيقة لا تتكرر","لأن عدد الناس قليل في الأرض","لأن الجلد يتغير دائما"],0],
+  ["لماذا لا تتكرر بصمة؟",["لأن تلك الظروف الدقيقة لا تتكرر","لأن عدد الناس قليل في الأرض","لأن الجلد يتغير مع العمر"],0],
   ["لماذا يعود الخط بعد الجرح السطحي؟",["لأن قالب البصمة في الطبقة العميقة","لأن الجلد ينمو عشوائيا","لأن الجرح لا يصل الجلد"],0],
   ["متى استعملت البصمة في إثبات الهوية؟",["قبل معرفة سبب تفردها بزمن طويل","بعد معرفة السبب مباشرة بزمن قصير","في هذا القرن فقط"],0]]],
 
@@ -657,7 +657,7 @@ window.READING_LONG = {
   ["ما الذي تحتاجه البكتيريا لتعيش؟",["الماء","الملح","الهواء البارد"],0],
   ["ماذا يفعل الملح باللحم؟",["يسحب الماء من خلاياه","يقتل البكتيريا مباشرة","يغير طعمه فقط"],0],
   ["ما الشبيه بذلك في المربى؟",["السكر يحفظ الفاكهة بالطريقة نفسها","الخل يحفظ الخضار في البيوت","الزيت يحفظ الجبن"],0],
-  ["ما خلاصة القطعة؟",["الحفظ تجفيف لبيت الجراثيم لا قتل لها","الملح يقتل كل الجراثيم","الطعام المالح لا يفسد أبدا مهما طال"],0]]]
+  ["ما خلاصة القطعة؟",["الحفظ تجفيف لبيت الجراثيم لا قتل لها","الملح يقتل كل الجراثيم","الطعام المالح يفسد ببطء مهما طال"],0]]]
 
   ] }
  } ,
@@ -742,7 +742,7 @@ window.READING_LONG = {
  [["Why does the first family wake up at five?",["their school is far away","they like the morning","they have animals"],0],
   ["When does the second family wake up?",["half past six","five o'clock","seven o'clock"],0],
   ["What do both families do?",["they eat breakfast together","they walk to school","they wake up at five"],0],
-  ["What does the text say at the end?",["the clocks are different but the habits are the same","both of the families are always late for everything they do","both schools are near"],0]]],
+  ["What does the text say at the end?",["the clocks are different but the habits are the same","both of the families are late for everything they do","both schools are near"],0]]],
 
 ["Yesterday Ziad and Hind found a small door under the stairs of the playground. Ziad pushed it and it opened. Inside there was a box of old footballs, a broken clock, and a cat with three kittens. Hind did not shout, because the kittens were sleeping. The children closed the door quietly and told the school guard about it.",
  [["What did the children find under the stairs?",["a small door","a lost ball","a bag of money"],0],
@@ -754,7 +754,7 @@ window.READING_LONG = {
  [["Where did the ball go?",["over the wall","into the street","under a car"],0],
   ["What was the old man doing?",["watering his plants","sleeping in the sun","fixing a car"],0],
   ["What did he do with the ball?",["he threw it back","he kept it","he hid it"],0],
-  ["What happened after that day?",["the children visited him every week","they never went back","they lost the ball again"],0]]],
+  ["What happened after that day?",["the children visited him every week","they went back once","they lost the ball again"],0]]],
 
 ["Our class wrote a play about a lost camel. Maha was the camel, Faisal was the farmer, and I was the narrator. On the first night I forgot my words. Faisal said his line again, slowly, and then I remembered. Nobody in the hall knew. After the play our teacher said that a good team hides the small mistakes of its friends.",
  [["What was the play about?",["a lost camel","a lost key","a school trip"],0],
@@ -795,14 +795,14 @@ window.READING_LONG = {
 ["Washing your hands is a small action with a big result. Most germs travel on hands, not through the air. Doctors say you should wash with soap for twenty seconds, which is the time it takes to count slowly to twenty. Water alone is not enough, because soap lifts the oil that the germs hide in. Dry your hands well afterwards.",
  [["How do most germs travel?",["on hands","through the air","in cold water"],0],
   ["How long should you wash your hands?",["twenty seconds","two seconds","twenty minutes"],0],
-  ["Why is water alone not enough?",["soap lifts the oil that the germs hide in","water is always cold at that time of year","water is not clean"],0],
+  ["Why is water alone not enough?",["soap lifts the oil that the germs hide in","water is colder at that time of year","water is not clean"],0],
   ["What should you do after washing?",["dry your hands well","wash them again","run outside quickly"],0]]],
 
 ["Before video games, children played in the street with very few things. One old game needed only a stick and a small stone. Another needed nothing but your hands and a good memory. Grandparents say those games taught them to run fast and to agree on the rules without an adult. Some of the games are still played today, with new names.",
  [["What did one old game need?",["a stick and a small stone","a ball and a net","a screen and a chair"],0],
   ["What did another game need?",["only hands and a good memory","a big table and many chairs","a bicycle"],0],
-  ["What do grandparents say the games taught them?",["to run fast and to agree on rules without an adult","to be quiet all day long and never to argue at all","to count money"],0],
-  ["Are those games played today?",["yes, some of them with new names","no, none of them is played now","only inside schools"],0]]]
+  ["What do grandparents say the games taught them?",["to run fast and to agree on rules without an adult","to be quiet all day long and to obey without question","to count money"],0],
+  ["Are those games played today?",["yes, some of them with new names","no, they stopped being played long ago","only inside schools"],0]]]
 
   ] },
   ar: { pass: [
