@@ -18607,13 +18607,13 @@ function answerLongPath(){
   const out = [];
   /* العددُ المجمَّدُ لكلِّ صفحة — لا يزيد، ويُخفَّض عند الإصلاح */
   const CAP = {
-    'bio10.html': 131, 'chem10.html': 0, 'islamic5.html': 92,
-    'kangaroo.html': 0, 'khassa.html': 36, 'khitaba.html': 65,
-    'license.html': 78, 'lughati.html': 15, 'lughati5.html': 61,
-    'lughati8.html': 50, 'lughati9.html': 216, 'math4.html': 3,
-    'phys10.html': 80, 'practice.html': 9,
-    'science4.html': 88, 'science5.html': 84, 'science8.html': 0,
-    'science9.html': 78
+    'bio10.html': 0, 'chem10.html': 0, 'islamic5.html': 0,
+    'kangaroo.html': 0, 'khassa.html': 0, 'khitaba.html': 65,
+    'license.html': 0, 'lughati.html': 0, 'lughati5.html': 0,
+    'lughati8.html': 0, 'lughati9.html': 0, 'math4.html': 0,
+    'phys10.html': 0, 'practice.html': 9,
+    'science4.html': 0, 'science5.html': 0, 'science8.html': 0,
+    'science9.html': 0
   };
   let scanned = 0;
   for (const f of Object.keys(CAP)){
