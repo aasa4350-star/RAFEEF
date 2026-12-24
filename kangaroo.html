@@ -52,7 +52,7 @@
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
   .locked{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 18px;text-align:center;color:var(--muted)}
 </style>
-<script src="build-check.js?v=839c360937" defer></script>
+<script src="build-check.js?v=79aee1a17b" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -150,12 +150,24 @@ function gPattern(lvl){
   return ["ما العدد التالي في النمط: "+seq.join("، ")+"، ...؟",o[0],o[1],"القاعدة تُكمِل النمط ليعطي "+next+"."];
 }
 function gOdd(lvl){
+  /* ═══ المستوى عددٌ أو صفر، والدورانُ محدودٌ بعدد ═══════════════════
+     عُلِّق الفحصُ كلُّه في ٢٥ ديسمبرَ ٢٠٢٦ هنا: gOdd بلا مستوًى يجعل
+     8+lvl*3 = NaN، فـri تُرجِع NaN، فأوّلُ دورةٍ تضع NaN في s ثمّ لا
+     تقبل غيرَها أبدًا — فـwhile(maj.length<3) لا تنتهي. وكان الفحصُ
+     ينجو بالصدفة: shape probe يُشغّلها مرّةً، فإن وقع فرعُ mult (وفيه
+     t<400) نجا، وإن وقع فرعُ parity علِق. فصار المستوى يُقوَّم عددًا
+     والدورانُ محدودًا كفرعِ mult سواءً بسواء. */
+  lvl = (typeof lvl === 'number' && isFinite(lvl)) ? lvl : 0;
   var type=gp(["parity","mult"]);var nums=[],correct,expl;
   if(type==="parity"){
     var isEven=Math.random()<0.5;
     var E=function(){return ri(1,8+lvl*3)*2;},O=function(){return ri(0,8+lvl*3)*2+1;};
-    var majFn=isEven?E:O,minFn=isEven?O:E;var s={},maj=[];while(maj.length<3){var v=majFn();if(!s[v]){s[v]=1;maj.push(v);}}
-    var mn;do{mn=minFn();}while(maj.indexOf(mn)>=0);nums=maj.concat([mn]);correct=mn;
+    var majFn=isEven?E:O,minFn=isEven?O:E;var s={},maj=[],t1=0;
+    while(maj.length<3 && t1<400){ t1++; var v=majFn(); if(!isFinite(v)||s[v]) continue; s[v]=1; maj.push(v); }
+    if(maj.length<3) return null;
+    var mn,t2=0;do{mn=minFn();t2++;}while((!isFinite(mn)||maj.indexOf(mn)>=0)&&t2<400);
+    if(!isFinite(mn)||maj.indexOf(mn)>=0) return null;
+    nums=maj.concat([mn]);correct=mn;
     expl=isEven?(mn+" عدد فردي والبقية زوجية."):(mn+" عدد زوجي والبقية فردية.");
   } else {
     // كل الأعداد بنفس الزوجية حتى لا يصير «الزوجي/الفردي الوحيد» إجابة منافسة:

@@ -23,6 +23,7 @@ const banks   = require('./banks');
 const gram    = require('./gram');
 const m9c34   = require('./math9-c34');
 const azure   = require('./azure');
+const nohang  = require('./nohang');
 
 const BAR = '─'.repeat(56);
 function head(t){ console.log('\n' + BAR + '\n  ' + t + '\n' + BAR); }
@@ -144,6 +145,15 @@ function head(t){ console.log('\n' + BAR + '\n  ' + t + '\n' + BAR); }
     if (i.sev === 'خطأ') errors++; else if (i.sev === 'تنبيه') warns++;
   });
   if (!d.issues.length) console.log('  ✅ لا ملاحظات');
+
+  head('١١ · مولّدٌ لا ينتهي');
+  const nh = nohang();
+  console.log('صفحاتٌ مرّت: ' + nh.pages + ' · عالقة: ' + nh.stuck);
+  nh.issues.forEach(i => {
+    console.log('  ' + (i.sev === 'خطأ' ? '❌' : '⚠️ ') + ' ' + i.file + ' — ' + i.msg);
+    i.sev === 'خطأ' ? errors++ : warns++;
+  });
+  if (!nh.issues.length) console.log('  ✅ لا ملاحظات');
 
   head('الخلاصة');
   console.log('  أخطاء: ' + errors + '  ·  تنبيهات: ' + warns);
