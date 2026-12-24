@@ -112,7 +112,7 @@
     ["crops",        "plants grown for food",      "forests growing in wild places", "machines used on farms", "rooms used for storage"],
     ["variety",      "a range of different kinds", "a single kind of thing", "a large amount of something", "a short period of time"],
     ["narrow",       "not wide",                 "very wide",          "very deep",          "very new"],
-    ["individual",   "single and separate",      "shared by all",      "very large",         "very old"],
+    ["individual",   "single and separate",      "shared by all",      "very large indeed",         "very old"],
     ["seriously",    "in a grave way",             "in a playful way",   "in a brief way",     "in a cheap way"],
     ["collections",  "groups of gathered items",   "buildings standing quite empty", "orders given in writing", "meetings open to all"],
     ["exist",        "be real or present",         "be gone or absent",  "be banned by law",   "be done over again"],
