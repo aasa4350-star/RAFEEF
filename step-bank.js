@@ -140,7 +140,7 @@ S("time","___ I was revising, my friend sent me a screenshot of a question.",["W
 S("time","Call me ___ you finish the mock test.",["when","while","until","during"],"‏when + حدثٌ يتمّ ثمّ يترتّب عليه غيره."),
 S("time","We had to wait ___ the examiner arrived.",["until","after","since","while"],"‏until = إلى أن؛ الانتظار يمتدّ إلى لحظةِ الوصول."),
 S("time","___ he opened the book, he wrote his name on the cover.",["Before","While","Since","Until"],"الكتابةُ على الغلاف سبقت الفتح ⇐ Before."),
-S("time","The students started writing ___ the bell rang, without wasting a second.",["as soon as","while","until","during"],"‏as soon as = فورَ أن؛ و«بلا إهدار ثانية» تُثبِتها."),
+S("time","The students started writing ___ the bell rang, without wasting a second.",["as soon as","while","as long as","during"],"‏as soon as = فورَ أن؛ و«بلا إهدار ثانية» تُثبِتها."),
 S("time","___ I see the word \"unless\", I read the sentence twice.",["Whenever","Until","Before","Since"],"‏Whenever = كلّما؛ عادةٌ متكرّرة كلّما تحقّق الشرط."),
 S("time","He was taking notes ___ the teacher was speaking.",["while","after","until","before"],"فعلان جاريان في الوقت نفسه ⇐ while."),
 S("time","Finish question 20 ___ you move to the next section.",["before","while","after","since"],"ترتيبٌ لازم: إتمامُ السؤال يسبق الانتقال ⇐ before."),
@@ -237,7 +237,7 @@ S("pron","The manager asked Layla and ___ to stay after class.",["me","I","mine"
 B.push(
 S("count","We need ___ information before making a final decision.",["more","many","a few","several"],"‏information غيرُ معدودٍ فلا تصحّ معه many ولا a few ⇐ more."),
 S("count","There are not many ___ in this passage, but the grammar is tricky.",["words","information","advice","equipment"],"‏many تلزمها جمعٌ معدود ⇐ words."),
-S("count","She gave me two useful ___ about articles.",["pieces of advice","advices","advice","informations"],"‏advice غيرُ معدودٍ فلا يُجمَع، ويُعَدّ بـ a piece of advice."),
+S("count","She gave me two useful ___ about articles.",["pieces of advice","advices","advice","pieces of advices"],"‏advice غيرُ معدودٍ فلا يُجمَع، ويُعَدّ بـ a piece of advice."),
 S("count","How much ___ do you usually need for a full mock test?",["time","hours","minutes","times"],"‏?How much تلزمها غيرُ المعدود ⇐ time (ومع الجمع نقول How many)."),
 S("count","Only a little ___ was left in the bottle.",["water","waters","drops","bottles"],"‏a little + غيرُ معدود ⇐ water."),
 S("count","I bought several ___ to organize my notes.",["folders","folder","furniture","stationery"],"‏several + جمعٌ معدود ⇐ folders."),
@@ -311,7 +311,7 @@ S("modal","Students ___ not leave the room without permission.",["may","would","
 S("modal","If you want a high score, you ___ review the basic rules first.",["should","must have","might","cannot"],"نصيحةٌ لا إلزام ⇐ should."),
 S("modal","That answer ___ be right; it breaks the sentence structure.",["cannot","must","can","should"],"استحالةٌ منطقيّةٌ في الحاضر ⇐ cannot."),
 S("modal","___ you please send me the latest schedule?",["Could","Must","Should","May not"],"‏?Could you please طلبٌ مؤدَّب."),
-S("modal","You ___ memorize every question, but you should know the patterns.",["do not have to","must not","cannot","should not"],"‏don't have to = لا لزوم؛ و‏mustn't = محرَّم — والفرقُ بينهما مصيدةٌ متكرّرة."),
+S("modal","You ___ memorize every question, but you should know the patterns.",["do not have to","must not","are not allowed to","should not"],"‏don't have to = لا لزوم؛ و‏mustn't = محرَّم — والفرقُ بينهما مصيدةٌ متكرّرة."),
 S("modal","He ___ have missed the message; I sent it twice.",["cannot","must","should","would"],"‏can't have + p.p. = استحالةُ حدوثِ شيءٍ في الماضي."),
 S("modal","They ___ arrive late if traffic gets worse.",["might","must","should have","cannot"],"احتمالٌ ضعيف ⇐ might."),
 S("modal","When I was younger, I ___ solve grammar questions very quickly.",["could","may","must","should"],"قدرةٌ في الماضي ⇐ could."),
@@ -543,7 +543,7 @@ S("since","We used to ___ handwritten notes before we bought tablets.",["keep","
 
 /* ═══ ٤) روابط الزمن — Time Connectors (زيادة) ═══ */
 B.push(
-S("time","___ you arrive at the centre, send me a short message.",["As soon as","While","Until","Since"],"‏as soon as = فورَ أن، ويناسب حدثًا لحظيًّا."),
+S("time","___ you arrive at the centre, send me a short message.",["As soon as","While","Until","As long as"],"‏as soon as = فورَ أن، ويناسب حدثًا لحظيًّا."),
 S("time","He kept reading ___ his eyes started to hurt.",["until","while","before","as soon as"],"‏until = إلى أن."),
 S("time","___ the examiner collects the papers, no one may write.",["Once","During","Until","Since"],"‏once = متى ما، لحدثٍ يُنهي ما قبله."),
 S("time","We revised the whole unit ___ the holiday.",["during","while","until","as"],"‏during + اسمٌ، وwhile + جملةٌ."),
@@ -569,7 +569,7 @@ S("time","___ you have finished, put your pencil down.",["Once","Until","While",
 S("time","They talked quietly ___ the examiner was away.",["while","until","before","during"],"مدّةٌ مصاحبةٌ ⇐ while."),
 S("time","I did not understand the rule ___ I saw the example.",["until","while","during","once"],"‏not ... until = لم أفهم إلّا حين."),
 S("time","___ the first week of the course, we only revised basics.",["In","While","Until","Once"],"‏in + مدّةٌ زمنيّةٌ معرَّفةٌ (in the first week)."),
-S("time","Check the time ___ you start the last section.",["as soon as","during","until","while"],"‏as soon as لحدثٍ متّصلٍ بالبداية.")
+S("time","Check the time ___ you start the last section.",["as soon as","as long as","until","while"],"‏as soon as لحدثٍ متّصلٍ بالبداية.")
 );
 
 /* ═══ ٥) الجمل الشرطية — If Conditions (زيادة) ═══ */

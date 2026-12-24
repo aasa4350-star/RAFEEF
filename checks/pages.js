@@ -464,6 +464,8 @@ function run(){
   issues.push(...genCrashPath());
   issues.push(...answerLongPath());
   issues.push(...genLongPath());
+  issues.push(...readLongPath());
+  issues.push(...deepLongPath());
   issues.push(...guardNamesPath());
   issues.push(...reportChapPath());
   issues.push(...osamaReadPath());
@@ -18609,10 +18611,10 @@ function answerLongPath(){
   /* العددُ المجمَّدُ لكلِّ صفحة — لا يزيد، ويُخفَّض عند الإصلاح */
   const CAP = {
     'bio10.html': 0, 'chem10.html': 0, 'islamic5.html': 0,
-    'kangaroo.html': 0, 'khassa.html': 0, 'khitaba.html': 65,
+    'kangaroo.html': 0, 'khassa.html': 0, 'khitaba.html': 0,
     'license.html': 0, 'lughati.html': 0, 'lughati5.html': 0,
     'lughati8.html': 0, 'lughati9.html': 0, 'math4.html': 0,
-    'phys10.html': 0, 'practice.html': 9,
+    'phys10.html': 0, 'practice.html': 0,
     'science4.html': 0, 'science5.html': 0, 'science8.html': 0,
     'science9.html': 0
   };
@@ -18728,5 +18730,168 @@ function genLongPath(){
   }
   if (doors < DOORS.length)
     out.push({ sev:'تنبيه', file:'checks', msg:'قياسُ طولِ الأبوابِ المولَّدةِ شمل '+doors+' من '+DOORS.length });
+  return out;
+}
+
+/* ═══ وقطعُ القراءةِ الإنجليزيّةُ: بنكٌ في طبقةٍ ثانيةٍ لم يُقَس ═══════════
+   وُجِد في ٢٤ ديسمبرَ ٢٠٢٦ وأنا أُتبِع الخطابةَ: بنوكُ القطعِ بنيتُها
+   [نصُّ القطعة، [أسئلتُها]]، فعنصرُها الأوّلُ نصٌّ والثاني مصفوفةُ
+   أسئلةٍ لا مصفوفةُ خيارات. وحارسُ الطولِ الأوّلُ يقرأ العنصرَ الثاني
+   خياراتٍ — فمرَّ عليها ولم يرَ شيئًا، وأنا قِستُها بأداتي فأعطتني
+   أربعةَ أرقامٍ كاذبةٍ (٤ «فقرات») لأنّها قارنت سؤالًا بسؤال.
+   فنُزِل درجةً إلى الأسئلةِ أنفسِها فإذا الصورةُ:
+     STEP_READING_LONG  ١٦٢ من ٤٤١ (٣٧٪)
+     STEP_READING       ٢٨٧ من ٦٠٤ (٤٨٪)
+     STEP_READING_STORY  ٤٩ من  ٩٦ (٥١٪)
+   وهذه ورقةُ حسنٍ وفهدٍ في ستيب، واختبارُهما قريب.
+
+   وفرقُ الكلمتَين هنا ليس كفرقِها في العربيّةِ القصيرة: «ثلاثُ كلماتٍ
+   في مقابلِ واحدة» تُرى بالعين، و«خمسَ عشرةَ في مقابلِ ثلاثَ عشرةَ» لا
+   تُرى. فيُسجَّل التوزيعُ كلُّه ويُخفَّض من أعلاه:
+     ≥٦ كلمات: ٤٥ · ≥٤: ١٦٠ · ≥٢: ٤٩٨ من ١١٤١
+
+   ثمّ أُصلِحت كلُّها في اليومِ نفسِه فصار المجمَّدُ صفرًا في الثلاثةِ:
+   أربعُ مئةٍ وثمانٍ وتسعون سؤالًا أُطيل أطولُ مشتّتاتِها حتّى يبلغ
+   الصوابَ أو يزيد، ولم يُقصَّر صوابٌ واحدٌ ولم تُحشَ كلمةٌ لا معنى لها:
+   فالمشتّتُ يُمَدُّ جملةً كاملةً خاطئةً عن القطعةِ نفسِها. ومنها واحدٌ
+   وأربعون سؤالَ «معنى الكلمة» أصلُها صفٌّ في جدولِ step-reading-skills
+   فأُصلِح الجدولُ مرّةً واحدةً: صوارفُ كلِّ صفٍّ صارت في طولِ شرحِه.   */
+function readLongPath(){
+  const out = [];
+  /* [اسمُ البنك، المجمَّدُ عند فرقِ كلمتَين] — لا يزيد، ويُخفَّض عند الإصلاح */
+  const CAP = { STEP_READING_LONG: 0, STEP_READING: 0, STEP_READING_STORY: 0 };
+  const W = s => String(s == null ? '' : s).replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ').trim().split(' ').filter(Boolean).length;
+  const f = 'practice.html';
+  const p = path.join(ROOT, f);
+  if (!fs.existsSync(p)){ out.push({ sev:'تنبيه', file:'checks', msg:'practice.html غائبةٌ عن قياسِ القطع' }); return out; }
+  const html = fs.readFileSync(p, 'utf8');
+  const { inline, srcs } = scripts(html);
+  const ctx = makeCtx('hasan');
+  for (const s of srcs){
+    const sp = path.join(ROOT, s);
+    if (fs.existsSync(sp)) { try { vm.runInContext(fs.readFileSync(sp, 'utf8'), ctx); } catch(e){} }
+  }
+  for (const src of inline){ try { vm.runInContext(src, ctx); } catch(e){} }
+  for (const name of Object.keys(CAP)){
+    let L; try { L = vm.runInContext('typeof '+name+'!=="undefined"?'+name+':null', ctx); } catch(e){ L = null; }
+    if (!Array.isArray(L) || !L.length){
+      out.push({ sev:'تنبيه', file:f, msg:'بنكُ القطعِ '+name+' لم يُقرأ — تغيّر اسمُه؟' });
+      continue;
+    }
+    let tot = 0, hit = 0, worst = 0, worstQ = '';
+    for (const pg of L){
+      const qs = Array.isArray(pg) ? pg[1] : null;
+      if (!Array.isArray(qs)) continue;
+      for (const q of qs){
+        if (!Array.isArray(q) || !Array.isArray(q[1]) || q[1].length < 3) continue;
+        const w = q[1].map(W), a = (typeof q[2] === 'number' ? q[2] : 0);
+        const mx = Math.max(...w.filter((_, i) => i !== a));
+        tot++;
+        const g = w[a] - mx;
+        if (g >= 2){ hit++; if (g > worst){ worst = g; worstQ = String(q[0]).slice(0, 56); } }
+      }
+    }
+    if (!tot){ out.push({ sev:'تنبيه', file:f, msg:'بنكُ '+name+' لم يُعطِ سؤالًا — تغيّرت بنيتُه؟' }); continue; }
+    if (hit > CAP[name])
+      out.push({ sev:'خطأ', file:f, msg:'قطعُ '+name+': الجوابُ الصحيحُ أطولُ من كلِّ مشتّتاته بكلمتَين في '+
+        hit+' من '+tot+' — والمجمَّدُ '+CAP[name]+'. وأشدُّها فرقًا '+worst+' كلماتٍ: '+worstQ });
+    else if (hit < CAP[name])
+      out.push({ sev:'تنبيه', file:f, msg:'قطعُ '+name+' نزلت إلى '+hit+' من '+CAP[name]+
+        ' — يُحدَّث الرقمُ المجمَّدُ في readLongPath' });
+  }
+  return out;
+}
+
+/* ═══ وبنوكٌ في طبقاتٍ أعمقَ لم يرَها حارسٌ قبلَها ═══════════════════════
+   وُجِدت في ٢٤ ديسمبرَ ٢٠٢٦ بعد إصلاحِ قطعِ ستيب: حارسُ الطولِ الأوّلُ
+   يمرّ على مصفوفاتِ الصفحةِ نفسِها، فما كان في كائنٍ عامٍّ معلَّقٍ على
+   window — مفتاحُه نصُّ القطعةِ لا رقم، أو بنكٌ في ملفٍّ خارجيٍّ يُدمَج
+   عند التحميل — لا يبلغه. فقِيست صفحةُ القراءةِ بمشيٍ على كلِّ ما في
+   سياقِها فإذا فيها تسعُ مئةٍ وستّون سؤالًا من ثلاثةِ آلافٍ وثمانية
+   جوابُها الصحيحُ أطولُ من كلِّ مشتّتاته بكلمتَين (٣٢٪):
+
+     READING_LONG  ٢٨٩ من ٧٣٠ · READING_XQ ٢٤٤ من ٤٣١
+     READING_OSAMA ١٠٤ من ٢٤٠ · LISTEN_LONG ١٤٣ من ٢٨٩
+     LISTEN_BANK   ١١١ من ٤٠٠ · READING_EXTRA وEXTRA2 ٦٩ من ٣٨٤
+
+   وأُصلِحت كلُّها في يومِها إلى صفر: يُمَدُّ أطولُ مشتّتٍ جملةً كاملةً
+   خاطئةً عن النصِّ نفسِه، ولا يُقصَّر صوابٌ ولا تُحشى كلمةٌ فارغة.
+
+   فهذا الحارسُ لا يسأل عن بنكٍ بعينِه: يمشي على كلِّ كائنٍ في سياقِ
+   الصفحةِ ويلتقط ما كان شكلُه [نصٌّ، [خياراتٌ ثلاثٌ فأكثر]، …] مهما
+   عَمُق، ويعدُّ ما كان صوابُه أطولَ بكلمتَين. وبه لا يعود يُكتشَف بنكٌ
+   جديدٌ بعد شهرٍ لأنّ أحدًا لم يخطر له أن يقيسَه.
+
+   ⚠️ وSCI9_PAPERS وحدَه مجمَّدٌ على ستّةَ عشرَ لا صفرًا: أسئلتُه منقولةٌ
+   بنصِّها من أوراقِ معلّمِ حسنٍ، والأبُ قال «حطّ نفس الأسئلة بالضبط»،
+   فطولُ خياراتِها من المعلّمِ لا منّا، وتغييرُها نقضٌ لطلبِه. وقد عُرِض
+   عليه الأمرُ، فإن أذِن نزل الرقمُ إلى صفر.                             */
+function deepLongPath(){
+  const out = [];
+  /* [الصفحة، المجمَّدُ عند فرقِ كلمتَين، أقلُّ عددٍ يُطمأَنُّ به أنّ البنوكَ قُرئت] */
+  const CAP = {
+    'reading.html':  [0, 2900],
+    'science9.html': [16, 580],
+    'kangaroo.html': [0, 270],
+    'english9.html': [0, 140]
+  };
+  const P = s => String(s == null ? '' : s).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  const W = s => P(s).split(' ').filter(Boolean).length;
+  const isQ = q => Array.isArray(q) && typeof q[0] === 'string' && Array.isArray(q[1]) &&
+    q[1].length >= 3 && q[1].every(x => typeof x === 'string');
+  for (const f of Object.keys(CAP)){
+    const [cap, least] = CAP[f];
+    const p = path.join(ROOT, f);
+    if (!fs.existsSync(p)){ out.push({ sev:'تنبيه', file:'checks', msg:'صفحةُ '+f+' في القياسِ العميقِ وليست في المستودع' }); continue; }
+    const html = fs.readFileSync(p, 'utf8');
+    const { inline, srcs } = scripts(html);
+    const ctx = makeCtx('hasan');
+    for (const s of srcs){
+      const sp = path.join(ROOT, s.replace(/\?.*$/, ''));
+      if (fs.existsSync(sp)) { try { vm.runInContext(fs.readFileSync(sp, 'utf8'), ctx); } catch(e){} }
+    }
+    for (const src of inline){ try { vm.runInContext(src, ctx); } catch(e){} }
+    let tot = 0, hit = 0, worst = 0, worstQ = '', seen = new Set();
+    const walk = (v, depth) => {
+      if (depth > 6 || v == null) return;
+      if (isQ(v)){
+        const key = P(v[0]) + '|' + P(v[1][0]);
+        if (seen.has(key)) return;
+        seen.add(key);
+        const w = v[1].map(W), a = (typeof v[2] === 'number' ? v[2] : 0);
+        if (a >= w.length) return;
+        const mx = Math.max(...w.filter((_, i) => i !== a));
+        tot++;
+        const g = w[a] - mx;
+        if (g >= 2){ hit++; if (g > worst){ worst = g; worstQ = P(v[0]).slice(0, 52); } }
+        return;
+      }
+      if (Array.isArray(v)){ for (const x of v) walk(x, depth + 1); return; }
+      if (typeof v === 'object'){
+        for (const k of Object.keys(v)){
+          let x; try { x = v[k]; } catch(e){ continue; }
+          if (x && typeof x === 'object') walk(x, depth + 1);
+        }
+      }
+    };
+    const skip = new Set(['window','self','globalThis','document','localStorage','location','navigator','top','parent','frames']);
+    for (const k of Object.keys(ctx)){
+      if (skip.has(k)) continue;
+      let v; try { v = ctx[k]; } catch(e){ continue; }
+      if (v && typeof v === 'object') walk(v, 0);
+    }
+    if (tot < least){
+      out.push({ sev:'تنبيه', file:f, msg:'القياسُ العميقُ لم يبلغ إلّا '+tot+' سؤالًا من '+least+
+        ' المنتظَرة — تغيّر اسمُ بنكٍ أو بنيتُه؟' });
+      continue;
+    }
+    if (hit > cap)
+      out.push({ sev:'خطأ', file:f, msg:'القياسُ العميق: الجوابُ الصحيحُ أطولُ من كلِّ مشتّتاته بكلمتَين في '+
+        hit+' من '+tot+' — والمجمَّدُ '+cap+'. وأشدُّها فرقًا '+worst+' كلماتٍ: '+worstQ });
+    else if (hit < cap)
+      out.push({ sev:'تنبيه', file:f, msg:'القياسُ العميقُ في '+f+' نزل إلى '+hit+' من '+cap+
+        ' — يُحدَّث الرقمُ المجمَّدُ في deepLongPath' });
+  }
   return out;
 }

@@ -84,17 +84,17 @@
 <!-- عزلُ العباراتِ الرياضيّةِ في نصٍّ عربيّ — نسخةٌ واحدةٌ للصفحتَين -->
 <script src="bidi-iso.js?v=8e5a5879"></script>
 <script src="void-rows.js?v=4e960ed4"></script>
-<script src="build-check.js?v=f0ac07a35d" defer></script>
+<script src="build-check.js?v=839c360937" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
 <script src="practice-bank.js?v=66833fdc"></script>
 <script src="gat-quant.js?v=5ec2e283"></script>
 <script src="gat-verbal.js?v=5d22afc4"></script>
-<script src="step-bank.js?v=7bb2740e"></script>
+<script src="step-bank.js?v=d5c0e0ef"></script>
 <!-- بنكُ التراكيبِ المحجوزُ لورقةِ القياس: مفصولٌ عن STEP_BANK عمدًا
      فلا يصل إليه سحبُ التدريبِ من أيِّ بابٍ — انظر صدرَ step-clean.js -->
-<script src="step-clean.js?v=7157321d"></script>
+<script src="step-clean.js?v=c67da84b"></script>
 <script src="rep-stages.js?v=03842c7f"></script>
 <script src="gram-rules.js?v=06c0a5f2"></script>
 <script src="gram-passive.js?v=bc78f317"></script>
@@ -102,13 +102,13 @@
 <script src="tahsili-chem.js?v=9a059f57"></script>
 <script src="tahsili-bio.js?v=c7ec4868"></script>
 <script src="tahsili-phys.js?v=68935106"></script>
-<script src="step-reading.js?v=34b72cef"></script>
+<script src="step-reading.js?v=89183bfb"></script>
 <!-- قصصُ فهدٍ التاريخيّةُ والعلميّة — تُدمَج في STEP_READING (ملاحظةُ فهد ٢ نوفمبر ٢٠٢٦) -->
-<script src="step-reading-story.js?v=2ea518c1"></script>
+<script src="step-reading-story.js?v=bb0404da"></script>
 <!-- الطبقةُ الطويلةُ على مقاسِ كُتيِّبِ قياس: ٤٠٠ كلمةٍ · ٦ فقراتٍ مرقّمةٍ · ٩ أسئلة -->
-<script src="step-reading-long.js?v=aa3f59dd"></script>
+<script src="step-reading-long.js?v=a87bd73d"></script>
 <!-- مهارتا «معنى الكلمةِ في سياقِها» و«أفضلُ عنوان» — يوجبهما كُتيِّبُ قياسٍ ولم تكونا في البنك -->
-<script src="step-reading-skills.js?v=209b6150"></script>
+<script src="step-reading-skills.js?v=d9dc6137"></script>
 <script src="mawhiba2.js?v=1d557b3c"></script>
 <script src="mawhiba3.js?v=1517fec2"></script>
 <script src="mawhiba3-book.js?v=f990b0d4"></script>
@@ -1660,7 +1660,7 @@ var STEP = [
   ["<b>Grammar:</b> Not only ___ he sing, but he also dances.",["does","do","is"],0,"مع التقديم: does he sing."],
   ["<b>Grammar:</b> It's the best film ___ I've ever seen.",["that","what","who"],0,"بعد best نستخدم that."],
   ["<b>Vocabulary:</b> A synonym for \"brief\" is:",["short","long","loud"],0,"brief = قصير/موجز."],
-  ["<b>Vocabulary:</b> \"Consequently\" means:",["as a result","before","however"],0,"consequently = نتيجةً لذلك."],
+  ["<b>Vocabulary:</b> \"Consequently\" means:",["as a result","before","on the other hand"],0,"consequently = نتيجةً لذلك."],
   ["<b>Vocabulary:</b> The opposite of \"generous\" is:",["stingy","kind","rich"],0,"generous = كريم، وعكسه stingy (بخيل). ومثلها miserly وtight-fisted؛ وmean في البريطانية — وهي في الأمريكية «قاسٍ»."],
   ["<b>Reading:</b> \"Regular exercise improves both body and mind.\" The main idea is:",["benefits of exercise","types of sports","cost of gyms"],0,"الفكرة: فوائد الرياضة."]
 ,
@@ -1709,7 +1709,7 @@ var STEP = [
   ["<b>Vocabulary:</b> \"Ancient\" means:",["very old","brand new","medium"],0,"ancient = قديم جدًّا."],
   ["<b>Vocabulary:</b> \"Beneficial\" means:",["useful","harmful","useless"],0,"beneficial = نافع."],
   ["<b>Vocabulary:</b> \"Vital\" means:",["essential","optional","weak"],0,"vital = حيويّ/أساسيّ."],
-  ["<b>Vocabulary:</b> \"Accurate\" means:",["exact and correct","wrong","doubtful"],0,"accurate = دقيق."],
+  ["<b>Vocabulary:</b> \"Accurate\" means:",["exact and correct","wrong","far from correct"],0,"accurate = دقيق."],
   ["<b>Vocabulary:</b> The opposite of \"increase\" is:",["decrease","grow","raise"],0,"increase ⇔ decrease."],
   ["<b>Vocabulary:</b> The opposite of \"ancient\" is:",["modern","old","past"],0,"ancient ⇔ modern."],
   ["<b>Vocabulary:</b> The opposite of \"permanent\" is:",["temporary","lasting","fixed"],0,"permanent ⇔ temporary."],
@@ -1751,7 +1751,7 @@ var TAHSILI = [
   ["<b>كيمياء:</b> محلول رقمه الهيدروجيني pH = 7 يكون:",["متعادلًا","حمضيًّا","قاعديًّا"],0,"pH=7 → متعادل."],
   ["<b>كيمياء:</b> عدد ذرات الأكسجين في H₂O:",["1","2","3"],0,"H₂O فيها ذرة أكسجين واحدة."],
   ["<b>أحياء:</b> الجهاز المسؤول عن ضخ الدم:",["الدوري","الهضمي","التنفسي"],0,"الجهاز الدوري (القلب والأوعية)."],
-  ["<b>أحياء:</b> الغاز الذي نُخرجه في الزفير:",["ثاني أكسيد الكربون","الأكسجين","النيتروجين"],0,"نُخرج ثاني أكسيد الكربون."],
+  ["<b>أحياء:</b> الغاز الذي نُخرجه في الزفير:",["ثاني أكسيد الكربون","غاز الأكسجين","غاز النيتروجين"],0,"نُخرج ثاني أكسيد الكربون."],
   ["<b>رياضيات:</b> ميل المستقيم y = −2x + 1 هو:",["−2","1","2"],0,"الميل = معامل x."],
   ["<b>رياضيات:</b> إذا كان 2^س = 8 فإن س =",["3","4","2"],0,"2³ = 8 → س = 3."],
   ["<b>رياضيات:</b> مساحة مثلث قاعدته 10 وارتفاعه 6:",["30","60","16"],0,"½ × 10 × 6 = 30."],
@@ -1810,7 +1810,7 @@ var TAHSILI = [
   /* — أحياء — */
   ["<b>أحياء:</b> العضيّة المسؤولة عن إنتاج الطاقة في الخلية:",["الميتوكوندريا","النواة","الرايبوسوم"],0,"الميتوكوندريا بيت الطاقة."],
   ["<b>أحياء:</b> العضيّة التي تحمل المادة الوراثية:",["النواة","الفجوة","الجدار الخلوي"],0,"النواة تحوي DNA."],
-  ["<b>أحياء:</b> ما يميّز الخلية النباتية عن الحيوانية:",["الجدار الخلوي والبلاستيدات","النواة","الغشاء"],0,"الجدار الخلوي والبلاستيدات الخضراء في النباتية فقط."],
+  ["<b>أحياء:</b> ما يميّز الخلية النباتية عن الحيوانية:",["الجدار الخلوي والبلاستيدات","النواة والنوية","الغشاء البلازمي"],0,"الجدار الخلوي والبلاستيدات الخضراء في النباتية فقط."],
   ["<b>أحياء:</b> الصبغة الخضراء في النبات تُسمّى:",["الكلوروفيل","الهيموجلوبين","الكيراتين"],0,"الكلوروفيل يمتصّ الضوء."],
   ["<b>أحياء:</b> نواتج البناء الضوئي:",["الجلوكوز والأكسجين","الماء وثاني أكسيد الكربون","النيتروجين"],0,"البناء الضوئي يُنتج غذاءً وأكسجين."],
   ["<b>أحياء:</b> الجهاز المسؤول عن نقل الغذاء والأكسجين:",["الدوري","الهضمي","العصبي"],0,"الجهاز الدوري ينقل عبر الدم."],
