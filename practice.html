@@ -84,7 +84,7 @@
 <!-- عزلُ العباراتِ الرياضيّةِ في نصٍّ عربيّ — نسخةٌ واحدةٌ للصفحتَين -->
 <script src="bidi-iso.js?v=8e5a5879"></script>
 <script src="void-rows.js?v=4e960ed4"></script>
-<script src="build-check.js?v=79aee1a17b" defer></script>
+<script src="build-check.js?v=e7a54301a6" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -104,9 +104,9 @@
 <script src="tahsili-phys.js?v=68935106"></script>
 <script src="step-reading.js?v=89183bfb"></script>
 <!-- قصصُ فهدٍ التاريخيّةُ والعلميّة — تُدمَج في STEP_READING (ملاحظةُ فهد ٢ نوفمبر ٢٠٢٦) -->
-<script src="step-reading-story.js?v=bb0404da"></script>
+<script src="step-reading-story.js?v=fb02c3ba"></script>
 <!-- الطبقةُ الطويلةُ على مقاسِ كُتيِّبِ قياس: ٤٠٠ كلمةٍ · ٦ فقراتٍ مرقّمةٍ · ٩ أسئلة -->
-<script src="step-reading-long.js?v=a87bd73d"></script>
+<script src="step-reading-long.js?v=ad18a248"></script>
 <!-- مهارتا «معنى الكلمةِ في سياقِها» و«أفضلُ عنوان» — يوجبهما كُتيِّبُ قياسٍ ولم تكونا في البنك -->
 <script src="step-reading-skills.js?v=d9dc6137"></script>
 <script src="mawhiba2.js?v=1d557b3c"></script>
@@ -702,12 +702,62 @@ function qPick(){
                 return { g:MULG,   ar:MULG_AR,   k:Math.floor(Math.random()*MULG.length) };
   return { g:QUANT, ar:QUANT_AR, k:Math.floor(Math.random()*QUANT.length) };
 }
+/* ═══ وموضعُ الجوابِ في المقارناتِ يُوزَّن لا يُترَك للصدفة ═══════════
+   أسئلةُ المقارنةِ وحدَها خياراتُها أربعةٌ ثابتةُ النصِّ والترتيبِ لا
+   تُخلَط (الأولى أكبر · الثانية أكبر · متساويتان · المعطيات غير كافية)
+   — وثباتُها مقصودٌ: هكذا هي في ورقةِ قياس. ولكنّ موضعَ الجوابِ فيها
+   يخرج من الأعدادِ التي يبنيها المولّد، فقِيس في ٢٥ ديسمبرَ ٢٠٢٦ على
+   أربعةِ آلافِ سحبةٍ فإذا هو:
+       الأولى ٢٥٫٢٪ · الثانية ٤٣٫١٪ · متساويتان ١١٫٧٪ · غير كافية ٢٠٪
+   فمن قال «الثانية أكبر» في كلِّ مقارنةٍ بلا حسابٍ أصاب ثلاثةً وأربعين
+   بالمئةِ والحظُّ خمسةٌ وعشرون — وهي حيلةُ تخمينٍ كحيلةِ أطولِ خيار.
+
+   ولا يُصلَح ذلك بخلطِ الخيارات (فيذهب شكلُ الورقة) ولا بتغييرِ جوابٍ
+   (فالجوابُ من الحساب). فتُوزَّن الورقةُ نفسُها: لا يُقبَل موضعٌ حتّى
+   يُستوفى أقلُّ المواضعِ ظهورًا فيها، فتخرج مقارناتُ الورقةِ الأربعُ
+   على المواضعِ الأربعةِ لا تتكرّر — والمولّداتُ على حالِها لم تُمَسّ. */
+/* والورقةُ تحمل مواضعَها مقلوعةً بالقرعةِ لا بالعدّ: لو اكتُفيَ بـ«لا
+   يُقبَل موضعٌ حتّى يُستوفى أقلُّه» لبقيت أوّلُ مقارنةٍ في الورقةِ على
+   ميلِ المولّد — والأوراقُ فيها مقارنتان أو ثلاثٌ لا أربعٌ دائمًا،
+   فيظهر الميلُ في الأولى. فتُقلَع المواضعُ الأربعةُ قرعةً في أوّلِ
+   مقارنةٍ، ثمّ يُطلَب من كلِّ سحبةٍ أن توافق الموضعَ الذي جاء دورُه. */
+function fixedState(){
+  var w=[0,1,2,3];
+  for(var i=3;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=w[i]; w[i]=w[j]; w[j]=t; }
+  return { want:w, i:0 };
+}
+function fixedOK(q, st){
+  if(!(q && q.fixed && typeof q[2]==="number" && q[2]>=0 && q[2]<4)) return true;
+  if(q[2] !== st.want[st.i % 4]) return false;
+  st.i++; return true;
+}
+/* ويُعاد السحبُ من البابِ نفسِه لا من أوّلِ القرعة: لو رُدَّت المقارنةُ
+   غيرُ الموافقةِ إلى أوّلِ الحلقةِ لضاعت خانتُها على بابٍ آخرَ وقلّت
+   المقارناتُ في الورقة — قِيس فنزلت من أربعٍ إلى واحدة. فالخانةُ تبقى
+   للمقارنةِ ويُعاد سحبُها حتّى توافق الموضعَ المطلوب. */
+function drawFixed(s, st){
+  for(var a=0; a<60; a++){
+    var k = Math.floor(Math.random()*s.g.length), c = null;
+    try{ c = s.g[k](); }catch(e){ continue; }
+    if(!c) continue;
+    if(!(c.fixed && typeof c[2]==="number" && c[2]>=0 && c[2]<4)) return { q:c, k:k };
+    if(c[2] === st.want[st.i % 4]){ st.i++; return { q:c, k:k }; }
+  }
+  return null;
+}
 function genQuant(n){
-  var out=[],seen={},t=0;
-  while(out.length<n && t<n*10){
-    var s=qPick(), q=s.g[s.k]();
-    t++; if(seen[q[0]])continue; seen[q[0]]=1;
-    q.gen = s.ar[s.k] || ("كمّي "+s.k);
+  var out=[],seen={},t=0,st=fixedState();
+  while(out.length<n && t<n*20){
+    var s=qPick(), q=null, k=s.k;
+    t++;
+    if(s.g === CMPG){
+      var d = drawFixed(s, st);
+      if(!d) continue;
+      q = d.q; k = d.k;
+    } else { try{ q = s.g[k](); }catch(e){ continue; } }
+    if(!q || seen[q[0]]) continue;
+    seen[q[0]]=1;
+    q.gen = s.ar[k] || ("كمّي "+k);
     out.push(q);
   }
   return out;
@@ -838,12 +888,20 @@ function doseQuant(n){
   }).filter(function(a){ return a.length; });
   if(!sets.length) return genQuant(n);
   /* تُوزَّع بالتساوي على الأبواب: جرعةٌ تملؤها مهارةٌ واحدةٌ لا تعالج أربعًا */
-  var t=0;
+  var t=0, st=fixedState();   /* وموضعُ جوابِ المقارنةِ يُوزَّن هنا كما في genQuant */
   while(out.length < n && t < n*40){
     var set = sets[out.length % sets.length];
     var pick = set[Math.floor(Math.random()*set.length)], q = null;
-    t++; try{ q = pick.g(); }catch(e){ continue; }
-    if(!q || seen[q[0]]) continue; seen[q[0]]=1;
+    t++;
+    /* وإن كان البابُ مقارنةً أُعيد سحبُه حتّى يوافق الموضعَ المطلوب */
+    for(var a=0; a<60; a++){
+      try{ q = pick.g(); }catch(e){ q = null; }
+      if(!q) break;
+      if(fixedOK(q, st)) break;
+      q = null;
+    }
+    if(!q || seen[q[0]]) continue;
+    seen[q[0]]=1;
     q.gen = pick.ar;
     out.push(q);
   }
@@ -1796,7 +1854,7 @@ var TAHSILI = [
   ["<b>فيزياء:</b> الكثافة =",["الكتلة ÷ الحجم","الحجم ÷ الكتلة","الكتلة × الحجم"],0,"الكثافة = ك ÷ ح."],
   ["<b>فيزياء:</b> جسمٌ كتلته 2 كجم وتسارعه 3 م/ث². القوة =",["6 نيوتن","5 نيوتن","1.5 نيوتن"],0,"ق = 2 × 3 = 6 نيوتن."],
   ["<b>فيزياء:</b> الطاقة المخزّنة في جسمٍ مرتفع تُسمّى:",["طاقة وضع","طاقة حركية","طاقة حرارية"],0,"طاقة الوضع تعتمد على الارتفاع."],
-  ["<b>فيزياء:</b> سرعة الضوء أكبر من سرعة:",["الصوت","الضوء في الفراغ","كلّ شيء متساوٍ"],0,"الضوء أسرع من الصوت بكثير."],
+  ["<b>فيزياء:</b> سرعة الضوء أكبر من سرعة:",["الصوت","الضوء نفسه","كلّ شيء متساوٍ"],0,"الضوء أسرع من الصوت بكثير."],
   /* — كيمياء — */
   ["<b>كيمياء:</b> رمز عنصر الحديد هو:",["Fe","Ir","He"],0,"الحديد = Fe."],
   ["<b>كيمياء:</b> رمز عنصر الصوديوم هو:",["Na","So","Sd"],0,"الصوديوم = Na."],

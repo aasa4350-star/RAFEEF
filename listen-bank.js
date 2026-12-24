@@ -334,7 +334,7 @@ S("Which plan should I choose? — If you call a lot, take the first one. If you
 S("I'm looking for a summer course, not a job. — The university runs one in July for three weeks. It is free for school students, but you must apply before the end of May.",
  [["How long is the course?",["Three weeks","One week","Three months","All summer"],
    "‏in July for three weeks."],
-  ["What must he do before the end of May?",["Apply","Pay the fee","Pass a test","Visit the university"],
+  ["What must he do before the end of May?",["Apply for a place","Pay the fee","Pass a test","Visit the university"],
    "‏you must apply before the end of May."]]);
 
 S("The delivery came, but one of the three boxes is missing. — I'm sorry about that. I can send the missing box tomorrow, or refund that part of your order. Which do you prefer?",

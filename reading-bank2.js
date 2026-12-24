@@ -73,7 +73,7 @@ window.READING_EXTRA2 = {
         ["Recycling paper saves trees. When we use both sides of a page, we help protect the forests around us.",
           [["What does recycling paper save?",["trees","cars and buses in the street","water only"],0],["What should we use?",["both sides of a page","one side of the page only","no paper"],0],["What do we protect?",["the forests","the roads","the shops"],0]]],
         ["A healthy breakfast gives the body energy for the whole morning. Students who eat well concentrate better in class.",
-          [["What does breakfast give?",["energy","sleep and rest","noise and empty talk"],0],["For how long?",["the whole morning","one minute","a week"],0],["Who concentrates better?",["students who eat well","students who skip it","no one"],0]]]
+          [["What does breakfast give?",["energy for the morning","sleep and rest","noise and empty talk"],0],["For how long?",["the whole morning","one minute","a week"],0],["Who concentrates better?",["students who eat well","students who skip it","no one"],0]]]
       ],
       dictation: ["The students visit the library every Sunday.","My father repairs the old car in the garage.","She always drinks a glass of milk before bed.","The teacher explained the lesson very clearly.","We planted five small trees in the school garden.","They are building a new bridge near the river.","He forgot his umbrella at his friend's house.","The museum opens at nine in the morning.","Our neighbours travelled to Egypt last winter.","I finished my homework before the sunset."]
     },

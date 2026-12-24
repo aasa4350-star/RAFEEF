@@ -1372,7 +1372,7 @@ P([
    "In the height of the site above the sea."], 0,
   "الفقرةُ الثالثة: «reckoned in litres per square metre of mesh per day». وساعاتُ الضبابِ شرطٌ للموقعِ لا وحدةٌ للحصيلة."],
  ["The word yield in paragraph (3) is closest in meaning to:",
-  ["the amount produced", "the slope of the ground",
+  ["the amount that is produced", "the slope of the ground",
    "the strength of the frame", "the length of time taken"], 0,
   "السياقُ يبيّنها: تُقاس باللِّتراتِ لكلِّ مترٍ مربّعٍ في اليوم — فهي المحصولُ أو ما يُنتَج."],
  ["It can be inferred that the main obstacle to supplying a whole town in this way is:",

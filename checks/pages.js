@@ -466,6 +466,7 @@ function run(){
   issues.push(...genLongPath());
   issues.push(...readLongPath());
   issues.push(...deepLongPath());
+  issues.push(...cmpBalancePath());
   issues.push(...guardNamesPath());
   issues.push(...reportChapPath());
   issues.push(...osamaReadPath());
@@ -7986,7 +7987,9 @@ function quantDosePath(){
   }
   /* opt3 صارت opts لمّا رُفعت الخياراتُ إلى أربعة (انظر gatQuantPath)،
      والاسمُ القديمُ باقٍ كمرادفٍ في الصفحةِ لا كدالّة — فيُنتزَع الجديد. */
-  for (const h of ['ri','gp','opts'])
+  /* وfixedState وfixedOK وdrawFixed: وزنُ موضعِ جوابِ المقارنةِ يسكن
+     فيها، وdoseQuant تناديها — فلا تُشغَّل بدونها (٢٥ ديسمبرَ ٢٠٢٦). */
+  for (const h of ['ri','gp','opts','fixedState','fixedOK','drawFixed'])
     if (!take(h, 'fn')) { E('المساعدُ ' + h + ' لا يُنتزَع — فالمولّداتُ لا تُشغَّل'); return out; }
   try { vm.runInContext('var opt3 = opts;', sb); } catch(e){}
   for (const a of ['QUANT','QUANT_AR','DOSE_Q_EX','DOSE_Q_SETS'])
@@ -18840,18 +18843,33 @@ function readLongPath(){
 function deepLongPath(){
   const out = [];
   /* [الصفحة، المجمَّدُ عند فرقِ كلمتَين، أقلُّ عددٍ يُطمأَنُّ به أنّ البنوكَ قُرئت] */
+  /* [الصفحة، المجمَّدُ لأطولِ خيار، أقلُّ عددٍ يُطمأَنُّ به، المجمَّدُ لأقصرِ خيار]
+     وأقصرُ خيارٍ حيلةٌ كأطولِه: قِيس في ٢٥ ديسمبرَ ٢٠٢٦ فكان ثمانيةَ
+     عشرَ سؤالًا صوابُها أقصرُ من كلِّ مشتّتاته بكلمتَين — سبعةٌ منها
+     صنعتْها يدي حين أطلتُ المشتّتاتِ في مسحِ الطول. فأُصلِحت كلُّها،
+     وبقي واحدٌ لا يُمَسّ: سؤالُ المقارنةِ خياراتُه الأربعُ ثابتةٌ كما
+     في ورقةِ قياس («متساويتان» أقصرُها نصًّا)، ومن اختار الأقصرَ فيه
+     أخطأ في أربعةٍ من كلِّ خمسةٍ — فليس حيلةً تنفع. */
   const CAP = {
-    'reading.html':  [0, 2900],
-    'science9.html': [16, 580],
-    'kangaroo.html': [0, 270],
-    'english9.html': [0, 140]
+    'reading.html':  [0, 2900, 0],
+    'science9.html': [16, 580, 0],
+    'kangaroo.html': [0, 270,  0],
+    'english9.html': [0, 140,  0],
+    'practice.html': [0, 3100, 1],
+    'lughati9.html': [0, 590,  0],
+    'bio10.html':    [0, 380,  0],
+    'license.html':  [0, 250,  0],
+    'khitaba.html':  [0, 180,  0],
+    'science8.html': [0, 540,  0],
+    'chem10.html':   [0, 340,  0],
+    'islamic5.html': [0, 220,  0]
   };
   const P = s => String(s == null ? '' : s).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
   const W = s => P(s).split(' ').filter(Boolean).length;
   const isQ = q => Array.isArray(q) && typeof q[0] === 'string' && Array.isArray(q[1]) &&
     q[1].length >= 3 && q[1].every(x => typeof x === 'string');
   for (const f of Object.keys(CAP)){
-    const [cap, least] = CAP[f];
+    const [cap, least, shortCap] = CAP[f];
     const p = path.join(ROOT, f);
     if (!fs.existsSync(p)){ out.push({ sev:'تنبيه', file:'checks', msg:'صفحةُ '+f+' في القياسِ العميقِ وليست في المستودع' }); continue; }
     const html = fs.readFileSync(p, 'utf8');
@@ -18862,7 +18880,7 @@ function deepLongPath(){
       if (fs.existsSync(sp)) { try { vm.runInContext(fs.readFileSync(sp, 'utf8'), ctx); } catch(e){} }
     }
     for (const src of inline){ try { vm.runInContext(src, ctx); } catch(e){} }
-    let tot = 0, hit = 0, worst = 0, worstQ = '', seen = new Set();
+    let tot = 0, hit = 0, worst = 0, worstQ = '', seen = new Set(), shortHit = 0, shortQ = '';
     const walk = (v, depth) => {
       if (depth > 6 || v == null) return;
       if (isQ(v)){
@@ -18875,6 +18893,9 @@ function deepLongPath(){
         tot++;
         const g = w[a] - mx;
         if (g >= 2){ hit++; if (g > worst){ worst = g; worstQ = P(v[0]).slice(0, 52); } }
+        /* وأقصرُ خيارٍ: الصوابُ أقصرُ من كلِّ مشتّتاته بكلمتَين */
+        const mn = Math.min(...w.filter((_, i) => i !== a));
+        if (mn - w[a] >= 2){ shortHit++; if (!shortQ) shortQ = P(v[0]).slice(0, 52); }
         return;
       }
       if (Array.isArray(v)){ for (const x of v) walk(x, depth + 1); return; }
@@ -18902,6 +18923,64 @@ function deepLongPath(){
     else if (hit < cap)
       out.push({ sev:'تنبيه', file:f, msg:'القياسُ العميقُ في '+f+' نزل إلى '+hit+' من '+cap+
         ' — يُحدَّث الرقمُ المجمَّدُ في deepLongPath' });
+    if (shortHit > shortCap)
+      out.push({ sev:'خطأ', file:f, msg:'الجوابُ الصحيحُ أقصرُ من كلِّ مشتّتاته بكلمتَين في '+
+        shortHit+' من '+tot+' — والمجمَّدُ '+shortCap+'. «اختر الأقصر» حيلةٌ كـ«اختر الأطول». أوّلُها: '+shortQ });
+    else if (shortHit < shortCap)
+      out.push({ sev:'تنبيه', file:f, msg:'أقصرُ خيارٍ في '+f+' نزل إلى '+shortHit+' من '+shortCap+
+        ' — يُحدَّث الرقمُ المجمَّدُ في deepLongPath' });
   }
+  return out;
+}
+
+/* ═══ وموضعُ الجوابِ في المقارناتِ: حيلةٌ ثالثةٌ تُحرَس ═══════════════
+   أسئلةُ المقارنةِ في «قدرات — كمّي» خياراتُها أربعةٌ ثابتةُ الترتيبِ لا
+   تُخلَط (كورقةِ قياسٍ نفسِها)، فموضعُ الجوابِ فيها لا يحميه خلطٌ —
+   يحميه توازنُ ما يخرج من المولّدات. وقِيس في ٢٥ ديسمبرَ ٢٠٢٦ فإذا هو
+   مائل: الأولى ٢٥٪ · الثانية ٤٣٪ · متساويتان ١٢٪ · غير كافية ٢٠٪،
+   فمن قال «الثانية أكبر» بلا حسابٍ أصاب ٤٣٪ والحظُّ ٢٥٪.
+   فوُزِنت الورقةُ في genQuant وdoseQuant (قرعةٌ على المواضعِ الأربعةِ
+   ثمّ يُعاد السحبُ حتّى يوافق الموضعَ الذي جاء دورُه)، وهذا حارسُها:
+   يبني مئتَي ورقةٍ ويعدّ، فإن مال موضعٌ عن الربعِ ميلًا بيّنًا سقط.
+   والمدى ١٨–٣٢٪ لا ٢٥ بالضبط: العيّنةُ ثمانُ مئةِ مقارنةٍ تقريبًا،
+   فخطؤها العشوائيُّ نحوُ واحدٍ ونصف — والميلُ القديمُ ثمانيةَ عشر.  */
+function cmpBalancePath(){
+  const out = [];
+  const F = 'practice.html';
+  const PAPERS = +(process.env.CMP_PAPERS || 200);
+  const p = path.join(ROOT, F);
+  if (!fs.existsSync(p)) return [{ sev:'خطأ', file:F, msg:'الصفحةُ غائبةٌ عن حارسِ توازنِ المقارنات' }];
+  const html = fs.readFileSync(p, 'utf8');
+  const { inline, srcs } = scripts(html);
+  const ctx = makeCtx('fahad');
+  for (const s of srcs){
+    const sp = path.join(ROOT, s.replace(/\?.*$/, ''));
+    if (fs.existsSync(sp)) { try { vm.runInContext(fs.readFileSync(sp, 'utf8'), ctx); } catch(e){} }
+  }
+  for (const src of inline){ try { vm.runInContext(src, ctx); } catch(e){} }
+  if (vm.runInContext('typeof genQuant', ctx) !== 'function')
+    return [{ sev:'تنبيه', file:F, msg:'genQuant لا يُشغَّل — فلا يُقاس توازنُ المقارنات' }];
+  const tal = [0, 0, 0, 0]; let n = 0;
+  for (let i = 0; i < PAPERS; i++){
+    let qs = null;
+    try { qs = vm.runInContext('genQuant(30)', ctx); } catch(e){
+      return [{ sev:'خطأ', file:F, msg:'genQuant يرمي: ' + String(e.message).slice(0, 60) }];
+    }
+    if (!Array.isArray(qs)) break;
+    for (const q of qs){
+      if (q && q.fixed && typeof q[2] === 'number' && q[2] >= 0 && q[2] < 4){ tal[q[2]]++; n++; }
+    }
+  }
+  if (n < PAPERS){
+    out.push({ sev:'تنبيه', file:F, msg:'المقارناتُ في مئتَي ورقةٍ '+n+' فقط — تغيّر وزنُ البابِ أو وسمُ fixed؟' });
+    return out;
+  }
+  const AR = ['الأولى أكبر', 'الثانية أكبر', 'متساويتان', 'غير كافية'];
+  const pc = tal.map(x => x / n * 100);
+  const off = pc.map((x, i) => [i, x]).filter(([, x]) => x < 18 || x > 32);
+  if (off.length)
+    out.push({ sev:'خطأ', file:F, msg:'موضعُ جوابِ المقارنةِ مائل: ' +
+      off.map(([i, x]) => AR[i] + ' ' + x.toFixed(1) + '٪').join(' · ') +
+      ' — والمدى ١٨–٣٢٪ (' + n + ' مقارنةً في ' + PAPERS + ' ورقة). «اختر الثانية» تكفي للإجابة' });
   return out;
 }
