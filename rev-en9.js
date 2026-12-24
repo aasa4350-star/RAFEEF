@@ -171,7 +171,7 @@ window.REV_EN9 = {
   ],
   u5gram: [
     ["The kids ..................... a lot of cakes at the party yesterday.",
-     ["ate", "eating", "have eaten", "eating "],
+     ["ate", "eating", "have eaten", "eaten"],
      "‏yesterday زمنٌ ماضٍ منتهٍ ⇐ الماضي البسيط ate."],
     ["I ..................... tennis with my friends yesterday.",
      ["played", "plays", "playing", "to play"],
@@ -384,7 +384,7 @@ window.REV_EN9 = {
      ["most popular", "popular", "more popular", "more popular than"],
      "صفةٌ طويلةٌ بعد the ⇐ most popular."],
     ["Which is ......................... subject at school?",
-     ["the most difficult", "most difficult", "difficult", "most difficult "],
+     ["the most difficult", "most difficult", "difficult", "more difficult"],
      "تفضيلٌ معرَّفٌ ⇐ the most difficult."],
     ["Jim is ................. player in the football team",
      ["the best", "best", "better", "good"],

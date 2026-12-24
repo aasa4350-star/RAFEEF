@@ -468,6 +468,7 @@ function run(){
   issues.push(...deepLongPath());
   issues.push(...cmpBalancePath());
   issues.push(...absTellPath());
+  issues.push(...dupOptPath());
   issues.push(...guardNamesPath());
   issues.push(...reportChapPath());
   issues.push(...osamaReadPath());
@@ -19067,5 +19068,71 @@ function absTellPath(){
       out.push({ sev:'تنبيه', file:f, msg:'المطلقاتُ في '+f+' نزلت إلى '+hit+' من '+CAP[f]+
         ' — يُحدَّث الرقمُ المجمَّدُ في absTellPath' });
   }
+  return out;
+}
+
+/* ═══ وخياران متطابقان في سؤالٍ واحد ═══════════════════════════════
+   وُجِد في ٢٥ ديسمبرَ ٢٠٢٦ وأنا أقيس «الخيارَين المتشابهَين»: سؤالان
+   في إنجليزي ٩ خيارُهما الرابعُ نسخةٌ من الثاني بمسافةٍ زائدةٍ في
+   آخرِه — «eating» و«eating »، و«most difficult» و«most difficult ».
+   فالكودُ يراهما مختلفَين والطفلُ يرى خيارَين متطابقَين، فيظنّ أنّه لم
+   يفهم السؤال. وليست حيلةَ تخمينٍ بل عيبٌ في السؤالِ نفسِه.
+   فأُصلِحا («eaten» و«more difficult») وحُرِس البابُ: أيُّ سؤالٍ في
+   الموقعِ فيه خياران متطابقان بعد تسويةِ المسافاتِ والوسومِ خطأ.
+   ويمشي على كلِّ صفحةٍ وكلِّ بنكٍ مهما عَمُق، كحارسِ الطول.           */
+function dupOptPath(){
+  const out = [];
+  const P = s => String(s == null ? '' : s).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  const isQ = q => Array.isArray(q) && typeof q[0] === 'string' && Array.isArray(q[1]) &&
+    q[1].length >= 3 && q[1].every(x => typeof x === 'string');
+  const files = fs.readdirSync(ROOT).filter(f => f.endsWith('.html')).sort();
+  let tot = 0, hit = 0, first = '';
+  for (const f of files){
+    const html = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    const { inline, srcs } = scripts(html);
+    if (!inline.length) continue;
+    const ctx = makeCtx('hasan');
+    for (const s of srcs){
+      const sp = path.join(ROOT, s.replace(/\?.*$/, ''));
+      if (fs.existsSync(sp)) { try { vm.runInContext(fs.readFileSync(sp, 'utf8'), ctx); } catch(e){} }
+    }
+    for (const src of inline){ try { vm.runInContext(src, ctx); } catch(e){} }
+    const seen = new Set();
+    const walk = (v, d) => {
+      if (d > 6 || v == null) return;
+      if (isQ(v)){
+        const k = P(v[0]) + '|' + P(v[1][0]);
+        if (seen.has(k)) return;
+        seen.add(k);
+        tot++;
+        const e = v[1].map(x => P(x));
+        for (let i = 0; i < e.length; i++) for (let j = i + 1; j < e.length; j++){
+          if (e[i] === e[j] && e[i]){
+            hit++;
+            if (!first) first = f + ' — «' + P(v[0]).slice(0, 44) + '» الخيارُ «' + e[i].slice(0, 30) + '» مرّتَين';
+          }
+        }
+        return;
+      }
+      if (Array.isArray(v)){ for (const x of v) walk(x, d + 1); return; }
+      if (typeof v === 'object'){
+        for (const k of Object.keys(v)){
+          let x; try { x = v[k]; } catch(e){ continue; }
+          if (x && typeof x === 'object') walk(x, d + 1);
+        }
+      }
+    };
+    const skip = new Set(['window','self','globalThis','document','localStorage','location','navigator','top','parent','frames']);
+    for (const k of Object.keys(ctx)){
+      if (skip.has(k)) continue;
+      let v; try { v = ctx[k]; } catch(e){ continue; }
+      if (v && typeof v === 'object') walk(v, 0);
+    }
+  }
+  if (tot < 9000)
+    out.push({ sev:'تنبيه', file:'checks', msg:'حارسُ الخيارِ المكرَّرِ قرأ '+tot+' سؤالًا فقط — كان يقرأ أكثرَ من تسعةِ آلاف' });
+  if (hit)
+    out.push({ sev:'خطأ', file:'checks', msg:'خياران متطابقان في سؤالٍ واحد: '+hit+' موضعًا من '+tot+
+      ' سؤالًا — والطفلُ يراهما نسخةً واحدة. أوّلُها: '+first });
   return out;
 }
