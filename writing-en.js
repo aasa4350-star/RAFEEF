@@ -973,7 +973,7 @@ var PROMPTS = {
       {q:"Say how it helped", k:["helped","because","remember","used","exam","problem","changed","better","still","follow","now","then","so"]}]},
     {t:"Should pocket money be given for chores?", h:"Give your view with a reason and an example, then conclude.", points:[
       {q:"State your view and the first reason", k:["pocket","money","chores","should","because","responsibility","value","work","family","duty","free","think","reason"]},
-      {q:"Give an example or the other side", k:["for example","however","although","some","parents","help","without","payment","expect","while","instead","wash"]},
+      {q:"Give an example or the other side", k:["for example","however","although","some","parents","help","without","a payment","expect","while","instead","wash"]},
       {q:"Finish with a conclusion or opinion", k:["in conclusion","finally","therefore","think","believe","opinion","so","balance","should","both","overall","fair"]}]},
     {t:"How my city has changed", h:"Describe one change, give an example, then your view.", points:[
       {q:"Describe one change", k:["city","changed","new","roads","buildings","shops","park","bigger","metro","trees","grew","before","now"]},
@@ -1521,7 +1521,7 @@ var CEFR = {
   /* فهدٌ ثالثُ ثانويّ، ونهايةُ الثاني عشر في المنهج السعوديّ B2 — فهذا هدفُه */
   B2: {name:"B1+ نحو B2", minWords:150, minSent:8, minConn:4, needSeq:true,
        conn:["however","therefore","consequently","furthermore","in addition","moreover","nevertheless","in contrast",
-             "for example","for instance","although","while","whereas","as a result","first","then","finally",
+             "for example","for instance","although","while","whereas","as a direct result","first","then","finally",
              "in conclusion","because","and","but","so"],
        say:"مقالٌ قصيرٌ ذو أطروحةٍ: مقدّمةٌ تُعلِن الموقف، ثمّ حجّةٌ بدليلٍ لكلِّ فقرة، ثمّ خاتمةٌ تُحكِمه — بأدواتٍ أكاديميّةٍ وتسجيلٍ رسميّ"}
 };

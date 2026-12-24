@@ -114,23 +114,23 @@ window.READING_LONG = {
 
 ["For thirty-one years, Idris kept the lighthouse at the end of the northern cape. Every evening he climbed one hundred and forty steps, trimmed the wick, and polished the great glass lens until it threw a clean white beam across the water. Ships passed in the dark and never knew his name.\n\nOne winter a storm cut the power along the whole coast. The automatic lamp failed, and the radio in the tower went silent. Idris had no way to call for help and no way to know whether any vessel was near. He lit the old oil lamp his grandfather had used, and he turned the lens by hand, hour after hour, through the entire night.\n\nAt dawn a fishing boat reached the harbour. Its captain said that the crew had been lost in the storm until they saw a light that turned slowly, the way a hand turns something it cares about. They had followed it home.",
  [["How long had Idris kept the lighthouse?",["thirty-one years","fourteen years","one year","forty years"],0],
-  ["What stopped working during the storm?",["the power and the radio","the stairs","the fishing boat","the great glass lens"],0],
+  ["What stopped working during the storm?",["the power and the radio","the stairs","the fishing boat","the great glass lens itself"],0],
   ["What did Idris do when the automatic lamp failed?",["he turned the lens by hand with an oil lamp","he went home to sleep","he called the coast guard","he waited all night for the power to return again"],0],
   ["How did the captain describe the light?",["it turned slowly, as if by hand","it flashed very fast","it was red","it went out just before the dawn came"],0],
-  ["What does the story suggest about Idris's work?",["it mattered even though nobody knew his name","it was easy and unimportant","it was finally rewarded with money","it was finally taken over by machines"],0]]],
+  ["What does the story suggest about Idris's work?",["it mattered even though nobody knew his name","it was easy and unimportant","it was finally rewarded with money","it was finally taken over by the machines"],0]]],
 
 ["Mariam was fourteen when she began working in her uncle's clock shop. Her first task was not repairing anything; it was listening. Her uncle would wind a clock, set it on the bench, and ask her to say what was wrong before she opened the case.\n\nFor two months she was wrong almost every time. Slowly she learned to hear the difference between a tick that was merely loud and a tick that was uneven. She learned that a clock running fast is usually a simpler problem than a clock that stops without warning.\n\nIn her third month she listened to a tall case clock that had defeated two repairers before her. She said the escapement was worn on one side only. Her uncle opened the case and found exactly that.\n\nHe did not praise her. He placed another clock on the bench and said, \"Again.\" Years later Mariam told her own apprentices that the most useful tool in the shop had never been a tool at all.",
  [["What was Mariam's first task in the shop?",["listening to clocks","repairing clocks","selling clocks","cleaning the workbench"],0],
   ["How long was she wrong almost every time?",["two months","two days","two years","three months"],0],
-  ["What did she say about the tall case clock?",["the escapement was worn on one side","the glass was broken","it needed a new case","the spring was wound too tightly"],0],
-  ["How did her uncle react when she was right?",["he gave her another clock to listen to","he gave her a prize","he closed the shop","he told the other repairers about her"],0],
-  ["What did Mariam mean by her last remark?",["careful listening mattered more than any instrument","the shop had no tools","clocks cannot be repaired","her uncle had taught her nothing"],0]]],
+  ["What did she say about the tall case clock?",["the escapement was worn on one side","the glass was broken","it needed a new case","the spring was wound far too tightly"],0],
+  ["How did her uncle react when she was right?",["he gave her another clock to listen to","he gave her a prize","he closed the shop","he told all the other repairers about her"],0],
+  ["What did Mariam mean by her last remark?",["careful listening mattered more than any instrument","the shop had no tools","clocks cannot be repaired","her uncle had taught her nothing useful"],0]]],
 
 ["In 1874, a survey team spent four months mapping a valley in the north. They measured carefully, checked their instruments each morning, and produced a map that was admired for its neatness.\n\nThree years later a railway engineer named Faris used that map to plan a line through the valley. Halfway through the work, the cuttings did not meet. A hill that the map placed two kilometres east of the river stood west of it.\n\nFaris could have blamed the surveyors and stopped. Instead he walked the whole valley on foot, with a chain and a level, and remeasured it himself. It took him eleven weeks. He found that the original team had made one error on the first day — a compass reading taken beside an iron tool shed — and had then carried that error, faithfully and precisely, through every measurement afterwards.\n\nThe railway was built on the corrected line. Faris kept the old map on his wall for the rest of his life.",
- [["What problem appeared during the railway work?",["the cuttings did not meet","the workers left","the river dried up","the map was lost"],0],
+ [["What problem appeared during the railway work?",["the cuttings did not meet","the workers left","the whole river dried up","the map was lost"],0],
   ["How long did Faris's remeasurement take?",["eleven weeks","eleven days","four months","three years"],0],
   ["What caused the original error?",["a compass reading taken beside an iron shed","a torn page in the middle of the notebook","bad weather","a level that had been dropped"],0],
-  ["Why did one mistake spoil the whole map?",["it was carried through every later measurement","the team lost the map","nobody checked the instruments","the map was drawn too neatly"],0],
+  ["Why did one mistake spoil the whole map?",["it was carried through every later measurement","the team lost the map","nobody checked the instruments","the map was drawn far too neatly"],0],
   ["Why did Faris keep the old map on his wall?",["as a reminder that a neat result can still be wrong","because it was beautiful","because it was valuable","because it showed the corrected line of the coast very clearly"],0]]],
 
 ["Khalid's grandmother died in the spring, and in the autumn a letter arrived for her. It had been posted eleven years earlier from a town four hundred kilometres away, and had spent that time in a sorting office that nobody had used since.\n\nThe letter was from a woman named Hind. She wrote that she had been a student in his grandmother's class in 1962, that she had been the only girl in the village whose family allowed her to continue beyond the fourth grade, and that she had only kept going because his grandmother walked to her house every Thursday for two years to argue with her father.\n\nHind had become a doctor for children. She had written to say thank you, and had assumed, when no reply ever came, that she had been forgotten.\n\nKhalid found her address and wrote back. He told her that the letter had arrived, and that it had not come too late for everyone.",
@@ -143,9 +143,9 @@ window.READING_LONG = {
 ["The Silk Road was never a single road, and silk was only part of what travelled along it. For more than fifteen centuries, a network of routes connected China to the Mediterranean, crossing deserts, mountain passes, and the trading cities that grew up to serve them.\n\nFew merchants made the whole journey. Goods changed hands many times, and each exchange raised the price, which is why silk could cost more in Rome than gold of the same weight. Paper, gunpowder, and the technique of making fine glass moved in the same caravans, together with things that nobody had packed deliberately: languages, religions, mathematics, and diseases.\n\nThe routes declined when sea transport became cheaper and safer in the fifteenth century. But the cities they had created — Samarkand, Bukhara, Kashgar — remained, and the habit of exchange they established did not disappear. Trade had taught distant continents that they were neighbours.",
  [["Was the Silk Road one single road?",["no, it was a network of routes","yes, one long road","yes, a sea route","no, it was a single desert track"],0],
   ["Why could silk be so expensive in Rome?",["goods changed hands many times and each exchange raised the price","it was made of gold and shone brightly","Rome forbade it","because the Chinese merchants set the price of silk in Rome itself"],0],
-  ["What travelled along the routes besides goods?",["languages, religions, mathematics and diseases","only silk","only gold","soldiers and tax collectors"],0],
+  ["What travelled along the routes besides goods?",["languages, religions, mathematics and diseases","only silk","only gold","soldiers and the tax collectors"],0],
   ["Why did the routes decline?",["sea transport became cheaper and safer","the cities were destroyed","silk went out of fashion","the mountain passes were closed by law"],0],
-  ["What is the main idea of the passage?",["exchange connected distant regions and left lasting effects","silk was the most valuable cloth","deserts are hard to cross","caravans were the safest way to travel"],0]]],
+  ["What is the main idea of the passage?",["exchange connected distant regions and left lasting effects","silk was the most valuable cloth","deserts are hard to cross","caravans were by far the safest way to travel"],0]]],
 
 ["Antibiotics changed medicine in the twentieth century. Infections that had regularly killed people became, for a time, minor inconveniences. That period is now ending in parts of the world, and the reason is not that bacteria have become cleverer. It is that we have been careless.\n\nWhen an antibiotic is taken, it kills the bacteria that are sensitive to it. Any bacterium that happens to survive passes its resistance to the next generation. Every unnecessary course of antibiotics, and every course stopped early, gives those resistant survivors a wider opening.\n\nDoctors now describe resistance as a problem of shared resources. A patient who takes antibiotics for a common cold — a viral illness that antibiotics cannot touch — affects not only himself but everyone who may later need that medicine to work.\n\nResearchers are developing new antibiotics, but slowly. Using the ones we already have carefully remains the cheapest and fastest defence available.",
  [["Why is resistance increasing?",["because antibiotics have been used carelessly","because bacteria became cleverer","because doctors stopped prescribing them","because new antibiotics are too strong"],0],
@@ -769,7 +769,7 @@ window.READING_LONG = {
   ["What was the little brother doing at home?",["sleeping and holding the empty bag","crying for a toy in his room","eating his dinner"],0]]],
 
 ["I will never forget our trip to the old market. The streets were narrow and the shops were small. A man was selling dates from a big basket, and he gave me one to taste. It was sweet and soft. My father bought a kilo of them. On the way home the whole car smelled of dates, and I ate three more.",
- [["Where did they go?",["to the old market","to the zoo","to the sea"],0],
+ [["Where did they go?",["to the old market","to the zoo","to the blue sea"],0],
   ["What was the man selling?",["dates","bread","shoes"],0],
   ["How did the date taste?",["sweet and soft","salty and hard","very dry"],0],
   ["What happened on the way home?",["the car smelled of dates","they lost the basket","it started to rain"],0]]],
@@ -845,7 +845,7 @@ window.READING_LONG = {
 
 ["وجد زياد وهند بابا صغيرا تحت درج الملعب. دفعه زياد فانفتح. في الداخل صندوق فيه كرات قديمة، وساعة مكسورة، وقطة معها ثلاثة صغار. أرادت هند أن تصرخ من الفرح، لكنها سكتت لأن الصغار كانوا نائمين. أغلقا الباب بهدوء، وذهبا إلى حارس المدرسة وأخبراه، فوضع للقطة ماء وطعاما.",
  [["ماذا وجد الطفلان تحت الدرج؟",["بابا صغيرا","كرة ضائعة","مفتاحا"],0],
-  ["ماذا كان في الداخل؟",["كرات قديمة وساعة مكسورة وقطة وصغارها","كتب ودفاتر قديمة من أيام المدرسة","لا شيء"],0],
+  ["ماذا كان في الداخل؟",["كرات قديمة وساعة مكسورة وقطة وصغارها","كتب ودفاتر قديمة من أيام المدرسة","لا شيء يُذكر"],0],
   ["لماذا سكتت هند ولم تصرخ؟",["لأن صغار القطة كانوا نائمين","لأنها خافت من القطة الكبيرة","لأنها تعبت"],0],
   ["ماذا فعل الطفلان في النهاية؟",["أخبرا حارس المدرسة","أخذا الكرات","أغلقا الباب ونسيا الأمر"],0]]],
 
@@ -858,7 +858,7 @@ window.READING_LONG = {
 ["كتب صفنا مسرحية عن ناقة ضاعت في الصحراء. كانت مها الناقة، وفيصل المزارع، وكنت أنا الراوي. في الليلة الأولى نسيت كلامي ووقفت ساكتا. أعاد فيصل جملته ببطء، فتذكرت وأكملت، ولم يشعر أحد في القاعة. قال لنا المعلم بعد المسرحية: الفريق الجيد هو الذي يستر خطأ صاحبه ولا يضحك عليه.",
  [["عن ماذا كانت المسرحية؟",["عن ناقة ضاعت في الصحراء","عن مفتاح ضائع في البيت","عن رحلة مدرسية"],0],
   ["ما دور الكاتب في المسرحية؟",["الراوي","الناقة","المزارع"],0],
-  ["ماذا فعل فيصل حين نسي صاحبه كلامه؟",["أعاد جملته ببطء","ضحك عليه","أوقف المسرحية"],0],
+  ["ماذا فعل فيصل حين نسي صاحبه كلامه؟",["أعاد جملته ببطء","ضحك عليه كثيرًا","أوقف المسرحية"],0],
   ["ماذا قال المعلم؟",["الفريق الجيد يستر خطأ صاحبه","المسرحية كانت طويلة","يجب أن يتدرب كل واحد وحده"],0]]],
 
 ["ذهبنا الخميس الماضي إلى المول، لأن أمي أرادت أن تشتري هدية. أكلنا الغداء أولا، ثم مشينا إلى محل الألعاب فوجدناه مغلقا. بعد ذلك ركبنا المصعد إلى الدور الأخير، ونظرنا من الزجاج إلى أضواء المدينة. وحين رجعنا إلى البيت كان أخي الصغير نائما، وما زال يمسك كيس الهدية الفارغ بيده.",
