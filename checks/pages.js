@@ -462,6 +462,7 @@ function run(){
   issues.push(...sciBankGrowPath());
   issues.push(...lg9BankGrowPath());
   issues.push(...genCrashPath());
+  issues.push(...answerLongPath());
   issues.push(...guardNamesPath());
   issues.push(...reportChapPath());
   issues.push(...osamaReadPath());
@@ -18498,12 +18499,24 @@ function paceWhyPath(){
    لا تراه، وهو مقصود: الفحصُ يُشغَّل عند كلِّ نشرٍ فلا يُثقَل. ومن
    أراد القاعَ شغّله هكذا:  CRASH_TRIALS=20000 node checks/run.js
    وبه وُجِد ذلك العطبُ أصلًا. */
+/* ═══ قياسانِ في مرورٍ واحدٍ على الصفحات ═══════════════════════════
+   كلُّ تحميلِ صفحةٍ يُصرِّف نصفَ ميغابايتٍ من جافاسكربت في بيئةٍ معزولة.
+   فحارسُ الانهيارِ وحارسُ طولِ الجوابِ يمرّان على الصفحاتِ نفسِها،
+   ولو حمّل كلٌّ منهما نسختَه لتضاعف الزمنُ بلا فائدة — وقد بلغ الفحصُ
+   بذلك ستًّا وعشرين دقيقة. فيُجمَع القياسان في مرورٍ واحد: يملأ
+   genCrashPath هذا الجدولَ وهو يمرّ، ويقرأه answerLongPath بعده.
+   وحفظُ البيئاتِ نفسِها مرفوض: أربعون بيئةً محفوظةً تُثقل الذاكرةَ
+   فتُبطئ الفحصَ أكثرَ ممّا توفّر — جُرِّب فكان أبطأ. */
+const __lenStats = new Map();
+
 function genCrashPath(){
   const out = [];
   const E = (f, m) => out.push({ sev:'خطأ', file:f, msg:m });
   const N = +(process.env.CRASH_TRIALS || 300);
   const files = fs.readdirSync(ROOT).filter(f => f.endsWith('.html')).sort();
   let pages = 0, gens = 0;
+  const W = s => String(s == null ? '' : s).replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ').trim().split(' ').filter(Boolean).length;
   for (const f of files){
     const html = fs.readFileSync(path.join(ROOT, f), 'utf8');
     const { inline, srcs } = scripts(html);
@@ -18514,11 +18527,11 @@ function genCrashPath(){
       if (fs.existsSync(p)) { try { vm.runInContext(fs.readFileSync(p, 'utf8'), ctx); } catch(e){} }
     }
     for (const src of inline){ try { vm.runInContext(src, ctx); } catch(e){} }
-
     /* الأسماءُ من المصدرِ لا من مفاتيحِ البيئة: ما أُعلن بـconst/let لا
        يصير خاصّيةً على العالميّ، فلا تراه Object.keys. */
     const declared = [...new Set([...inline.join('\n')
       .matchAll(/\b(?:var|let|const)\s+([A-Za-z_$][\w$]*)\s*=\s*\[/g)].map(m => m[1]))];
+    let lenTot = 0, lenHit = 0;
     const groups = [];
     for (const k of declared){
       let v; try { v = vm.runInContext(k, ctx); } catch(e){ continue; }
@@ -18529,7 +18542,17 @@ function genCrashPath(){
         E(f, 'مصفوفةُ ' + k + ' فيها خانةٌ فارغةٌ (فاصلةٌ زائدة) عند ' +
              holes.join('، ') + ' — المولّدُ يرميها فيسقط السؤال، وطولُها يَعُدُّها');
       if (v.every(x => typeof x === 'function')) groups.push([k, v]);
+      /* وفي المرورِ نفسِه: كم فقرةً جوابُها الصحيحُ أطولُ من كلِّ
+         مشتّتاتِه بكلمتَين — وهي الدلالةُ التي يَصطادها الولد. */
+      if (v.every(x => Array.isArray(x) && typeof x[0] === 'string'
+          && Array.isArray(x[1]) && x[1].length >= 3)){
+        for (const it of v){
+          const w = it[1].map(W);
+          lenTot++; if (w[0] - Math.max(...w.slice(1)) >= 2) lenHit++;
+        }
+      }
     }
+    if (lenTot) __lenStats.set(f, [lenHit, lenTot]);
     if (!groups.length) continue;
     pages++;
     const fns = new Map();
@@ -18558,5 +18581,55 @@ function genCrashPath(){
     }
   }
   if (!pages) out.push({ sev:'تنبيه', file:'checks', msg:'لم تُجمَع مولّداتٌ للفحصِ العميق — تغيّر شكلُ المجموعات؟' });
+  return out;
+}
+
+/* ═══ «أطولُ خيارٍ هو الصواب» — بلاغُ الأبِ ٢٤ ديسمبرَ ٢٠٢٦ ══════════
+   قال: «أنا وعيالي أوّلَ ما نشوف الاختيارَ الي كلماتُه أكثر ندري أنّه
+   الحلُّ الصحيحُ ونختاره على طول».
+
+   وقِيس فإذا هو حقٌّ ومقدارُه معلوم. والمقياسُ بالكلماتِ لا بالحروف،
+   لأنّ العينَ ترى الكلماتِ لا تَعُدُّ الحروف: يُعَدُّ السؤالُ مفضوحًا
+   إذا كان جوابُه الصحيحُ أطولَ من **كلِّ** مشتّتاته بكلمتَين فأكثر.
+   وكان ذلك في ٢٨٪ من سبعةِ آلافٍ وثلاثِ مئةِ فقرةٍ ثابتةٍ في الموقع،
+   وبلغ في بعضِ الصفحاتِ ثلاثةَ أرباعِها — أي إنّ «اختر الأطول» وحدَها
+   كانت تكفي.
+
+   وهذا الحارسُ سقّافةٌ لا تَرتفع (ratchet): لكلِّ صفحةٍ عددٌ مجمَّدٌ هو
+   ما بلغته يومَ القياس، فإن زاد فخطأ. ويَنزِل العددُ كلّما أُصلِحت
+   فقرة، ويُحدَّث الجدولُ إلى الأدنى — فالطريقُ في اتّجاهٍ واحد.
+
+   ولا يُصلَح السؤالُ بحشوٍ في المشتّت: يُكتَب المشتّتُ جملةً تامّةً
+   خاطئةً خطأً حقيقيًّا، أو يُنقَل تعليلُ الجوابِ الصحيحِ إلى الشرح.
+   ولا يُنزَل بالنسبةِ إلى الصفر: أن يكون الصوابُ أقصرَ دائمًا دلالةٌ
+   معكوسةٌ مثلُها. والمرادُ أن يَستويَ الطولُ فلا يدلَّ على شيء. */
+function answerLongPath(){
+  const out = [];
+  /* العددُ المجمَّدُ لكلِّ صفحة — لا يزيد، ويُخفَّض عند الإصلاح */
+  const CAP = {
+    'bio10.html': 297, 'chem10.html': 202, 'islamic5.html': 92,
+    'kangaroo.html': 0, 'khassa.html': 106, 'khitaba.html': 65,
+    'license.html': 78, 'lughati.html': 15, 'lughati5.html': 61,
+    'lughati8.html': 50, 'lughati9.html': 216, 'math4.html': 3,
+    'phys10.html': 80, 'practice.html': 9,
+    'science4.html': 88, 'science5.html': 179, 'science8.html': 259,
+    'science9.html': 153
+  };
+  let scanned = 0;
+  for (const f of Object.keys(CAP)){
+    const p = path.join(ROOT, f);
+    if (!fs.existsSync(p)) { out.push({ sev:'تنبيه', file:'checks', msg:'صفحةُ '+f+' في جدولِ الطولِ وليست في المستودع' }); continue; }
+    const st = __lenStats.get(f);
+    const [hit, tot] = st || [0, 0];
+    if (!tot){ out.push({ sev:'تنبيه', file:f, msg:'لم تُقرأ بنوكُ '+f+' لقياسِ طولِ الجواب' }); continue; }
+    scanned++;
+    if (hit > CAP[f])
+      out.push({ sev:'خطأ', file:f, msg:'الجوابُ الصحيحُ أطولُ من مشتّتاته بكلمتَين في '+hit+
+        ' فقرةً من '+tot+' — والمجمَّدُ '+CAP[f]+'. «اختر الأطول» تكفي للإجابة، فلا يُزاد' });
+    else if (hit < CAP[f])
+      out.push({ sev:'تنبيه', file:f, msg:'طولُ الجوابِ نزل إلى '+hit+' من '+CAP[f]+
+        ' — يُحدَّث الرقمُ المجمَّدُ في answerLongPath' });
+  }
+  if (scanned < 10) out.push({ sev:'تنبيه', file:'checks', msg:'قياسُ طولِ الجوابِ لم يشمل إلّا '+scanned+' صفحةً' });
   return out;
 }
