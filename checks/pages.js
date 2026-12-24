@@ -18607,7 +18607,7 @@ function answerLongPath(){
   const out = [];
   /* العددُ المجمَّدُ لكلِّ صفحة — لا يزيد، ويُخفَّض عند الإصلاح */
   const CAP = {
-    'bio10.html': 262, 'chem10.html': 202, 'islamic5.html': 92,
+    'bio10.html': 131, 'chem10.html': 202, 'islamic5.html': 92,
     'kangaroo.html': 0, 'khassa.html': 106, 'khitaba.html': 65,
     'license.html': 78, 'lughati.html': 15, 'lughati5.html': 61,
     'lughati8.html': 50, 'lughati9.html': 216, 'math4.html': 3,
