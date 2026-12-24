@@ -44,7 +44,7 @@ function scripts(html){
   return { inline, srcs };
 }
 
-function makeCtx(){
+function makeCtx(who){
   const noop = () => {};
   /* عنصرٌ وهميّ يبتلع أيّ استدعاء: الصفحات تلمس style.setProperty
      و classList و dataset وغيرها، ولا يعنينا منها شيء في هذا الفحص. */
@@ -59,7 +59,7 @@ function makeCtx(){
     },
     navigator:{ platform:'', userAgent:'' },
     localStorage:{ getItem:()=>null, setItem:noop, removeItem:noop },
-    location:{ search:'?who=hasan', href:'' },
+    location:{ search:'?who=' + (who || 'hasan'), href:'' },
     fetch:()=>new Promise(()=>{}), setTimeout:noop, setInterval:noop, clearTimeout:noop,
     console:{ log:noop, warn:noop, error:noop }, AQ:{ post:noop, flush:noop, pending:()=>0 },
     URLSearchParams, JSON, Math, Date, encodeURIComponent, decodeURIComponent,
@@ -463,6 +463,7 @@ function run(){
   issues.push(...lg9BankGrowPath());
   issues.push(...genCrashPath());
   issues.push(...answerLongPath());
+  issues.push(...genLongPath());
   issues.push(...guardNamesPath());
   issues.push(...reportChapPath());
   issues.push(...osamaReadPath());
@@ -18631,5 +18632,101 @@ function answerLongPath(){
         ' — يُحدَّث الرقمُ المجمَّدُ في answerLongPath' });
   }
   if (scanned < 10) out.push({ sev:'تنبيه', file:'checks', msg:'قياسُ طولِ الجوابِ لم يشمل إلّا '+scanned+' صفحةً' });
+  return out;
+}
+
+/* ═══ وطولُ الجوابِ في الأبوابِ المولَّدةِ لا الساكنة ═══════════════════
+   طلبُ الأبِ (٢٤ ديسمبرَ ٢٠٢٦): «مهارات التفكير عند سعود وأسامة،
+   والقدرات اللفظيّ عندهم الأربعة، والقدرات الكمّيّ، وموهبة عند حسنٍ
+   ورفيف». وهذه أبوابٌ لا تُقاس بحارسِ الطولِ الأوّل: بنوكُها دوالُّ
+   تُولّد السؤالَ عند السحبِ لا مصفوفاتٌ ساكنةٌ في الصفحة، فلا يراها
+   الحارسُ الذي يمرّ على المصفوفات. فقِيست بسحبٍ حقيقيٍّ من أبوابِها:
+
+     · مهارات التفكير (REMEDY والتحدّي) ·········· ٠ من ١٧٥١
+     · قدرات لفظي — تناظرٌ وإكمالٌ وخطأٌ سياقيّ ··· ٠
+     · قدرات لفظي — استيعابُ المقروء ············ ٣١ من ٩٠  ← العلّة
+     · قدرات كمّي ···························· ٠ من ٥٢٣٤
+     · موهبة م٣ (حسن) ······················ ٢٦٨ من ٤٦٢٧ ← العلّة
+     · موهبة م٢ (رفيف) ······················ ١٧ من ٢٩٤٤ ← العلّة
+
+   فأُصلِحت الثلاثةُ إلى صفر. وموضعُ الإصلاحِ في المولّدِ نفسِه لا في
+   نصٍّ ساكن: «لا يلزم شيءٌ عن علاقة أ بـج» كانت سبعَ كلماتٍ ومشتّتاتُها
+   ثلاثٌ وثلاثٌ وخمس، فصِيغت الأربعةُ في قالبٍ واحد. وأسماءُ العلاقاتِ
+   في PAIRS سُوِّيت على ثلاثٍ أو أربعٍ فلا يدلُّ طولُ الاسمِ على صحّته.
+
+   والسحبُ هنا عشوائيٌّ فالعددُ تقريبيٌّ لا قاطع: ما نقص عن الحقيقةِ
+   يظهر في جولةٍ تالية. ولذلك المجمَّدُ صفرٌ لا رقمًا: الصفرُ وحدَه لا
+   يحتمل الشكَّ في عيّنة. ومن أراد عيّنةً أوسعَ شغّله هكذا:
+     LONG_ROUNDS=400 node checks/run.js                                */
+function genLongPath(){
+  const out = [];
+  const N = +(process.env.LONG_ROUNDS || 60);
+  /* [الصفحة، الابن، اسمُ الباب، شفرةُ السحب] — والمجمَّدُ صفرٌ للجميع */
+  const DOORS = [
+    ['practice.html', 'fahad', 'قدرات — لفظي',
+      /* الأبوابُ الثلاثةُ تُعَدّ عدًّا بـgvDoor، والقطعُ كذلك بـpassBuilt:
+         ولا يُترك شيءٌ منها للنرد. جُرِّب السحبُ العشوائيُّ بـqPass فإذا
+         ستّون جولةً لا تبلغ أوّلَ القطع — ففاتها عطبٌ مزروعٌ فيها. */
+      '[qAna,qSent,qCtx].forEach(function(fn){ try{ (gvDoor(fn)||[]).forEach(take); }catch(e){} });' +
+      '(GV.PASS||[]).forEach(function(p){ try{ (passBuilt(p)||[]).forEach(take); }catch(e){} });'],
+    ['practice.html', 'fahad', 'قدرات — كمّي',
+      'for(var r=0;r<N;r++){ try{ genQuant(30).forEach(take); }catch(e){} }'],
+    ['practice.html', 'hasan', 'موهبة — المستوى الثالث', '__MW__'],
+    ['practice.html', 'rafeef', 'موهبة — المستوى الثاني', '__MW__'],
+    ['think.html', 'hasan', 'مهارات التفكير',
+      'var Bs=[(typeof REMEDY!=="undefined"?REMEDY:{}),(typeof DEEP_ALLOW!=="undefined"?DEEP_ALLOW:{})];' +
+      'Bs.forEach(function(B){ Object.keys(B).forEach(function(k){' +
+      '  for(var r=0;r<N;r++){ try{ take(B[k]()); }catch(e){} } }); });']
+  ];
+  const MW =
+    'var doms=(typeof MW_BANK!=="undefined"&&MW_BANK&&MW_BANK.domains)||[];' +
+    'doms.forEach(function(d){ for(var r=0;r<N;r++) d.gens.forEach(function(g){' +
+    '  try{ take(g()); }catch(e){} }); });' +
+    'var BK=(typeof MAWHIBA3_BOOK!=="undefined"&&MAWHIBA3_BOOK)||null;' +
+    'if(BK) Object.keys(BK).forEach(function(k){ (BK[k]||[]).forEach(take); });';
+  const DRIVER = draw =>
+    '(function(){var N=' + N + ';' +
+    'var P=function(s){return String(s==null?"":s).replace(/<[^>]+>/g," ").replace(/\\s+/g," ").trim();};' +
+    'var W=function(s){return P(s).split(" ").filter(Boolean).length;};' +
+    'var seen={},hit=0,tot=0,worst=null;' +
+    'function take(q){ if(!q) return; var stem,opts,ans;' +
+    ' if(Object.prototype.toString.call(q)==="[object Array]"){stem=q[0];opts=q[1];ans=q[2];}' +
+    ' else {stem=q.q;opts=q.opts;ans=q.ans;}' +
+    ' if(Object.prototype.toString.call(opts)!=="[object Array]"||opts.length<3||typeof ans!=="number") return;' +
+    ' var id=P(stem)+"\\u2016"+opts.map(P).join("\\u2016"); if(seen[id]) return; seen[id]=1; tot++;' +
+    ' var w=opts.map(W),c=w[ans],mx=-1,i;' +
+    ' for(i=0;i<w.length;i++) if(i!==ans && w[i]>mx) mx=w[i];' +
+    ' if(c-mx>=2){ hit++; if(!worst) worst=P(stem).slice(0,60); } }' +
+    draw +
+    'return {hit:hit,tot:tot,worst:worst};})()';
+  let doors = 0;
+  for (const [f, who, name, drawRaw] of DOORS){
+    const p = path.join(ROOT, f);
+    if (!fs.existsSync(p)){ out.push({ sev:'تنبيه', file:'checks', msg:'بابُ «'+name+'» يشير إلى '+f+' وليست في المستودع' }); continue; }
+    const draw = drawRaw === '__MW__' ? MW : drawRaw;
+    const html = fs.readFileSync(p, 'utf8');
+    const { inline, srcs } = scripts(html);
+    const ctx = makeCtx(who);
+    for (const s of srcs){
+      const sp = path.join(ROOT, s);
+      if (fs.existsSync(sp)) { try { vm.runInContext(fs.readFileSync(sp, 'utf8'), ctx); } catch(e){} }
+    }
+    for (const src of inline){ try { vm.runInContext(src, ctx); } catch(e){} }
+    let r = null;
+    try { r = vm.runInContext(DRIVER(draw), ctx); } catch(e){
+      out.push({ sev:'تنبيه', file:f, msg:'بابُ «'+name+'» لم يُسحَب منه: '+e.message });
+      continue;
+    }
+    if (!r || !r.tot){
+      out.push({ sev:'تنبيه', file:f, msg:'بابُ «'+name+'» ('+who+') لم يُعطِ سؤالًا واحدًا — تغيّر اسمُ مولّدِه؟' });
+      continue;
+    }
+    doors++;
+    if (r.hit > 0)
+      out.push({ sev:'خطأ', file:f, msg:'بابُ «'+name+'» ('+who+'): الجوابُ الصحيحُ أطولُ من كلِّ مشتّتاته '+
+        'بكلمتَين في '+r.hit+' من '+r.tot+' سؤالًا مسحوبًا — والمجمَّدُ صفر. أوّلُها: '+r.worst });
+  }
+  if (doors < DOORS.length)
+    out.push({ sev:'تنبيه', file:'checks', msg:'قياسُ طولِ الأبوابِ المولَّدةِ شمل '+doors+' من '+DOORS.length });
   return out;
 }
