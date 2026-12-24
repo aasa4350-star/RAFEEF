@@ -31,28 +31,28 @@
   ["Why does bread have small holes inside it?",["the gas escaped and left the spaces","the baker cut them with a knife","the flour was old"],0]]],
 
 ["A thermometer is a thin glass tube with a line of liquid inside it. When the air around it becomes warm, the liquid takes up more room and climbs higher in the tube. When the air becomes cold, the liquid shrinks and falls. The numbers printed beside the tube tell us how far it has climbed. The thermometer does not make anything hot or cold; it only shows what is already there. A doctor reads one to find out whether a sick child has a fever.",
- [["What is inside the glass tube?",["a line of liquid","a small motor","coloured sand"],0],
+ [["What is inside the glass tube?",["a line of liquid","a small electric motor","coloured sand"],0],
   ["What happens to the liquid when the air is warm?",["it climbs higher","it turns to ice","it disappears"],0],
   ["What do the printed numbers show?",["how far the liquid has climbed","the time of day and night","the weight"],0],
   ["What is the main idea of this passage?",["a thermometer shows temperature but does not change it","a thermometer heats the room it is placed in","doctors do not use thermometers"],0]]],
 
 ["On some coasts people still take salt from the sea. They let seawater run into wide, shallow ponds and then they close the gate behind it. The sun shines on the ponds day after day, and the water slowly turns into vapour and rises into the air. The salt cannot rise with it, so it stays behind on the floor of the pond. After a few weeks the workers walk out with wooden rakes and gather the white salt into small hills to dry.",
- [["Where do the workers let the seawater run?",["into wide, shallow ponds","into deep wells","into glass bottles"],0],
+ [["Where do the workers let the seawater run?",["into wide, shallow ponds","into the deep wells","into glass bottles"],0],
   ["What happens to the water in the sun?",["it turns into vapour and rises","it becomes ice in the pond","it turns red"],0],
   ["What do the workers use to gather the salt?",["wooden rakes","large spoons","their hands only"],0],
   ["Why does the salt stay in the pond?",["it cannot rise into the air with the vapour","the gate of the pond is closed all day","the workers bury it"],0]]],
 
 ["When you cut an onion your eyes begin to sting and fill with tears. The onion is not trying to hurt you. Inside its layers there are tiny containers holding a sharp substance, and the knife breaks them open. The substance mixes with the air, reaches your eyes and stings them, so your eyes make tears to wash it away. Cooks who cut many onions keep them in cold water first, because the cold slows the substance down and far fewer tears come.",
  [["What does the knife break open?",["tiny containers inside the onion","the roots","the skin of your hand"],0],
-  ["Why do your eyes make tears?",["to wash the sharp substance away","because the onion is sad","because the knife is sharp"],0],
+  ["Why do your eyes make tears?",["to wash the sharp substance away","because the onion itself is sad","because the knife is sharp"],0],
   ["What do cooks do before cutting many onions?",["keep them in cold water","warm them in the oven","cut them very fast"],0],
-  ["What does the passage suggest about cold?",["it slows the sharp substance down","it makes onions sweeter","it makes the knife sharper"],0]]],
+  ["What does the passage suggest about cold?",["it slows the sharp substance down","it makes onions sweeter","it makes the knife much sharper"],0]]],
 
 ["A kite is only paper and sticks, yet it can stay in the sky for an hour. The secret is the angle. The child holds the string and runs, so the wind strikes the lower face of the kite and pushes it up and back. The string pulls it forward at the same time, and between the two forces the kite climbs. If the wind stops, there is nothing left to push, and the kite comes down at once. A long tail keeps it steady and stops it spinning.",
  [["What is a kite made of in this passage?",["paper and sticks","metal and glass","cloth and stone"],0],
   ["Which part of the kite does the wind strike?",["the lower face","the string","the tail only"],0],
   ["What happens when the wind stops?",["the kite comes down at once","the kite climbs higher than before","the string breaks"],0],
-  ["What is the tail for?",["to keep the kite steady","to make it heavier","to colour it"],0]]],
+  ["What is the tail for?",["to keep the kite steady","to make it much heavier","to colour it"],0]]],
 
 ["Almost everything becomes heavier when it turns solid, but water does the opposite. When water freezes, the tiny parts inside it arrange themselves into a wide pattern with empty spaces between them. The same amount of water now fills more room, so ice is lighter than the water around it and floats instead of sinking. This is lucky for fish. The ice forms a lid on the top of a lake and keeps the warmth below, so the water underneath stays liquid all winter.",
  [["What happens to the tiny parts when water freezes?",["they arrange themselves with empty spaces","they melt","they become smaller than they were"],0],
@@ -63,7 +63,7 @@
 ["Water alone cannot wash oil off a plate, because oil and water refuse to mix. Soap solves the problem. Every piece of soap is made of long shapes, and each shape has two different ends. One end holds on to oil and the other end holds on to water. The oily end buries itself in the dirt while the watery end faces outwards, so the dirt is wrapped in a tiny ball. When you rinse the plate, the water carries the whole ball away.",
  [["Why can water alone not wash off oil?",["oil and water refuse to mix","water is too cold for the oil","oil is too heavy"],0],
   ["How many different ends does each shape in soap have?",["two","one","four"],0],
-  ["What does the oily end do?",["buries itself in the dirt","faces outwards","pushes the water away"],0],
+  ["What does the oily end do?",["buries itself in the dirt","faces outwards","pushes the cold water away"],0],
   ["What carries the ball of dirt away?",["the rinsing water","the soap only","the cloth"],0]]],
 
 ["If you look at the flat end of a cut log you will see rings, one inside another. Each ring is one year of the tree's life. In a year with plenty of rain the tree grows quickly and the ring is wide; in a dry year it grows slowly and the ring is narrow. So a person who counts the rings knows the age of the tree, and a person who measures them can tell which years were rainy long before anybody wrote the weather down.",
@@ -73,7 +73,7 @@
   ["What can the rings tell us besides the tree's age?",["which years were rainy","where the tree was planted","who cut the tree"],0]]],
 
 ["Before the telephone, armies and traders sent letters by pigeon. A pigeon can find its own home from hundreds of kilometres away, even over country it has never crossed. The sender wrote a very short message on thin paper, rolled it, and tied it to the bird's leg. Then the bird was carried far away in a basket and set free. It rose in a wide circle, found its direction and flew straight home, where somebody was waiting to untie the paper and read it.",
- [["What was tied to the pigeon's leg?",["a short message on thin paper","a small bell","a little bag of seed"],0],
+ [["What was tied to the pigeon's leg?",["a short message on thin paper","a small bell","a little bag of bird seed"],0],
   ["How was the pigeon taken far away?",["in a basket","on a horse's back","by another bird"],0],
   ["What did the pigeon do after it was set free?",["it circled, found its direction and flew home","it stayed on the ground beside the cage","it followed the sender"],0],
   ["What does the passage show about pigeons?",["they can find their home from far away","they cannot fly far away from their home","they prefer new places"],0]]],
@@ -98,9 +98,9 @@
 
 ["My aunt wrote to us in March, but her letter arrived in June. It had been carried to the wrong town, kept in a drawer, and sent on again with a small apology printed on the corner. By the time we read it, the news in it was old: the baby she described as new was already crawling. My mother still keeps that letter in a box. She says a letter that takes three months to arrive is worth more than a message that takes three seconds.",
  [["When did the aunt write her letter?",["in March","in June","in January"],0],
-  ["Why was the letter late?",["it was carried to the wrong town","it was lost in the sea","it was posted too late"],0],
+  ["Why was the letter late?",["it was carried to the wrong town","it was lost out in the sea","it was posted too late"],0],
   ["What had the baby begun to do?",["crawl","walk","speak"],0],
-  ["Why does the mother keep the letter?",["she values it more than a quick message","it contains money","it is the only letter she has"],0]]],
+  ["Why does the mother keep the letter?",["she values it more than a quick message","it contains money","it is the only letter she still has"],0]]],
 
 ["The shepherd counted his sheep every evening before closing the pen. One evening he counted thirty-nine, and he knew there should be forty. He did not wait until morning. He took his stick and walked back along the path he had used that day, calling as he went, until he heard a thin cry from a dry channel below the track. The lamb had slipped and could not climb out. He lifted it, carried it on his shoulders and reached the pen after dark.",
  [["How many sheep did the shepherd count that evening?",["thirty-nine","forty","thirty"],0],
@@ -112,11 +112,11 @@
  [["Where does the uncle spread the dates?",["on clean mats on the roof","in the kitchen of the old house","under the tree"],0],
   ["Why does drying keep the dates good?",["moulds cannot grow in fruit with little water","the sun adds more sugar to the fruit","the mats are clean"],0],
   ["What does he do every morning?",["turns the dates with his hand","washes them with clean cold water","sells them"],0],
-  ["What does he put between the layers in the box?",["a leaf of the palm","a piece of cloth","a handful of sand"],0]]],
+  ["What does he put between the layers in the box?",["a leaf of the palm","a small piece of cloth","a handful of sand"],0]]],
 
 ["During a storm you see the lightning first and hear the thunder afterwards, although both begin at the same moment. The reason is that light travels through the air very much faster than sound. If the thunder follows the flash after three seconds, the storm is about one kilometre away; if it follows after nine, the storm is three kilometres away. When the flash and the crash come together, the storm is directly overhead, and that is the time to be indoors.",
  [["Which do you notice first?",["the lightning","the thunder","neither"],0],
-  ["Why do you see the flash before you hear the crash?",["light travels much faster than sound","thunder begins later","the clouds are far apart"],0],
+  ["Why do you see the flash before you hear the crash?",["light travels much faster than sound","thunder begins later","the clouds are very far apart"],0],
   ["How far away is a storm if the thunder follows after three seconds?",["about one kilometre","about ten kilometres","about one hundred metres"],0],
   ["What does it mean when the flash and crash come together?",["the storm is directly overhead","the storm has ended","the storm is far away"],0]]],
 
@@ -150,13 +150,13 @@
 
 ["كان الناس قديما يعرفون الوقت من الظل. يغرسون عودا في الأرض المستوية، فإذا طلعت الشمس من المشرق امتد ظل العود طويلا نحو المغرب، ثم أخذ يقصر كلما ارتفعت الشمس، حتى يبلغ أقصر طوله عند منتصف النهار. ثم يعود فيطول في الجهة الأخرى حتى الغروب. وبهذا العود وحده كانوا يقسمون نهارهم ويعرفون مواقيت صلاتهم وأعمالهم، ولم يكن عندهم غيره.",
  [["ماذا كانوا يغرسون في الأرض؟",["عودا","حجرا","شجرة"],0],
-  ["متى يكون الظل أقصر ما يكون؟",["عند منتصف النهار","عند الطلوع","عند الغروب"],0],
+  ["متى يكون الظل أقصر ما يكون؟",["عند منتصف النهار","عند الطلوع فقط","عند الغروب"],0],
   ["نحو أي جهة يمتد الظل عند طلوع الشمس؟",["نحو المغرب","نحو المشرق","نحو الشمال"],0],
   ["ما الفكرة الرئيسة في القطعة؟",["معرفة الوقت من الظل","زراعة الأشجار في الحديقة","قياس الأرض"],0]]],
 
 ["في البادية تعد القهوة عند كل ضيف. يحمص البن على النار حتى يحمر، ثم يدق في المهباش بإيقاع يسمعه الجيران فيعرفون أن في البيت ضيفا. وتسكب القهوة قليلة في أسفل الفنجان لا ملأى، وذلك إكرام لا بخل: يعني أن صاحب البيت يريد أن يعيد السكب مرة بعد مرة ولا يريد لضيفه أن ينصرف سريعا.",
  [["أين يدق البن؟",["في المهباش","في القدر","في الفنجان"],0],
-  ["ما الذي يعرفه الجيران من صوت الدق؟",["أن في البيت ضيفا","أن القهوة نفدت","أن أحدا مريض"],0],
+  ["ما الذي يعرفه الجيران من صوت الدق؟",["أن في البيت ضيفا","أن القهوة قد نفدت","أن أحدا مريض"],0],
   ["كيف تسكب القهوة في الفنجان؟",["قليلة لا ملأى","ملأى إلى حافته","باردة"],0],
   ["لماذا تسكب قليلة؟",["ليعيد صاحب البيت السكب مرة بعد مرة","لقلة القهوة","لأن الفنجان صغير لا يتسع لأكثر من ذلك"],0]]],
 
@@ -175,7 +175,7 @@
 ["لا تمطر الصحراء كثيرا، ولكنها إذا أمطرت جرى الماء سريعا. فالأرض صلبة لا تشرب الماء، فينحدر من السفوح إلى الأودية ويجتمع، ويصير سيلا يحمل الحجارة والشجر. ولذلك يحذر الناس من النزول في بطن الوادي وإن كانت سماؤهم صافية، فالمطر قد يقع على جبل بعيد ويصلهم ماؤه بعد ساعة وهم لا يشعرون.",
  [["لماذا يجري الماء سريعا في الصحراء؟",["لأن الأرض صلبة لا تشرب الماء","لأن المطر غزير في ذلك اليوم","لأن الوادي ضيق"],0],
   ["أين يجتمع الماء؟",["في الأودية","على الجبال","في الرمل"],0],
-  ["مم يحذر الناس؟",["من النزول في بطن الوادي","من المشي ليلا","من شرب ماء السيل"],0],
+  ["مم يحذر الناس؟",["من النزول في بطن الوادي","من المشي ليلا","من شرب ماء السيل كله"],0],
   ["لماذا يأتي السيل والسماء صافية؟",["لأن المطر وقع على جبل بعيد","لأن الماء جاء من البحر القريب","لأن الأرض تخرج ماء"],0]]],
 
 ["الجمل مهيأ للعطش تهيئة عجيبة. في سنامه شحم مخزون يتحول إلى طاقة عند الحاجة، وليس فيه ماء كما يظن بعضهم. وفي دمه كريات تحتمل أن يقل الماء ثم تعود كما كانت إذا شرب. وهو يشرب في المرة الواحدة ما يملأ عشرات اللترات في دقائق، ثم يمضي أياما في القيظ لا يطلب ماء.",
@@ -187,18 +187,18 @@
 ["قبل الكهرباء كان المصباح يعمل بالزيت. فيه فتيل من قطن مغموس في زيت، وطرفه خارج يشتعل. والزيت يصعد في الفتيل شيئا فشيئا كما يصعد الماء في طرف المنديل، فيحترق الطرف ولا يحترق الفتيل كله. وكان أهل البيت يقصون رأس الفتيل المحترق كل ليلة بمقص صغير معلق إلى جانبه، فإن أهملوه كثر الدخان واسود زجاج المصباح وضعف ضوءه حتى لا يكاد يقرأ عليه أحد.",
  [["مم يصنع الفتيل؟",["من قطن","من ورق","من خشب"],0],
   ["كيف يصل الزيت إلى طرف الفتيل؟",["يصعد فيه شيئا فشيئا","يسكب عليه من فوق","يدفعه الهواء"],0],
-  ["ماذا كانوا يفعلون كل ليلة؟",["يقصون رأس الفتيل المحترق","يغيرون الزيت كله","يغسلون الفتيل"],0],
-  ["ماذا يحدث إذا أهملوا ذلك؟",["يكثر الدخان ويسود الزجاج","ينطفئ المصباح فورا","يزداد الضوء"],0]]],
+  ["ماذا كانوا يفعلون كل ليلة؟",["يقصون رأس الفتيل المحترق","يغيرون الزيت كله مرة","يغسلون الفتيل"],0],
+  ["ماذا يحدث إذا أهملوا ذلك؟",["يكثر الدخان ويسود الزجاج","ينطفئ المصباح فورا تماما","يزداد الضوء"],0]]],
 
 ["كان جدي يعرف أسماء النجوم ومواضعها. يخرج بنا في الليل ويقول: هذا الثريا، وهذه بنات نعش، وذاك الجدي لا يكاد يبرح مكانه فاجعله شمالك تعرف جهاتك كلها. وكان يعرف أوقات الزرع والحصاد بطلوع نجم وغروب آخر. وكان يقول: من حفظ السماء لم يضل في أرض. وأنا اليوم أنظر في الهاتف لأعرف الجهة، وأذكر أنه كان يعرفها ورأسه مرفوع إلى ما فوقه لا إلى ما في يده.",
- [["ماذا كان الجد يعرف؟",["أسماء النجوم ومواضعها","أسماء القرى","أسماء الطيور"],0],
+ [["ماذا كان الجد يعرف؟",["أسماء النجوم ومواضعها","أسماء القرى كلها","أسماء الطيور"],0],
   ["أي نجم لا يكاد يبرح مكانه؟",["الجدي","الثريا","بنات نعش"],0],
   ["بأي شيء كان يعرف أوقات الزرع؟",["بطلوع نجم وغروب آخر","بالتقويم","بسؤال الناس في السوق"],0],
   ["ماذا أراد الكاتب أن يقول في آخر القطعة؟",["أن علم جده كان في نظره لا في أداة","أن الهاتف أدق من نظر الجد في كل شيء","أن النجوم تغيرت"],0]]],
 
 ["يصنع الورق من الخشب. يقطع الخشب صغارا ثم يطحن ويخلط بالماء حتى يصير عجينة رخوة. وتفرد العجينة على شبكة دقيقة ينزل منها الماء ويبقى عليها نسيج رقيق من الألياف. ثم يمر هذا النسيج بين أسطوانات ساخنة تضغطه وتجففه، فيخرج ورقا أملس يلف في بكرات عظام تكفي الواحدة منها مطبعة يوما كاملا.",
  [["مم يصنع الورق؟",["من الخشب","من القطن فقط","من الرمل"],0],
-  ["بم يخلط الخشب بعد طحنه؟",["بالماء الجاري","بالزيت","بالملح"],0],
+  ["بم يخلط الخشب بعد طحنه؟",["بالماء الجاري","بالزيت الحار","بالملح"],0],
   ["ماذا يبقى على الشبكة؟",["نسيج رقيق من الألياف","الماء","قطع الخشب الصغيرة وحدها"],0],
   ["ما الذي تفعله الأسطوانات الساخنة؟",["تضغط النسيج وتجففه","تقطعه إلى ورق","تلونه"],0]]],
 
@@ -211,25 +211,25 @@
 ["كانت المراكب تسير قديما قرب الساحل لا تبعد عنه، لأن الربان يعرف طريقه بعلامات اليابسة. فلما عرفت البوصلة تغير الأمر: صار يعرف جهته في وسط البحر وإن غابت الأرض عن عينه وغطى الغيم نجومه. وبها فتحت طرق في البحر لم تكن تسلك من قبل، وصار الربان يحسب سفره بالأيام والجهات لا بالعلامات التي يحفظها عن ظهر قلب، فبعدت المراكب عن الساحل وطالت أسفارها.",
  [["كيف كان الربان يعرف طريقه قبل البوصلة؟",["بعلامات اليابسة","بالنجوم فقط","بالرياح"],0],
   ["ماذا صار يعرف بعد البوصلة؟",["جهته في وسط البحر","عمق الماء تحت المركب","أسماء الموانئ"],0],
-  ["في أي حال تنفعه البوصلة ولا تنفعه النجوم؟",["إذا غطى الغيم السماء","إذا هبت الريح","إذا طال السفر"],0],
+  ["في أي حال تنفعه البوصلة ولا تنفعه النجوم؟",["إذا غطى الغيم السماء","إذا هبت الريح الشديدة","إذا طال السفر"],0],
   ["ما الذي ترتب على معرفتها؟",["فتحت طرق لم تكن تسلك","قلت المراكب في البحار كلها","قصر البحر"],0]]],
 
 ["طاحونة الهواء آلة قديمة تحول الريح عملا. لها أذرع عريضة إذا دفعتها الريح دارت، ويدور معها عمود في وسطها، والعمود يدير حجرا ثقيلا على حجر فيطحن القمح بينهما. وفي البلاد التي تكثر فيها الرياح كانت الطواحين تصف على التلال حيث الريح أقوى، وتقف عن العمل في اليوم الساكن مهما كان القمح كثيرا.",
- [["ماذا يدير أذرع الطاحونة؟",["الريح الشديدة","الماء","الدواب"],0],
-  ["ما الذي يدور مع الأذرع؟",["عمود في وسطها","الحجر الأسفل","السطح كله"],0],
+ [["ماذا يدير أذرع الطاحونة؟",["الريح الشديدة","الماء الجاري","الدواب وحدها"],0],
+  ["ما الذي يدور مع الأذرع؟",["عمود في وسطها","الحجر الأسفل وحده","السطح كله"],0],
   ["أين كانت تصف الطواحين؟",["على التلال","في بطون الأودية","قرب البحر"],0],
   ["لماذا تقف عن العمل في اليوم الساكن؟",["لأن عملها كله من الريح","لأن القمح ينفد من عندهم","لأن العمال يستريحون"],0]]],
 
 ["في قرية النمل عمل مقسوم. فطائفة تحفر وتوسع الغرف، وطائفة تحمل الطعام من بعيد على طريق واحد لا تحيد عنه، وطائفة تقف على الباب فلا تدخل غريبا، وواحدة كبيرة لا تخرج أصلا إنما تبيض. وإذا وجدت نملة طعاما كثيرا رجعت ومسحت الأرض بأثر يتبعه من خلفها، فترى الصف الطويل يمضي ويرجع.",
  [["ماذا تفعل الطائفة التي تقف على الباب؟",["تمنع الغريب من الدخول","تحمل الطعام إلى الداخل","تحفر الغرف"],0],
-  ["ما عمل النملة الكبيرة؟",["تبيض ولا تخرج","تحرس الباب","تقود الصف"],0],
+  ["ما عمل النملة الكبيرة؟",["تبيض ولا تخرج","تحرس الباب وحدها","تقود الصف"],0],
   ["ماذا تفعل النملة إذا وجدت طعاما كثيرا؟",["ترجع وتمسح الأرض بأثر","تأكله وحدها في مكانها","تنادي بصوتها"],0],
   ["ما الفكرة الرئيسة؟",["أن عمل النمل مقسوم","أن النمل كثير العدد","أن النمل يحب الحلو"],0]]],
 
 ["كتب سعد رسالة إلى جده في القرية، وكان يستطيع أن يتصل به في لحظة. ولكنه أراد شيئا يبقى. كتبها بخط بطيء، وذكر فيها درجاته وما تعلمه في الحساب، وطوى الورقة ووضع عليها طابعا. ولما ذهب إليه في الإجازة وجد الرسالة في جيب ثوب الجد لا في درج، وقد قرأها على كل من زاره.",
  [["إلى من كتب سعد؟",["إلى جده","إلى معلمه","إلى صديقه"],0],
   ["لماذا كتب ولم يتصل؟",["أراد شيئا يبقى","لم يجد هاتفا","كان الاتصال غاليا"],0],
-  ["أين وجد الرسالة عند جده؟",["في جيب ثوبه","في درج","على الجدار"],0],
+  ["أين وجد الرسالة عند جده؟",["في جيب ثوبه","في درج","على الجدار الخلفي"],0],
   ["ماذا يدل عليه صنيع الجد؟",["أن الرسالة أثرت فيه كثيرا","أنه نسيها","أنه لم يقرأها إلى آخرها"],0]]],
 
 ["قبل أن تعرف الثلاجات كان الملح يحفظ اللحم. يملح اللحم ويترك، فيسحب الملح الماء من داخله، والذي يفسد الطعام لا يعيش إلا حيث الماء. فإذا جف اللحم بقي شهورا صالحا. ولذلك كان الملح غاليا تحمله القوافل وتؤخذ عليه الضرائب، وقامت على طريقه مدن، وما كان ذلك لطعمه وإنما لأنه كان يحفظ القوت.",
@@ -246,15 +246,15 @@
 
 ["لما ظهر القطار الأول لم يصدق الناس أنه ينفع. كانوا يقولون إن سرعته تؤذي من يركبه، وإن دخانه يفسد الزرع على جانبي السكة. ثم ركبوه فإذا الطريق الذي كان يقطع في ثلاثة أيام يقطع في ساعات، وإذا البضاعة تصل طرية لم تفسد. فمدت السكك بعد ذلك مدا، وصار من ينكره بالأمس يسأل متى يصل قريته.",
  [["بم كان الناس يعللون إنكارهم؟",["أن سرعته تؤذي الراكب ودخانه يفسد الزرع","أنه غالي الثمن لا يقدر عليه أحد","أنه بطيء"],0],
-  ["في كم كان يقطع الطريق قبله؟",["في ثلاثة أيام","في ساعات","في شهر"],0],
-  ["ماذا حدث للبضاعة؟",["صارت تصل طرية","صارت تفسد","صارت تتأخر"],0],
+  ["في كم كان يقطع الطريق قبله؟",["في ثلاثة أيام","في ساعات قليلة","في شهر"],0],
+  ["ماذا حدث للبضاعة؟",["صارت تصل طرية","صارت تفسد سريعا","صارت تتأخر"],0],
   ["ما الفكرة الرئيسة؟",["أن التجربة غيرت رأي الناس","أن القطار مضر بالناس والزرع","أن السكك قليلة"],0]]],
 
 ["الساعة الرملية إناءان من زجاج بينهما عنق ضيق، في أعلاهما رمل ناعم ينزل إلى أسفلهما نزولا مستويا. فإذا فرغ الأعلى علم أن المدة انقضت، فيقلب الإناء فتبتدئ مدة أخرى. ولا تخبرك بالساعة التي أنت فيها، وإنما تخبرك كم مضى منذ قلبتها. ولذلك كانت في السفن تقاس بها النوب وفي البيوت يقاس بها الطبخ.",
  [["مم تتكون الساعة الرملية؟",["إناءين بينهما عنق ضيق","قرص وعقارب من حديد","حبل وحجر"],0],
-  ["متى يعلم أن المدة انقضت؟",["إذا فرغ الإناء الأعلى","إذا امتلأ الأعلى","إذا وقف الرمل"],0],
+  ["متى يعلم أن المدة انقضت؟",["إذا فرغ الإناء الأعلى","إذا امتلأ الجزء الأعلى","إذا وقف الرمل"],0],
   ["ماذا تخبرك به؟",["كم مضى منذ قلبتها","الساعة التي أنت فيها","اليوم من الشهر"],0],
-  ["أين كانت تستعمل؟",["في السفن والبيوت","في المساجد","في الأسواق"],0]]],
+  ["أين كانت تستعمل؟",["في السفن والبيوت","في المساجد وحدها","في الأسواق"],0]]],
 
 ["جاء رجل إلى الحداد ومعه قفل قديم ضاع مفتاحه. فنظر الحداد في فتحة القفل بمسمار رفيع، وأخذ قطعة حديد وبردها قليلا قليلا، يدخلها ويخرجها ويقيس أين تعلق، حتى دارت في يده ففتح. قال الرجل: كم أعطيك؟ قال: أجر البرد يسير، وإنما الأجر على معرفة الموضع الذي يبرد. فدفع الرجل وهو راض.",
  [["ماذا كان مع الرجل؟",["قفل قديم ضاع مفتاحه","مفتاح مكسور بلا قفل","باب ثقيل"],0],

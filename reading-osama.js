@@ -44,7 +44,7 @@ window.READING_OSAMA = {
 ["The honey bee is a very busy insect. A single bee visits about two thousand flowers in one day, but it makes only a small drop of honey in its whole life. Bees live together in a hive, and each bee has a job. Some clean the hive, some guard the door, and some fly out to find flowers. When a bee finds a good field, it returns and dances in the air to tell the others where to go.",
  [["How many flowers does one bee visit in a day?",["about two thousand","about ten","about one million"],0],
   ["How much honey does one bee make in its life?",["a small drop","a full jar","a kilogram"],0],
-  ["How does a bee tell others where the flowers are?",["it dances in the air","it writes a map","it shouts loudly"],0],
+  ["How does a bee tell others where the flowers are?",["it dances in the air","it writes a small map","it shouts loudly"],0],
   ["What does the passage show about bees?",["they work together and each one has a task","they are lazy and do no work at all","they live alone"],0]]],
 
 ["Long ago, people could not tell the time at night. Then someone thought of the water clock. It was a bowl with a very small hole in the bottom. The bowl was filled with water, and the water dripped out slowly. Lines were drawn inside the bowl, and when the water fell to the next line, one hour had passed. The water clock worked in the dark and in cloudy weather, so it was better than the sundial.",
@@ -60,16 +60,16 @@ window.READING_OSAMA = {
   ["What happened after he gave away the tomatoes?",["two neighbours started roof gardens","he stopped planting them completely","the street closed"],0]]],
 
 ["The desert fox has very large ears, and there is a good reason for them. Heat leaves the body through the ears, so the big ears keep the fox cool in the hot sand. The ears also help it hear very small sounds. At night the fox walks slowly over the sand and listens. When it hears an insect moving under the surface, it digs quickly with its front legs. The fox sleeps in a hole during the day, when the sun is strongest.",
- [["What is special about the desert fox?",["it has very large ears","it has no tail","it is blue"],0],
+ [["What is special about the desert fox?",["it has very large ears","it has no long tail","it is blue"],0],
   ["How do the big ears help in the heat?",["heat leaves the body through them","they hold water inside the body","they make shade"],0],
   ["What does the fox do when it hears an insect?",["it digs quickly with its front legs","it runs away","it calls the other foxes to come"],0],
   ["When does the fox sleep?",["during the day, when the sun is strongest","at midnight","it never sleeps at any time of the day"],0]]],
 
 ["My grandfather keeps a small notebook in his pocket. Every time he learns something new, he writes one line in it. He has done this for forty years. Last week he showed me a page from 1990 about how to fix a broken chair. He told me that writing a thing down once is better than reading it ten times. Now I keep a notebook too. It is not full yet, but I have written eleven lines in it.",
- [["What does the grandfather keep in his pocket?",["a small notebook","a radio","a hammer"],0],
+ [["What does the grandfather keep in his pocket?",["a small notebook","an old radio","a hammer"],0],
   ["How long has he been doing this?",["forty years","four years","four months"],0],
   ["What was on the page from 1990?",["how to fix a broken chair","a shopping list for the market","a map"],0],
-  ["What did the grandfather believe?",["writing a thing once is better than reading it ten times","notebooks are expensive and should be used with great care","chairs break easily"],0]]],
+  ["What did the grandfather believe?",["writing a thing once is better than reading it ten times","notebooks are expensive and should be used with very great care","chairs break easily"],0]]],
 
 ["A ship is made of heavy steel, so why does it float? The answer is shape. A ball of steel sinks because it pushes very little water away. But a ship is wide and hollow, so it pushes a great amount of water to the side. The water pushes back, and that push holds the ship up. You can try this at home: a small piece of clay sinks, but if you press the same clay into the shape of a bowl, it will float.",
  [["What is a ship made of?",["heavy steel","light wood only","paper"],0],
@@ -80,7 +80,7 @@ window.READING_OSAMA = {
 ["In 1854 a doctor in London studied a disease that was killing many people. Everyone believed it came from bad air. The doctor did not argue; instead he drew a map. He marked every house where someone had died. The marks gathered around one water pump in one street. He asked the council to remove the handle of that pump so nobody could use it, and the deaths in that street stopped. His map changed the way people thought about disease.",
  [["What did most people believe caused the disease?",["bad air","dirty water","cold weather"],0],
   ["What did the doctor do instead of arguing?",["he drew a map of the deaths","he wrote a letter to the mayor","he left the city"],0],
-  ["What did the marks on the map gather around?",["one water pump","one school","one hospital"],0],
+  ["What did the marks on the map gather around?",["one water pump","only one school","one hospital"],0],
   ["Why is this story important?",["careful evidence can change what people believe","maps are beautiful and pleasant to look at","pumps are dangerous"],0]]],
 
 ["Khalid and his class planted twenty young trees beside the school wall in October. Each student took one tree and promised to water it twice a week. By January four trees had died, because four students forgot. The teacher did not blame anyone. She said that a promise made in a group is easy to forget, so they made a chart on the wall with every name and every week. By June the sixteen remaining trees were taller than Khalid.",
@@ -106,9 +106,9 @@ window.READING_OSAMA = {
 
 ["النخلة شجرة لا يضيع منها شيء. من ثمرها التمر الذي يؤكل طريا ويابسا، ومن جذعها يصنع سقف البيت، ومن سعفها تصنع السلال والحصر، ومن ليفها يصنع الحبل. وهي تصبر على الحر وقلة الماء، وتعيش مئة سنة وأكثر. ولذلك سماها الناس قديما شجرة الحياة، وجعلوها في بلادنا علامة على الكرم والصبر معا.",
  [["ماذا يصنع من سعف النخلة؟",["السلال والحصر","الحبل","سقف البيت"],0],
-  ["كم تعيش النخلة؟",["مئة سنة وأكثر","عشر سنوات","سنة واحدة"],0],
-  ["لماذا سماها الناس شجرة الحياة؟",["لأنه لا يضيع منها شيء","لأنها قصيرة","لأنها تنبت في الماء"],0],
-  ["على أي شيء جعلها الناس علامة؟",["الكرم والصبر","السرعة","الغنى"],0]]],
+  ["كم تعيش النخلة؟",["مئة سنة وأكثر","عشر سنوات فقط","سنة واحدة"],0],
+  ["لماذا سماها الناس شجرة الحياة؟",["لأنه لا يضيع منها شيء","لأنها قصيرة","لأنها تنبت في الماء وحده"],0],
+  ["على أي شيء جعلها الناس علامة؟",["الكرم والصبر","السرعة والخفة","الغنى والمال"],0]]],
 
 ["سألت المعلمة تلاميذها: من منكم يعرف كم خطوة بين باب الفصل وباب المدرسة؟ فلم يجب أحد. قالت: عدوها غدا. في اليوم التالي جاء كل تلميذ برقم يخالف رقم صاحبه. فضحكوا، فقالت لهم: لم يخطئ أحد منكم، فخطوة الطويل ليست كخطوة القصير. ولهذا اتفق الناس على وحدات ثابتة كالمتر، لتكون القياسات واحدة مهما اختلف الذي يقيس.",
  [["ماذا طلبت المعلمة من تلاميذها؟",["أن يعدوا الخطوات بين البابين","أن يكتبوا قصة قصيرة عنها","أن يرسموا المدرسة"],0],
@@ -136,20 +136,20 @@ window.READING_OSAMA = {
 
 ["في أول يوم من الاختبارات نسي فهد قلمه في البيت. فنظر حوله فإذا زميله معه قلمان، فأعطاه واحدا بلا أن يسأله. وبعد شهرين نسي ذلك الزميل دفتره، فأعطاه فهد دفترا جديدا من حقيبته. قال له الزميل: أنا أعطيتك قلما وأنت أعطيتني دفترا. فقال فهد: أنت لم تعطني قلما، أنت علمتني ما أفعل حين ينسى أحد شيئا.",
  [["ماذا نسي فهد في أول يوم؟",["قلمه","دفتره","حقيبته"],0],
-  ["ماذا فعل زميله؟",["أعطاه قلما بلا أن يسأله","ضحك عليه كثيرًا","أخبر المعلم بما حدث"],0],
-  ["ماذا فعل فهد بعد شهرين؟",["أعطى زميله دفترا","طلب قلمه","نسي الموضوع"],0],
+  ["ماذا فعل زميله؟",["أعطاه قلما بلا أن يسأله","ضحك عليه كثيرًا","أخبر المعلم بكل ما حدث"],0],
+  ["ماذا فعل فهد بعد شهرين؟",["أعطى زميله دفترا","طلب قلمه منه","نسي الموضوع"],0],
   ["ماذا قصد فهد بكلامه الأخير؟",["أن زميله علمه كيف يتصرف","أن الدفتر أغلى من القلم","أنه لا يحب الاختبارات"],0]]],
 
 ["تحت الأرض في الغابة شبكة واسعة من الخيوط الدقيقة تصل جذور الأشجار بعضها ببعض. وقد اكتشف العلماء أن الشجرة الكبيرة ترسل الغذاء عبر هذه الخيوط إلى شجرة صغيرة في الظل لا يصلها ضوء كاف. فالغابة ليست أشجارا متجاورة، وإنما هي شيء واحد متصل من تحت، وإن بدت من فوق أشجارا منفصلة.",
  [["ماذا يوجد تحت الأرض في الغابة؟",["شبكة من الخيوط الدقيقة","أنهار صغيرة تحت التراب","حجارة ملونة"],0],
   ["ماذا ترسل الشجرة الكبيرة؟",["الغذاء إلى شجرة صغيرة في الظل","أوراقها اليابسة إلى الأشجار الصغيرة حولها","جذورها"],0],
-  ["لماذا تحتاج الشجرة الصغيرة المساعدة؟",["لا يصلها ضوء كاف","لأنها مريضة","لأن أوراقها كثيرة"],0],
+  ["لماذا تحتاج الشجرة الصغيرة المساعدة؟",["لا يصلها ضوء كاف","لأنها مريضة","لأن أوراقها كثيرة جدا"],0],
   ["ما الفكرة الرئيسة؟",["الغابة متصلة من تحت وإن بدت منفصلة من فوق","الأشجار تتنافس على الضوء والماء ولا يعين بعضها بعضا","الخيوط ضارة"],0]]],
 
 ["كتب أحدهم على باب مكتبة صغيرة: خذ كتابا واترك كتابا. ووضع رفا فيه عشرون كتابا. وظن الناس أن الرف سيفرغ في أسبوع. لكن بعد سنة صار فيه مئة وأربعون كتابا، لأن أكثر من أخذ كتابا ترك اثنين. قال صاحب الفكرة: لم أكن أثق في الناس أكثر مما ينبغي، كنت أعرف فقط أن أحدا لم يجرب أن يثق بهم.",
  [["ماذا كتب الرجل على الباب؟",["خذ كتابا واترك كتابا","ممنوع الدخول إلى المكتبة","الكتب للبيع"],0],
   ["كم كتابا وضع في البداية؟",["عشرين","مئة","اثنين"],0],
-  ["كم صار عدد الكتب بعد سنة؟",["مئة وأربعين","عشرة","عشرين"],0],
+  ["كم صار عدد الكتب بعد سنة؟",["مئة وأربعين","عشرة كتب","عشرين كتابا"],0],
   ["ما سبب زيادة الكتب؟",["أكثر من أخذ كتابا ترك اثنين","اشترى كتبا جديدة كثيرة من السوق","أحد تبرع بمكتبة"],0]]],
 
 ["كان الناس قديما يحفظون الأخبار في صدورهم، فإذا مات الحافظ ذهب ما يحفظ معه. ثم كتبوا على الحجر فثقل حمله، وعلى جلود الحيوان فغلا ثمنه، حتى صنع الناس الورق من نبات رخيص فصار الكتاب في متناول من يريد. ومن يومها لم تعد المعرفة ملكا لمن يحفظ وحده، بل صارت ملكا لمن يقرأ.",

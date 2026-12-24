@@ -66,7 +66,7 @@
     ["replace",      "put something else in its place", "repair something in its own place", "remove something and leave its place", "copy something exactly as it is"],
     ["reduce",       "make smaller",             "make larger",        "repeat",             "delay"],
     ["increase",     "become greater",           "become smaller",     "stay the same",      "disappear"],
-    ["reveal",       "make known",               "hide",               "destroy",            "repeat"],
+    ["reveal",       "make known",               "keep hidden",        "destroy",            "repeat"],
     ["persist",      "continue",                 "stop",               "weaken",             "vanish"],
     ["scarce",       "in short supply",            "in large supply",    "at low cost",        "of great weight"],
     ["dense",        "packed closely together",  "spread far apart",   "very light",         "newly made"],

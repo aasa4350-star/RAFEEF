@@ -436,7 +436,7 @@ S("Thank you for calling the clinic. Doctor Salem is not available on Wednesday,
 S("Excuse me, I am looking for the city library. Walk straight to the end of this street, then turn left at the bank. It is the tall grey building opposite the post office. It takes about five minutes on foot.",
  [["Where should the person turn?",["Left at the bank","Right at the bank","Left at the post office","Right at the library"],
    "‏turn left at the bank. — يسارًا عند المصرف."],
-  ["What is the library opposite?",["The post office","The bank","A school","A hospital"],
+  ["What is the library opposite?",["The post office","The bank","A school","The large hospital"],
    "‏opposite the post office — مقابلَ مكتبِ البريد."]]);
 
 S("I am afraid your parcel has not arrived yet. According to our system it left the warehouse on Monday and is now in the city, but the driver could not find your address. Could you confirm the building number for me?",
@@ -652,7 +652,7 @@ S("I am sorry to say the position has been given to someone else. Your interview
 S("Please remember to bring your own water bottle on the trip. There is a tap at the site but nothing is sold there, and the walk from the car park takes half an hour in the sun. Wear a hat and comfortable shoes.",
  [["What is available at the site?",["A tap","A shop","A restaurant","Nothing"],
    "‏There is a tap at the site but nothing is sold there. — حَنفيّةٌ موجودةٌ ولا بيعَ هناك."],
-  ["How long is the walk from the car park?",["Half an hour","Ten minutes","An hour","Five minutes"],
+  ["How long is the walk from the car park?",["Half an hour","Ten minutes","An hour","Just five minutes"],
    "‏takes half an hour in the sun. — نصفُ ساعةٍ في الشمس."]]);
 
 S("The engine noise you described is probably the belt, not the gearbox. The belt is cheap and we can change it today. If the noise continues afterwards, bring the car back and we will look at the gearbox without charging you again.",
