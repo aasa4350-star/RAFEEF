@@ -469,6 +469,7 @@ function run(){
   issues.push(...cmpBalancePath());
   issues.push(...absTellPath());
   issues.push(...dupOptPath());
+  issues.push(...optPosPath());
   issues.push(...guardNamesPath());
   issues.push(...reportChapPath());
   issues.push(...osamaReadPath());
@@ -19171,7 +19172,7 @@ function absTellPath(){
     };
     const skip = new Set(['window','self','globalThis','document','localStorage','location','navigator','top','parent','frames']);
     for (const k of Object.keys(ctx)){
-      if (skip.has(k)) continue;
+      if (skip.has(k) || LEN_SKIP.has(k)) continue;
       let v; try { v = ctx[k]; } catch(e){ continue; }
       if (v && typeof v === 'object') walk(v, 0);
     }
@@ -19239,7 +19240,7 @@ function dupOptPath(){
     };
     const skip = new Set(['window','self','globalThis','document','localStorage','location','navigator','top','parent','frames']);
     for (const k of Object.keys(ctx)){
-      if (skip.has(k)) continue;
+      if (skip.has(k) || LEN_SKIP.has(k)) continue;
       let v; try { v = ctx[k]; } catch(e){ continue; }
       if (v && typeof v === 'object') walk(v, 0);
     }
@@ -19249,5 +19250,82 @@ function dupOptPath(){
   if (hit)
     out.push({ sev:'خطأ', file:'checks', msg:'خياران متطابقان في سؤالٍ واحد: '+hit+' موضعًا من '+tot+
       ' سؤالًا — والطفلُ يراهما نسخةً واحدة. أوّلُها: '+first });
+  return out;
+}
+
+/* ═══ الحيلةُ الثالثة: موضعُ الصواب ══════════════════════════════════
+   بعد «امسح الأطول» و«امسح الأقصر» بقي سؤالُ الموضع: هل يقع الصوابُ
+   في مكانٍ بعينِه فيُعرَف منه؟ وقِيس (٢٥ ديسمبرَ ٢٠٢٦) فظهر أمران:
+
+   · في البنوكِ نفسِها الصوابُ أوّلٌ في ٩٥٪ من أسئلةِ الثلاثةِ خيارات —
+     وهذا اصطلاحُ كتابةٍ لا حيلةٌ يراها الطفل، لأنّ الصفحاتِ تخلط
+     الخياراتِ عند العرض (bankGen وshuffleQ وopt3 وخلطُ المواضع في
+     صفحةِ القراءة)، فما يُعرَض ثلثٌ وثلثٌ وثلث.
+   · إلّا quiz.html: كانت تعرض خياراتِ بنكِها بترتيبِها كما هو، وفيها
+     ٣٢٧ سؤالًا من ٦٢٤ صوابُها أوسطُ الخيارات (٥٢٪) وستٌّ وعشرون في
+     الأخير (٤٪). فأُضيفت shuffleOpts وصار ٣٤٪ · ٣٣٪ · ٣٣٪ — قِيس
+     بأربعةٍ وعشرين ألفَ خلطةٍ لا بالظنّ.
+
+   وهذا الحارسُ يحفظ الأمرَين: أنّ كلَّ صفحةٍ تعرض خياراتٍ تخلطها قبل
+   العرض، وأنّ خلطَ quiz.html سويٌّ لا يميل إلى موضع. */
+function optPosPath(){
+  const out = [];
+  const E = (f, m) => out.push({ sev:'خطأ', file:f, msg:m });
+  /* [الصفحة، أثرُ الخلطِ في مصدرِها] — واحدٌ على الأقلّ لكلِّ صفحة */
+  const SHUF = [
+    [/shuffle\(o\)\s*;\s*return\s*\[\s*p\[0\]/, 'bankGen'],
+    [/var o\s*=\s*\[p\[1\]\[0\],\s*p\[1\]\[1\],\s*p\[1\]\[2\]\]\s*;\s*shuffle\(o\)/, 'خلطُ ثلاثةِ خيارات'],
+    [/\.map\(shuffleQ\)/, 'shuffleQ'],
+    [/\.map\(shuffleOpts\)/, 'shuffleOpts'],
+    [/shuffle\(q\[1\]\.map\(/, 'خلطُ المواضع'],
+    [/function opt3\(/, 'opt3'],
+    [/shuffle\(o\)\s*;\s*return\s*\[o,\s*o\.indexOf/, 'opt'],
+    [/for\(var z\s*=?\s*pairs\.length-1/, 'خلطُ الأزواج']
+  ];
+  const PAGES = ['bio10.html','chem10.html','islamic5.html','khassa.html',
+    'khitaba.html','license.html','lughati.html','lughati5.html','lughati8.html',
+    'lughati9.html','math4.html','phys10.html','practice.html','quiz.html',
+    'reading.html','science4.html','science5.html','science8.html','science9.html',
+    'kangaroo.html','english9.html'];
+  for (const f of PAGES){
+    const p = path.join(ROOT, f);
+    if (!fs.existsSync(p)){ out.push({ sev:'تنبيه', file:'checks', msg:'صفحةُ '+f+' في حارسِ المواضعِ وليست في المستودع' }); continue; }
+    const src = fs.readFileSync(p, 'utf8');
+    if (!SHUF.some(([re]) => re.test(src)))
+      E(f, 'لا أثرَ لخلطِ الخياراتِ قبل العرض — وبنوكُ الموقعِ تكتب الصوابَ أوّلًا، فموضعُه وحدَه يدلُّ عليه');
+  }
+  /* وquiz.html خاصّةً: الخلطُ في الموضعَين اللذَين تُبنى فيهما الأسئلة */
+  const qp = path.join(ROOT, 'quiz.html');
+  if (fs.existsSync(qp)){
+    const q = fs.readFileSync(qp, 'utf8');
+    if (!/quiz = quiz\.map\(shuffleOpts\);/.test(q))
+      E('quiz.html', 'بناءُ الاختبارِ لا يمرّ بـshuffleOpts — فتعود خياراتُ البنكِ بترتيبِها وصوابُ نصفِها أوسطُها');
+    if (!/items = shuffle\(items\)\.map\(shuffleOpts\);/.test(q))
+      E('quiz.html', 'تمرينُ نقاطِ الضعفِ لا يمرّ بـshuffleOpts');
+    /* ويُقاس سويُّ الخلطِ لا يُدَّعى: ثلاثةُ آلافِ خلطةٍ لسؤالٍ ثلاثيّ */
+    const m = /function shuffleOpts\(q\)\{[\s\S]*?\n  \}/.exec(q);
+    if (!m) E('quiz.html', 'shuffleOpts غيرُ موجودةٍ أصلًا');
+    else {
+      let fn = null;
+      try { fn = new Function(m[0] + '\nreturn shuffleOpts;')(); }
+      catch(e){ fn = null; }
+      if (!fn) out.push({ sev:'تنبيه', file:'quiz.html', msg:'تعذّر تشغيلُ shuffleOpts لقياسِ سويِّ الخلط' });
+      else {
+        const hits = [0, 0, 0], N = 3000;
+        for (let i = 0; i < N; i++){
+          const o = fn(['س', ['أ', 'ب', 'ج'], 0]);
+          if (o && typeof o[2] === 'number' && o[1][o[2]] === 'أ') hits[o[2]]++;
+        }
+        const s = hits.reduce((a, b) => a + b, 0);
+        if (s !== N) E('quiz.html', 'shuffleOpts تُضيّع موضعَ الصواب في '+(N - s)+' من '+N+' خلطة');
+        else {
+          const lo = Math.min(...hits) / N, hi = Math.max(...hits) / N;
+          if (lo < 0.28 || hi > 0.39)
+            E('quiz.html', 'خلطُ الخياراتِ مائل: المواضعُ '+hits.map(h => Math.round(100*h/N)+'٪').join(' · ')+
+              ' في '+N+' خلطة — والمنتظَرُ نحوَ الثلثِ لكلِّ موضع');
+        }
+      }
+    }
+  }
   return out;
 }

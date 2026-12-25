@@ -123,7 +123,7 @@
   .fr .frn{padding:0 5px;border-bottom:1.7px solid currentColor}
   .fr .frd{padding:0 5px}
 </style>
-<script src="build-check.js?v=b6c267712f" defer></script>
+<script src="build-check.js?v=cdc3c3b5ed" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -1752,10 +1752,27 @@ if(!STUDENTS[who]){
     }
     return missReshuffle(e.q);
   }
-  function missReshuffle(q){
-    var opts = q[1].slice(), correct = opts[q[2]];
+  /* ═══ وموضعُ الصوابِ لا يدلُّ عليه ═══════════════════════════════
+     قِيس في ٢٥ ديسمبرَ ٢٠٢٦ (بعد «امسح الأقصر»): في بنوكِ هذه الصفحةِ
+     ستُّ مئةٍ وأربعةٌ وعشرون سؤالًا، صوابُ ثلاثِ مئةٍ وسبعةٍ وعشرين
+     منها في الخيارِ الأوسط — اثنان وخمسون في المئة — وفي الخيارِ
+     الأخيرِ ستٌّ وعشرون فقط (أربعةٌ في المئة). وسائرُ صفحاتِ الموقعِ
+     تخلط الخياراتِ عند العرض (bankGen وshuffleQ وopt3)، وهذه وحدَها
+     كانت تعرضها بترتيبِ البنك. فصار كلُّ سؤالٍ يُخلَط قبل العرض،
+     ويُحفَظ موضعُ الصوابِ بعد الخلطِ لا قبلَه. */
+  function shuffleOpts(q){
+    if(!q || !Array.isArray(q[1]) || q[1].length < 2) return q;
+    var a = (typeof q[2] === "number" && q[2] >= 0 && q[2] < q[1].length) ? q[2] : 0;
+    var opts = q[1].slice(), right = opts[a];
     for(var i=opts.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=opts[i]; opts[i]=opts[j]; opts[j]=t; }
-    var out = [q[0], opts, opts.indexOf(correct), q[3], q[4], q[5]];
+    var out = q.slice();
+    out[1] = opts; out[2] = opts.indexOf(right);
+    /* والخصائصُ غيرُ الرقميّة (rev وmissKey) لا تنقلها slice */
+    Object.keys(q).forEach(function(k){ if(!/^\d+$/.test(k)) out[k] = q[k]; });
+    return out;
+  }
+  function missReshuffle(q){
+    var out = shuffleOpts(q);
     out.rev = 1;                       /* علامة: سبق أن أخطأ فيه */
     out.missKey = String(q[0]);
     return out;
@@ -2345,6 +2362,9 @@ if(!STUDENTS[who]){
     } else {
       quiz = DATA[id].quiz.slice();
     }
+    /* ولا يُعرَض سؤالٌ بترتيبِ خياراتِ البنك: الصوابُ في البنكِ أوّلٌ
+       غالبًا وأوسطُ أحيانًا، فلو عُرِض كما هو لدلَّ موضعُه عليه. */
+    quiz = quiz.map(shuffleOpts);
     const d = { review: DATA[id].review, quiz: quiz };
     RESULTS[id] = {correct:0, total:d.quiz.length, wrong:[], done:0, events:[], lastTs:null, items:d.quiz, chosen:{}};
     let html = `<div class="block-title"><span class="dot"></span> المراجعة السريعة</div><div class="review">`;
@@ -3017,7 +3037,7 @@ if(!STUDENTS[who]){
     let items = [];
     if(top.length){ top.forEach(s=>{ for(let k=0;k<3;k++){ try{ items.push(s.gen()); }catch(e){} } }); }
     else { if(MGEN[who]) items=items.concat(genN(MGEN[who],6)); if(EGEN[who]) items=items.concat(genN(EGEN[who],4)); }
-    items = shuffle(items);
+    items = shuffle(items).map(shuffleOpts);
 
     html += `<div class="block-title"><span class="dot"></span> تدرّب على نقاط ضعفك</div>`;
     items.forEach((q,i)=>{
