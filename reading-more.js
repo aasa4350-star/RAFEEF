@@ -173,7 +173,7 @@
   ["ما الذي تغير في آخر الحصص؟",["قل من يشكو صداعا","قصرت الحصة في آخر اليوم","كثر الكلام"],0]]],
 
 ["أساعد أبي في دكانه كل سبت ساعتين. وعملي يسير: أضع الصناديق الجديدة في آخر الرف وأقدم القديمة إلى أوله. يقول أبي: لو لم نفعل هذا لبقي القديم خلف الجديد حتى يفسد فلا يشتريه أحد. ومضى علي شهر قبل أن أفهم لماذا يهم الترتيب كل هذا.",
- [["كم ساعة يساعد كل سبت؟",["ساعتين","يوما كاملا","عشر دقائق"],0],
+ [["كم ساعة يساعد كل سبت؟",["ساعتين","يوما","عشر دقائق"],0],
   ["ما عمله في الدكان؟",["يقدم الصناديق القديمة إلى أول الرف","يبيع للناس حاجاتهم كلها في الدكان","يكنس الأرض"],0],
   ["ماذا يحدث لو لم يفعلوا ذلك؟",["يبقى القديم حتى يفسد","يغلق الدكان أبوابه مبكرا","ينكسر الرف"],0],
   ["كم مضى عليه حتى فهم؟",["شهر","يوم","سنة"],0]]],
@@ -193,20 +193,20 @@
  [["What does the passage say about the two spoons?",["they are at the same temperature","the metal one is colder","the wooden one is warmer","the metal one has been cooled"],0],
   ["What does your hand actually report?",["how fast heat is leaving it","the exact temperature","the weight of the whole object","the hardness of the surface"],0],
   ["Why does wood feel warmer?",["it carries heat away slowly","it contains heat","it is lighter","it is thicker than metal"],0],
-  ["What would a thermometer show on each bench?",["the same reading","a lower reading on metal","a lower reading on wood","no reading at all"],0],
+  ["What would a thermometer show on each bench?",["the same reading","a lower reading on metal","a lower reading on wood","no reading"],0],
   ["What is the main point of the passage?",["touch measures heat flow, not temperature","metal should not be used for benches","thermometers are unreliable","wood is a warmer material than metal"],0]]],
 
 ["The desert can reach forty-five degrees at noon and fall close to zero before dawn, a swing that no coastal city experiences. Two things cause it. The first is water vapour. Humid air holds warmth near the ground like a blanket, releasing it slowly through the night; desert air is dry, so the heat collected during the day escapes upwards within hours of sunset. The second is the ground itself. Sand heats quickly but stores almost nothing, unlike the sea, which absorbs enormous quantities of heat and gives them back gradually. So the desert has neither a blanket above it nor a reservoir beneath it. Travellers who prepare only for the heat of the day are the ones who suffer at night.",
  [["How cold can the desert become before dawn?",["close to zero","twenty degrees","forty-five degrees","below minus ten"],0],
   ["What does humid air do?",["holds warmth near the ground","cools the ground","blocks sunlight","carries sand into the air"],0],
-  ["Why does sand not keep the heat?",["it stores almost nothing","it reflects all of it","it is too dry to warm","it sends the heat into the sea"],0],
+  ["Why does sand not keep the heat?",["it stores almost nothing","it reflects heat","it is too dry to warm","it sends the heat into the sea"],0],
   ["What is the sea compared to in this passage?",["a reservoir of heat","a blanket of wool","a desert","a mirror"],0],
   ["Who suffers at night, according to the passage?",["travellers who prepared only for the heat","people who carry water","people who travel by day","people who live near the open coast"],0]]],
 
 ["A vacuum flask keeps tea hot for hours without any power. Inside its outer shell there is a second container, and between the two the air has been pumped out. Heat travels in three ways, and the flask blocks all of them. It cannot be carried by moving air, because there is almost no air in the gap. It cannot pass by contact, because the two walls touch only at a narrow neck. And the walls are coated with a mirror finish, which reflects the heat that would otherwise radiate across the empty space. The design is more than a century old and has hardly changed, because there is very little left to improve: each of the three paths was closed at the beginning.",
- [["What has been removed from the gap between the walls?",["the air","the water inside the walls","the mirror coating","the inner container"],0],
+ [["What has been removed from the gap between the walls?",["the air","the water inside the walls","the coating","the inner container"],0],
   ["Why can heat not pass by contact?",["the walls touch only at a narrow neck","the walls are thick","the walls are cold","the walls are made of thick coloured plastic"],0],
-  ["What does the mirror finish do?",["reflects radiated heat","makes the flask attractive","keeps the glass strong","stops the tea from spilling"],0],
+  ["What does the mirror finish do?",["reflects radiated heat","makes the flask attractive","keeps glass strong","stops the tea from spilling"],0],
   ["How many ways does heat travel, according to the passage?",["three","two","five","one"],0],
   ["Why has the design hardly changed?",["all three paths were closed from the start","nobody uses flasks","the materials needed for it are very rare","the design was patented"],0]]],
 
@@ -248,7 +248,7 @@
 ["My grandfather's watch stopped on the day he died, and the family treated this as a sign. My aunt kept it in a drawer and would not have it repaired. Years later I took it to a watchmaker, who opened the back, looked for a moment and said that the mainspring had simply run down: a mechanical watch must be wound, and nobody had wound it since. He offered to start it again. I asked him to wait, and I sat in his shop for ten minutes thinking about it. Then I said yes. It has kept good time for three years now, and the story has lost nothing: it is still the watch that stopped, and we are the ones who stopped winding it.",
  [["What did the family treat the stopped watch as?",["a sign","a fault","a joke","a warning"],0],
   ["What had actually happened to the watch?",["its mainspring had run down","it was broken in a fall","it was working too fast","its glass had cracked"],0],
-  ["Who had wound the watch after the grandfather died?",["nobody","the aunt","the watchmaker","the writer, once a year"],0],
+  ["Who had wound the watch after the grandfather died?",["no one","the aunt","the watchmaker","the writer, once a year"],0],
   ["What did the writer do before answering?",["sat and thought for ten minutes","asked the aunt about the answer","left the shop","telephoned his family"],0],
   ["What does the writer conclude?",["the story survives the explanation","the watchmaker was wrong","the watch should have stayed stopped","signs should rarely be believed"],0]]],
 
@@ -286,7 +286,7 @@
   ["ما الفكرة الرئيسة؟",["اللمس يقيس انتقال الحرارة لا درجتها","الحديد بارد في كل فصول السنة","الموازين لا تصدق"],0]]],
 
 ["تبلغ حرارة الصحراء نحو خمس وأربعين درجة ظهرا، ثم تقارب الصفر قبل الفجر، وهذا الفرق لا تعرفه مدينة ساحلية.\n\nوسببه أمران: بخار الماء، فالهواء الرطب يمسك الحرارة قرب الأرض كاللحاف ويطلقها في الليل رويدا، وهواء الصحراء جاف فتصعد حرارة النهار بعد الغروب بساعات.\n\nوالثاني الأرض نفسها: الرمل يسخن سريعا ولا يكاد يخزن شيئا، بخلاف البحر فإنه يأخذ حرارة عظيمة في النهار ثم يردها في الليل قليلا قليلا.\n\nفليس فوق الصحراء لحاف ولا تحتها خزان، ومن تهيأ لحر النهار وحده لقي في الليل ما لم يحسب له.",
- [["كم تقارب حرارة الصحراء قبل الفجر؟",["الصفر","عشرين درجة","خمسا وأربعين"],0],
+ [["كم تقارب حرارة الصحراء قبل الفجر؟",["الصفر","عشرين","خمسا وأربعين"],0],
   ["بم شبه الهواء الرطب؟",["باللحاف","بالبحر","بالرملِ الناعم"],0],
   ["لماذا لا يحفظ الرمل الحرارة؟",["لأنه لا يكاد يخزن شيئا","لأنه يعكسها كلها إلى السماء","لأنه جاف"],0],
   ["ماذا يفعل البحر بالحرارة؟",["يأخذها ثم يردها قليلا قليلا","يطردها فورا","لا يتأثر بها في شيء"],0],

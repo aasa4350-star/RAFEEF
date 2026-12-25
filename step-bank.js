@@ -77,7 +77,7 @@ S("pres","Why ___ at me like that? Did I say something strange?",["are you looki
 S("pres","The train to Dammam ___ at 6:15 every morning.",["leaves","is leaving","left","has left"],"جدولٌ ثابتٌ متكرّر ⇐ المضارع البسيط."),
 S("pres","We ___ for over two hours, so let us take a short break.",["have been practicing","practice","practiced","have been practiced"],"مدّةٌ متّصلة بالحاضر ‏(for two hours)‏ ⇐ الحاضر التامّ المستمرّ."),
 S("pres","The soup smells great. ___ your mother ___ dinner?",["Is / cooking","Does / cook","Has / cooked","Did / cook"],"رائحةٌ تُشمّ الآن ⇐ حدثٌ جارٍ: Is she cooking؟"),
-S("pres","I ___ this method; it really helps with grammar questions.",["like","am liking","was liking","have been liking"],"‏like فعلُ حالةٍ لا يُستخدَم في الأزمنة المستمرّة ⇐ المضارع البسيط."),
+S("pres","I ___ this method; it really helps with grammar questions.",["like","am liking","was liking","liking"],"‏like فعلُ حالةٍ لا يُستخدَم في الأزمنة المستمرّة ⇐ المضارع البسيط."),
 S("pres","Be quiet! The lecturer ___ an important point about clauses.",["is explaining","explains","explained","has explained"],"‏!Be quiet تدلّ على حدثٍ يجري في هذه اللحظة ⇐ المضارع المستمرّ."),
 S("pres","Many students ___ that punctuation is easy, but it often causes mistakes.",["think","are thinking","thought","has thought"],"حقيقةٌ عامّةٌ متكرّرة ⇐ المضارع البسيط؛ و‏think فعلُ رأيٍ لا يُستمرّ هنا."),
 S("pres","My brother ___ in Jeddah since 2014.",["has lived","lives","is living","lived"],"‏since + نقطةُ بداية ⇐ الحاضر التامّ: has lived."),
@@ -319,7 +319,7 @@ S("modal","You ___ smoke inside the training hall.",["must not","do not have to"
 S("modal","The result is not final; they ___ update it later.",["may","must not","cannot","should have"],"احتمالٌ مفتوح ⇐ may."),
 S("modal","We ___ have started earlier; now we are rushing.",["should","can","might","must"],"‏should have + p.p. = لومٌ على ما لم يُفعَل."),
 S("modal","She ___ speak both Arabic and English confidently.",["can","must","should","would"],"قدرةٌ في الحاضر ⇐ can."),
-S("modal","If you need extra help, you ___ ask your teacher.",["can","must have","might not","would have"],"إتاحةُ خيارٍ ⇐ can."),
+S("modal","If you need extra help, you ___ ask your teacher.",["can","must have","might not","ought"],"إتاحةُ خيارٍ ⇐ can."),
 S("modal","He ___ be exhausted; he has completed three full mocks today.",["must","may","cannot","should"],"استنتاجٌ شبهُ يقينيّ من دليل ⇐ must."),
 S("modal","You ___ have told me earlier; I could have helped.",["should","must","may","would"],"‏should have + p.p. = عتَبٌ على تركِ الفعل."),
 S("modal","This old rule ___ still appear in the exam, so do not ignore it.",["may","must not","cannot","should have"],"احتمالُ الوقوع ⇐ may."),
@@ -416,13 +416,13 @@ S("order","Choose the best word order: usually / on Fridays / we / have / an ext
 S("order","Choose the best word order: has / recently / the website / uploaded / new samples",["The website has recently uploaded new samples.","Has the website recently uploaded new samples.","The website recently has uploaded new samples.","Uploaded the website has recently new samples."],"في الخبر: المساعد ثمّ الظرف ثمّ الفعلُ الرئيس."),
 S("order","Identify the incorrect part: Neither of the answers / were / acceptable / to the examiner.",["were","Neither of the answers","acceptable","to the examiner"],"‏Neither of + جمع يُعامَل مفردًا ⇐ was لا were."),
 S("order","Identify the incorrect part: She suggested / to review / the article rules / before bedtime.",["to review","She suggested","the article rules","before bedtime"],"بعد suggest نستخدم v-ing ⇐ suggested reviewing."),
-S("order","Identify the incorrect part: The information / were / very useful / for beginners.",["were","The information","very useful","for beginners"],"‏information غيرُ معدودٍ يُعامَل مفردًا ⇐ was."),
+S("order","Identify the incorrect part: The information / were / useful / for beginners.",["were","The information","useful","for beginners"],"‏information غيرُ معدودٍ يُعامَل مفردًا ⇐ was."),
 S("order","Identify the incorrect part: If I will see / the teacher / tomorrow, / I will ask him.",["If I will see","the teacher","tomorrow,","I will ask him"],"لا نضع will بعد if في الشرط الأوّل ⇐ If I see."),
 S("order","Identify the incorrect part: He is used to / solve / difficult items / quickly.",["solve","He is used to","difficult items","quickly"],"‏be used to + اسم أو v-ing ⇐ solving."),
 S("order","Identify the incorrect part: This is / the most easiest / chapter / in the file.",["the most easiest","This is","chapter","in the file"],"لا نجمع most مع est ⇐ the easiest."),
 S("order","Identify the incorrect part: The report / was publish / last week / online.",["was publish","The report","last week","online"],"المجهولُ يلزمه التصريفُ الثالث ⇐ was published."),
 S("order","Identify the incorrect part: My brother / do not / like / timed mock tests.",["do not","My brother","like","timed mock tests"],"فاعلٌ مفردٌ غائب ⇐ does not."),
-S("order","Identify the incorrect part: We arrived / in / the airport / at noon.",["in","We arrived","the airport","at noon"],"‏arrive at + مكانٌ محدّد ⇐ at the airport."),
+S("order","Identify the incorrect part: We arrived / in / the airport / today.",["in","We arrived","the airport","today"],"‏arrive at + مكانٌ محدّد ⇐ at the airport."),
 S("order","Identify the incorrect part: There are / too much / mistakes / in this paragraph.",["too much","There are","mistakes","in this paragraph"],"‏mistakes جمعٌ معدود ⇐ too many.")
 );
 
@@ -481,7 +481,7 @@ S("pres","She ___ her notes every evening before she sleeps.",["reviews","is rev
 
 /* ═══ ٢) أزمنة الماضي — Past Tenses (زيادة) ═══ */
 B.push(
-S("past","He ___ the door quietly and left before anyone noticed.",["closed","was closing","had closed","has closed"],"فعلٌ منتهٍ في زمنٍ معلومٍ ⇐ الماضي البسيط."),
+S("past","He ___ the door quietly and left before anyone noticed.",["closed","closing","had closed","has closed"],"فعلٌ منتهٍ في زمنٍ معلومٍ ⇐ الماضي البسيط."),
 S("past","They ___ dinner when the power suddenly went out.",["were having","had","have had","had had"],"فعلٌ كان جاريًا قطعه غيرُه ⇐ الماضي المستمرّ."),
 S("past","She told us that she ___ the book twice before.",["had read","read","was reading","has read"],"سابقٌ لحدثٍ ماضٍ (before) ⇐ الماضي التامّ."),
 S("past","I ___ in Jeddah for three years before I moved to Riyadh.",["had lived","living","was living","have lived"],"مدّةٌ انتهت قبل حدثٍ ماضٍ ⇐ had lived."),
@@ -490,8 +490,8 @@ S("past","By the time the teacher came in, we ___ the first page.",["had finishe
 S("past","He ___ for two hours when his friend finally called.",["had been studying","studied","was studying","has been studying"],"مدّةٌ متّصلةٌ سبقت لحظةً ماضيةً ⇐ had been studying."),
 S("past","The sun ___ brightly when we reached the top of the hill.",["was shining","shines","had shone","has shone"],"وصفُ خلفيّةٍ جاريةٍ عند لحظةٍ ماضية ⇐ المستمرّ."),
 S("past","Last night I ___ to review, but I fell asleep early.",["intended","was intending to","intending","have intended"],"نيّةٌ منتهيةٌ في زمنٍ معلوم ⇐ الماضي البسيط."),
-S("past","Nobody ___ the announcement because the room was too noisy.",["heard","was hearing","had heard","has heard"],"‏hear فعلُ إدراكٍ لا يأتي مستمرًّا هنا ⇐ الماضي البسيط."),
-S("past","She ___ her phone on the table and forgot it there.",["left","was leaving","had left","has left"],"حدثان متتاليان في الماضي ⇐ البسيطُ في الاثنَين."),
+S("past","Nobody ___ the announcement because the room was too noisy.",["heard","hearing","had heard","has heard"],"‏hear فعلُ إدراكٍ لا يأتي مستمرًّا هنا ⇐ الماضي البسيط."),
+S("past","She ___ her phone on the table and forgot it there.",["left","leaving","had left","has left"],"حدثان متتاليان في الماضي ⇐ البسيطُ في الاثنَين."),
 S("past","When I called, they ___ already ___ home.",["had / gone","have / gone","were / gone","did / go"],"سابقٌ لحدثٍ ماضٍ ومعه already ⇐ had gone."),
 S("past","He didn't pass because he ___ the instructions at all.",["hadn't read","didn't read it","wasn't reading","hasn't read"],"سببٌ سبق النتيجةَ الماضيةَ ⇐ الماضي التامُّ منفيًّا."),
 S("past","At this time last year, I ___ for the same test.",["was preparing","prepared","had prepared","have prepared"],"لحظةٌ محدّدةٌ في الماضي والفعلُ جارٍ فيها ⇐ المستمرّ."),
@@ -499,15 +499,15 @@ S("past","The road was wet because it ___ all morning.",["had been raining","rai
 S("past","We ___ the match on TV when the referee stopped the game.",["were watching","watched","had watched","have watched"],"فعلٌ جارٍ قطعه حدثٌ ⇐ المستمرّ."),
 S("past","After he ___ the form, he sent it by email.",["had completed","completed it","was completing","has completed"],"‏after + الماضي التامِّ لترتيبٍ صريح."),
 S("past","I ___ her since we were children, so I trusted her advice.",["had known","knew","was knowing","have known"],"معرفةٌ سابقةٌ لموقفٍ ماضٍ ⇐ had known."),
-S("past","The students ___ noisy until the teacher raised her hand.",["were","had been being","were being been","have been"],"وصفُ حالٍ ماضيةٍ ⇐ were."),
-S("past","He ___ his keys yesterday, so he waited outside for an hour.",["lost","was losing","had lost it","has lost"],"حدثٌ منتهٍ بزمنٍ معلوم ⇐ الماضي البسيط."),
+S("past","The students ___ noisy until the teacher raised her hand.",["were","had been being","were being been","being"],"وصفُ حالٍ ماضيةٍ ⇐ were."),
+S("past","He ___ his keys yesterday, so he waited outside for an hour.",["lost","losing","had lost it","has lost"],"حدثٌ منتهٍ بزمنٍ معلوم ⇐ الماضي البسيط."),
 S("past","They ___ about the change, which is why they were surprised.",["had not been told","were not telling","have not been told","did not tell"],"مجهولٌ في الماضي التامِّ لسببٍ سابق ⇐ had not been told."),
 S("past","Just as I ___ the last answer, the bell rang.",["was writing","wrote","had written","have written"],"‏just as مع فعلٍ جارٍ ⇐ المستمرّ."),
 S("past","She ___ three cities before she settled in Dammam.",["had visited","visiting","was visiting","has visited"],"‏before + ماضٍ ⇒ ما قبله بالماضي التامّ."),
-S("past","I didn't call you because I ___ you were busy.",["thought","was thinking","had thought","have thought"],"رأيٌ في لحظةٍ ماضيةٍ ⇐ الماضي البسيط."),
+S("past","I didn't call you because I ___ you were busy.",["thought","thinking","had thought","have thought"],"رأيٌ في لحظةٍ ماضيةٍ ⇐ الماضي البسيط."),
 S("past","The two teams ___ for the final when the storm began.",["were preparing","prepared","had prepared","have prepared"],"فعلٌ جارٍ قطعه حدثٌ مفاجئ ⇐ المستمرّ."),
 S("past","He admitted that he ___ the question before answering.",["had not understood","did not understand it","was not understanding","has not understood"],"سابقٌ للإقرارِ الماضي ⇐ الماضي التامّ."),
-S("past","We ___ at the airport at six and left at seven.",["arrived","were arriving","had arrived","have arrived"],"حدثان بزمنَين معلومَين ⇐ الماضي البسيط.")
+S("past","We ___ at the airport at six and left at seven.",["arrived","arriving","had arrived","have arrived"],"حدثان بزمنَين معلومَين ⇐ الماضي البسيط.")
 );
 
 /* ═══ ٣) for / since وused to — For / Since / Used to (زيادة) ═══ */
@@ -527,7 +527,7 @@ S("since","I am slowly getting used to ___ the keyboard without looking.",["usin
 S("since","How long is it ___ you last took a full mock?",["since","for","from","that since"],"‏It is ... since + ماضٍ بسيط."),
 S("since","There ___ be a bus stop right here, but they removed it.",["used to","use to","is used to","was using to"],"‏there used to be للماضي المنقطع."),
 S("since","The office has been under repair ___ three weeks now.",["for","since","from","along for"],"‏for + ثلاثةُ أسابيعَ مدّةٌ."),
-S("since","She is used to ___, so the crowded bus does not bother her.",["city life","live in city","living city life in","to live city"],"‏be used to + اسمٍ ⇐ used to city life."),
+S("since","She is used to ___, so the crowded bus does not bother her.",["city life","city living","living city life in","to live city"],"‏be used to + اسمٍ ⇐ used to city life."),
 S("since","I have not eaten anything ___ breakfast.",["since","for","from","during"],"‏since + وجبةٌ نقطةُ بداية."),
 S("since","She didn't use to ___ grammar, but now she enjoys it.",["enjoy","enjoys","enjoyed","enjoying"],"بعد didn't use to مصدرٌ مجرَّد."),
 S("since","We have lived in this flat ___ almost ten years.",["for","since","from","within"],"‏for + عشرُ سنواتٍ مدّةٌ."),
@@ -574,7 +574,7 @@ S("time","Check the time ___ you start the last section.",["as soon as","as long
 
 /* ═══ ٥) الجمل الشرطية — If Conditions (زيادة) ═══ */
 B.push(
-S("cond","Unless you ___ the directions carefully, you may lose easy marks.",["read","will read","would read","had read"],"‏unless = if not، وبعدها مضارعٌ لا will ⇐ unless you read."),
+S("cond","Unless you ___ the directions carefully, you may lose easy marks.",["read","will read","reading","had read"],"‏unless = if not، وبعدها مضارعٌ لا will ⇐ unless you read."),
 S("cond","___ I known about the deadline, I would have applied last week.",["Had","If","Have","Would"],"قلبُ الشرطِ الثالث: يُحذَف if ويُقدَّم had ⇐ Had I known."),
 S("cond","___ you to ask the teacher, she would explain the rule twice.",["Were","Was","If","Are"],"قلبُ الشرطِ الثاني بصيغةِ were to ⇐ Were you to ask."),
 S("cond","We will begin on time provided that everyone ___ before eight.",["arrives","will arrive","arrived","would arrive"],"‏provided that شرطٌ واقعيٌّ ⇐ مضارعٌ بسيط، ومع everyone نضيف s."),
@@ -588,7 +588,7 @@ S("cond","___ he not been absent, he would have heard the explanation himself.",
 S("cond","She would be more confident today if she ___ more practice last term.",["had done","did","would do","does"],"شرطٌ ماضٍ ونتيجةٌ حاضرةٌ (مختلط) ⇐ had done."),
 S("cond","If I ___ you, I would not skip the listening section.",["were","am","will be","had been"],"الشرطُ الثاني للنصيحة: if I were."),
 S("cond","You can borrow my notes as long as you ___ them tomorrow.",["return","will return","returned","would return"],"‏as long as شرطٌ واقعيٌّ ⇐ مضارعٌ بسيط."),
-S("cond","If a sentence starts with a time clause, you ___ a comma after it.",["put","will have put","would put","had put"],"حقيقةٌ ثابتةٌ (الشرطُ الصفريّ): if + مضارع، مضارع."),
+S("cond","If a sentence starts with a time clause, you ___ a comma after it.",["put","will have put","putting","had put"],"حقيقةٌ ثابتةٌ (الشرطُ الصفريّ): if + مضارع، مضارع."),
 S("cond","If anyone ___ after the bell, the door will already be closed.",["arrives","arrive","will arrive","arrived"],"‏anyone مفردٌ ⇐ arrives، والشرطُ الأوّلُ بلا will بعد if."),
 S("cond","If they ___ the budget in time, the project would not have stopped.",["had increased","increased","would increase","have increased"],"ماضٍ فائتٌ لم يحدث ⇐ الشرطُ الثالث: had increased."),
 S("cond","Ice ___ if you leave it in the sun for an hour.",["melts","is melting","would melt","melted"],"حقيقةٌ علميّةٌ ⇒ الشرطُ الصفريُّ بمضارعَين."),
@@ -785,7 +785,7 @@ S("modal","___ we meet an hour earlier to go over the rules?",["Shall","Must","N
 S("modal","You ___ not tell anyone the questions; it is forbidden.",["must","need","do","would"],"تحريمٌ صريحٌ ⇐ must not."),
 S("modal","He ___ pass if he keeps this pace.",["ought to","ought","must to","should to"],"‏ought to + مصدر، وهي قريبةٌ من should."),
 S("modal","I ___ rather take the test in the morning.",["would","should","could","must"],"‏would rather + مصدرٌ مجرَّدٌ للتفضيل."),
-S("modal","The file ___ be opened without the password — the system simply refuses.",["cannot","must not","need not","may not"],"القرينةُ تقول إنّ النظامَ يرفض، فهو عجزٌ تقنيٌّ لا نهيٌ ⇐ cannot be opened."),
+S("modal","The file ___ be opened without the password — the system simply refuses.",["cannot","must not","need not","may"],"القرينةُ تقول إنّ النظامَ يرفض، فهو عجزٌ تقنيٌّ لا نهيٌ ⇐ cannot be opened."),
 S("modal","They left four hours ago, so they ___ have arrived by now; the trip takes two hours.",["should","must not","need","could not"],"أربعُ ساعاتٍ تكفي رحلةً ساعتَين، فالتوقُّعُ منطقيٌّ ⇐ should have + p.p.")
 );
 
@@ -885,7 +885,7 @@ S("punct","Choose the correctly written sentence.",["\"Read the question twice,\
 /* ═══ ١٥) ترتيب الجملة واكتشاف الخطأ — Word Order / Error ID (زيادة) ═══ */
 B.push(
 S("order","Identify the incorrect part: She speaks / fluently English / with her / cousins abroad.",["fluently English","She speaks","with her","cousins abroad"],"الترتيبُ: فعلٌ + مفعولٌ + ظرفٌ ⇐ speaks English fluently."),
-S("order","Identify the incorrect part: He goes / always / to the library / after school.",["always","He goes","to the library","after school"],"ظرفُ التكرارِ قبل الفعلِ الرئيس ⇐ He always goes."),
+S("order","Identify the incorrect part: He goes / always / to the library / daily.",["always","He goes","to the library","daily"],"ظرفُ التكرارِ قبل الفعلِ الرئيس ⇐ He always goes."),
 S("order","Identify the incorrect part: I have / seen never / such a clear / explanation.",["seen never","I have","such a clear","explanation"],"بعد المساعدِ: have never seen."),
 S("order","Identify the incorrect part: We discussed / about the answer / for ten minutes / yesterday.",["about the answer","We discussed","for ten minutes","yesterday"],"‏discuss فعلٌ متعدٍّ بلا about ⇐ discussed the answer."),
 S("order","Identify the incorrect part: She is / enough old / to sit / the official test.",["enough old","She is","to sit","the official test"],"‏enough تأتي بعد الصفةِ ⇐ old enough."),
@@ -927,7 +927,7 @@ S("rep","The teacher said we ___ bring our own calculators.",["had to","has to",
 S("rep","She ___ me that the office was closed.",["told","said","told to","spoke"],"‏tell يلزمها مفعولٌ ⇐ told me، وsay بلا مفعول."),
 S("rep","He ___ that the deadline had changed.",["said","told","told to","spoke"],"‏say بلا مفعولٍ ⇐ said that."),
 S("rep","He asked me ___ I had finished the form.",["whether","that","what","did"],"سؤالٌ بنعم/لا يُنقَل بـif أو whether."),
-S("rep","She asked me where ___.",["I lived","did I live","do I live","I did live"],"في السؤالِ المنقولِ يعود الترتيبُ خبريًّا بلا do."),
+S("rep","She asked me where ___.",["I lived","did I live","I live","I did live"],"في السؤالِ المنقولِ يعود الترتيبُ خبريًّا بلا do."),
 S("rep","He asked what time ___.",["the class started","did the class start","does the class start","started the class"],"الترتيبُ خبريٌّ: فاعلٌ ثمّ فعل."),
 S("rep","The supervisor told us ___ during the test.",["not to talk","not talking","to not talk","don't talk"],"النهيُ يُنقَل بـtold + مفعولٌ + not to + مصدر."),
 S("rep","She told him ___ the window.",["to close","close","closing","that close"],"الأمرُ يُنقَل بـtold + مفعولٌ + to + مصدر."),
@@ -960,7 +960,7 @@ S("rep","\"Don't touch the screen,\" the examiner said. → The examiner told us
 S("rep","\"I am studying now,\" he said. → He said he ___ studying then.",["was","is","had been","were"],"المضارعُ المستمرُّ يتراجع إلى الماضي المستمرّ."),
 S("rep","\"We have moved,\" they said. → They said they ___ moved.",["had","have","were","did"],"الحاضرُ التامُّ ⇒ الماضي التامّ."),
 S("rep","She wondered ___ the result would be ready.",["when","that","if when","what time that"],"‏wonder تُتبَع بأداةِ استفهامٍ ثمّ ترتيبٍ خبريّ."),
-S("rep","He did not say ___ he had changed his mind.",["why","that why","what for","the reason that"],"أداةُ الاستفهامِ وحدَها بلا that."),
+S("rep","He did not say ___ he had changed his mind.",["why","that why","what for","reason"],"أداةُ الاستفهامِ وحدَها بلا that."),
 S("rep","The nurse told the child ___ afraid.",["not to be","to not be","not being","no be"],"‏not to + مصدرٌ للنهي."),
 S("rep","He said that his brother ___ in Dammam for ten years before moving to Riyadh.",["had lived","has lived","lives","was living"],"حالةٌ انتهت قبل حدثٍ ماضٍ ⇒ الماضي التامّ: had lived."),
 S("rep","Yesterday she asked whether we ___ ready to start.",["were","are","have been","be"],"‏yesterday تقطع الصلةَ بالحاضرِ ⇒ are ⇐ were."),
@@ -1165,7 +1165,7 @@ S("pass","The form must be filled in ___ a black pen only.",["with","by","from",
 /* ═══ ٤) روابط الزمن — Time Connectors (زيادة ٢) ═══ */
 B.push(
 S("time","___ had he sat down than the bell rang.",["No sooner","Hardly","As soon as","Immediately"],"‏no sooner ... than بناءٌ ثابت، وhardly تُقابَل بـwhen لا بـthan."),
-S("time","___ had we started the section when the power failed.",["Hardly","No sooner","As soon","Immediately after"],"‏hardly ... when بناءٌ ثابتٌ مع قلبِ الترتيب: hardly had we."),
+S("time","___ had we started the section when the power failed.",["Hardly","No sooner","Soon","Immediately after"],"‏hardly ... when بناءٌ ثابتٌ مع قلبِ الترتيب: hardly had we."),
 S("time","Please submit the form ___ Thursday at the latest.",["by","until","till","since"],"‏by لموعدٍ نهائيٍّ لحدثٍ واحد، وuntil لامتدادٍ حتى لحظة."),
 S("time","The evening session runs ___ four to six every Tuesday.",["from","since","between","at"],"‏from ... to للمدّةِ بين وقتَين."),
 S("time","___ he was leaving the hall, the examiner called his name.",["As","Until","By the time","Since"],"‏as = في أثناءِ أن، مثلُ while مع فعلٍ جارٍ."),
@@ -1195,8 +1195,8 @@ S("order","She passed the first section, and ___.",["so did her brother","so her
 S("order","I did not finish the last page, and ___.",["neither did he","neither he did","nor he did","either did he"],"‏neither + مساعدٌ + فاعلٌ للموافقةِ في النفي."),
 S("order","You have checked all your answers, ___?",["haven't you","didn't you","don't you","aren't you"],"السؤالُ الذيليُّ يأخذ مساعدَ الجملةِ نفسَه منفيًّا: have ⇒ haven't you."),
 S("order","They ___ agreed to repeat the whole section.",["all","all of","every","each of"],"‏all تتبع الضميرَ مباشرةً: they all agreed؛ وall of تحتاج اسمًا معرَّفًا بعدَها."),
-S("order","Identify the incorrect part: Each of / the students / have / a separate booklet.",["have","Each of","the students","a separate booklet"],"‏each of + جمعٍ يأخذ فعلًا مفردًا: has."),
-S("order","Identify the incorrect part: Despite / he was tired, / he finished / the whole paper.",["Despite","he was tired,","he finished","the whole paper"],"‏despite + اسمٌ أو v-ing؛ ومع الجملةِ نقول although."),
+S("order","Identify the incorrect part: Each of / the students / have / booklets.",["have","Each of","the students","booklets"],"‏each of + جمعٍ يأخذ فعلًا مفردًا: has."),
+S("order","Identify the incorrect part: Despite / he was tired, / he finished / everything.",["Despite","he was tired,","he finished","everything"],"‏despite + اسمٌ أو v-ing؛ ومع الجملةِ نقول although."),
 S("order","Identify the incorrect part: She has / much / friends / in that class.",["much","She has","friends","in that class"],"‏friends معدودٌ جمعٌ ⇒ many لا much."),
 S("order","Identify the incorrect part: I prefer / reading than / writing / in English.",["reading than","I prefer","writing","in English"],"‏prefer A to B لا prefer A than B."),
 S("order","Identify the incorrect part: He is / interesting / in grammar / rules.",["interesting","He is","in grammar","rules"],"من يشعر يوصَف بـ-ed: interested in."),
@@ -1255,7 +1255,7 @@ S("past","He ___ two full hours revising the passive yesterday.",["spent","spend
 S("past","It ___ him almost an hour to finish the reading section.",["took","take","was taking","has taken"],"‏it took + شخصٌ + مدّةٌ + to + مصدر."),
 S("past","___ three spelling mistakes on the very first page.",["There were","There was","It were","There have"],"الخبرُ جمعٌ في زمنٍ ماضٍ ⇒ there were."),
 S("past","The session ___ at eight and ended at half past nine.",["began","begun","begin","was beginning"],"ماضي begin هو began، وbegun تصريفٌ ثالث."),
-S("past","He ___ to the centre yesterday to collect the certificate.",["went","has gone","was going","had gone"],"‏yesterday زمنٌ ماضٍ منتهٍ ⇒ الماضي البسيط.")
+S("past","He ___ to the centre yesterday to collect the certificate.",["went","has gone","going","had gone"],"‏yesterday زمنٌ ماضٍ منتهٍ ⇒ الماضي البسيط.")
 );
 
 /* ═══ صيغةُ السؤالِ — زِيدت في ١٨ ديسمبرَ ٢٠٢٦ ══════════════════════

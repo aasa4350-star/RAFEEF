@@ -13,7 +13,7 @@ window.READING_EXTRA2 = {
     en: {
       pass: [
         ["Nora has a red bag. She puts her books in it. She carries it to school every morning.",
-          [["What color is the bag?",["red","blue","black"],0],["What does she put in it?",["her books","her toys","her food"],0],["Where does she carry it?",["to school","to the park","to the shop"],0]]],
+          [["What color is the bag?",["red","blue","black"],0],["What does she put in it?",["her books","her toys","her food"],0],["Where does she carry it?",["to school","home","to the shop"],0]]],
         ["The cat sleeps on the warm mat. When it wakes up, it drinks milk. Then it plays with a ball.",
           [["Where does the cat sleep?",["on the mat","on a tree","in a box"],0],["What does it drink?",["milk","cold water from the tap","juice"],0],["What does it play with?",["a ball","a kite","a book"],0]]],
         ["Ali helps his mother in the kitchen. He washes the plates. His mother says thank you.",
@@ -34,7 +34,7 @@ window.READING_EXTRA2 = {
     ar: {
       pass: [
         ["ذَهَبَ سَعْدٌ إِلَى المَكْتَبَةِ، وَاسْتَعَارَ كِتَابًا عَنِ الفَضَاءِ. قَرَأَهُ فِي يَوْمَيْنِ، ثُمَّ أَعَادَهُ فِي مَوْعِدِهِ.",
-          [["إِلَى أَيْنَ ذَهَبَ سَعْدٌ؟",["إلى المكتبة","إلى الحديقة القريبة","إلى السوق القريب"],0],["عَنْ مَاذَا الكِتَابُ؟",["عن الفضاء","عن الطبخ","عن الرياضة"],0],["مَتَى أَعَادَهُ؟",["في موعده","بعد شهر","لم يُعِدْه"],0]]],
+          [["إِلَى أَيْنَ ذَهَبَ سَعْدٌ؟",["إلى المكتبة","إلى الحديقة القريبة","إلى السوق"],0],["عَنْ مَاذَا الكِتَابُ؟",["عن الفضاء","عن الطبخ","عن الرياضة"],0],["مَتَى أَعَادَهُ؟",["في موعده","بعد شهر","لم يُعِدْه"],0]]],
         ["تُحِبُّ لَيْلَى رَسْمَ الطُّيُورِ. تَأْخُذُ أَلْوَانَهَا وَتَجْلِسُ قُرْبَ النَّافِذَةِ، فَتَرْسُمُ مَا تَرَاهُ.",
           [["مَاذَا تُحِبُّ لَيْلَى؟",["رسم الطيور","الغناءَ وحدَه","السباحة"],0],["أَيْنَ تَجْلِسُ؟",["قرب النافذة","على السطح","في السيارة"],0],["مَاذَا تَرْسُمُ؟",["ما تراه","بيتًا فقط","لا شيء يُذكر"],0]]],
         ["النَّحْلَةُ حَشَرَةٌ نَشِيطَةٌ. تَجْمَعُ الرَّحِيقَ مِنَ الأَزْهَارِ، وَتَصْنَعُ مِنْهُ عَسَلًا نَافِعًا لِلنَّاسِ.",
@@ -46,7 +46,7 @@ window.READING_EXTRA2 = {
         ["المَاءُ نِعْمَةٌ عَظِيمَةٌ. نَشْرَبُهُ وَنَتَوَضَّأُ بِهِ وَنَسْقِي بِهِ الزَّرْعَ، فَلَا نُسْرِفْ فِيهِ.",
           [["مَا المَاءُ؟",["نعمة عظيمة","شيء قليل الفائدة","لعبةً جديدة"],0],["بِمَ نَسْقِي الزَّرْعَ؟",["بالماء الجاري","بالرملِ الناعم","بالحليب"],0],["مَاذَا يَنْبَغِي عَلَيْنَا؟",["ألّا نُسرف فيه","أن نرميه بعيدًا","أن نبيعه"],0]]],
         ["اِشْتَرَى أَحْمَدُ دَرَّاجَةً جَدِيدَةً. رَكِبَهَا فِي الحَيِّ بِحَذَرٍ، وَلَبِسَ الخُوذَةَ لِيَحْمِيَ رَأْسَهُ.",
-          [["مَاذَا اشْتَرَى أَحْمَدُ؟",["دراجة","سيارة","كتابًا"],0],["كَيْفَ رَكِبَهَا؟",["بحذر","بسرعة كبيرة","بلا انتباه"],0],["لِمَاذَا لَبِسَ الخُوذَةَ؟",["ليحمي رأسه","للزينة في الشوارع فقط","ليجري"],0]]],
+          [["مَاذَا اشْتَرَى أَحْمَدُ؟",["دراجة","سيارة","كتابًا"],0],["كَيْفَ رَكِبَهَا؟",["بحذر","بسرعة كبيرة","بتهوّر"],0],["لِمَاذَا لَبِسَ الخُوذَةَ؟",["ليحمي رأسه","للزينة في الشوارع فقط","ليجري"],0]]],
         ["فِي المَدْرَسَةِ تَعَلَّمْنَا النَّظَافَةَ. نَرْمِي الوَرَقَ فِي السَّلَّةِ، وَنُحَافِظُ عَلَى الفَصْلِ نَظِيفًا.",
           [["مَاذَا تَعَلَّمْنَا؟",["النظافة","السباحة","الطيران"],0],["أَيْنَ نَرْمِي الوَرَقَ؟",["في السلّة","على الأرض","في الحقيبة"],0],["عَلَى مَاذَا نُحَافِظُ؟",["على الفصل نظيفًا","على اللعب فقط","على الضجيج"],0]]]
       ],
@@ -71,7 +71,7 @@ window.READING_EXTRA2 = {
         ["Team sports teach children how to cooperate. Players must listen to each other and follow simple rules to win.",
           [["What do team sports teach?",["how to cooperate","how to argue","how to hide"],0],["What must players do?",["listen and follow rules","play alone without anybody","shout"],0],["Why?",["to win","to lose","to rest"],0]]],
         ["Recycling paper saves trees. When we use both sides of a page, we help protect the forests around us.",
-          [["What does recycling paper save?",["trees","cars and buses in the street","water only"],0],["What should we use?",["both sides of a page","one side of the page only","no paper"],0],["What do we protect?",["the forests","the roads","the shops"],0]]],
+          [["What does recycling paper save?",["trees","cars and buses in the street","water"],0],["What should we use?",["both sides of a page","one side of the page only","no paper"],0],["What do we protect?",["the forests","the roads","the shops"],0]]],
         ["A healthy breakfast gives the body energy for the whole morning. Students who eat well concentrate better in class.",
           [["What does breakfast give?",["energy for the morning","sleep and rest only","noise and empty talk"],0],["For how long?",["the whole morning","only one minute","a week"],0],["Who concentrates better?",["students who eat well","students who skip it","no one"],0]]]
       ],
@@ -88,13 +88,13 @@ window.READING_EXTRA2 = {
         ["يَعْتَمِدُ التَّخْطِيطُ النَّاجِحُ عَلَى تَحْدِيدِ الهَدَفِ أَوَّلًا، ثُمَّ تَقْسِيمِهِ إِلَى خُطُوَاتٍ صَغِيرَةٍ يُمْكِنُ إِنْجَازُهَا.",
           [["مَا أَوَّلُ خُطْوَةٍ فِي التَّخْطِيطِ؟",["تحديد الهدف","الاستعجالُ وحدَه","النوم"],0],["مَاذَا نَفْعَلُ بِالهَدَفِ؟",["نقسّمه إلى خطوات صغيرة","نتركه بلا خطوات واضحة","ننساه"],0],["لِمَاذَا؟",["ليمكن إنجازه","ليصعب فهمه","ليطول"],0]]],
         ["الطَّاقَةُ المُتَجَدِّدَةُ كَطَاقَةِ الشَّمْسِ وَالرِّيَاحِ لَا تَنْفَدُ، وَهِيَ أَنْظَفُ لِلْبِيئَةِ مِنَ الوَقُودِ القَدِيمِ.",
-          [["مِنْ أَمْثِلَةِ الطَّاقَةِ المُتَجَدِّدَةِ:",["الشمس والرياح","الفحم والنفط القديم","النفط"],0],["هَلْ تَنْفَدُ؟",["لا تنفد","تنفد بسرعة","تنفد في سنة"],0],["كَيْفَ هِيَ لِلْبِيئَةِ؟",["أنظف","أكثر تلويثًا","لا فرق"],0]]],
+          [["مِنْ أَمْثِلَةِ الطَّاقَةِ المُتَجَدِّدَةِ:",["الشمس والرياح","الفحم والنفط القديم","النفط"],0],["هَلْ تَنْفَدُ؟",["لا تنفد","تنفد بسرعة","تنفد في سنة"],0],["كَيْفَ هِيَ لِلْبِيئَةِ؟",["أنظف","أكثر تلويثًا","سواء"],0]]],
         ["قَالَ المُعَلِّمُ: مَنْ أَخْطَأَ فَاعْتَرَفَ فَقَدْ تَعَلَّمَ نِصْفَ الدَّرْسِ، وَمَنْ أَصْلَحَ خَطَأَهُ فَقَدْ أَتَمَّهُ.",
           [["مَنْ تَعَلَّمَ نِصْفَ الدَّرْسِ؟",["من أخطأ فاعترف","من سكت فقط","من هرب"],0],["مَنْ أَتَمَّ الدَّرْسَ؟",["من أصلح خطأه","من نسيه بعدها","من كرّره"],0],["مَا مَوْضُوعُ النَّصِّ؟",["الاعتراف بالخطأ وإصلاحه","الغشّ في الامتحان","اللعب"],0]]],
         ["المُدُنُ الذَّكِيَّةُ تَسْتَخْدِمُ التِّقْنِيَةَ لِتَنْظِيمِ المُرُورِ وَتَوْفِيرِ الطَّاقَةِ، فَتُصْبِحُ الحَيَاةُ فِيهَا أَسْهَلَ.",
           [["مَاذَا تَسْتَخْدِمُ المُدُنُ الذَّكِيَّةُ؟",["التقنية","الخيول","الحطب"],0],["لِمَاذَا؟",["لتنظيم المرور وتوفير الطاقة","للزينة في الشوارع فقط","للسفر"],0],["مَا النَّتِيجَةُ؟",["حياة أسهل","حياة أصعب","لا تغيير"],0]]],
         ["الصَّدِيقُ الصَّالِحُ يُذَكِّرُكَ إِذَا نَسِيتَ، وَيُعِينُكَ إِذَا ضَعُفْتَ، وَيَنْصَحُكَ سِرًّا لَا أَمَامَ النَّاسِ.",
-          [["مَاذَا يَفْعَلُ الصَّدِيقُ إِذَا نَسِيتَ؟",["يذكّرك","يتركك","يضحك عليك"],0],["مَتَى يُعِينُكَ؟",["إذا ضعفت","إذا قويت فقط","لا يعينك"],0],["كَيْفَ يَنْصَحُكَ؟",["سرًّا","أمام الناس","بصوت عالٍ"],0]]]
+          [["مَاذَا يَفْعَلُ الصَّدِيقُ إِذَا نَسِيتَ؟",["يذكّرك","يتركك","يضحك عليك"],0],["مَتَى يُعِينُكَ؟",["إذا ضعفت","إذا قويت فقط","لا يعينك"],0],["كَيْفَ يَنْصَحُكَ؟",["سرًّا","علنًا","بصوت عالٍ"],0]]]
       ],
       dictation: ["اِسْتِقْلَال","مُؤْتَمَر","إِنْجَاز","مَسْؤُول","تَطَوُّر","اِخْتِرَاع","مُبَادَرَة","تَضْحِيَة","اِسْتِثْمَار","مُسَاوَاة","اِنْضِبَاط","تَخْطِيط","مُثَابَرَة","اِسْتِنْتَاج","تَجْرِبَة","مَهَارَة","إِبْدَاع","تَوَاصُل","مَسْؤُولِيَّة","اِسْتِعْدَاد"]
     }
@@ -111,7 +111,7 @@ window.READING_EXTRA2 = {
         ["Ancient people used the stars to find their way at sea. Long before maps, sailors watched the sky and knew exactly which direction to follow.",
           [["What did ancient people use?",["the stars","mobile phones","big engines"],0],["Where did they travel?",["at sea","in space","underground"],0],["What did they have before maps?",["the sky","small radios","many satellites"],0]]],
         ["A small habit repeated daily beats a great effort made once. Progress is built slowly, and patience is what turns effort into skill.",
-          [["What beats a great effort made once?",["a small daily habit","luck and nothing else","speed"],0],["How is progress built?",["slowly","in one day","by accident"],0],["What turns effort into skill?",["patience","money","noise and empty talk"],0]]],
+          [["What beats a great effort made once?",["a small daily habit","luck and nothing else","speed"],0],["How is progress built?",["slowly","in one day","suddenly"],0],["What turns effort into skill?",["patience","money","noise and empty talk"],0]]],
         ["Honey never spoils. Jars of honey found in ancient tombs were still safe to eat, because honey contains almost no water for bacteria to live in.",
           [["What does the text say about honey?",["it never spoils","it spoils quickly","it is poisonous"],0],["Where were old jars found?",["in ancient tombs","in the sea","in the desert sand"],0],["Why does it not spoil?",["it contains almost no water","it is frozen in the jar","it is boiled"],0]]],
         ["Learning a second language changes the brain. Studies show that people who speak two languages switch between tasks more easily than others.",
@@ -165,7 +165,7 @@ window.READING_EXTRA2 = {
         ["Failure is data, not judgement. Each unsuccessful attempt removes one wrong path, and the person who has failed carefully knows more than the one who never tried.",
           [["How does the writer describe failure?",["as data","as shame","as the end"],0],["What does each attempt remove?",["one wrong path","all their hope","the goal"],0],["Who knows more?",["the one who failed carefully","the one who never tried","neither"],0]]],
         ["Ibn Khaldun argued that civilisations rise through solidarity and decline when comfort weakens it. His work is considered an early foundation of social science.",
-          [["What makes civilisations rise?",["solidarity","wealth alone","war only"],0],["What weakens solidarity?",["comfort","hardship","study"],0],["What is his work considered?",["an early foundation of social science","a novel about the life of kings","a poem"],0]]]
+          [["What makes civilisations rise?",["solidarity","wealth alone","war"],0],["What weakens solidarity?",["comfort","hardship","study"],0],["What is his work considered?",["an early foundation of social science","a novel about the life of kings","a poem"],0]]]
       ],
       dictation: ["The committee unanimously approved the proposed amendment.","Researchers emphasised the significance of preliminary evidence.","She had been studying abroad before the pandemic began.","Had they consulted an expert, the outcome would have differed.","The manuscript was translated into seventeen languages.","Environmental degradation threatens future generations.","His argument was persuasive although it lacked statistics.","The archaeologist uncovered artefacts dating back centuries.","Consistency matters more than occasional brilliance.","Not only did he apologise, but he also corrected the error.","The phenomenon remains largely unexplained by scientists.","Several factors contributed to the unexpected decline.","She was awarded a scholarship for her outstanding achievement.","The negotiations concluded without a definitive agreement.","Technology has fundamentally reshaped modern communication."]
     },

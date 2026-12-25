@@ -47,7 +47,7 @@
       ["whether","that","what","when that"],
       "‏<b>whether</b> تؤدّي ما تؤدّيه if في سؤالِ نعم/لا."),
     S("She asked me what ___.",
-      ["I wanted","did I want","do I want","I did want"],
+      ["I wanted","did I want","I want","I did want"],
       "بعد الأداةِ فاعلٌ ثمّ فعل: <b>I wanted</b> — بلا do."),
     S("He wanted to know ___ the test was difficult.",
       ["if","that","what","which that"],

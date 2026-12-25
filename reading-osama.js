@@ -37,7 +37,7 @@ window.READING_OSAMA = {
 
 ["Sami wanted to learn to ride a bicycle. On the first day he fell twice and his knee hurt. He wanted to stop, but his sister told him that every rider in the world had fallen at the beginning. The next day he tried again and rode for ten metres before he stopped. By the end of the week he could ride all the way to the corner shop and back. He still remembered the two falls, but now they made him smile.",
  [["What did Sami want to learn?",["to ride a bicycle","to swim in the sea","to cook"],0],
-  ["What happened on the first day?",["he fell twice","he rode to the shop","he won a race"],0],
+  ["What happened on the first day?",["he fell twice","he rode to the shop","he won"],0],
   ["Who encouraged him to keep trying?",["his sister","his teacher","his neighbour"],0],
   ["What is the main idea of the story?",["learning something new takes practice and patience","bicycles are dangerous","sisters are right about everything they say"],0]]],
 
@@ -130,7 +130,7 @@ window.READING_OSAMA = {
 
 ["الماء الذي نشربه اليوم هو نفسه الماء الذي شربته الناس قبل ألف سنة. فالماء لا يفنى، وإنما يدور: يتبخر من البحر فيصعد، ثم يبرد في أعلى السماء فيصير سحابا، ثم ينزل مطرا على الأرض، فيجري في الأنهار ويرجع إلى البحر. وهذه الدورة لا تتوقف أبدا، ولذلك فإن تلويث نهر واحد يصل أثره إلى أماكن بعيدة جدا.",
  [["ماذا يحدث للماء حين يتبخر؟",["يصعد ثم يبرد فيصير سحابا","يختفي نهائيا ولا يعود أبدا","يصير ملحا"],0],
-  ["إلى أين يرجع ماء الأنهار؟",["إلى البحر","إلى السحاب مباشرة","إلى باطن الأرض فقط"],0],
+  ["إلى أين يرجع ماء الأنهار؟",["إلى البحر","إلى السحاب","إلى باطن الأرض فقط"],0],
   ["هل تتوقف هذه الدورة؟",["لا تتوقف أبدا","تتوقف في الشتاء","تتوقف كل مئة سنة"],0],
   ["لماذا يضر تلويث نهر واحد؟",["لأن أثره يصل إلى أماكن بعيدة","لأن النهر صغير قليل الماء جدا","لأن الماء قليل"],0]]],
 

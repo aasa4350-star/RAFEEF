@@ -30,7 +30,7 @@ S("Attention, students. The science exam will start at nine o'clock in room twel
 S("I'm sorry I missed your class yesterday. I had a bad headache, so my mother took me to the clinic. The doctor said I should rest for two days. Can I get the homework, please?",
  [["Why was the student absent?",["He was ill","He was travelling","He overslept","He had a test"],
    "صداعٌ شديدٌ وزيارةُ عيادة ⇐ كان مريضًا."],
-  ["What does he ask for?",["The homework","A new book","More time in the exam","A doctor's note"],
+  ["What does he ask for?",["The homework","A book","More time in the exam","A doctor's note"],
    "آخرُ جملةٍ: Can I get the homework."]]);
 
 S("Our school trip has been moved from Tuesday to Thursday because of the weather. The bus will leave at seven in the morning, so do not be late. Bring a jacket; the museum is cold.",
@@ -243,7 +243,7 @@ S("The deadline for the history essay has moved from Wednesday to the following 
 S("The robotics club meets every Tuesday in the computer lab, not the workshop. Beginners are welcome, and you do not need to bring anything — all the parts are provided.",
  [["Where does the club meet?",["In the computer lab","In the workshop","In the library","In the science lab"],
    "‏in the computer lab, not the workshop."],
-  ["What must members bring?",["Nothing","Their own tools","A laptop","A small fee"],
+  ["What must members bring?",["Nothing","Their own tools","Tools","A small fee"],
    "‏you do not need to bring anything — all the parts are provided."]]);
 
 S("Tomorrow at ten there will be a fire drill. When you hear the bell, leave your bags and walk — do not run — to the football field and wait with your teacher.",
@@ -277,7 +277,7 @@ S("Parents are asked not to park in front of the school gate in the morning. Ple
    "‏so the buses can enter and leave safely."]]);
 
 S("Library books can now be reserved online. When the book you want is returned, you will get a message, and it will be kept for you for three days only.",
- [["How can books be reserved now?",["Online","By phone","At the desk only","By email"],
+ [["How can books be reserved now?",["Online","Phone","At the desk only","By email"],
    "‏can now be reserved online."],
   ["How long is the book kept?",["Three days","One week","Until the end of term","One day"],
    "‏kept for you for three days only."]]);
@@ -395,7 +395,7 @@ S("Volunteers are needed for the book fair next weekend. You do not need experie
 S("I have two tickets for the match, but my friend cannot come now. If anyone wants the second one, message me before Thursday. I'm not selling it — it's free.",
  [["Why is the ticket available?",["His friend cannot come","He bought too many","He changed his mind","The match was moved"],
    "‏my friend cannot come now."],
-  ["How much does the ticket cost?",["Nothing","The full price","Half price","It is not said"],
+  ["How much does the ticket cost?",["Nothing","The full price","Half","It is not said"],
    "‏I'm not selling it — it's free."]]);
 
 S("Please remember that the hall must be empty by five, because another group uses it after us. Take your chairs back to the store room and switch off the lights before you leave.",
@@ -410,7 +410,7 @@ S("Please remember that the hall must be empty by five, because another group us
    أسئلة، فأربعون جلسةً ثمّ دورةٌ جديدة. فصارت مئةً وخمسين نصًّا
    وثلاثَ مئةِ سؤالٍ — ستُّ مئةِ عرضٍ، أي مئةُ جلسةٍ قبل الدورةِ الثانية. */
 S("Good morning. This is a reminder that the school bus will not stop at the corner of King Street this week. The road is being repaired, so please wait at the mosque instead. The bus will come ten minutes earlier than usual.",
- [["Where should students wait this week?",["At the mosque","At the corner of King Street","At the school gate","At the bus station"],
+ [["Where should students wait this week?",["At the mosque","At the corner of King Street","At school","At the bus station"],
    "قال: please wait at the mosque instead — بدلًا من الزاوية."],
   ["What else has changed?",["The bus comes earlier","The bus comes later","There is no bus","The bus is bigger"],
    "‏ten minutes earlier than usual — أبكرَ بعشرِ دقائق."]]);
@@ -470,7 +470,7 @@ S("This is an announcement for all residents. The water will be cut off tomorrow
    "قال: please fill a container tonight."]]);
 
 S("The restaurant is full at the moment, but a table by the window will be free in about twenty minutes. If you prefer, we have seats outside now. The kitchen closes at ten thirty, so there is still plenty of time.",
- [["What is offered immediately?",["Seats outside","A table by the window","A private room","A table upstairs"],
+ [["What is offered immediately?",["Seats outside","A table by the window","A room","A table upstairs"],
    "‏we have seats outside now. — مقاعدُ في الخارجِ متاحةٌ الآن."],
   ["When does the kitchen close?",["At ten thirty","At ten","At eleven","At twenty past ten"],
    "‏The kitchen closes at ten thirty. — المطبخُ يُغلِق العاشرةَ والنصف."]]);
@@ -740,7 +740,7 @@ S("I kept a list of every word I looked up, and after two months I noticed that 
    "‏I made cards for those forty. — صنع بطاقاتٍ لتلك الأربعين."]]);
 
 S("Visitors must sign in at reception and wear the badge where it can be seen. If you leave the building during the day, sign out and in again, even for a few minutes: in an emergency the list is what tells us who is inside.",
- [["What must visitors do with the badge?",["Wear it visibly","Keep it in a pocket","Return it at lunch","Show it only once"],
+ [["What must visitors do with the badge?",["Wear it visibly","Keep it in a pocket","Return it","Show it only once"],
    "‏wear the badge where it can be seen. — البطاقةُ ظاهرةٌ لا مخفيّة."],
   ["Why must visitors sign out and in?",["The list shows who is inside in an emergency","To record the working hours of every single visitor","To collect post","For the car park"],
    "‏in an emergency the list is what tells us who is inside. — في الطوارئِ القائمةُ تُبيّن مَن في المبنى."]]);
@@ -1086,7 +1086,7 @@ S("The road to the airport is closed for two hours this afternoon for a cycling 
 S("The shirt you ordered is out of stock in blue, so we have sent the grey one instead. If you prefer to wait, the blue will be back in about three weeks and we will exchange it at no cost.",
  [["Why was a different colour sent?",["The blue was out of stock","The grey one was a little cheaper","The order said grey","The blue was damaged"],
    "‏out of stock in blue, so we have sent the grey one."],
-  ["What is said about exchanging it?",["It costs nothing","It costs a small fee","It is not possible","It must be done today"],
+  ["What is said about exchanging it?",["It costs nothing","It costs a small fee","It is refused","It must be done today"],
    "‏we will exchange it at no cost."]]);
 
 S("Your order will arrive between four and six this evening. The driver will call you before he comes. If nobody answers, he will leave it with the security man at the gate rather than take it back.",

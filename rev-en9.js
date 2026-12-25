@@ -414,7 +414,7 @@ window.REV_EN9 = {
      ["cheap", "the cheapest", "cheapest", "cheaper"],
      "بين as ... as صفةٌ مجرّدةٌ ⇐ cheap."],
     ["The car is as ................. as the boat.",
-     ["expensive", "most expensive", "expensive than", "more expensive"],
+     ["expensive", "most expensive", "expensiver", "more expensive"],
      "بين as ... as صفةٌ مجرّدةٌ ⇐ expensive."],
     ["I ride a bike. ______ bike is green.",
      ["The", "An", "A", "none"],

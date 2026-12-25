@@ -18524,8 +18524,10 @@ const __lenStats = new Map();
 
 /* مصفوفاتٌ شكلُها شكلُ السؤالِ وليست أسئلة، فلا تُقاس بطولِ الجواب:
    DOSE_Q_SETS جدولُ جرعاتٍ (عنوانُ البابِ ثمّ أسماءُ المهاراتِ فيه)،
-   فليس فيه صوابٌ ولا مشتّت، ولو عُدَّ لَعُدَّ اسمُ مهارةٍ جوابًا. */
-const LEN_SKIP = new Set(['DOSE_Q_SETS']);
+   فليس فيه صوابٌ ولا مشتّت، ولو عُدَّ لَعُدَّ اسمُ مهارةٍ جوابًا.
+   و__freshPend طابورُ تشغيلٍ لا بنك: كلُّ عنصرٍ فيه [مفتاحٌ، قائمةُ
+   مفاتيحَ] — فشكلُه شكلُ السؤالِ وليس فيه صوابٌ ولا مشتّت. */
+const LEN_SKIP = new Set(['DOSE_Q_SETS', '__freshPend']);
 
 function genCrashPath(){
   const out = [];
@@ -18575,7 +18577,7 @@ function genCrashPath(){
     const isQ = x => Array.isArray(x) && typeof x[0] === 'string'
       && Array.isArray(x[1]) && x[1].length >= 3
       && x[1].every(o => typeof o === 'string');
-    let lenTot = 0, lenHit = 0;
+    let lenTot = 0, lenHit = 0, lenShort = 0;
     const seenQ = new Set();
     const walkLen = (v, d) => {
       if (d > 6 || v == null) return;
@@ -18586,7 +18588,11 @@ function genCrashPath(){
         const w = v[1].map(W);
         const a = (typeof v[2] === 'number' && v[2] >= 0 && v[2] < w.length) ? v[2] : 0;
         const mx = Math.max(...w.filter((_, i) => i !== a));
-        lenTot++; if (w[a] - mx >= 1) lenHit++;
+        const mn = Math.min(...w.filter((_, i) => i !== a));
+        lenTot++;
+        if (w[a] - mx >= 1) lenHit++;
+        /* و«اختر الأقصر» حيلةٌ كـ«اختر الأطول»: طلبُ الأبِ ٢٥ ديسمبر */
+        if (mn - w[a] >= 1) lenShort++;
         return;
       }
       if (Array.isArray(v)){ for (const x of v) walkLen(x, d + 1); return; }
@@ -18620,7 +18626,7 @@ function genCrashPath(){
              holes.join('، ') + ' — المولّدُ يرميها فيسقط السؤال، وطولُها يَعُدُّها');
       if (v.every(x => typeof x === 'function')) groups.push([k, v]);
     }
-    if (lenTot) __lenStats.set(f, [lenHit, lenTot]);
+    if (lenTot) __lenStats.set(f, [lenHit, lenTot, lenShort]);
     if (!groups.length) continue;
     pages++;
     const fns = new Map();
@@ -18702,12 +18708,29 @@ function answerLongPath(){
        وثلاثين فثَمَّ فقرةٌ جديدةٌ من صنعِنا لا من ورقةِ الأستاذ. */
     'science9.html': 31
   };
+  /* ══ و«اختر الأقصر» حيلةٌ مثلُها ═══════════════════════════════════
+     طلبُ الأبِ (٢٥ ديسمبرَ ٢٠٢٦): «امسح الأقصر». فقِيس الصوابُ الذي
+     ينفرد بالقِصَرِ ولو بكلمة، فكان مئتَين وخمسةً في الموقع — أكثرُها
+     في ميدانِ التدريبِ والقراءة — فأُصلِحت كلُّها إلى صفر، إلّا ستَّ
+     فقراتٍ في أوراقِ أستاذِ حسنٍ لا تُمَسّ («خلها»).
+     والإصلاحُ هنا بالعكس: يُقصَّر أقصرُ مشتّتٍ حتى يبلغ طولَ الصوابِ
+     أو دونَه، ولا يُطال الصوابُ — فإطالتُه تصنع الحيلةَ الأخرى. */
+  const SHORT = {
+    'bio10.html': 0, 'chem10.html': 0,
+    'islamic5.html': 0, 'kangaroo.html': 0, 'khassa.html': 0,
+    'khitaba.html': 0, 'license.html': 0, 'lughati.html': 0,
+    'lughati5.html': 0, 'lughati8.html': 0, 'lughati9.html': 0,
+    'math4.html': 0, 'phys10.html': 0, 'practice.html': 0,
+    'quiz.html': 0, 'reading.html': 0,
+    'science4.html': 0, 'science5.html': 0, 'science8.html': 0,
+    'science9.html': 6   /* أوراقُ الأستاذِ وحدَها */
+  };
   let scanned = 0;
   for (const f of Object.keys(CAP)){
     const p = path.join(ROOT, f);
     if (!fs.existsSync(p)) { out.push({ sev:'تنبيه', file:'checks', msg:'صفحةُ '+f+' في جدولِ الطولِ وليست في المستودع' }); continue; }
     const st = __lenStats.get(f);
-    const [hit, tot] = st || [0, 0];
+    const [hit, tot, shortHit] = st || [0, 0, 0];
     if (!tot){ out.push({ sev:'تنبيه', file:f, msg:'لم تُقرأ بنوكُ '+f+' لقياسِ طولِ الجواب' }); continue; }
     scanned++;
     if (hit > CAP[f])
@@ -18716,13 +18739,21 @@ function answerLongPath(){
     else if (hit < CAP[f])
       out.push({ sev:'تنبيه', file:f, msg:'طولُ الجوابِ نزل إلى '+hit+' من '+CAP[f]+
         ' — يُحدَّث الرقمُ المجمَّدُ في answerLongPath' });
+    const scap = SHORT[f];
+    if (scap === undefined) continue;
+    if (shortHit > scap)
+      out.push({ sev:'خطأ', file:f, msg:'الجوابُ الصحيحُ ينفرد بالقِصَرِ (ولو بكلمة) في '+shortHit+
+        ' فقرةً من '+tot+' — والمجمَّدُ '+scap+'. «اختر الأقصر» تكفي للإجابة، فلا يُزاد' });
+    else if (shortHit < scap)
+      out.push({ sev:'تنبيه', file:f, msg:'قِصَرُ الجوابِ نزل إلى '+shortHit+' من '+scap+
+        ' — يُحدَّث الرقمُ المجمَّدُ في answerLongPath' });
   }
   if (scanned < 10) out.push({ sev:'تنبيه', file:'checks', msg:'قياسُ طولِ الجوابِ لم يشمل إلّا '+scanned+' صفحةً' });
   /* لتحديثِ الجدولِ المجمَّدِ بعد إصلاحٍ، تُقرأ الأعدادُ كلُّها هكذا:
        LEN_DUMP=1 node checks/run.js                                  */
   if (process.env.LEN_DUMP)
-    [...__lenStats.entries()].sort((a,b) => b[1][0]-a[1][0])
-      .forEach(([f, s]) => console.log('  📏 '+f+': '+s[0]+' من '+s[1]+
+    [...__lenStats.entries()].sort((a,b) => (b[1][0]+b[1][2])-(a[1][0]+a[1][2]))
+      .forEach(([f, s]) => console.log('  📏 '+f+': أطولُ '+s[0]+' · أقصرُ '+s[2]+' من '+s[1]+
         (f in CAP ? '' : '   ← ليست في الجدول')));
   return out;
 }
@@ -18937,10 +18968,10 @@ function deepLongPath(){
      الأستاذِ نفسُها لا فقراتٌ جديدة، وسائرُ الصفحاتِ بقيت صفرًا. */
   const CAP = {
     'reading.html':  [0, 2900, 0],
-    'science9.html': [31, 580, 0],
+    'science9.html': [31, 580, 6],
     'kangaroo.html': [0, 270,  0],
     'english9.html': [0, 140,  0],
-    'practice.html': [0, 3100, 1],
+    'practice.html': [0, 3100, 0],
     'lughati9.html': [0, 590,  0],
     'bio10.html':    [0, 380,  0],
     'license.html':  [0, 250,  0],
@@ -18978,9 +19009,9 @@ function deepLongPath(){
         tot++;
         const g = w[a] - mx;
         if (g >= 1){ hit++; if (g > worst){ worst = g; worstQ = P(v[0]).slice(0, 52); } }
-        /* وأقصرُ خيارٍ: الصوابُ أقصرُ من كلِّ مشتّتاته بكلمتَين */
+        /* وأقصرُ خيارٍ: الصوابُ ينفرد بالقِصَرِ ولو بكلمة («امسح الأقصر») */
         const mn = Math.min(...w.filter((_, i) => i !== a));
-        if (mn - w[a] >= 2){ shortHit++; if (!shortQ) shortQ = P(v[0]).slice(0, 52); }
+        if (mn - w[a] >= 1){ shortHit++; if (!shortQ) shortQ = P(v[0]).slice(0, 52); }
         return;
       }
       if (Array.isArray(v)){ for (const x of v) walk(x, depth + 1); return; }
@@ -19010,7 +19041,7 @@ function deepLongPath(){
       out.push({ sev:'تنبيه', file:f, msg:'القياسُ العميقُ في '+f+' نزل إلى '+hit+' من '+cap+
         ' — يُحدَّث الرقمُ المجمَّدُ في deepLongPath' });
     if (shortHit > shortCap)
-      out.push({ sev:'خطأ', file:f, msg:'الجوابُ الصحيحُ أقصرُ من كلِّ مشتّتاته بكلمتَين في '+
+      out.push({ sev:'خطأ', file:f, msg:'الجوابُ الصحيحُ ينفرد بالقِصَرِ (ولو بكلمة) في '+
         shortHit+' من '+tot+' — والمجمَّدُ '+shortCap+'. «اختر الأقصر» حيلةٌ كـ«اختر الأطول». أوّلُها: '+shortQ });
     else if (shortHit < shortCap)
       out.push({ sev:'تنبيه', file:f, msg:'أقصرُ خيارٍ في '+f+' نزل إلى '+shortHit+' من '+shortCap+
@@ -19089,7 +19120,7 @@ function cmpBalancePath(){
    فحذفُ «none» منه يمحو السؤال.                                      */
 function absTellPath(){
   const out = [];
-  const CAP = { 'practice.html':1, 'reading.html':0, 'kangaroo.html':0, 'science9.html':0,
+  const CAP = { 'practice.html':0, 'reading.html':0, 'kangaroo.html':0, 'science9.html':0,
                 'lughati9.html':0, 'lughati8.html':0, 'bio10.html':0, 'license.html':0,
                 'khitaba.html':0, 'science8.html':0, 'chem10.html':0, 'islamic5.html':0 };
   const P = s => String(s == null ? '' : s).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();

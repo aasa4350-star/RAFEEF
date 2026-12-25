@@ -197,14 +197,14 @@ window.READING_LONG = {
   ["Why did he lend rather than give?",["a loan created a reason to keep meeting","he expected to need it back in the winter","he could not afford a gift","because the bicycle was not his"],0]]],
 
 ["Mr Sabri marked every essay in pencil. Students who moved to his class from elsewhere found this strange, and some of them found it insulting, as though their work were not worth ink.\n\nHe explained it once, briefly, and never again. A mark in ink, he said, is a verdict. A mark in pencil is a question.\n\nHis rule was that any student could come to him within a week, defend a sentence he had underlined, and if the defence was good he would rub out his own comment and leave the page clean. He kept no record of how often this happened, which irritated the administration.\n\nIn his last year, a student counted. Out of two hundred and six comments, forty-one had been erased.\n\nThe number is not the point, Mr Sabri said when she showed him. The point is that you all wrote as though you might have to defend it.",
- [["How did Mr Sabri mark essays?",["in pencil","in red ink","with a stamp","with a coloured marker"],0],
+ [["How did Mr Sabri mark essays?",["in pencil","in ink","with a stamp","with a coloured marker"],0],
   ["What did he say the difference was?",["ink is a verdict, pencil is a question","pencil is cheaper","pencil is a great deal easier to read","ink lasts longer on paper"],0],
   ["What could a student do within a week?",["defend an underlined sentence and have the comment erased","ask for a higher grade on the whole paper","rewrite the whole essay","choose a different essay title"],0],
   ["How many comments had been erased in his last year?",["forty-one out of two hundred and six","two hundred and six out of four hundred","about half of them","one hundred and three"],0],
   ["What did Mr Sabri say the real effect was?",["students wrote as though they might have to defend it","students got higher marks","students stopped making mistakes","students argued with him a great deal less than before"],0]]],
 
 ["Leaves are green because of chlorophyll, a pigment that captures light and uses it to build sugar. What most people do not realise is that the other colours are already there all summer, hidden underneath.\n\nAs the days shorten, a tree faces a calculation. Keeping leaves through winter costs water the tree cannot replace from frozen ground, and broad leaves catch snow and break branches. So the tree withdraws its investment. It breaks down the chlorophyll and pulls the useful nitrogen back into the trunk and roots, and as the green disappears the yellows and oranges that were always present become visible.\n\nThe reds are different. Many of them are made fresh in autumn, which puzzled botanists for years. The leading explanation is that they act as a sunscreen, protecting the leaf long enough to finish recovering its nutrients.\n\nThen a layer of cells seals the stem, and the leaf falls without a wound.",
- [["Why are leaves green in summer?",["because of chlorophyll","because of sunlight only","because of water in the stem","because of the nitrogen in the roots"],0],
+ [["Why are leaves green in summer?",["because of chlorophyll","because of sunlight","because of water in the stem","because of the nitrogen in the roots"],0],
   ["Where do the yellows and oranges come from?",["they were present all summer, hidden under the green","they are made in autumn","they come from the soil","they are washed into the leaf by the autumn rain"],0],
   ["Why does the tree withdraw its investment in leaves?",["winter leaves cost water and catch snow","leaves become too heavy","insects eat them","the leaves block the light from the trunk"],0],
   ["What is the leading explanation for the red colours?",["they protect the leaf while it recovers nutrients","they attract birds","they warm the leaf","they signal to the other trees in the wood"],0],
@@ -257,7 +257,7 @@ window.READING_LONG = {
   ["ماذا قصد التاجر بقوله: دفعت ثمن أسبوع وأخذت ثمن عمر؟",["أن التأخر في الإتقان ربح لا خسارة","أنه دفع مالا كثيرا في غير موضعه","أن اللوحة كانت رخيصة"],0]]],
 
 ["جفت بئر القرية في صيف قاس، فصار الناس يحملون الماء من واد يبعد ساعتين. اجتمع الرجال وقرروا حفر بئر جديدة، واختاروا موضعا قريبا من البيوت. حفروا ثلاثة أسابيع فلم يخرج ماء.\n\nكان بينهم شيخ كبير لا يحفر، إنما يجلس كل يوم ينظر إلى الأرض بعد المطر الخفيف. قال لهم: احفروا حيث يتأخر الطين في الجفاف، لا حيث يقرب الموضع من بيوتكم. فضحك بعضهم؛ فالموضع الذي أشار إليه خلف التل، والطريق إليه صاعد.\n\nحفروا هناك على مضض، فخرج الماء في اليوم التاسع.\n\nبقيت البئر تسقي القرية أربعين سنة، وبقي معها درس: أن أقرب الطرق ليس دائما أقصرها، وأن من ينظر قبل أن يعمل قد يسبق من بدأ قبله بثلاثة أسابيع.",
- [["لماذا صار أهل القرية يحملون الماء من واد بعيد؟",["لأن بئر القرية جفت","لأن ماء البئر صار مالحا","لأنهم انتقلوا إلى مكان جديد"],0],
+ [["لماذا صار أهل القرية يحملون الماء من واد بعيد؟",["لأن بئر القرية جفت","لأن ماء البئر صار مالحا","لأنهم انتقلوا إلى الوادي"],0],
   ["كم أسبوعا حفروا في الموضع الأول بلا ماء؟",["ثلاثة أسابيع","ثلاثة أيام","تسعة أسابيع"],0],
   ["ما العلامة التي دل عليها الشيخ؟",["الموضع الذي يتأخر طينه في الجفاف","الموضع الأقرب إلى البيوت","الموضع الذي تكثر فيه الأشجار الكبيرة"],0],
   ["لماذا ضحك بعضهم من رأيه؟",["لأن الموضع خلف التل والطريق إليه صاعد","لأن الشيخ لم يحفر معهم","لأنه لم يسبق له أن حفر بئرا"],0],
@@ -348,7 +348,7 @@ window.READING_LONG = {
   ["ما الذي كان الابن يقوله لزبائنه؟",["احكموا على صنعتي بعد عشر سنين","ادفعوا بعد التجربة","لا تسألوا عن الثمن قبل الشراء"],0]]],
 
 ["يرتفع ماء البحر وينخفض مرتين في اليوم تقريبا، وسبب ذلك جذب القمر للأرض. فالقمر يجذب الماء في الجهة المقابلة له فينتفخ، ويجذب الأرض نفسها بعيدا عن الماء في الجهة الأخرى فينتفخ هناك أيضا. ولهذا كان المد مرتين لا مرة واحدة.\n\nوللشمس أثر كذلك، ولكنه أقل من أثر القمر رغم عظمها، لأن الجذب يضعف مع البعد ضعفا شديدا. فإذا اصطفت الشمس والقمر والأرض على خط واحد اجتمع الجذبان فكان المد أعلى، وإذا تعامدا تعارضا فكان المد أضعف.\n\nوقد عرف البحارة هذا قبل أن يعرفوا سببه بقرون، فكانوا يدخلون الموانئ الضحلة في المد ويخرجون منها فيه، ويحسبون مواعيده بالقمر لا بالساعة.",
- [["كم مرة يرتفع ماء البحر في اليوم تقريبا؟",["مرتين","مرة واحدة","أربع مرات"],0],
+ [["كم مرة يرتفع ماء البحر في اليوم تقريبا؟",["مرتين","مرة","أربع مرات"],0],
   ["لماذا يحدث المد في الجهة البعيدة عن القمر أيضا؟",["لأن القمر يجذب الأرض نفسها بعيدا عن الماء هناك","لأن الماء يدور حول الأرض مرة في كل يوم","بسبب الرياح"],0],
   ["لماذا أثر الشمس أقل من أثر القمر؟",["لأن الجذب يضعف مع البعد ضعفا شديدا","لأن الشمس أصغر","لأن الشمس أصغر من القمر حجما كثيرا"],0],
   ["متى يكون المد أعلى؟",["حين تصطف الشمس والقمر والأرض على خط واحد","حين يغيب القمر عن السماء في آخر الشهر","في الشتاء"],0],
@@ -627,7 +627,7 @@ window.READING_LONG = {
 ["المثل جملة قصيرة قيلت في موقف، ثم جرت على الألسنة في كل موقف يشبهه.\n\nولذلك لا يغير المثل؛ يقال كما قيل أول مرة وإن خالف ما ألفه الناس في الإعراب، لأنه محكي لا منشأ.\n\nوأكثر الأمثال نشأ من قصة، ثم نسيت القصة وبقي المثل. فقولهم رجع بخفي حنين وراءه حكاية إسكافي ورجل ساوم ولم يشتر.\n\nوفائدة المثل أنه يختصر حجة طويلة في كلمتين، وهذا سلاح ذو حدين: فهو يقرب المعنى، وقد يسكت المخالف بلا دليل.\n\nفالحكمة في المثل ألا يستعمل بديلا عن التفكير.",
  [["ما المثل كما عرفته القطعة؟",["جملة قيلت في موقف ثم جرت في كل ما يشبهه","حكمة ألفها عالم من العلماء ثم نقلها الناس عنه بعده","بيت من الشعر"],0],
   ["لماذا لا يغير المثل؟",["لأنه محكي لا منشأ","لأن تغييره محرم عليهم","لأنه قصير"],0],
-  ["ما الذي يبقى بعد نسيان القصة؟",["المثل","اسم صاحب القصة","القصة نفسها"],0],
+  ["ما الذي يبقى بعد نسيان القصة؟",["المثل","اسم صاحب القصة","القصة"],0],
   ["ما فائدة المثل؟",["يختصر حجة طويلة في كلمتين","يزين الكلام ويحسن وقعه في الأسماع","يثبت صحة الرأي"],0],
   ["ما خطر الإكثار منه؟",["قد يسكت المخالف بلا دليل","قد ينسي الناس لغتهم الأصلية","قد يطيل الكلام"],0]]],
 
@@ -764,8 +764,8 @@ window.READING_LONG = {
 
 ["Last Thursday we went to the mall, because my mother had to buy a gift. First we ate lunch. Then we walked to the toy shop, but it was closed. After that we took the lift to the top floor and looked down at the lights. When we got home, my little brother was asleep, and he was still holding the empty gift bag.",
  [["Why did the family go to the mall?",["his mother had to buy a gift","to watch a film in the evening","to meet a friend"],0],
-  ["What did they do first?",["they ate lunch","they went to the toy shop","they took the lift"],0],
-  ["Why did they not go into the toy shop?",["it was closed","it was too full","it was very far"],0],
+  ["What did they do first?",["they ate lunch","they went to the toy shop","they went up"],0],
+  ["Why did they not go into the toy shop?",["it was closed","it was full","it was very far"],0],
   ["What was the little brother doing at home?",["sleeping and holding the empty bag","crying for a toy in his room","eating his dinner"],0]]],
 
 ["I will never forget our trip to the old market. The streets were narrow and the shops were small. A man was selling dates from a big basket, and he gave me one to taste. It was sweet and soft. My father bought a kilo of them. On the way home the whole car smelled of dates, and I ate three more.",
@@ -787,13 +787,13 @@ window.READING_LONG = {
   ["Where was his favorite key found?",["in the sand near the farm","at his school","in the old market near the mosque"],0]]],
 
 ["Diriyah is an old town near Riyadh. Its houses were built from mud, and the walls are thick, so the rooms stay cool in summer. Hundreds of years ago it was an important centre for trade and for learning. Today people walk in its narrow streets and visit its museums. At night the old walls are lit, and the whole town looks golden.",
- [["Where is Diriyah?",["near Riyadh","near the sea","in the mountains"],0],
+ [["Where is Diriyah?",["near Riyadh","near Makkah","in the mountains"],0],
   ["What were the houses built from?",["mud","glass","iron"],0],
   ["Why do the rooms stay cool in summer?",["the walls are thick","the windows are very big","there are trees inside"],0],
   ["How does the town look at night?",["golden, because the old walls are lit","dark and empty, with nobody in the streets","white with snow"],0]]],
 
 ["Washing your hands is a small action with a big result. Most germs travel on hands, not through the air. Doctors say you should wash with soap for twenty seconds, which is the time it takes to count slowly to twenty. Water alone is not enough, because soap lifts the oil that the germs hide in. Dry your hands well afterwards.",
- [["How do most germs travel?",["on hands","through the air","in cold water"],0],
+ [["How do most germs travel?",["on hands","through air","in cold water"],0],
   ["How long should you wash your hands?",["twenty seconds","two seconds","twenty minutes"],0],
   ["Why is water alone not enough?",["soap lifts the oil that the germs hide in","water is much colder at that time of year","water is not clean"],0],
   ["What should you do after washing?",["dry your hands well","wash them all again","run outside quickly"],0]]],
