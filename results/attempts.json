@@ -1,5 +1,44 @@
 [
     {
+        "id": "330b8702-fa7e-491d-87df-4ea4c1424cfa",
+        "created_at": "2026-12-25T15:08:54.206805+00:00",
+        "student": "\u0633\u0639\u0648\u062f",
+        "grade": "\u0631\u0627\u0628\u0639 \u0627\u0628\u062a\u062f\u0627\u0626\u064a",
+        "en_correct": 0,
+        "en_total": 0,
+        "ma_correct": 0,
+        "ma_total": 0,
+        "wrong": [],
+        "meta": {
+            "at": "2026-12-25T15:08:53.492Z",
+            "cid": "1798211333492_ds0h5ie51i7",
+            "dur": 35,
+            "pid": "my34ktwz_4p8rgk",
+            "fast": 0,
+            "kind": "practice",
+            "rgMs": 2000,
+            "test": "\u0625\u0646\u062c\u0644\u064a\u0632\u064a \u06481 \u2014 Family",
+            "items": [
+                {
+                    "a": 2,
+                    "g": "gFreqM",
+                    "j": 2,
+                    "ms": 31511,
+                    "ok": 1
+                }
+            ],
+            "total": 1,
+            "skills": {
+                "\u0645\u0641\u0631\u062f\u0627\u062a: \u0645\u0639\u0646\u0649 \u0638\u0631\u0648\u0641 \u0627\u0644\u062a\u0643\u0631\u0627\u0631": {
+                    "c": 1,
+                    "t": 1
+                }
+            },
+            "correct": 1,
+            "trusted": true
+        }
+    },
+    {
         "id": "56761ab9-5bcd-407a-ab35-89b5fe911ea9",
         "created_at": "2026-12-25T11:36:59.513338+00:00",
         "student": "\u0631\u0641\u064a\u0641",
@@ -125102,61 +125141,6 @@
             "partial": true,
             "trusted": false,
             "answered": 7
-        }
-    },
-    {
-        "id": "e30a6c8a-4315-47d7-aca2-ba9dff02845d",
-        "created_at": "2026-12-23T10:38:12.627265+00:00",
-        "student": "\u0633\u0639\u0648\u062f",
-        "grade": "\u0631\u0627\u0628\u0639 \u0627\u0628\u062a\u062f\u0627\u0626\u064a",
-        "en_correct": 0,
-        "en_total": 0,
-        "ma_correct": 0,
-        "ma_total": 0,
-        "wrong": [],
-        "meta": {
-            "at": "2026-12-23T10:38:01.721Z",
-            "cid": "1798022281721_vu3aegec3hr",
-            "dur": 260,
-            "pid": "mxzzvz2l_8m02kl",
-            "away": 0,
-            "kind": "practice",
-            "mode": "new",
-            "reps": 1,
-            "test": "\u0643\u0644\u0645\u0627\u062a \u0625\u0646\u062c\u0644\u064a\u0632\u064a \ud83d\udd24",
-            "exits": 0,
-            "fixed": 0,
-            "known": 0,
-            "shown": [
-                "sheep",
-                "goat",
-                "camel",
-                "lion",
-                "tiger",
-                "elephant",
-                "monkey",
-                "bird",
-                "duck",
-                "rabbit"
-            ],
-            "stuck": 0,
-            "total": 10,
-            "missed": [
-                {
-                    "t": "monky",
-                    "w": "monkey",
-                    "seen": true
-                }
-            ],
-            "proofs": 0,
-            "repeat": 0,
-            "taught": [],
-            "correct": 9,
-            "learned": 110,
-            "trusted": true,
-            "learning": 91,
-            "vocTotal": 1185,
-            "unrecalled": 19
         }
     }
 ]
