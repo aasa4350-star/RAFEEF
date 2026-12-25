@@ -1225,7 +1225,7 @@ S("rel","___ finishes the paper first may leave the hall quietly.",["Whoever","W
 S("rel","___ you write in the booklet must be in pen.",["Whatever","Whoever","Whichever","However"],"‏whatever = أيُّ شيءٍ، والمكتوبُ شيءٌ لا شخص."),
 S("rel","Choose ___ option seems clearest to you.",["whichever","whatever","whoever","whomever"],"‏whichever للاختيارِ من عددٍ محدودٍ معلومٍ (الخيارات)."),
 S("rel","He wrote ten essays, ___ were excellent.",["many of which","many of them","many which","which many"],"بعد الفاصلةِ: كمٌّ + of which؛ وof them تحتاج and أو فاصلةً منقوطة."),
-S("rel","Two students were absent, ___ had informed the teacher.",["neither of whom","neither of them","neither of which","none of whom"],"الأشخاصُ ⇒ whom، واثنان ⇒ neither لا none."),
+S("rel","Two students were absent, ___ had informed the teacher.",["neither of whom","neither of them","neither of which","either of whom"],"الأشخاصُ ⇒ whom، واثنان ⇒ neither لا none."),
 S("rel","He is one of the students who ___ hardest in the class.",["work","works","working","is working"],"الفعلُ في جملةِ الوصلِ يطابق students الجمعَ لا one."),
 S("rel","Anyone who ___ late will wait outside until the break.",["arrives","arrive","arriving","is arrive"],"‏anyone مفردٌ ⇒ arrives."),
 S("rel","This is the student ___ I helped with the passive yesterday.",["whom","who he","that him","which"],"المفعولُ ⇒ whom، ولا يُعاد الضميرُ بعدَها."),
