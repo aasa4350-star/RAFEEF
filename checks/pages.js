@@ -18522,6 +18522,11 @@ function paceWhyPath(){
    فتُبطئ الفحصَ أكثرَ ممّا توفّر — جُرِّب فكان أبطأ. */
 const __lenStats = new Map();
 
+/* مصفوفاتٌ شكلُها شكلُ السؤالِ وليست أسئلة، فلا تُقاس بطولِ الجواب:
+   DOSE_Q_SETS جدولُ جرعاتٍ (عنوانُ البابِ ثمّ أسماءُ المهاراتِ فيه)،
+   فليس فيه صوابٌ ولا مشتّت، ولو عُدَّ لَعُدَّ اسمُ مهارةٍ جوابًا. */
+const LEN_SKIP = new Set(['DOSE_Q_SETS']);
+
 function genCrashPath(){
   const out = [];
   const E = (f, m) => out.push({ sev:'خطأ', file:f, msg:m });
@@ -18542,9 +18547,68 @@ function genCrashPath(){
     for (const src of inline){ try { vm.runInContext(src, ctx); } catch(e){} }
     /* الأسماءُ من المصدرِ لا من مفاتيحِ البيئة: ما أُعلن بـconst/let لا
        يصير خاصّيةً على العالميّ، فلا تراه Object.keys. */
-    const declared = [...new Set([...inline.join('\n')
-      .matchAll(/\b(?:var|let|const)\s+([A-Za-z_$][\w$]*)\s*=\s*\[/g)].map(m => m[1]))];
+    const ARR = /\b(?:var|let|const)\s+([A-Za-z_$][\w$]*)\s*=\s*\[/g;
+    const OBJ = /\b(?:var|let|const)\s+([A-Za-z_$][\w$]*)\s*=\s*[\[{]/g;
+    const declared = [...new Set([...inline.join('\n').matchAll(ARR)].map(m => m[1]))];
+
+    /* ══ قياسُ طولِ الجوابِ: من كلِّ بنكٍ في الصفحةِ لا من مصفوفاتِها وحدَها
+       كان القياسُ يمرّ على المصفوفاتِ المُعلنةِ في الصفحةِ فحسب، فكان
+       أكثرُ الموقعِ خارجَه: بنوكُ القراءةِ والاستماعِ وستيب أعيانٌ لا
+       مصفوفات (`var READING_BANK = { ... }`) وهي في ملفّاتٍ خارجيّة،
+       وفيها ألوفُ الفقرات. فصار يُمشى في كلِّ بنكٍ مَشيًا عميقًا حتى
+       تُبلَغ الفقرةُ أينما كانت: أسماءُ البنوكِ من نصِّ الصفحةِ
+       وملفّاتِها، ثمّ يُنزَل فيها ستَّ طبقاتٍ لا أكثر.
+
+       والفقرةُ تُعرَف بشكلِها: نصٌّ ثمّ ثلاثةُ خياراتٍ نصّيّةٍ فأكثر.
+       وتُحسَب مرّةً واحدةً ولو بُلِغت من طريقَين (البنكُ الواحدُ قد
+       يُسمَّى باسمَين) — والمفتاحُ: نصُّ السؤالِ وأوّلُ خياراته.
+
+       وموضعُ الصوابِ يُقرأ من الفقرةِ نفسِها إن كُتِب رقمًا ثالثًا
+       (كبنوكِ موهبة)، وإلّا فهو الأوّل كما جرى عُرفُ بنوكِ الموقع.
+
+       ويُعَدُّ السؤالُ مفضوحًا إذا انفرد صوابُه بالطولِ ولو بكلمةٍ
+       واحدة. وكانت العتبةُ كلمتَين يومَ أوّلِ بلاغٍ، فشُدِّدت بطلبِ
+       الأبِ («اكمل الثلاثة الاف») إلى كلمة: والمرادُ أن يكون في كلِّ
+       سؤالٍ مشتّتٌ واحدٌ على الأقلِّ في طولِ الصوابِ أو أطول. */
+    const T = s => String(s == null ? '' : s).replace(/<[^>]+>/g, ' ')
+      .replace(/\s+/g, ' ').trim();
+    const isQ = x => Array.isArray(x) && typeof x[0] === 'string'
+      && Array.isArray(x[1]) && x[1].length >= 3
+      && x[1].every(o => typeof o === 'string');
     let lenTot = 0, lenHit = 0;
+    const seenQ = new Set();
+    const walkLen = (v, d) => {
+      if (d > 6 || v == null) return;
+      if (isQ(v)){
+        const key = T(v[0]) + '|' + T(v[1][0]);
+        if (seenQ.has(key)) return;
+        seenQ.add(key);
+        const w = v[1].map(W);
+        const a = (typeof v[2] === 'number' && v[2] >= 0 && v[2] < w.length) ? v[2] : 0;
+        const mx = Math.max(...w.filter((_, i) => i !== a));
+        lenTot++; if (w[a] - mx >= 1) lenHit++;
+        return;
+      }
+      if (Array.isArray(v)){ for (const x of v) walkLen(x, d + 1); return; }
+      if (typeof v === 'object')
+        for (const k of Object.keys(v)){
+          let x; try { x = v[k]; } catch(e){ continue; }
+          if (x && typeof x === 'object') walkLen(x, d + 1);
+        }
+    };
+    const lenNames = new Set([...inline.join('\n').matchAll(OBJ)].map(m => m[1]));
+    for (const s of srcs){
+      const p = path.join(ROOT, s);
+      if (!fs.existsSync(p)) continue;
+      let t; try { t = fs.readFileSync(p, 'utf8'); } catch(e){ continue; }
+      for (const m of t.matchAll(OBJ)) lenNames.add(m[1]);
+    }
+    for (const k of lenNames){
+      if (LEN_SKIP.has(k)) continue;
+      let v; try { v = vm.runInContext(k, ctx); } catch(e){ continue; }
+      if (v && typeof v === 'object'){ try { walkLen(v, 0); } catch(e){} }
+    }
+
     const groups = [];
     for (const k of declared){
       let v; try { v = vm.runInContext(k, ctx); } catch(e){ continue; }
@@ -18555,15 +18619,6 @@ function genCrashPath(){
         E(f, 'مصفوفةُ ' + k + ' فيها خانةٌ فارغةٌ (فاصلةٌ زائدة) عند ' +
              holes.join('، ') + ' — المولّدُ يرميها فيسقط السؤال، وطولُها يَعُدُّها');
       if (v.every(x => typeof x === 'function')) groups.push([k, v]);
-      /* وفي المرورِ نفسِه: كم فقرةً جوابُها الصحيحُ أطولُ من كلِّ
-         مشتّتاتِه بكلمتَين — وهي الدلالةُ التي يَصطادها الولد. */
-      if (v.every(x => Array.isArray(x) && typeof x[0] === 'string'
-          && Array.isArray(x[1]) && x[1].length >= 3)){
-        for (const it of v){
-          const w = it[1].map(W);
-          lenTot++; if (w[0] - Math.max(...w.slice(1)) >= 2) lenHit++;
-        }
-      }
     }
     if (lenTot) __lenStats.set(f, [lenHit, lenTot]);
     if (!groups.length) continue;
@@ -18608,6 +18663,19 @@ function genCrashPath(){
    وبلغ في بعضِ الصفحاتِ ثلاثةَ أرباعِها — أي إنّ «اختر الأطول» وحدَها
    كانت تكفي.
 
+   ثمّ قال الأبُ (٢٥ ديسمبرَ ٢٠٢٦): «اكمل الثلاثة الاف». فشُدِّدت
+   العتبةُ من كلمتَين إلى كلمةٍ واحدة: لا ينفرد الصوابُ بالطولِ ولو
+   بكلمة، بل يكون في كلِّ سؤالٍ مشتّتٌ واحدٌ على الأقلِّ في طولِ
+   الصوابِ أو أطولُ منه. وأُصلِح على هذا المقياسِ نحوُ ثلاثةِ آلافِ
+   سؤالٍ صفحةً صفحةً، فصار العددُ صفرًا في كلِّ صفحةٍ في الموقع إلّا
+   أوراقَ الأستاذِ في علوم التاسع — وبيانُها في الجدولِ أسفل.
+
+   والقياسُ يبلغ كلَّ بنكٍ في الصفحةِ لا المصفوفاتِ المُعلنةَ فيها
+   وحدَها: بنوكُ القراءةِ والاستماعِ وستيب وquiz أعيانٌ في ملفّاتٍ
+   خارجيّة، وكانت كلُّها خارجَ الحارسِ قبلَ ذلك (ألفُ فقرةٍ في
+   reading.html وحدها، وتسعٌ وعشرون فقرةً مفضوحةً في quiz.html لم
+   تكن تُرى).
+
    وهذا الحارسُ سقّافةٌ لا تَرتفع (ratchet): لكلِّ صفحةٍ عددٌ مجمَّدٌ هو
    ما بلغته يومَ القياس، فإن زاد فخطأ. ويَنزِل العددُ كلّما أُصلِحت
    فقرة، ويُحدَّث الجدولُ إلى الأدنى — فالطريقُ في اتّجاهٍ واحد.
@@ -18620,13 +18688,19 @@ function answerLongPath(){
   const out = [];
   /* العددُ المجمَّدُ لكلِّ صفحة — لا يزيد، ويُخفَّض عند الإصلاح */
   const CAP = {
-    'bio10.html': 0, 'chem10.html': 0, 'islamic5.html': 0,
-    'kangaroo.html': 0, 'khassa.html': 0, 'khitaba.html': 0,
-    'license.html': 0, 'lughati.html': 0, 'lughati5.html': 0,
-    'lughati8.html': 0, 'lughati9.html': 0, 'math4.html': 0,
-    'phys10.html': 0, 'practice.html': 0,
+    'bio10.html': 0, 'chem10.html': 0,
+    'islamic5.html': 0, 'kangaroo.html': 0, 'khassa.html': 0,
+    'khitaba.html': 0, 'license.html': 0, 'lughati.html': 0,
+    'lughati5.html': 0, 'lughati8.html': 0, 'lughati9.html': 0,
+    'math4.html': 0, 'phys10.html': 0, 'practice.html': 0,
+    'quiz.html': 0, 'reading.html': 0,
     'science4.html': 0, 'science5.html': 0, 'science8.html': 0,
-    'science9.html': 0
+    /* ══ وأوراقُ الأستاذِ وحدَها مستثناة ══════════════════════════
+       في sci9-papers.js إحدى وثلاثون فقرةً ينفرد صوابُها بالطول، وهي
+       أوراقُ أستاذِ حسنٍ منقولةً كما كتبها. قال الأبُ فيها: «خلها».
+       فلا تُصلَح — وتُعَدّ لئلّا يُزاد عليها: إن صار العددُ اثنتَين
+       وثلاثين فثَمَّ فقرةٌ جديدةٌ من صنعِنا لا من ورقةِ الأستاذ. */
+    'science9.html': 31
   };
   let scanned = 0;
   for (const f of Object.keys(CAP)){
@@ -18637,13 +18711,19 @@ function answerLongPath(){
     if (!tot){ out.push({ sev:'تنبيه', file:f, msg:'لم تُقرأ بنوكُ '+f+' لقياسِ طولِ الجواب' }); continue; }
     scanned++;
     if (hit > CAP[f])
-      out.push({ sev:'خطأ', file:f, msg:'الجوابُ الصحيحُ أطولُ من مشتّتاته بكلمتَين في '+hit+
+      out.push({ sev:'خطأ', file:f, msg:'الجوابُ الصحيحُ ينفرد بالطولِ (ولو بكلمة) في '+hit+
         ' فقرةً من '+tot+' — والمجمَّدُ '+CAP[f]+'. «اختر الأطول» تكفي للإجابة، فلا يُزاد' });
     else if (hit < CAP[f])
       out.push({ sev:'تنبيه', file:f, msg:'طولُ الجوابِ نزل إلى '+hit+' من '+CAP[f]+
         ' — يُحدَّث الرقمُ المجمَّدُ في answerLongPath' });
   }
   if (scanned < 10) out.push({ sev:'تنبيه', file:'checks', msg:'قياسُ طولِ الجوابِ لم يشمل إلّا '+scanned+' صفحةً' });
+  /* لتحديثِ الجدولِ المجمَّدِ بعد إصلاحٍ، تُقرأ الأعدادُ كلُّها هكذا:
+       LEN_DUMP=1 node checks/run.js                                  */
+  if (process.env.LEN_DUMP)
+    [...__lenStats.entries()].sort((a,b) => b[1][0]-a[1][0])
+      .forEach(([f, s]) => console.log('  📏 '+f+': '+s[0]+' من '+s[1]+
+        (f in CAP ? '' : '   ← ليست في الجدول')));
   return out;
 }
 
@@ -18852,9 +18932,12 @@ function deepLongPath(){
      وبقي واحدٌ لا يُمَسّ: سؤالُ المقارنةِ خياراتُه الأربعُ ثابتةٌ كما
      في ورقةِ قياس («متساويتان» أقصرُها نصًّا)، ومن اختار الأقصرَ فيه
      أخطأ في أربعةٍ من كلِّ خمسةٍ — فليس حيلةً تنفع. */
+  /* ومنذ ٢٥ ديسمبرَ ٢٠٢٦ العتبةُ كلمةٌ واحدةٌ لا كلمتان («اكمل الثلاثة
+     الاف»)، فارتفع المجمَّدُ في علوم التاسع من ١٦ إلى ٣١ — وهي أوراقُ
+     الأستاذِ نفسُها لا فقراتٌ جديدة، وسائرُ الصفحاتِ بقيت صفرًا. */
   const CAP = {
     'reading.html':  [0, 2900, 0],
-    'science9.html': [16, 580, 0],
+    'science9.html': [31, 580, 0],
     'kangaroo.html': [0, 270,  0],
     'english9.html': [0, 140,  0],
     'practice.html': [0, 3100, 1],
@@ -18894,7 +18977,7 @@ function deepLongPath(){
         const mx = Math.max(...w.filter((_, i) => i !== a));
         tot++;
         const g = w[a] - mx;
-        if (g >= 2){ hit++; if (g > worst){ worst = g; worstQ = P(v[0]).slice(0, 52); } }
+        if (g >= 1){ hit++; if (g > worst){ worst = g; worstQ = P(v[0]).slice(0, 52); } }
         /* وأقصرُ خيارٍ: الصوابُ أقصرُ من كلِّ مشتّتاته بكلمتَين */
         const mn = Math.min(...w.filter((_, i) => i !== a));
         if (mn - w[a] >= 2){ shortHit++; if (!shortQ) shortQ = P(v[0]).slice(0, 52); }
@@ -18910,7 +18993,8 @@ function deepLongPath(){
     };
     const skip = new Set(['window','self','globalThis','document','localStorage','location','navigator','top','parent','frames']);
     for (const k of Object.keys(ctx)){
-      if (skip.has(k)) continue;
+      /* وLEN_SKIP جداولُ شكلُها شكلُ السؤالِ وليست أسئلة (جدولُ الجرعات) */
+      if (skip.has(k) || LEN_SKIP.has(k)) continue;
       let v; try { v = ctx[k]; } catch(e){ continue; }
       if (v && typeof v === 'object') walk(v, 0);
     }
@@ -18920,7 +19004,7 @@ function deepLongPath(){
       continue;
     }
     if (hit > cap)
-      out.push({ sev:'خطأ', file:f, msg:'القياسُ العميق: الجوابُ الصحيحُ أطولُ من كلِّ مشتّتاته بكلمتَين في '+
+      out.push({ sev:'خطأ', file:f, msg:'القياسُ العميق: الجوابُ الصحيحُ ينفرد بالطولِ (ولو بكلمة) في '+
         hit+' من '+tot+' — والمجمَّدُ '+cap+'. وأشدُّها فرقًا '+worst+' كلماتٍ: '+worstQ });
     else if (hit < cap)
       out.push({ sev:'تنبيه', file:f, msg:'القياسُ العميقُ في '+f+' نزل إلى '+hit+' من '+cap+
