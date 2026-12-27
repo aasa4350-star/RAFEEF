@@ -673,7 +673,7 @@ S("count","He gave us ___ about choosing the right preposition.",["a useful tip"
 S("count","There is ___ evidence that short daily sessions work better.",["little","few","a few","many"],"‏evidence غيرُ معدودٍ ⇐ little لا few."),
 S("count","How ___ luggage are you taking on the trip?",["much","many","few","several"],"‏luggage غيرُ معدودٍ ⇐ how much."),
 S("count","She packed ___ of clothes for the whole week.",["plenty","a plenty","many","much"],"‏plenty of تصلح للمعدودِ وغيرِه، ولا تُسبَق بـa."),
-S("count","The teacher wrote ___ on the board before the lesson.",["a few words","a few word","few words only","little words"],"‏words جمعٌ معدود ⇐ a few words."),
+S("count","The teacher wrote ___ on the board before the lesson.",["a few words","a few word","few words there","little words"],"‏words جمعٌ معدود ⇐ a few words."),
 S("count","We did not have ___ to finish the last paragraph.",["enough time","enough times","many time","a time"],"‏time هنا مدّةٌ غيرُ معدودة ⇐ enough time."),
 S("count","___ of the furniture in the new office was imported.",["Most","Many","A few","Several"],"‏furniture غيرُ معدودٍ ⇐ most of the furniture."),
 S("count","I need ___ of milk for this recipe.",["a litre","a litres","litre","many litre"],"غيرُ المعدودِ يُعَدُّ بوحدةٍ ⇐ a litre of milk."),

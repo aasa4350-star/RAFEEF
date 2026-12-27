@@ -62,7 +62,7 @@ S("rel","This is the workshop ___ my father learned the trade.",["where","which"
 /* ═══ الضمائر ═══ */
 S("pron","Neither of the brothers remembered ___ own key.",["his","their","its","her"],"‏neither of مفرَدٌ ⇐ ضميرٌ مفرَد: his own key."),
 S("pron","The twins divided the task between ___ without arguing.",["themselves","they","their","theirselves"],"بعد حرفِ جرٍّ والفاعلُ نفسُه ⇐ ضميرُ انعكاسٍ: themselves."),
-S("pron","___ of the two routes is shorter, but both reach the port.",["Either","Any","None","Every"],"‏either لاختيارِ واحدٍ من اثنين، وany لأكثرَ من اثنين."),
+S("pron","___ of the two routes is shorter, but both reach the port.",["Either","Any","None","Each"],"‏either لاختيارِ واحدٍ من اثنين، وany لأكثرَ من اثنين."),
 /* ═══ المعدود وغير المعدود ═══ */
 S("count","The recipe calls for ___ of flour and two eggs.",["a cup","a few","many","several"],"‏flour غيرُ معدود ⇐ يُقاس بوعاءٍ: a cup of flour."),
 S("count","There was very ___ traffic on the coastal road at dawn.",["little","few","many","a few"],"‏traffic غيرُ معدود ⇐ little لا few."),

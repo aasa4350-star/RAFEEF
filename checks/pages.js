@@ -470,6 +470,7 @@ function run(){
   issues.push(...absTellPath());
   issues.push(...dupOptPath());
   issues.push(...optPosPath());
+  issues.push(...trickTellPath());
   issues.push(...guardNamesPath());
   issues.push(...reportChapPath());
   issues.push(...osamaReadPath());
@@ -18530,6 +18531,22 @@ const __lenStats = new Map();
    مفاتيحَ] — فشكلُه شكلُ السؤالِ وليس فيه صوابٌ ولا مشتّت. */
 const LEN_SKIP = new Set(['DOSE_Q_SETS', '__freshPend']);
 
+/* ═══ كلماتُ التطرّفِ: علامةُ خطأٍ إن لم تُضبَط ══════════════════════
+   بلاغُ حسن (٢٧ ديسمبرَ ٢٠٢٦) عن ستيب: «أعرف الإجابة بلا قراءة».
+   وقِيس فإذا الحيلةُ ليست الطولَ وحدَه بل: اشطبِ الخيارَ الذي فيه
+   كلمةُ تطرّفٍ (only · all · never · entirely · «أصلًا» · «فقط»)
+   ثمّ خذ أطولَ ما بقي — فكانت تصيب ٣٥٪ في بنوكِ ستيب والتخمينُ ٢٥٪.
+   لأنّ كاتبَ المشتّتِ يبالغ ليجعله خاطئًا، فيصير التطرّفُ وسمًا. */
+const TELL_WORDS = ['only','always','never','all','entirely','completely','whole',
+  'quite','simply','exactly','any','nothing','everything','every',
+  'كذلك','أيضا','معا','جميعا','كلها','كله','اصلا','فقط','وحده','وحدها','تماما','البته','دائما'];
+const __tellNorm = s => String(s == null ? '' : s).replace(/<[^>]+>/g, ' ')
+  .replace(/\s+/g, ' ').trim().replace(/[ًٌٍَُِّْـ]/g, '')
+  .replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').toLowerCase();
+const __tellSet = new Set(TELL_WORDS.map(__tellNorm));
+const hasTell = s => __tellNorm(s).replace(/[^\p{L}\p{N}\s]/gu, ' ')
+  .split(/\s+/).filter(Boolean).some(w => __tellSet.has(w));
+
 function genCrashPath(){
   const out = [];
   const E = (f, m) => out.push({ sev:'خطأ', file:f, msg:m });
@@ -18578,7 +18595,7 @@ function genCrashPath(){
     const isQ = x => Array.isArray(x) && typeof x[0] === 'string'
       && Array.isArray(x[1]) && x[1].length >= 3
       && x[1].every(o => typeof o === 'string');
-    let lenTot = 0, lenHit = 0, lenShort = 0;
+    let lenTot = 0, lenHit = 0, lenShort = 0, lenTrick = 0, lenBase = 0;
     const seenQ = new Set();
     const walkLen = (v, d) => {
       if (d > 6 || v == null) return;
@@ -18594,6 +18611,14 @@ function genCrashPath(){
         if (w[a] - mx >= 1) lenHit++;
         /* و«اختر الأقصر» حيلةٌ كـ«اختر الأطول»: طلبُ الأبِ ٢٥ ديسمبر */
         if (mn - w[a] >= 1) lenShort++;
+        /* والحيلةُ المركّبة: اشطبِ المتطرّفَ ثمّ خذ الأطول — كم تصيب؟
+           تُجمَع احتمالاتُها لتُقارَن باحتمالِ التخمينِ المحض. */
+        lenBase += 1 / w.length;
+        let ix = v[1].map((_, i) => i).filter(i => !hasTell(v[1][i]));
+        if (!ix.length) ix = v[1].map((_, i) => i);
+        const tmx = Math.max(...ix.map(i => w[i]));
+        const cand = ix.filter(i => w[i] === tmx);
+        if (cand.indexOf(a) >= 0) lenTrick += 1 / cand.length;
         return;
       }
       if (Array.isArray(v)){ for (const x of v) walkLen(x, d + 1); return; }
@@ -18627,7 +18652,7 @@ function genCrashPath(){
              holes.join('، ') + ' — المولّدُ يرميها فيسقط السؤال، وطولُها يَعُدُّها');
       if (v.every(x => typeof x === 'function')) groups.push([k, v]);
     }
-    if (lenTot) __lenStats.set(f, [lenHit, lenTot, lenShort]);
+    if (lenTot) __lenStats.set(f, [lenHit, lenTot, lenShort, lenTrick, lenBase]);
     if (!groups.length) continue;
     pages++;
     const fns = new Map();
@@ -18691,6 +18716,44 @@ function genCrashPath(){
    خاطئةً خطأً حقيقيًّا، أو يُنقَل تعليلُ الجوابِ الصحيحِ إلى الشرح.
    ولا يُنزَل بالنسبةِ إلى الصفر: أن يكون الصوابُ أقصرَ دائمًا دلالةٌ
    معكوسةٌ مثلُها. والمرادُ أن يَستويَ الطولُ فلا يدلَّ على شيء. */
+/* ═══ حارسُ الحيلةِ المركّبة ═══════════════════════════════════════
+   يقيس في كلِّ صفحةٍ كم تصيب حيلةُ «اشطبِ المتطرّفَ ثمّ خذ الأطول»،
+   ويقارنها بالتخمينِ المحضّ (١ ÷ عددِ الخيارات). والفرقُ بينهما هو
+   ما يكسبه الطفلُ بلا قراءة، فلا يُسمح له أن يزيد على المجمَّد.
+
+   وقِيس يومَ كُتِب (٢٧ ديسمبرَ ٢٠٢٦) بعد إصلاحِ بنوكِ ستيب:
+   القراءةُ والاستماعُ صارت في حدودِ التخمين، وبقيت صفحاتٌ أخرى
+   فيها فضلٌ يُصلَح على مهلٍ — ولكلِّ صفحةٍ رقمُها المجمَّدُ أدناه. */
+function trickTellPath(){
+  const out = [];
+  /* الصفحة: أكثرُ فضلٍ مسموحٍ بالنقاطِ المئويّةِ فوق التخمين */
+  const CAP = {
+    /* ══ بنوكُ ستيب (قراءةُ حسنٍ واستماعُه) مُسِحت فصارت عند التخمين ══
+       والباقي رقمُه ما قِيس اليومَ، يُخفَّض كلّما أُصلِحت صفحة. */
+    'practice.html': -3, 'reading.html': 11, 'quiz.html': 0,
+    'bio10.html': 32, 'chem10.html': 23, 'islamic5.html': 21,
+    'kangaroo.html': -2, 'khassa.html': 10, 'khitaba.html': 28,
+    'license.html': 27, 'lughati.html': 4, 'lughati5.html': 27,
+    'lughati8.html': 14, 'lughati9.html': 16, 'math4.html': 7,
+    'phys10.html': 8, 'science4.html': 29,
+    'science5.html': 20, 'science8.html': 18, 'science9.html': 14
+  };
+  for (const f of Object.keys(CAP)){
+    const st = __lenStats.get(f);
+    if (!st || !st[1]) continue;
+    const gain = Math.round(100 * (st[3] - st[4]) / st[1]);
+    if (gain > CAP[f])
+      out.push({ sev:'خطأ', file:f, msg:'حيلةُ «اشطبِ المتطرّفَ ثمّ خذ الأطول» تصيب '+
+        Math.round(100*st[3]/st[1])+'٪ والتخمينُ '+Math.round(100*st[4]/st[1])+'٪ — فضلُها '+
+        gain+' نقطةً والمجمَّدُ '+CAP[f]+'. والعلاجُ أن يكون المشتّتُ خاطئًا في معناه لا في تطرّفِه' });
+    if (process.env.TRICK_DUMP) console.log('  🎯 '+f+': '+gain);
+    if (gain < CAP[f] - 1)
+      out.push({ sev:'تنبيه', file:f, msg:'فضلُ الحيلةِ في '+f+' نزل إلى '+gain+
+        ' من '+CAP[f]+' — يُحدَّث الرقمُ المجمَّدُ في trickTellPath' });
+  }
+  return out;
+}
+
 function answerLongPath(){
   const out = [];
   /* العددُ المجمَّدُ لكلِّ صفحة — لا يزيد، ويُخفَّض عند الإصلاح */
