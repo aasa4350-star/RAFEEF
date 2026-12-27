@@ -18734,7 +18734,7 @@ function trickTellPath(){
     /* ══ بنوكُ ستيب (قراءةُ حسنٍ واستماعُه) مُسِحت فصارت عند التخمين ══
        والباقي رقمُه ما قِيس اليومَ، يُخفَّض كلّما أُصلِحت صفحة. */
     'practice.html': -3, 'reading.html': 5, 'quiz.html': 0,
-    'bio10.html': 8, 'chem10.html': 6, 'islamic5.html': 4,
+    'bio10.html': 8, 'chem10.html': 6, 'islamic5.html': -7,
     'kangaroo.html': -2, 'khassa.html': -5, 'khitaba.html': -7,
     'license.html': 8, 'lughati.html': -4, 'lughati5.html': -3,
     'lughati8.html': -5, 'lughati9.html': 2, 'math4.html': 0,
