@@ -704,7 +704,7 @@ S("I asked for a window seat and got one, but I did not think about the wing. I 
    "‏choose a row in front of it. — صفًّا أمامَ الجناح."]]);
 
 S("Our class is collecting books for the hospital. They must be in good condition and suitable for children, and please do not bring textbooks: the hospital asked for stories. The box is outside the staff room until Thursday.",
- [["What kind of books are wanted?",["Children's stories in good condition","Textbooks","Any kind of books at all","Books in English only"],
+ [["What kind of books are wanted?",["Children's stories in good condition","Textbooks","Books about science and ancient history","Books in English only"],
    "‏suitable for children … the hospital asked for stories. — قصصٌ للأطفالِ لا كتبًا دراسيّة."],
   ["Where should books be left?",["Outside the staff room","At the main hospital","In the library","With the teacher"],
    "‏The box is outside the staff room. — الصندوقُ خارجَ غرفةِ المعلّمين."]]);
@@ -802,7 +802,7 @@ S("The bus pass costs ninety for a month or nine hundred for a year. If you trav
 S("Thank you all for coming early. Two things before we begin: the fire door at the back must stay clear, and the recording will be shared with the group who could not attend, so please say your name before you ask a question.",
  [["Why should people say their name?",["The session is being recorded for others","To register attendance","For the fire list at the door","For the certificate"],
    "‏the recording will be shared … so please say your name. — التسجيلُ يُرسَل للغائبين فيُذكَر الاسم."],
-  ["What must stay clear?",["The fire door at the back","The front row of all the seats","The corridor","The car park"],
+  ["What must stay clear?",["The fire door at the back","The front row of the long seats","The corridor","The car park"],
    "‏the fire door at the back must stay clear. — بابُ الحريقِ في الخلفِ يبقى خاليًا."]]);
 
 S("My daughter refused to read anything for two years. Then she found a book about horses in a friend's house and finished it in three days. The subject was what mattered, not the reading. I had been buying her the wrong books.",
@@ -830,7 +830,7 @@ S("I was told the report had to be ten pages. I wrote ten pages and my manager a
    "‏nobody had ever read past the second page. — لا أحدَ قرأ بعد الصفحةِ الثانية."]]);
 
 S("All students taking the examination abroad must bring the original of their identity document, not a copy, and the printed confirmation. Candidates without both are turned away at the door, and the fee is not returned.",
- [["What must candidates bring?",["The original document and the printed confirmation","A copy of the document and nothing else","Only the confirmation","A photograph"],
+ [["What must candidates bring?",["The original document and the printed confirmation","A copy of the document and a photograph","The printed confirmation","A photograph"],
    "‏the original … not a copy, and the printed confirmation. — الأصلُ لا الصورةُ مع التأكيدِ المطبوع."],
   ["What happens to candidates who lack them?",["They are turned away and lose the fee","They sit the test on a later day","They pay again","They are allowed in"],
    "‏turned away at the door, and the fee is not returned. — يُمنَع ولا تُردُّ الرسوم."]]);
@@ -878,7 +878,7 @@ S("The first time I spoke English on the phone I understood nothing and I put th
    "‏please speak more slowly. — جملةٌ واحدةٌ: تكلّم أبطأَ، فنفعت."]]);
 
 S("The books on the top two shelves may not be taken out of the room. You may photograph a page for study but not a whole chapter. The photocopier is for staff only, and the machine downstairs takes cards rather than coins.",
- [["Which books may not be borrowed?",["Those on the top two shelves","All of them in the whole library","The new ones","Those in English"],
+ [["Which books may not be borrowed?",["Those on the top two shelves","Those of them in the main library","The new ones","Those in English"],
    "‏The books on the top two shelves may not be taken out. — كتبُ الرفَّين الأعلَيَين لا تُستعار."],
   ["What does the machine downstairs accept?",["Cards","Coins","Notes","Cheques"],
    "‏takes cards rather than coins. — بالبطاقةِ لا بالنقدِ المعدنيّ."]]);
@@ -1187,7 +1187,7 @@ S("Because of the sandstorm, outdoor activities are cancelled today and all clas
 S("The swimming pool will be shut for cleaning on Monday and Tuesday. Members who come on those days may use the pool at the other branch free of charge; just show your card at the desk there.",
  [["When is the pool shut?",["Monday and Tuesday","The whole week","Only Monday","At the weekend"],
    "‏shut for cleaning on Monday and Tuesday."],
-  ["What may members do instead?",["Use the other branch free of charge","Get their money back","Swim in the morning hours only instead","Wait until the next week"],
+  ["What may members do instead?",["Use the other branch free of charge","Get their money back","Swim in the early morning hours instead","Wait until the next week"],
    "‏may use the pool at the other branch free of charge."]]);
 
 S("Please note that the car park behind the building is for visitors only. Staff cars left there after nine will be marked, and a second warning means the car is moved to the far park at the owner's cost.",
@@ -1217,13 +1217,13 @@ S("The wifi password has been changed this morning. The new one is written on th
 S("We cannot accept the form without a copy of the identity card. You may send the copy by email today and bring the original when you come on Sunday; the form itself is already complete and correct.",
  [["What is missing?",["A copy of the identity card","A signature at the end of the form","A photograph","The fee"],
    "‏cannot accept the form without a copy of the identity card."],
-  ["What is said about the form?",["It is already complete and correct","It must all be written again","It has the wrong date","It is the wrong form"],
+  ["What is said about the form?",["It is already complete and correct","It must be written out again","It has the wrong date","It is the wrong form"],
    "‏the form itself is already complete and correct."]]);
 
 S("The exhibition is free for school groups but you must book, because only forty people are allowed inside at one time. Groups that arrive without booking are usually asked to come back in the afternoon.",
  [["Why must groups book?",["Only forty people are allowed inside at once","The exhibition costs money","The building is far away from the city","There is one guide only"],
    "‏only forty people are allowed inside at one time."],
-  ["What happens to groups without a booking?",["They are usually asked to return in the afternoon","They are turned away for good without any exception","They pay a fee","They wait at the door"],
+  ["What happens to groups without a booking?",["They are usually asked to return in the afternoon","They are turned away for good with no exception","They pay a fee","They wait at the door"],
    "‏asked to come back in the afternoon."]]);
 
 /* ═══ متفرّقات ═══ */
@@ -1240,7 +1240,7 @@ S("The course is in the evening, from six to eight, twice a week for two months.
    "‏not for complete beginners."]]);
 
 S("I have read your letter and I agree with most of it, but the date in the second paragraph is wrong: the agreement was signed in March, not in May. Please correct it before it is sent.",
- [["What does the speaker think of the letter?",["He agrees with most of it","He disagrees with all of it","He has not read it","He finds it too short"],
+ [["What does the speaker think of the letter?",["He agrees with most of it","He disagrees with part of it","He has not read it","He finds it too short"],
    "‏I agree with most of it."],
   ["What must be corrected?",["The date of the agreement","The name in the first line","The address","The signature"],
    "‏the date in the second paragraph is wrong."]]);

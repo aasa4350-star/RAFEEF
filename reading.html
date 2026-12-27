@@ -19,11 +19,11 @@
 <script src="step-reading-story.js?v=e65bebec"></script>
 <!-- مهارتا «معنى الكلمةِ في سياقِها» و«أفضلُ عنوان» — يوجبهما كُتيِّبُ قياسٍ ولم تكونا في البنك -->
 <script src="step-reading-skills.js?v=572b6037"></script>
-<script src="listen-bank.js?v=ab323d76"></script>
+<script src="listen-bank.js?v=f61d443f"></script>
 <!-- حواراتُ المسموعِ الطويلةُ: بنكٌ مستقلٌّ عن القصير — حارسُ القصيرِ
      يُلزِم سؤالَين وستّين كلمةً وهو صوابٌ فيه، والطويلُ ٧–٩ أسئلةٍ. -->
 <script src="step-months.js?v=2b53914f"></script>
-<script src="listen-long.js?v=13ec5145"></script>
+<script src="listen-long.js?v=7eaafe4e"></script>
 <script src="vocab-en4.js?v=5c32bc25"></script>
 <script src="quran-who.js?v=fc028d6e"></script>
 <script src="tajweed.js?v=428d0035"></script>
@@ -120,18 +120,18 @@
   .hint{color:var(--muted);font-size:.85rem;margin:2px 4px 0}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
 </style>
-<script src="build-check.js?v=509e7feb87" defer></script>
+<script src="build-check.js?v=7e84ea58ec" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
-<script src="reading-bank.js?v=180d5d5e"></script>
-<script src="reading-bank2.js?v=17331489"></script>
-<script src="reading-long.js?v=e4f54f5b"></script>
-<script src="reading-osama.js?v=78960baf"></script>
-<script src="reading-osama2.js?v=d036f7b6"></script>
-<script src="reading-more.js?v=60defe23"></script>
+<script src="reading-bank.js?v=22919f0d"></script>
+<script src="reading-bank2.js?v=304d1065"></script>
+<script src="reading-long.js?v=fedf4f37"></script>
+<script src="reading-osama.js?v=85c3ab75"></script>
+<script src="reading-osama2.js?v=77914d5d"></script>
+<script src="reading-more.js?v=c5180d4d"></script>
 <script src="dict-more.js?v=4fc14c7e"></script>
-<script src="reading-xq.js?v=da5d479c"></script>
+<script src="reading-xq.js?v=cd9a5ef0"></script>
 <script src="vocab-bank.js?v=ddf7a004"></script>
 <script src="listen-micro.js?v=3335f5cd"></script>
 <script>
@@ -169,7 +169,7 @@ const DATA = {
         ["It is a sunny day. The children go to the park. They play on the swings and eat ice cream. They have a lot of fun.",
           [["How is the day?",["sunny","rainy","cold"],0],["Where do the children go?",["to the park","to school","to bed"],0],["What do they eat?",["ice cream","bread","soup"],0]]],
         ["Sara likes school. Her favorite subject is science. She learns about animals and plants. She wants to be a teacher one day.",
-          [["What does Sara like?",["school","sleeping","nothing"],0],["What is her favorite subject?",["science","math","art"],0],["What does she want to be?",["a teacher","a driver","a cook"],0]]],
+          [["What does Sara like?",["school","sleeping","noise"],0],["What is her favorite subject?",["science","math","art"],0],["What does she want to be?",["a teacher","a driver","a cook"],0]]],
         ["Ali helps his mother at home. He cleans his room and puts his toys away. His mother is happy with him. Helping is good.",
           [["Who does Ali help?",["his mother","his friend","his teacher"],0],["What does he do?",["cleans his room","breaks toys","sleeps"],0],["How does his mother feel?",["happy","sad","angry"],0]]]
       ] },
@@ -188,7 +188,7 @@ const DATA = {
         ["نَزَلَ المَطَرُ فِي الصَّبَاحِ، فَلَبِسَ خَالِدٌ مِعْطَفَهُ وَحَمَلَ مِظَلَّتَهُ. ذَهَبَ إِلَى المَدْرَسَةِ وَهُوَ يَبْتَسِمُ لِأَنَّهُ يُحِبُّ المَطَرَ.",
           [["ماذا نزل في الصباح؟",["المطر","الثلج","الشمس"],0],["ماذا حمل خالد؟",["مظلته","كرته","دراجته"],0],["لماذا كان يبتسم؟",["يحب المطر","متعب","خائف"],0]]],
         ["يُحِبُّ سَعْدٌ النَّظَافَةَ، فَيَغْسِلُ يَدَيْهِ قَبْلَ الطَّعَامِ وَبَعْدَهُ، وَيُرَتِّبُ غُرْفَتَهُ كُلَّ يَوْمٍ. النَّظَافَةُ تَحْمِي مِنَ الأَمْرَاضِ.",
-          [["ماذا يحب سعد؟",["النظافة","النوم","اللعب فقط"],0],["متى يغسل يديه؟",["قبل الطعام وبعده","مرة بالشهر","أبدًا"],0],["مِمَّ تحمي النظافة؟",["من الأمراض","من المطر","من الجوع"],0]]],
+          [["ماذا يحب سعد؟",["النظافة","النوم","اللعب فقط"],0],["متى يغسل يديه؟",["قبل الطعام وبعده","مرة بالشهر","قريبا"],0],["مِمَّ تحمي النظافة؟",["من الأمراض","من المطر","من الجوع"],0]]],
         ["يَلْعَبُ سَعُودٌ مَعَ أَصْدِقَائِهِ فِي الحَيِّ، يَتَشَارَكُونَ الأَلْعَابَ وَيَتَعَاوَنُونَ. وَإِذَا وَقَعَ أَحَدُهُمْ سَاعَدُوهُ، فَالصَّدِيقُ الجَيِّدُ كَنْزٌ.",
           [["مع من يلعب سعود؟",["أصدقائه","معلمه","وحده"],0],["ماذا يفعلون بالألعاب؟",["يتشاركونها","يكسرونها","يخفونها"],0],["ماذا يفعلون إذا وقع أحدهم؟",["يساعدونه","يضحكون","يتركونه"],0]]]
       ] }
@@ -244,11 +244,11 @@ const DATA = {
         ["Plastic pollution harms the oceans. Millions of animals are hurt every year by plastic waste. People can help by using less plastic and recycling more.",
           [["What harms the oceans?",["plastic pollution","fishing only","rain"],0],["What hurts the animals?",["plastic waste","clean water","sunlight"],0],["How can people help?",["use less plastic and recycle","do nothing","use more plastic"],0]]],
         ["Exercise is essential for a healthy life. It strengthens the muscles, improves the mood, and helps us sleep better. Doctors recommend at least thirty minutes of activity every day.",
-          [["Why is exercise essential?",["for a healthy life","to waste time","to make money"],0],["What does exercise improve?",["the mood","only weight","nothing"],0],["How much activity do doctors recommend?",["thirty minutes a day","one hour a week","none"],0]]],
+          [["Why is exercise essential?",["for a healthy life","to waste time","to make money"],0],["What does exercise improve?",["the mood","only weight","noise"],0],["How much activity do doctors recommend?",["thirty minutes a day","one hour a week","none"],0]]],
         ["The internet has made learning easier than ever before. Students can watch lessons, read articles, and talk to teachers online. However, they should check that their sources are reliable.",
           [["What has made learning easier?",["the internet","television","radio"],0],["What can students do online?",["watch lessons and read articles","only play","nothing useful"],0],["What should students check?",["that sources are reliable","the weather","the time"],0]]],
         ["Recycling helps protect our planet. When we recycle paper, plastic, and glass, we save energy and reduce waste. Small actions by many people can make a big difference.",
-          [["What does recycling help protect?",["our planet","only money","nothing"],0],["What do we save by recycling?",["energy","time only","water only"],0],["What can make a big difference?",["small actions by many people","doing nothing","one person only"],0]]],
+          [["What does recycling help protect?",["our planet","only money","noise"],0],["What do we save by recycling?",["energy","little time","water only"],0],["What can make a big difference?",["small actions by many people","doing nothing","one person only"],0]]],
         ["Honesty is one of the most important values. An honest person earns the trust and respect of others. Even when it is difficult, telling the truth is always the right choice.",
           [["What is honesty described as?",["an important value","a weakness","a waste"],0],["What does an honest person earn?",["trust and respect","money only","fame"],0],["What is always the right choice?",["telling the truth","staying silent","lying"],0]]],
         ["Time is a treasure that we cannot buy back. Successful people plan their day and avoid wasting hours on unimportant things. Managing time well leads to success and reduces stress.",
@@ -271,7 +271,7 @@ const DATA = {
         ["الوَطَنُ هُوَ الأَرْضُ الَّتِي نَعِيشُ عَلَيْهَا وَنَنْتَمِي إِلَيْهَا، وَحُبُّهُ وَاجِبٌ. وَالمُحَافَظَةُ عَلَى مُقَدَّرَاتِهِ وَأَمْنِهِ مَسْؤُولِيَّةُ كُلِّ مُوَاطِنٍ، وَبِالعِلْمِ وَالعَمَلِ نَبْنِي وَطَنًا قَوِيًّا.",
           [["ما الوطن؟",["الأرض التي نعيش عليها وننتمي إليها","مكان بعيد","سوق"],0],["على من مسؤولية المحافظة عليه؟",["كل مواطن","الحكومة فقط","الكبار فقط"],0],["بماذا نبني وطنًا قويًّا؟",["بالعلم والعمل","بالكسل","بالانتظار"],0]]],
         ["الصَّدَاقَةُ عَلَاقَةٌ نَبِيلَةٌ تَقُومُ عَلَى الثِّقَةِ وَالوَفَاءِ. الصَّدِيقُ الحَقِيقِيُّ يَقِفُ مَعَكَ فِي الشِّدَّةِ قَبْلَ الرَّخَاءِ وَيَنْصَحُكَ بِصِدْقٍ، فَاخْتَرْ أَصْدِقَاءَكَ بِحِكْمَةٍ.",
-          [["على ماذا تقوم الصداقة؟",["الثقة والوفاء","المصلحة","الخوف"],0],["متى يقف الصديق الحقيقي معك؟",["في الشدة قبل الرخاء","في الرخاء فقط","أبدًا"],0],["كيف تختار أصدقاءك؟",["بحكمة","بعشوائية","بالمظهر"],0]]]
+          [["على ماذا تقوم الصداقة؟",["الثقة والوفاء","المصلحة","الخوف"],0],["متى يقف الصديق الحقيقي معك؟",["في الشدة قبل الرخاء","في الرخاء فقط","قريبا"],0],["كيف تختار أصدقاءك؟",["بحكمة","بعشوائية","بالمظهر"],0]]]
       ] }
   },
   /* ═══════ فهد — ثالث ثانوي (تهيئة STEP) ═══════
@@ -474,13 +474,13 @@ const DATA = {
         ["Climate change is one of the biggest challenges of our time. Rising temperatures cause ice to melt and sea levels to rise. Scientists urge people to reduce waste and use clean energy to protect the planet for future generations.",
           [["What is a big challenge of our time?",["climate change","traffic","noise"],0],["What do rising temperatures cause?",["ice to melt and seas to rise","more rain only","colder winters"],0],["What do scientists urge?",["reduce waste and use clean energy","use more oil","do nothing"],0]]],
         ["Reading is one of the most valuable habits a person can build. It expands vocabulary, improves focus, and opens the mind to new ideas. Studies show that people who read regularly tend to think more critically and communicate more clearly.",
-          [["What kind of habit is reading?",["valuable","harmful","useless"],0],["What does reading improve?",["focus and vocabulary","only speed","nothing"],0],["What do regular readers tend to do?",["think critically","forget quickly","read slower"],0]]],
+          [["What kind of habit is reading?",["valuable","harmful","useless"],0],["What does reading improve?",["focus and vocabulary","only speed","noise"],0],["What do regular readers tend to do?",["think critically","forget quickly","read slower"],0]]],
         ["Renewable energy comes from natural sources such as the sun and the wind. Unlike oil and gas, these sources do not run out and cause less pollution. Many countries are now investing in solar and wind power to protect the environment.",
           [["Where does renewable energy come from?",["natural sources like sun and wind","oil and gas","factories"],0],["What is an advantage of renewable energy?",["it does not run out and pollutes less","it is dirty","it is limited"],0],["What are many countries investing in?",["solar and wind power","more oil","coal"],0]]],
         ["Teamwork is a valuable skill in almost every field. When people combine their strengths and share ideas, they achieve more than they could alone. Good communication and respect are the keys to successful teamwork.",
-          [["What kind of skill is teamwork?",["valuable","useless","harmful"],0],["What happens when people combine their strengths?",["they achieve more than alone","they fail","nothing"],0],["What are the keys to successful teamwork?",["communication and respect","silence","competition"],0]]],
+          [["What kind of skill is teamwork?",["valuable","useless","harmful"],0],["What happens when people combine their strengths?",["they achieve more than alone","they fail","noise"],0],["What are the keys to successful teamwork?",["communication and respect","silence","competition"],0]]],
         ["Sleep plays a vital role in our health. During sleep, the body repairs itself and the brain stores new information. Experts advise teenagers to sleep at least eight hours to stay focused and healthy.",
-          [["What role does sleep play?",["a vital role in health","no role","a harmful role"],0],["What happens during sleep?",["the body repairs and the brain stores information","nothing","we lose memory"],0],["How many hours should teenagers sleep?",["at least eight","three","twelve"],0]]],
+          [["What role does sleep play?",["a vital role in health","no role","a harmful role"],0],["What happens during sleep?",["the body repairs and the brain stores information","noise","we lose memory"],0],["How many hours should teenagers sleep?",["at least eight","three","twelve"],0]]],
         ["Volunteering benefits both the individual and society. It develops a sense of responsibility, builds new skills, and helps those in need. People who volunteer often feel happier and more connected to their community.",
           [["Who does volunteering benefit?",["both the individual and society","only the individual","no one"],0],["What does volunteering develop?",["a sense of responsibility","selfishness","laziness"],0],["How do volunteers often feel?",["happier and more connected","lonely","tired only"],0]]],
         ["Critical thinking is the ability to analyze information carefully before accepting it. In a world full of news and social media, this skill helps us tell facts from opinions and avoid being misled. Schools should encourage students to question and think deeply.",
@@ -495,7 +495,7 @@ const DATA = {
         ["إِنَّ إِدَارَةَ الوَقْتِ مَهَارَةٌ أَسَاسِيَّةٌ لِلنَّجَاحِ، فَمَنْ يُنَظِّمُ يَوْمَهُ وَيُحَدِّدُ أَوْلَوِيَّاتِهِ يُنْجِزُ أَكْثَرَ بِجُهْدٍ أَقَلَّ. أَمَّا التَّسْوِيفُ وَتَأْجِيلُ الأَعْمَالِ فَيُؤَدِّيَانِ إِلَى تَرَاكُمِهَا وَالشُّعُورِ بِالضَّغْطِ.",
           [["ما المهارة الأساسية للنجاح؟",["إدارة الوقت","كثرة الكلام","السهر"],0],["ماذا يحقق من ينظّم يومه؟",["ينجز أكثر بجهد أقل","يتعب أكثر","لا شيء يُذكر"],0],["إلامَ يؤدّي التسويف؟",["تراكم الأعمال والضغط","الراحة","النجاح"],0]]],
         ["العِلْمُ هُوَ السَّبِيلُ إِلَى تَقَدُّمِ الأُمَمِ وَرُقِيِّهَا، فَبِهِ تُبْنَى الحَضَارَاتُ وَتُحَلُّ المُشْكِلَاتُ. وَلَا تَقْتَصِرُ قِيمَةُ العِلْمِ عَلَى جَمْعِ المَعْلُومَاتِ، بَلْ فِي تَطْبِيقِهَا وَتَوْظِيفِهَا لِخِدْمَةِ الإِنْسَانِ وَالمُجْتَمَعِ.",
-          [["ما سبيل تقدّم الأمم؟",["العلم","المال فقط","الحظُّ وحده"],0],["بماذا تُبنى الحضارات؟",["بالعلم","بالكسل","بالصدفة"],0],["أين تكمن قيمة العلم؟",["في تطبيقه وتوظيفه","في جمعه فقط","في إخفائه"],0]]],
+          [["ما سبيل تقدّم الأمم؟",["العلم","المال فقط","الحظُّ العابر"],0],["بماذا تُبنى الحضارات؟",["بالعلم","بالكسل","بالصدفة"],0],["أين تكمن قيمة العلم؟",["في تطبيقه وتوظيفه","في جمعه فقط","في إخفائه"],0]]],
         ["يُعَدُّ العَمَلُ التَّطَوُّعِيُّ مَظْهَرًا مِنْ مَظَاهِرِ رُقِيِّ المُجْتَمَعَاتِ، إِذْ يَبْذُلُ فِيهِ الفَرْدُ جُهْدَهُ وَوَقْتَهُ دُونَ مُقَابِلٍ مَادِّيٍّ. وَهُوَ يُنَمِّي رُوحَ التَّعَاوُنِ وَالمَسْؤُولِيَّةِ، وَيَعُودُ بِالنَّفْعِ عَلَى الفَرْدِ وَالمُجْتَمَعِ مَعًا.",
           [["ما التطوع؟",["بذل الجهد والوقت دون مقابل","عمل بأجر","تسلية"],0],["ماذا يُنمّي التطوع؟",["روح التعاون والمسؤولية","الأنانية","الكسل"],0],["على من يعود نفعه؟",["الفرد والمجتمع معًا","الفرد فقط","لا أحد"],0]]],
         ["تُعَدُّ القِرَاءَةُ نَافِذَةً يُطِلُّ مِنْهَا الإِنْسَانُ عَلَى ثَقَافَاتِ العَالَمِ وَتَجَارِبِهِ، وَهِيَ تُنَمِّي التَّفْكِيرَ النَّاقِدَ وَتُثْرِي اللُّغَةَ. وَالأُمَمُ الَّتِي تَقْرَأُ هِيَ الأُمَمُ الَّتِي تَتَقَدَّمُ وَتُبْدِعُ.",
@@ -503,7 +503,7 @@ const DATA = {
         ["الأَخْلَاقُ الفَاضِلَةُ هِيَ أَسَاسُ بِنَاءِ الإِنْسَانِ السَّوِيِّ، فَبِالصِّدْقِ وَالأَمَانَةِ وَالاحْتِرَامِ تَسْتَقِيمُ العَلَاقَاتُ بَيْنَ النَّاسِ. وَقَدْ قِيلَ: إِنَّمَا الأُمَمُ الأَخْلَاقُ مَا بَقِيَتْ، فَإِنْ هُمُ ذَهَبَتْ أَخْلَاقُهُمْ ذَهَبُوا.",
           [["ما أساس بناء الإنسان السوي؟",["الأخلاق الفاضلة","المال","القوة"],0],["بماذا تستقيم العلاقات؟",["الصدق والأمانة والاحترام","الكذب","الأنانية"],0],["على ماذا يدلّ البيت؟",["بقاء الأمم ببقاء أخلاقها","أهمية المال","قوة الجيوش"],0]]],
         ["الطُّمُوحُ قُوَّةٌ دَافِعَةٌ تَدْفَعُ الإِنْسَانَ إِلَى تَحْقِيقِ أَهْدَافِهِ وَتَجَاوُزِ الصِّعَابِ. لَكِنَّ الطُّمُوحَ وَحْدَهُ لَا يَكْفِي، بَلْ يَحْتَاجُ إِلَى تَخْطِيطٍ وَعَمَلٍ دَؤُوبٍ وَصَبْرٍ، فَالنَّجَاحُ ثَمَرَةُ الجَهْدِ لَا الأَمَانِيِّ.",
-          [["ما الطموح؟",["قوة دافعة لتحقيق الأهداف","حلم بلا فائدة","كسل"],0],["هل يكفي الطموح وحده؟",["لا، يحتاج تخطيطًا وعملًا","نعم يكفي","لا حاجة له"],0],["النجاح ثمرة ماذا؟",["الجهد","الأماني","الحظُّ وحده"],0]]]
+          [["ما الطموح؟",["قوة دافعة لتحقيق الأهداف","حلم بلا فائدة","كسل"],0],["هل يكفي الطموح وحده؟",["لا، يحتاج تخطيطًا وعملًا","نعم يكفي","لا حاجة له"],0],["النجاح ثمرة ماذا؟",["الجهد","الأماني","الحظُّ العابر"],0]]]
       ] }
   }
 };

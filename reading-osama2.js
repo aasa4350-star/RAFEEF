@@ -40,7 +40,7 @@
  [["Where do the workers let the seawater run?",["into wide, shallow ponds","into the deep wells","into glass bottles"],0],
   ["What happens to the water in the sun?",["it turns into vapour and rises","it becomes ice in the pond","it turns red"],0],
   ["What do the workers use to gather the salt?",["wooden rakes","large spoons","their hands only"],0],
-  ["Why does the salt stay in the pond?",["it cannot rise into the air with the vapour","the gate of the pond is closed all day","the workers bury it"],0]]],
+  ["Why does the salt stay in the pond?",["it cannot rise into the air with the vapour","the gate of the pond is closed each morning","the workers bury it"],0]]],
 
 ["When you cut an onion your eyes begin to sting and fill with tears. The onion is not trying to hurt you. Inside its layers there are tiny containers holding a sharp substance, and the knife breaks them open. The substance mixes with the air, reaches your eyes and stings them, so your eyes make tears to wash it away. Cooks who cut many onions keep them in cold water first, because the cold slows the substance down and far fewer tears come.",
  [["What does the knife break open?",["tiny containers inside the onion","the roots","the skin of your hand"],0],
@@ -50,7 +50,7 @@
 
 ["A kite is only paper and sticks, yet it can stay in the sky for an hour. The secret is the angle. The child holds the string and runs, so the wind strikes the lower face of the kite and pushes it up and back. The string pulls it forward at the same time, and between the two forces the kite climbs. If the wind stops, there is nothing left to push, and the kite comes down at once. A long tail keeps it steady and stops it spinning.",
  [["What is a kite made of in this passage?",["paper and sticks","metal and glass","cloth and stone"],0],
-  ["Which part of the kite does the wind strike?",["the lower face","the string","the tail only"],0],
+  ["Which part of the kite does the wind strike?",["the lower face","the string","the long tail"],0],
   ["What happens when the wind stops?",["the kite comes down at once","the kite climbs higher than before","the string breaks"],0],
   ["What is the tail for?",["to keep the kite steady","to make it much heavier","to colour it"],0]]],
 
@@ -64,7 +64,7 @@
  [["Why can water alone not wash off oil?",["oil and water refuse to mix","water is too cold for the oil","oil is too heavy"],0],
   ["How many different ends does each shape in soap have?",["two","one","four"],0],
   ["What does the oily end do?",["buries itself in the dirt","faces outwards","pushes the cold water away"],0],
-  ["What carries the ball of dirt away?",["the rinsing water","the soap only","the cloth"],0]]],
+  ["What carries the ball of dirt away?",["the rinsing water","the dry soap","the cloth"],0]]],
 
 ["If you look at the flat end of a cut log you will see rings, one inside another. Each ring is one year of the tree's life. In a year with plenty of rain the tree grows quickly and the ring is wide; in a dry year it grows slowly and the ring is narrow. So a person who counts the rings knows the age of the tree, and a person who measures them can tell which years were rainy long before anybody wrote the weather down.",
  [["What will you see on the flat end of a cut log?",["rings, one inside another","leaves and small branches","roots"],0],
@@ -81,14 +81,14 @@
 ["The first postage stamp was printed in England in 1840. Before that day the person who received a letter had to pay for it, and many poor people refused the letter at the door because they had no coins. A teacher named Rowland Hill argued that the sender should pay instead, and that one small price should cover any distance. He was right. Letters became cheap, people wrote far more of them, and within ten years other countries were printing stamps of their own.",
  [["In which year was the first postage stamp printed?",["1840","1740","1940"],0],
   ["Who had to pay for a letter before that?",["the person who received it","the postman who carried it","the government"],0],
-  ["What did Rowland Hill argue?",["that the sender should pay one small price","that letters should be free for all the people","that letters should cost more"],0],
-  ["What happened after the change?",["people wrote far more letters","people stopped writing letters completely","stamps disappeared"],0]]],
+  ["What did Rowland Hill argue?",["that the sender should pay one small price","that letters should be free for the poor people","that letters should cost more"],0],
+  ["What happened after the change?",["people wrote far more letters","people stopped writing letters again","stamps disappeared"],0]]],
 
 ["The wind rose while the family was out, and nobody had closed the back window. When they returned in the evening, a thin layer of sand lay over the table, the chairs and the floor, and even inside the cups in the cupboard. Omar was angry at first, but his mother laughed and handed him a cloth. They worked together for an hour, shaking the curtains outside and wiping every shelf. After that evening Omar checked the windows himself before any journey.",
  [["What had nobody closed?",["the back window","the front door","the cupboard"],0],
-  ["Where did the sand reach?",["even inside the cups in the cupboard","only the garden that lies behind the house","only the roof"],0],
+  ["Where did the sand reach?",["even inside the cups in the cupboard","the small garden that lies behind the house","the flat roof"],0],
   ["What did Omar's mother hand him?",["a cloth","a broom","a cup of tea"],0],
-  ["What did Omar learn from that evening?",["to check the windows before a journey","to stay at home","to keep every window open in the house"],0]]],
+  ["What did Omar learn from that evening?",["to check the windows before a journey","to stay at home","to keep one window open in the house"],0]]],
 
 ["Yazeed found a wallet beside the bakery with money inside it and a card showing a name. He could have kept it and nobody would have known. Instead he took it to the shopkeeper, who telephoned the number on the card. An hour later a worried man arrived; the money was his wages for the whole month. He offered Yazeed a reward, but Yazeed shook his head and went home. He told nobody at school, yet he walked all week feeling taller.",
  [["Where did Yazeed find the wallet?",["beside the bakery","inside the school","on the bus"],0],
@@ -100,7 +100,7 @@
  [["When did the aunt write her letter?",["in March","in June","in January"],0],
   ["Why was the letter late?",["it was carried to the wrong town","it was lost out in the sea","it was posted too late"],0],
   ["What had the baby begun to do?",["crawl","walk","speak"],0],
-  ["Why does the mother keep the letter?",["she values it more than a quick message","it contains money","it is the only letter she still has"],0]]],
+  ["Why does the mother keep the letter?",["she values it more than a quick message","it contains money","it is the last letter she still has"],0]]],
 
 ["The shepherd counted his sheep every evening before closing the pen. One evening he counted thirty-nine, and he knew there should be forty. He did not wait until morning. He took his stick and walked back along the path he had used that day, calling as he went, until he heard a thin cry from a dry channel below the track. The lamb had slipped and could not climb out. He lifted it, carried it on his shoulders and reached the pen after dark.",
  [["How many sheep did the shepherd count that evening?",["thirty-nine","forty","thirty"],0],
@@ -124,7 +124,7 @@
  [["What is a compass?",["a small magnet that is free to turn","a kind of clock that travellers carry with them","a map"],0],
   ["Why does the needle settle towards the north?",["the earth behaves like an enormous magnet","the north is colder","the needle is heavier at one end"],0],
   ["What must the needle be kept away from?",["iron and electric wires","water and wet weather","sunlight"],0],
-  ["What is the warning in this passage?",["a disturbed needle can send a traveller the wrong way","compasses are useless","travellers should not use compasses on any journey at all"],0]]],
+  ["What is the warning in this passage?",["a disturbed needle can send a traveller the wrong way","compasses are useless","travellers should not use compasses on a long desert journey"],0]]],
 
 ["The clock above the school gate had been silent for two years. Faisal asked the caretaker whether he could look inside it, and after some argument he was allowed, on condition that he touched nothing without asking. He found a small gear thick with dust and a spring that had come loose from its hook. He cleaned the gear with an old brush, lifted the spring back with a pair of pliers, and the hands began to move. The whole school heard the hour strike at noon.",
  [["How long had the clock been silent?",["two years","two weeks","ten years"],0],
@@ -134,7 +134,7 @@
 
 ["The moon does not make its own light; it only returns the light of the sun. As it travels around the earth we see different amounts of its bright side, and that is why its shape appears to change. At the beginning of the month we see a thin curve. A week later we see half, then almost all of it, and then the shape shrinks again in the same order until the moon is gone from the sky for a night or two.",
  [["Where does the moon's light come from?",["the sun","the earth","the stars"],0],
-  ["Why does the moon's shape appear to change?",["we see different amounts of its bright side","it really grows and shrinks every single month","clouds cover part of it"],0],
+  ["Why does the moon's shape appear to change?",["we see different amounts of its bright side","it really grows and shrinks once each month","clouds cover part of it"],0],
   ["What do we see at the beginning of the month?",["a thin curve","a full circle","half of it"],0],
   ["What happens at the end of the cycle?",["the shape shrinks until the moon is gone for a night or two","the moon turns red and then stays red for a night or two","the moon stops moving"],0]]],
 
@@ -150,7 +150,7 @@
 
 ["كان الناس قديما يعرفون الوقت من الظل. يغرسون عودا في الأرض المستوية، فإذا طلعت الشمس من المشرق امتد ظل العود طويلا نحو المغرب، ثم أخذ يقصر كلما ارتفعت الشمس، حتى يبلغ أقصر طوله عند منتصف النهار. ثم يعود فيطول في الجهة الأخرى حتى الغروب. وبهذا العود وحده كانوا يقسمون نهارهم ويعرفون مواقيت صلاتهم وأعمالهم، ولم يكن عندهم غيره.",
  [["ماذا كانوا يغرسون في الأرض؟",["عودا","حجرا","شجرة"],0],
-  ["متى يكون الظل أقصر ما يكون؟",["عند منتصف النهار","عند الطلوع فقط","عند الغروب"],0],
+  ["متى يكون الظل أقصر ما يكون؟",["عند منتصف النهار","عند الطلوع الباكر","عند الغروب"],0],
   ["نحو أي جهة يمتد الظل عند طلوع الشمس؟",["نحو المغرب","نحو المشرق","نحو الشمال"],0],
   ["ما الفكرة الرئيسة في القطعة؟",["معرفة الوقت من الظل","زراعة الأشجار في الحديقة","قياس الأرض"],0]]],
 
@@ -175,7 +175,7 @@
 ["لا تمطر الصحراء كثيرا، ولكنها إذا أمطرت جرى الماء سريعا. فالأرض صلبة لا تشرب الماء، فينحدر من السفوح إلى الأودية ويجتمع، ويصير سيلا يحمل الحجارة والشجر. ولذلك يحذر الناس من النزول في بطن الوادي وإن كانت سماؤهم صافية، فالمطر قد يقع على جبل بعيد ويصلهم ماؤه بعد ساعة وهم لا يشعرون.",
  [["لماذا يجري الماء سريعا في الصحراء؟",["لأن الأرض صلبة لا تشرب الماء","لأن المطر غزير في ذلك اليوم","لأن الوادي ضيق"],0],
   ["أين يجتمع الماء؟",["في الأودية","على الجبال","في الرمل"],0],
-  ["مم يحذر الناس؟",["من النزول في بطن الوادي","من المشي ليلا","من شرب ماء السيل كله"],0],
+  ["مم يحذر الناس؟",["من النزول في بطن الوادي","من المشي ليلا","من شرب ماء السيل العكر"],0],
   ["لماذا يأتي السيل والسماء صافية؟",["لأن المطر وقع على جبل بعيد","لأن الماء جاء من البحر القريب","لأن الأرض تخرج ماء"],0]]],
 
 ["الجمل مهيأ للعطش تهيئة عجيبة. في سنامه شحم مخزون يتحول إلى طاقة عند الحاجة، وليس فيه ماء كما يظن بعضهم. وفي دمه كريات تحتمل أن يقل الماء ثم تعود كما كانت إذا شرب. وهو يشرب في المرة الواحدة ما يملأ عشرات اللترات في دقائق، ثم يمضي أياما في القيظ لا يطلب ماء.",
@@ -187,11 +187,11 @@
 ["قبل الكهرباء كان المصباح يعمل بالزيت. فيه فتيل من قطن مغموس في زيت، وطرفه خارج يشتعل. والزيت يصعد في الفتيل شيئا فشيئا كما يصعد الماء في طرف المنديل، فيحترق الطرف ولا يحترق الفتيل كله. وكان أهل البيت يقصون رأس الفتيل المحترق كل ليلة بمقص صغير معلق إلى جانبه، فإن أهملوه كثر الدخان واسود زجاج المصباح وضعف ضوءه حتى لا يكاد يقرأ عليه أحد.",
  [["مم يصنع الفتيل؟",["من قطن","من ورق","من خشب"],0],
   ["كيف يصل الزيت إلى طرف الفتيل؟",["يصعد فيه شيئا فشيئا","يسكب عليه من فوق","يدفعه الهواء"],0],
-  ["ماذا كانوا يفعلون كل ليلة؟",["يقصون رأس الفتيل المحترق","يغيرون الزيت كله مرة","يغسلون الفتيل"],0],
-  ["ماذا يحدث إذا أهملوا ذلك؟",["يكثر الدخان ويسود الزجاج","ينطفئ المصباح فورا تماما","يزداد الضوء"],0]]],
+  ["ماذا كانوا يفعلون كل ليلة؟",["يقصون رأس الفتيل المحترق","يغيرون الزيت مرة أخرى","يغسلون الفتيل"],0],
+  ["ماذا يحدث إذا أهملوا ذلك؟",["يكثر الدخان ويسود الزجاج","ينطفئ المصباح فورا بنفسه","يزداد الضوء"],0]]],
 
 ["كان جدي يعرف أسماء النجوم ومواضعها. يخرج بنا في الليل ويقول: هذا الثريا، وهذه بنات نعش، وذاك الجدي لا يكاد يبرح مكانه فاجعله شمالك تعرف جهاتك كلها. وكان يعرف أوقات الزرع والحصاد بطلوع نجم وغروب آخر. وكان يقول: من حفظ السماء لم يضل في أرض. وأنا اليوم أنظر في الهاتف لأعرف الجهة، وأذكر أنه كان يعرفها ورأسه مرفوع إلى ما فوقه لا إلى ما في يده.",
- [["ماذا كان الجد يعرف؟",["أسماء النجوم ومواضعها","أسماء القرى كلها","أسماء الطيور"],0],
+ [["ماذا كان الجد يعرف؟",["أسماء النجوم ومواضعها","أسماء القرى المجاورة","أسماء الطيور"],0],
   ["أي نجم لا يكاد يبرح مكانه؟",["الجدي","الثريا","بنات نعش"],0],
   ["بأي شيء كان يعرف أوقات الزرع؟",["بطلوع نجم وغروب آخر","بالتقويم","بسؤال الناس في السوق"],0],
   ["ماذا أراد الكاتب أن يقول في آخر القطعة؟",["أن علم جده كان في نظره لا في أداة","أن الهاتف أدق من نظر الجد في كل شيء","أن النجوم تغيرت"],0]]],
@@ -199,7 +199,7 @@
 ["يصنع الورق من الخشب. يقطع الخشب صغارا ثم يطحن ويخلط بالماء حتى يصير عجينة رخوة. وتفرد العجينة على شبكة دقيقة ينزل منها الماء ويبقى عليها نسيج رقيق من الألياف. ثم يمر هذا النسيج بين أسطوانات ساخنة تضغطه وتجففه، فيخرج ورقا أملس يلف في بكرات عظام تكفي الواحدة منها مطبعة يوما كاملا.",
  [["مم يصنع الورق؟",["من الخشب","من القطن فقط","من الرمل"],0],
   ["بم يخلط الخشب بعد طحنه؟",["بالماء الجاري","بالزيت الحار","بالملح"],0],
-  ["ماذا يبقى على الشبكة؟",["نسيج رقيق من الألياف","الماء","قطع الخشب الصغيرة وحدها"],0],
+  ["ماذا يبقى على الشبكة؟",["نسيج رقيق من الألياف","الماء","قطع الخشب الصغيرة اليابسة"],0],
   ["ما الذي تفعله الأسطوانات الساخنة؟",["تضغط النسيج وتجففه","تقطعه إلى ورق","تلونه"],0]]],
 
 ["بعد الجداد يحتاج التمر إلى حفظ. فيفرز أولا: ما كان سليما حفظ، وما كان مصابا عزل حتى لا يفسد ما حوله. ثم يكنز في أوعية تضغط فيها الثمرة على الثمرة حتى يخرج الهواء، فإن الهواء يعين على الفساد. ويوضع في موضع بارد مظلم. والتمر المكنوز على هذا الوجه يبقى سنة وطعمه طيب.",
@@ -209,21 +209,21 @@
   ["كم يبقى التمر المكنوز؟",["سنة","شهرا","أسبوعا"],0]]],
 
 ["كانت المراكب تسير قديما قرب الساحل لا تبعد عنه، لأن الربان يعرف طريقه بعلامات اليابسة. فلما عرفت البوصلة تغير الأمر: صار يعرف جهته في وسط البحر وإن غابت الأرض عن عينه وغطى الغيم نجومه. وبها فتحت طرق في البحر لم تكن تسلك من قبل، وصار الربان يحسب سفره بالأيام والجهات لا بالعلامات التي يحفظها عن ظهر قلب، فبعدت المراكب عن الساحل وطالت أسفارها.",
- [["كيف كان الربان يعرف طريقه قبل البوصلة؟",["بعلامات اليابسة","بالنجوم فقط","بالرياح"],0],
+ [["كيف كان الربان يعرف طريقه قبل البوصلة؟",["بعلامات اليابسة","بالنجوم الساطعة","بالرياح"],0],
   ["ماذا صار يعرف بعد البوصلة؟",["جهته في وسط البحر","عمق الماء تحت المركب","أسماء الموانئ"],0],
   ["في أي حال تنفعه البوصلة ولا تنفعه النجوم؟",["إذا غطى الغيم السماء","إذا هبت الريح الشديدة","إذا طال السفر"],0],
-  ["ما الذي ترتب على معرفتها؟",["فتحت طرق لم تكن تسلك","قلت المراكب في البحار كلها","قصر البحر"],0]]],
+  ["ما الذي ترتب على معرفتها؟",["فتحت طرق لم تكن تسلك","قلت المراكب في البحار البعيدة","قصر البحر"],0]]],
 
 ["طاحونة الهواء آلة قديمة تحول الريح عملا. لها أذرع عريضة إذا دفعتها الريح دارت، ويدور معها عمود في وسطها، والعمود يدير حجرا ثقيلا على حجر فيطحن القمح بينهما. وفي البلاد التي تكثر فيها الرياح كانت الطواحين تصف على التلال حيث الريح أقوى، وتقف عن العمل في اليوم الساكن مهما كان القمح كثيرا.",
  [["ماذا يدير أذرع الطاحونة؟",["الريح الشديدة","الماء الجاري","الدواب وحدها"],0],
-  ["ما الذي يدور مع الأذرع؟",["عمود في وسطها","الحجر الأسفل وحده","السطح كله"],0],
+  ["ما الذي يدور مع الأذرع؟",["عمود في وسطها","الحجر الأسفل الثقيل","السطح الخشبي"],0],
   ["أين كانت تصف الطواحين؟",["على التلال","في بطون الأودية","قرب البحر"],0],
   ["لماذا تقف عن العمل في اليوم الساكن؟",["لأن عملها كله من الريح","لأن القمح ينفد من عندهم","لأن العمال يستريحون"],0]]],
 
 ["في قرية النمل عمل مقسوم. فطائفة تحفر وتوسع الغرف، وطائفة تحمل الطعام من بعيد على طريق واحد لا تحيد عنه، وطائفة تقف على الباب فلا تدخل غريبا، وواحدة كبيرة لا تخرج أصلا إنما تبيض. وإذا وجدت نملة طعاما كثيرا رجعت ومسحت الأرض بأثر يتبعه من خلفها، فترى الصف الطويل يمضي ويرجع.",
  [["ماذا تفعل الطائفة التي تقف على الباب؟",["تمنع الغريب من الدخول","تحمل الطعام إلى الداخل","تحفر الغرف"],0],
-  ["ما عمل النملة الكبيرة؟",["تبيض ولا تخرج","تحرس الباب وحدها","تقود الصف"],0],
-  ["ماذا تفعل النملة إذا وجدت طعاما كثيرا؟",["ترجع وتمسح الأرض بأثر","تأكله وحدها في مكانها","تنادي بصوتها"],0],
+  ["ما عمل النملة الكبيرة؟",["تبيض ولا تخرج","تحرس الباب ليلا","تقود الصف"],0],
+  ["ماذا تفعل النملة إذا وجدت طعاما كثيرا؟",["ترجع وتمسح الأرض بأثر","تأكله هناك في مكانها","تنادي بصوتها"],0],
   ["ما الفكرة الرئيسة؟",["أن عمل النمل مقسوم","أن النمل كثير العدد","أن النمل يحب الحلو"],0]]],
 
 ["كتب سعد رسالة إلى جده في القرية، وكان يستطيع أن يتصل به في لحظة. ولكنه أراد شيئا يبقى. كتبها بخط بطيء، وذكر فيها درجاته وما تعلمه في الحساب، وطوى الورقة ووضع عليها طابعا. ولما ذهب إليه في الإجازة وجد الرسالة في جيب ثوب الجد لا في درج، وقد قرأها على كل من زاره.",
@@ -254,18 +254,18 @@
  [["مم تتكون الساعة الرملية؟",["إناءين بينهما عنق ضيق","قرص وعقارب من حديد","حبل وحجر"],0],
   ["متى يعلم أن المدة انقضت؟",["إذا فرغ الإناء الأعلى","إذا امتلأ الجزء الأعلى","إذا وقف الرمل"],0],
   ["ماذا تخبرك به؟",["كم مضى منذ قلبتها","الساعة التي أنت فيها","اليوم من الشهر"],0],
-  ["أين كانت تستعمل؟",["في السفن والبيوت","في المساجد وحدها","في الأسواق"],0]]],
+  ["أين كانت تستعمل؟",["في السفن والبيوت","في المساجد القديمة","في الأسواق"],0]]],
 
 ["جاء رجل إلى الحداد ومعه قفل قديم ضاع مفتاحه. فنظر الحداد في فتحة القفل بمسمار رفيع، وأخذ قطعة حديد وبردها قليلا قليلا، يدخلها ويخرجها ويقيس أين تعلق، حتى دارت في يده ففتح. قال الرجل: كم أعطيك؟ قال: أجر البرد يسير، وإنما الأجر على معرفة الموضع الذي يبرد. فدفع الرجل وهو راض.",
  [["ماذا كان مع الرجل؟",["قفل قديم ضاع مفتاحه","مفتاح مكسور بلا قفل","باب ثقيل"],0],
-  ["بم نظر الحداد في فتحة القفل؟",["بمسمار رفيع","بعينه فقط","بضوء"],0],
+  ["بم نظر الحداد في فتحة القفل؟",["بمسمار رفيع","بعينه المجردة","بضوء"],0],
   ["كيف صنع المفتاح؟",["برد قطعة حديد قليلا قليلا ويقيس","صبه في قالب من حديد ساخن","اشتراه جاهزا"],0],
   ["على أي شيء قال الحداد إن الأجر؟",["على معرفة الموضع الذي يبرد","على طول الوقت الذي قضاه","على ثمن الحديد"],0]]],
 
 ["كان الحساب أصعب ما يواجه بدرا. ينظر في المسألة فتختلط عليه الأرقام فيتركها. فقال له معلمه: لا تنظر إلى المسألة كلها، اقرأ سطرا واكتب ما فهمت منه ثم اقرأ الذي بعده. ففعل، فإذا المسألة تنحل سطرا سطرا. ولم يصر بدر أول الفصل في ذلك العام، ولكنه صار لا يترك ورقة بيضاء، وهذا عنده أكثر.",
  [["ما أصعب ما كان يواجه بدرا؟",["الحساب","قراءة الكتب","الإملاء"],0],
   ["ماذا كان يفعل إذا اختلطت عليه الأرقام؟",["يترك المسألة","يسأل أباه","يعيد القراءة"],0],
-  ["بم نصحه معلمه؟",["أن يقرأ سطرا ويكتب ما فهم منه","أن يحفظ القواعد كلها قبل أن يكتب","أن يكتب بسرعة"],0],
+  ["بم نصحه معلمه؟",["أن يقرأ سطرا ويكتب ما فهم منه","أن يحفظ القواعد النحوية قبل أن يكتب","أن يكتب بسرعة"],0],
   ["ما الذي تغير عند بدر؟",["صار لا يترك ورقة بيضاء","صار أول الفصل في الدرجات","صار يحب الحساب"],0]]]
 
   ];

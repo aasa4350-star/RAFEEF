@@ -57,7 +57,7 @@
  [["When does the cat come?",["every evening at the same time","every morning","once a week in the evening"],0],
   ["Where do they put the food?",["beside the wall","inside the house","on the roof"],0],
   ["What did the cat bring last month?",["a small kitten","another cat","a bird from the garden"],0],
-  ["How is the kitten different from the cat?",["it is not afraid of people","it is grey","it drinks no water at all"],0]]],
+  ["How is the kitten different from the cat?",["it is not afraid of people","it is grey","it drinks no water or milk"],0]]],
 
 ["We had planned to go to the park, but the rain started at nine and did not stop. My brother was angry and sat by the window for an hour. Then my mother brought out a box of old photographs and asked us to put them in order by year. We finished at four. It was the best Friday we had spent at home.",
  [["Where had the family planned to go?",["to the park","to the market","to the blue sea"],0],
@@ -67,9 +67,9 @@
 
 ["Our teacher asked us to watch the ants for one week. I put three grains of sugar near the garden wall. For a day nothing happened. Then one ant found them, touched them, and went back. Twenty minutes later there was a line of ants on the same path. I did not see them speak, but the first ant had told the others.",
  [["What did the writer put near the wall?",["three grains of sugar","a piece of bread","a cup of water"],0],
-  ["What did the first ant do after touching the sugar?",["went straight back","ate it all","stayed there"],0],
+  ["What did the first ant do after touching the sugar?",["went straight back","ate the sugar","stayed there"],0],
   ["What appeared twenty minutes later?",["a line of ants on the same path","a bird that came for the same food","more sugar"],0],
-  ["What does the story suggest about ants?",["they can tell each other where food is","they cannot find any food without our help","they work alone"],0]]],
+  ["What does the story suggest about ants?",["they can tell each other where food is","they cannot find their food without our help","they work alone"],0]]],
 
 ["Our school bus takes forty minutes, although the school is only ten minutes away by car. The reason is the route: the driver collects children from eleven streets and stops at every corner. I used to think the ride was wasted time. Now I read on the bus, and I have finished four books this term.",
  [["How long does the bus take?",["forty minutes","ten minutes","two hours"],0],
@@ -93,12 +93,12 @@
  [["What did the uncle give the writer?",["a small plant in a clay pot","a bag of seeds for the garden","a watering can"],0],
   ["What was his one sentence about?",["giving a plant too much water","putting it out in the sun","changing the pot"],0],
   ["How often did the writer water it?",["once a week in the evening","every day","twice a day in the morning"],0],
-  ["What happened after a month?",["two new leaves opened","the whole plant died","it grew flowers"],0]]],
+  ["What happened after a month?",["two new leaves opened","the small plant died","it grew flowers"],0]]],
 
 ["In the first week of winter my mother brings a heavy box down from the cupboard. Inside it are the thick clothes: coats, long socks and two hats. The summer clothes go into the box and up it goes again. My sister complains every year that her coat has become small. My mother says the coat did not change; my sister did.",
  [["When does the mother bring down the box?",["in the first week of winter","in the middle of the summer","every month"],0],
-  ["What is inside the box?",["thick clothes","books","shoes only"],0],
-  ["What goes into the box afterwards?",["the summer clothes","nothing","the winter hats"],0],
+  ["What is inside the box?",["thick clothes","books","old shoes"],0],
+  ["What goes into the box afterwards?",["the summer clothes","noise","the winter hats"],0],
   ["Why has the sister's coat become small?",["because she has grown","because it was washed","because it is old"],0]]],
 
 ["Every Saturday I help my father in his shop for two hours. My job is small: I put the new boxes at the back and move the old ones to the front. My father says that if we do not, the old goods stay behind until they are too old to sell. It took me a month to understand why the order matters.",
@@ -120,14 +120,14 @@
 
 ["في حصة العلوم سألنا المعلم: لماذا نغسل أسناننا كل ليلة ولا يكفي الصباح؟ ثم أجاب: ما يبقى بين الأسنان من الطعام يتغير في الليل والفم ساكن. فإذا نمت ولم تغسل بقي عليها ساعات طويلة وهي تضر، وإذا غسلت قبل النوم نمت وفمك نظيف وقمت وليس فيه شيء.",
  [["عن أي شيء سأل المعلم؟",["غسل الأسنان في الليل","موعد النوم في الليل","أنواع الطعام"],0],
-  ["ماذا يبقى بين الأسنان؟",["بقايا الطعام","الماء وحده","الهواء وحده"],0],
-  ["لماذا الليل أخطر؟",["لأن الفم ساكن والبقايا تبقى ساعات","لأن الأسنان تنام مع صاحبها أيضا","لأن الطعام أكثر"],0],
+  ["ماذا يبقى بين الأسنان؟",["بقايا الطعام","الماء البارد","الهواء الداخل"],0],
+  ["لماذا الليل أخطر؟",["لأن الفم ساكن والبقايا تبقى ساعات","لأن الأسنان تنام مع صاحبها ليلا","لأن الطعام أكثر"],0],
   ["ما الفكرة الرئيسة؟",["الغسل في الليل أهم من الصباح","الغسل مرة واحدة يكفي في اليوم","الطعام ضار"],0]]],
 
 ["جلست أراقب النمل عند جدار الحديقة. وضعت ثلاث حبات سكر، فمكثت يوما لا يقربها أحد. ثم جاءت نملة واحدة فلمستها ورجعت من حيث أتت. وبعد عشرين دقيقة رأيت صفا طويلا من النمل يمشي على الطريق نفسه ذاهبا وراجعا. ولم أسمع بينها كلاما، ولكنها تفاهمت على شيء.",
  [["كم حبة سكر وضع الكاتب؟",["ثلاثا","واحدة","عشرا"],0],
   ["ماذا فعلت النملة الأولى بعد أن لمست السكر؟",["رجعت من حيث أتت","أكلته","بقيت مكانها لا تتحرك"],0],
-  ["ماذا رأى بعد قليل؟",["صفا طويلا من النمل","نملة أخرى قادمة وحدها","طيرا"],0],
+  ["ماذا رأى بعد قليل؟",["صفا طويلا من النمل","نملة أخرى قادمة إليه","طيرا"],0],
   ["ما الذي استنتجه الكاتب؟",["أن النمل يتفاهم بغير كلام","أن النمل لا يرى شيئا","أن السكر كثير"],0]]],
 
 ["حافلة مدرستنا تأخذ أربعين دقيقة، والمدرسة لا تبعد عن بيتنا إلا عشر دقائق بالسيارة. والسبب أن السائق يجمع الطلاب من إحدى عشرة شارعا ويقف عند كل زاوية. وكنت أعد هذا الطريق وقتا ضائعا لا ينتفع به، ثم صرت أقرأ فيه كل صباح ومساء، فأتممت أربعة كتب في هذا الفصل وحده.",
@@ -137,16 +137,16 @@
   ["كم كتابا أتم هذا الفصل؟",["أربعة","أحد عشر","أربعين"],0]]],
 
 ["جاء إلى فصلنا طالب جديد في منتصف السنة اسمه يوسف. جلس وحده في الفسحة ثلاثة أيام، فأخذت طعامي في اليوم الرابع وجلست إلى جانبه. سألته عن مدرسته القديمة فتكلم حتى رن الجرس. وهو اليوم يلعب معنا في كل فسحة ويضحك معنا، وما كلفني ذلك كله إلا فسحة واحدة جلستها إلى جانبه.",
- [["متى جاء الطالب الجديد؟",["في منتصف السنة","في أولها تماما","في آخرها"],0],
+ [["متى جاء الطالب الجديد؟",["في منتصف السنة","في أول أيامها","في آخرها"],0],
   ["كم يوما جلس وحده؟",["ثلاثة","يوما واحدا","أسبوعا"],0],
   ["ماذا فعل الكاتب في اليوم الرابع؟",["جلس إلى جانبه بطعامه","أخبر المعلم بكل ما حدث","خرج مبكرا"],0],
   ["ما العبرة من القصة؟",["المعروف القليل يغير كثيرا","الطلاب الجدد صامتون كلهم","الفسحة قصيرة"],0]]],
 
 ["أعطاني خالي نبتة صغيرة في إناء من فخار وقال جملة واحدة: الماء الكثير يقتل من النبات أكثر مما يقتل الماء القليل. فكنت أسقيها مرة في الأسبوع وأضعها عند النافذة. فمكثت شهرا كاملا لا يظهر عليها شيء حتى كدت أيأس منها، ثم فتحت ورقتان جديدتان في أسبوع واحد.",
  [["ماذا أعطاه خاله؟",["نبتة في إناء من فخار","بذورا","إناء فارغا من غير تراب"],0],
-  ["عن أي شيء كانت جملته؟",["عن كثرة الماء","عن الشمس وحدها","عن التراب"],0],
+  ["عن أي شيء كانت جملته؟",["عن كثرة الماء","عن الشمس الحارة","عن التراب"],0],
   ["كم مرة كان يسقيها؟",["مرة في الأسبوع","كل يوم","مرتين في اليوم"],0],
-  ["ماذا حدث بعد شهر؟",["فتحت ورقتان جديدتان","ماتت النبتة كلها","كبر الإناء"],0]]],
+  ["ماذا حدث بعد شهر؟",["فتحت ورقتان جديدتان","ماتت النبتة الصغيرة","كبر الإناء"],0]]],
 
 ["يفتح المخبز قريبنا قبل طلوع الشمس. فإن مررت به في الخامسة رأيت الخباز يخرج صواني طويلة من الفرن، والخبز حار لا يمسكه بيده. فإذا جاءت السابعة وقف الناس صفا عند الشباك، وإذا جاءت التاسعة لم يبق شيء. ويقول جدي: خبز آخر النهار ليس كخبز أوله.",
  [["متى يفتح المخبز؟",["قبل طلوع الشمس","في السابعة صباحا","في التاسعة"],0],
@@ -174,7 +174,7 @@
 
 ["أساعد أبي في دكانه كل سبت ساعتين. وعملي يسير: أضع الصناديق الجديدة في آخر الرف وأقدم القديمة إلى أوله. يقول أبي: لو لم نفعل هذا لبقي القديم خلف الجديد حتى يفسد فلا يشتريه أحد. ومضى علي شهر قبل أن أفهم لماذا يهم الترتيب كل هذا.",
  [["كم ساعة يساعد كل سبت؟",["ساعتين","يوما","عشر دقائق"],0],
-  ["ما عمله في الدكان؟",["يقدم الصناديق القديمة إلى أول الرف","يبيع للناس حاجاتهم كلها في الدكان","يكنس الأرض"],0],
+  ["ما عمله في الدكان؟",["يقدم الصناديق القديمة إلى أول الرف","يبيع للناس حاجاتهم الكثيرة في الدكان","يكنس الأرض"],0],
   ["ماذا يحدث لو لم يفعلوا ذلك؟",["يبقى القديم حتى يفسد","يغلق الدكان أبوابه مبكرا","ينكسر الرف"],0],
   ["كم مضى عليه حتى فهم؟",["شهر","يوم","سنة"],0]]],
 
@@ -182,7 +182,7 @@
  [["كم مكث الضرس متحركا؟",["أسبوعين","يومين","شهرين"],0],
   ["على أي شيء خرج الضرس؟",["على تفاحة","على خبز","في الماء"],0],
   ["هل شعر بألم؟",["لم يشعر بألم البتة","بألم شديد في ضرسه","بألم قليل"],0],
-  ["لماذا كان خائفا قبل ذلك؟",["ظن أن نزعه يؤلم","لا يحب التفاح أصلا","أراد أن يبقيه"],0]]]
+  ["لماذا كان خائفا قبل ذلك؟",["ظن أن نزعه يؤلم","لا يحب التفاح الأحمر","أراد أن يبقيه"],0]]]
 
   ];
 
@@ -191,7 +191,7 @@
 
 ["If you hold a metal spoon and a wooden spoon that have been lying in the same room all night, the metal one feels colder. Most people conclude that metal is colder than wood. It is not: both are at exactly the temperature of the room. What your hand reports is not temperature but how fast heat is leaving it. Metal carries heat away quickly, so your skin cools at the point of contact and sends a signal that something cold is there. Wood is a poor carrier, so the heat stays near your fingers and nothing much happens. This is why a metal bench on a cold morning is painful to sit on and a wooden one beside it is not, although a thermometer on each shows the same reading.",
  [["What does the passage say about the two spoons?",["they are at the same temperature","the metal one is colder","the wooden one is warmer","the metal one has been cooled"],0],
-  ["What does your hand actually report?",["how fast heat is leaving it","the exact temperature","the weight of the whole object","the hardness of the surface"],0],
+  ["What does your hand actually report?",["how fast heat is leaving it","the exact temperature","the weight of the cold object","the hardness of the surface"],0],
   ["Why does wood feel warmer?",["it carries heat away slowly","it contains heat","it is lighter","it is thicker than metal"],0],
   ["What would a thermometer show on each bench?",["the same reading","a lower reading on metal","a lower reading on wood","no reading"],0],
   ["What is the main point of the passage?",["touch measures heat flow, not temperature","metal should not be used for benches","thermometers are unreliable","wood is a warmer material than metal"],0]]],
@@ -227,7 +227,7 @@
 ["In the military hospital at Scutari, far more soldiers were dying of disease than of their wounds. Florence Nightingale kept careful records, but she knew that officials in London would not read a table of figures. So she drew them. Her diagram divided the year into twelve wedges, and the area of each wedge showed how many men had died that month; deaths from preventable disease were shaded in blue and filled most of the picture. Anybody could see in a moment what pages of numbers had failed to communicate. The sanitary reforms followed. She is remembered as a nurse, which she was, but she was also one of the first people to understand that a fact badly presented is a fact wasted.",
  [["What were most soldiers dying of?",["disease","their wounds","hunger","the cold"],0],
   ["Why did Nightingale draw her figures?",["officials would not read a table of numbers","she could not write a report by herself","the records were lost","drawing was her hobby"],0],
-  ["What did the area of each wedge show?",["how many men died that month","the cost of treatment","the number of nurses","the length of the whole war"],0],
+  ["What did the area of each wedge show?",["how many men died that month","the cost of treatment","the number of nurses","the length of the long war"],0],
   ["Which deaths were shaded in blue?",["deaths from preventable disease","deaths from wounds","deaths among nurses","deaths after the reforms"],0],
   ["What is the main idea of the last sentence?",["a fact presented badly is wasted","nursing is difficult","diagrams are decorative","officials are careless readers of long reports"],0]]],
 
@@ -235,7 +235,7 @@
  [["Where do the leaves actually gather?",["at the centre","at the edge","on the surface","around the spoon"],0],
   ["What slows the liquid near the base?",["friction with the china","the leaves","the spoon","the weight of the tea"],0],
   ["Which way is the slower layer pushed?",["inwards along the floor of the cup","outwards to the rim","straight upwards","around the rim in a wide circle"],0],
-  ["What does the heap at the centre reveal?",["an invisible circulation in the cup","the shape of the whole cup","the weight of the leaves","the temperature of the tea"],0],
+  ["What does the heap at the centre reveal?",["an invisible circulation in the cup","the shape of the glass cup","the weight of the leaves","the temperature of the tea"],0],
   ["What comparison does the passage reject?",["a passenger pushed outwards on a turning bus","a stone dropped in water","a leaf in the wind","a wheel that turns upon its own axle"],0]]],
 
 ["A map cannot show height by drawing a mountain, because a map is flat and seen from directly above. The solution is the contour line: a line joining every point that stands at the same height. If you walked exactly along one, you would never climb or descend. Where the land is steep the lines crowd together, because a short horizontal step carries you up a long way; where it is gentle they spread apart. With practice the pattern becomes a picture. A ring inside a ring is a summit; a line bending upstream in a sharp V is a valley with a river at its point. Walkers read these lines to choose a path before they have seen the ground.",
@@ -288,20 +288,20 @@
 ["تبلغ حرارة الصحراء نحو خمس وأربعين درجة ظهرا، ثم تقارب الصفر قبل الفجر، وهذا الفرق لا تعرفه مدينة ساحلية.\n\nوسببه أمران: بخار الماء، فالهواء الرطب يمسك الحرارة قرب الأرض كاللحاف ويطلقها في الليل رويدا، وهواء الصحراء جاف فتصعد حرارة النهار بعد الغروب بساعات.\n\nوالثاني الأرض نفسها: الرمل يسخن سريعا ولا يكاد يخزن شيئا، بخلاف البحر فإنه يأخذ حرارة عظيمة في النهار ثم يردها في الليل قليلا قليلا.\n\nفليس فوق الصحراء لحاف ولا تحتها خزان، ومن تهيأ لحر النهار وحده لقي في الليل ما لم يحسب له.",
  [["كم تقارب حرارة الصحراء قبل الفجر؟",["الصفر","عشرين","خمسا وأربعين"],0],
   ["بم شبه الهواء الرطب؟",["باللحاف","بالبحر","بالرملِ الناعم"],0],
-  ["لماذا لا يحفظ الرمل الحرارة؟",["لأنه لا يكاد يخزن شيئا","لأنه يعكسها كلها إلى السماء","لأنه جاف"],0],
+  ["لماذا لا يحفظ الرمل الحرارة؟",["لأنه لا يكاد يخزن شيئا","لأنه يعكسها سريعا إلى السماء","لأنه جاف"],0],
   ["ماذا يفعل البحر بالحرارة؟",["يأخذها ثم يردها قليلا قليلا","يطردها فورا","لا يتأثر بها في شيء"],0],
   ["ما الفكرة الرئيسة؟",["سبب اختلاف حر النهار وبرد الليل في الصحراء","أن الصحراء حارة في النهار والليل على السواء","أن البحر بارد"],0]]],
 
 ["الترمس يحفظ الشاي حارا ساعات بلا كهرباء. وفيه إناء داخل إناء، وقد سحب الهواء من بينهما.\n\nوالحرارة تنتقل بثلاث طرق، وهذا الإناء يسد الثلاث: لا تحملها الهواء المتحرك لأنه لا هواء هناك تقريبا، ولا تمر بالملامسة لأن الجدارين لا يلتقيان إلا عند عنق ضيق، وجدرانه مطلية طلاء كالمرآة يرد الحرارة التي كانت تشع في الفراغ.\n\nوهذا التصميم عمره أكثر من قرن من الزمان ولم يكد يتغير منه شيء، لأنه لم يبق فيه ما يصلح: الطرق الثلاث كلها سدت من أوله.",
  [["ماذا سحب من بين الإناءين؟",["الهواء","الماء","الطلاء"],0],
-  ["لماذا لا تنتقل الحرارة بالملامسة؟",["لأن الجدارين لا يلتقيان إلا عند عنق ضيق","لأن الجدار سميك جدا يمنع مرور الحرارة كلها","لأن الإناء بارد"],0],
-  ["ما عمل الطلاء الذي كالمرآة؟",["يرد الحرارة المشعة","يزين الإناء فقط","يقوي الزجاج"],0],
+  ["لماذا لا تنتقل الحرارة بالملامسة؟",["لأن الجدارين لا يلتقيان إلا عند عنق ضيق","لأن الجدار سميك جدا يمنع مرور الحرارة خلاله","لأن الإناء بارد"],0],
+  ["ما عمل الطلاء الذي كالمرآة؟",["يرد الحرارة المشعة","يزين الإناء خارجا","يقوي الزجاج"],0],
   ["كم طريقا للحرارة ذكرت القطعة؟",["ثلاثا","اثنتين","خمسا"],0],
   ["لماذا لم يتغير التصميم؟",["لأن الطرق الثلاث سدت من أوله","لأن أحدا لا يستعمله في البيوت","لقلة المواد"],0]]],
 
 ["انظر إلى طرف أي جسر طويل تجد في سطح الطريق فجوة عليها أسنان من حديد متداخلة. وليست عطبا ولا إهمالا.\n\nفالحديد والخرسانة يتمددان بالحرارة، وجسر طوله ثلاثمئة متر قد يزيد أكثر من عشرة سنتيمترات بين ليلة شتاء وظهيرة صيف. فلو ثبت طرفاه لما وجدت هذه الزيادة مذهبا، فدفع الجسر دعائمه حتى ينشق منه شيء.\n\nفإذا اشتد الحر تقاربت الأسنان، وإذا برد الجو تباعدت. والمهندس يحسب عرضها على أشد حر متوقع لا على حر يوم البناء.",
  [["ما الذي يوجد في طرف الجسر؟",["فجوة عليها أسنان من حديد","لوحة تحذير مكتوبة بالخط الأحمر","جدار سميك"],0],
-  ["كم قد يزيد جسر طوله ثلاثمئة متر؟",["أكثر من عشرة سنتيمترات","سنتيمترا واحدا لا غير","مترا"],0],
+  ["كم قد يزيد جسر طوله ثلاثمئة متر؟",["أكثر من عشرة سنتيمترات","سنتيمترا واحدا لا أكثر","مترا"],0],
   ["ماذا يحدث لو ثبت طرفاه؟",["يدفع دعائمه حتى ينشق","يصير أقوى من قبل","لا شيء يُذكر"],0],
   ["ماذا يحدث للأسنان في شدة الحر؟",["تتقارب","تتباعد","تنزع"],0],
   ["على أي شيء يحسب المهندس عرض الفجوة؟",["على أشد حر متوقع","على حر يوم البناء","على عرض الطريق"],0]]],
@@ -325,7 +325,7 @@
   ["كيف يستوي قائما؟",["يعلق من حلقة في أعلاه","يوضع على الأرض في مكان مستو","يمسك باليدين"],0],
   ["ماذا يقرأ الفلكي على حافته؟",["الدرجة","اسم النجم","التاريخ"],0],
   ["ما الذي كان يعرفه به؟",["الوقت ليلا وعرض البلد والقبلة","الطقس في البلاد","أسماء المدن والمسافات التي بينها"],0],
-  ["لماذا عد من أجمل الآلات؟",["لدقة صنعه ونقوشه","لكبر حجمه فقط","لرخص ثمنه"],0]]],
+  ["لماذا عد من أجمل الآلات؟",["لدقة صنعه ونقوشه","لكبر حجمه وثقله","لرخص ثمنه"],0]]],
 
 ["وقفت ساعة جدي يوم وفاته، فعدها أهلنا علامة. وضعتها عمتي في درج وأبت أن تصلح.\n\nوبعد سنين حملتها إلى ساعاتي، ففتح ظهرها ونظر لحظة وقال: انتهى زنبركها، والساعة الميكانيكية تدار، ولم يدرها أحد منذ ذلك اليوم. وعرض أن يعيدها، فسألته أن ينتظر، وجلست في دكانه عشر دقائق أفكر، ثم قلت: نعم.\n\nوهي تضبط الوقت منذ ثلاث سنين إلى اليوم، ولم تنقص الحكاية بذلك شيئا: هي الساعة التي وقفت يوم وفاته، ونحن الذين كففنا عن إدارتها بعده.",
  [["كيف عد الأهل وقوف الساعة؟",["علامة","عطبا","مزحة"],0],
@@ -335,7 +335,7 @@
   ["ما الذي خلص إليه؟",["أن الحكاية تبقى مع معرفة السبب","أن الساعاتي مخطئ","أن الساعة كان يجب أن تبقى واقفة"],0]]],
 
 ["قرأت السؤال في الاختبار على أنه يطلب العبارة الصحيحة، وكان يطلب غير الصحيحة. فأجبت إجابة دقيقة تامة خاطئة، وضاعت علي ست درجات في سؤال أعرف مادته.\n\nوقالت معلمتنا بعدها كلمة لم أنسها: أستطيع أن أعلمكن الكيمياء، ولا أستطيع أن أدخل الاختبار معكن، ونصف ما يضيع في مادتي يضيع قبل أن تلزم الكيمياء.\n\nفصرت أقرأ كل سؤال مرتين وأضع خطا تحت الكلمات الصغيرة، وأستحيي من ذلك أمام زميلاتي، وهو ثمن رخيص لست درجات.",
- [["ماذا كان السؤال يطلب؟",["العبارة غير الصحيحة","العبارة الصحيحة وحدها","أطول عبارة"],0],
+ [["ماذا كان السؤال يطلب؟",["العبارة غير الصحيحة","العبارة الصحيحة الأولى","أطول عبارة"],0],
   ["كم درجة ضاعت؟",["ست","اثنتان","ست عشرة"],0],
   ["هل كانت تعرف مادة السؤال؟",["نعم تعرفها","لا تعرفها","تعرف بعضها"],0],
   ["ماذا قالت المعلمة عن الدرجات الضائعة؟",["نصفها يضيع قبل أن تلزم الكيمياء","لا يمكن تلافيها","تأتي من الأسئلة الصعبة في آخر الورقة"],0],
@@ -351,7 +351,7 @@
 ["سجلت صوتي شهرا وأنا أقرأ صفحة كل مساء، ثم أسمعها مرة واحدة.\n\nوكان أول تسجيل عسيرا علي: أقف في وسط العبارة، وأقرأ الفاصلة كأنها نقطة، ومرتين نطقت كلمة أعرفها حق المعرفة على غير ما أردت. ولم يكن أحد أخبرني بشيء من هذا، لأني في الفصل أقرأ في نفسي.\n\nوفي الأسبوع الثاني صرت أقرأ علامات الترقيم كما كتبت، وفي الثالث كاد الوقوف يذهب كله. ولم تصر الصفحة أسهل مما كانت ولا شرح لي أحد شيئا، وإنما صرت أطيق أن أسمع نفسي، وكان ذلك هو الصعوبة كلها.",
  [["ماذا كانت تفعل كل مساء؟",["تسجل صوتها وهي تقرأ صفحة","تنسخ صفحة","تقرأ في سرها قبل النوم"],0],
   ["ما عيب أول تسجيل؟",["تقف في وسط العبارة","كان خافتا","كانت الصفحة طويلة جدا"],0],
-  ["لماذا لم يخبرها أحد من قبل؟",["لأنها في الفصل تقرأ في نفسها","لغياب المعلمة","لأنها تقرأ بسرعة أمام زميلاتها دائما"],0],
+  ["لماذا لم يخبرها أحد من قبل؟",["لأنها في الفصل تقرأ في نفسها","لغياب المعلمة","لأنها تقرأ بسرعة أمام زميلاتها بالفصل"],0],
   ["ما الذي كاد يذهب في الأسبوع الثالث؟",["الوقوف","صوتها","التسجيلات"],0],
   ["ما الذي عدته الصعوبة كلها؟",["أن تطيق سماع نفسها","أن تجد صفحة أسهل","أن تشتري مسجلا"],0]]],
 

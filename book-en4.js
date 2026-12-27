@@ -120,7 +120,7 @@ window.BOOK_EN4 = {
       ["usually","عادةً"],
       ["often","غالبًا"],
       ["sometimes","أحيانًا"],
-      ["never","أبدًا"],
+      ["never","قريبا"],
       ["My dad often makes dinner.","أبي غالبًا يُعدّ العشاء."],
       ["We sometimes have celebrations at school.","أحيانًا تكون عندنا احتفالات في المدرسة."],
       ["Adel never does his homework in the park.","عادل لا يحلّ واجبه في الحديقة أبدًا."],
@@ -421,7 +421,7 @@ window.BOOK_EN4 = {
      ],
      [
       "never — 0%",
-      "أبدًا"
+      "قريبا"
      ],
      [
       "How often…?",

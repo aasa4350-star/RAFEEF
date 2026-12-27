@@ -18733,13 +18733,13 @@ function trickTellPath(){
   const CAP = {
     /* ══ بنوكُ ستيب (قراءةُ حسنٍ واستماعُه) مُسِحت فصارت عند التخمين ══
        والباقي رقمُه ما قِيس اليومَ، يُخفَّض كلّما أُصلِحت صفحة. */
-    'practice.html': -3, 'reading.html': 11, 'quiz.html': 0,
-    'bio10.html': 32, 'chem10.html': 23, 'islamic5.html': 21,
-    'kangaroo.html': -2, 'khassa.html': 10, 'khitaba.html': 28,
-    'license.html': 27, 'lughati.html': 4, 'lughati5.html': 27,
-    'lughati8.html': 14, 'lughati9.html': 16, 'math4.html': 7,
-    'phys10.html': 8, 'science4.html': 29,
-    'science5.html': 20, 'science8.html': 18, 'science9.html': 14
+    'practice.html': -3, 'reading.html': 5, 'quiz.html': 0,
+    'bio10.html': 8, 'chem10.html': 6, 'islamic5.html': 4,
+    'kangaroo.html': -2, 'khassa.html': 6, 'khitaba.html': 7,
+    'license.html': 8, 'lughati.html': 4, 'lughati5.html': 6,
+    'lughati8.html': 2, 'lughati9.html': 2, 'math4.html': 4,
+    'phys10.html': -1, 'science4.html': 7,
+    'science5.html': 11, 'science8.html': 7, 'science9.html': 4
   };
   for (const f of Object.keys(CAP)){
     const st = __lenStats.get(f);
