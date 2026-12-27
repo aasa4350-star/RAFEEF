@@ -123,7 +123,7 @@
   .fr .frn{padding:0 5px;border-bottom:1.7px solid currentColor}
   .fr .frd{padding:0 5px}
 </style>
-<script src="build-check.js?v=a0d35b2947" defer></script>
+<script src="build-check.js?v=d38855e86a" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -227,10 +227,10 @@ const STUDENTS = {
         ["Comparatives / Superlatives","المقارنة: <span class='ltr'>taller <b>than</b></span> — التفضيل: <span class='ltr'>the <b>most</b> interesting</span>."]
       ],
       quiz:[
-        ["She ___ in this city since 2015.",["has lived","lived","is living"],0,"مع since نستخدم المضارع التام: has lived."],
-        ["The letter ___ by Ali yesterday.",["wrote","was written","is writing"],1,"مبني للمجهول في الماضي: was written."],
+        ["She ___ in this city since 2015.",["has lived","did live","is living"],0,"مع since نستخدم المضارع التام: has lived."],
+        ["The letter ___ by Ali yesterday.",["did write","was written","is writing"],1,"مبني للمجهول في الماضي: was written."],
         ["If it rains tomorrow, we ___ at home.",["do stay","will stay","did stay"],1,"الشرط الأول: will + الفعل."],
-        ["This is the ___ book I have ever read.",["more interesting","most interesting","interesting"],1,"التفضيل: the most interesting."],
+        ["This is the ___ book I have ever read.",["more interesting","most interesting","very interesting"],1,"التفضيل: the most interesting."],
         ["He is taller ___ his brother.",["then","than","that"],1,"المقارنة تستخدم than."],
         ["I have ___ finished my homework.",["already","yet","since"],0,"already تعني (بالفعل)."],
         ["Choose the synonym of \"happy\":",["sad","glad","angry"],1,"glad مرادف لـ happy."],
@@ -397,10 +397,10 @@ const STUDENTS = {
 const BANK2 = {
   hasan: {
     en:[
-      ["They ___ here for ten years.",["have lived","lived","are living"],0,"مع for نستخدم المضارع التام: have lived."],
+      ["They ___ here for ten years.",["have lived","did live","are living"],0,"مع for نستخدم المضارع التام: have lived."],
       ["The window ___ by the boy.",["has broken","was broken","did break"],1,"مبني للمجهول: was broken."],
       ["If you study hard, you ___ pass.",["do pass","will pass","did pass"],1,"الشرط الأول: will + الفعل."],
-      ["This is the ___ question in the exam.",["more difficult","most difficult","difficult"],1,"التفضيل: the most difficult."],
+      ["This is the ___ question in the exam.",["more difficult","most difficult","very difficult"],1,"التفضيل: the most difficult."],
       ["My car is faster ___ yours.",["then","than","that"],1,"المقارنة: than."],
       ["She has ___ eaten lunch.",["already","yet","ever"],0,"already في الإثبات."],
       /* كان هنا «synonym of big → huge»، ومولّدُ المرادفات يجيب على السؤال
@@ -512,7 +512,7 @@ const BANK3 = {
       ["By the time we arrived, the film ___ .",["has started","had started","will start"],1,"ماضٍ تام: had started."],
       ["The homework ___ by all students.",["has done","was done","did it"],1,"مبني للمجهول: was done."],
       ["If I ___ rich, I would travel.",["am","were","was"],1,"شرط ثانٍ: If I were."],
-      ["This is ___ film I've ever seen.",["the best","the better","best"],0,"التفضيل: the best."],
+      ["This is ___ film I've ever seen.",["the best","the better","very best"],0,"التفضيل: the best."],
       ["She has been studying ___ two hours.",["since","for","from"],1,"مع مدة زمنية: for."],
       ["He asked me where I ___ .",["live","lived","living"],1,"كلام غير مباشر: lived."],
       ["Neither of them ___ correct.",["are","is","were"],1,"Neither يأخذ مفرد: is."],
@@ -563,7 +563,7 @@ const BANK3 = {
     en:[
       ["The plural of \"box\" is:",["boxs","boxes","boxies"],1,"بعد x نضيف es: boxes."],
       ["He ___ a red car.",["have","has","having"],1,"مع He: has."],
-      ["___ apples do you want?",["How many","How much","What"],0,"مع المعدود: How many."],
+      ["___ apples do you want?",["How many","How much","How long"],0,"مع المعدود: How many."],
       ["A ___ gives us milk.",["cow","cat","dog"],0,"البقرة (cow) تعطي حليب."],
       ["We are ___ now.",["play","playing","plays"],1,"الآن: playing."],
       ["The opposite of \"open\" is:",["close","big","up"],0,"عكس open: close."],
@@ -620,7 +620,7 @@ const BANK4 = {
       ["She ___ English for five years.",["is studying","has studied","was studying"],1,"مع for: has studied."],
       ["The cake ___ by my mother.",["has made","was made","did make"],1,"مبني للمجهول: was made."],
       ["If he studies, he ___ succeed.",["will","would","is"],0,"الشرط الأول: will."],
-      ["Gold is ___ than silver.",["expensive","more expensive","most expensive"],1,"مقارنة طويلة: more expensive."],
+      ["Gold is ___ than silver.",["very expensive","more expensive","most expensive"],1,"مقارنة طويلة: more expensive."],
       ["I have known him ___ 2010.",["for","since","from"],1,"مع سنة محددة: since."],
       ["They have ___ been to Paris.",["never","ever","yet"],0,"never مع المضارع التام."],
       ["The antonym of \"difficult\" is:",["hard","easy","long"],1,"عكس difficult: easy."],
@@ -742,7 +742,7 @@ const BANK5 = {
   hasan: {
     en:[
       ["He said he ___ tired.",["is","was","will be"],1,"كلام منقول: نحوّل is إلى was."],
-      ["If she had studied, she ___ passed.",["would","will have","would have"],2,"الشرط الثالث: would have + التصريف الثالث."],
+      ["If she had studied, she ___ passed.",["would be","will have","would have"],2,"الشرط الثالث: would have + التصريف الثالث."],
       ["I ___ for two hours.",["have waited since","have been waiting","am waiting now"],1,"مضارع تام مستمر: have been waiting."],
       ["The work ___ finished.",["has been","was being","is been"],0,"مبني للمجهول (مضارع تام): has been finished."],
       ["My brother, ___ lives in Riyadh, is a doctor.",["who","which","whom"],0,"لغير العاقل who للأشخاص."],
@@ -752,7 +752,7 @@ const BANK5 = {
       ["Although he trained hard, he lost. Did he win?",["Yes, he did","No, he didn't","He didn't race"],1,"lost = خسر → لا."],
       ["___ he was tired, he kept working.",["Although","Because","So"],0,"تناقض: Although."],
       ["You are coming, ___?",["aren't you","don't you","isn't it"],0,"السؤال الذيلي لـ are: aren't you."],
-      ["Choose the correct sentence:",["She lives here since ten years","She has lived here for ten years","She is living here since ten years"],1,"مع for + مدة: has lived ... for."]
+      ["Choose the correct sentence:",["She lives here since ten long years","She has lived here for ten years","She is living here since ten years"],1,"مع for + مدة: has lived ... for."]
     ],
     ma:[
       ["احسب: √144",["12","14","24"],0,"12×12 = 144."],
@@ -773,14 +773,14 @@ const BANK5 = {
     en:[
       ["I have never ___ sushi.",["eat","eaten","ate"],1,"مضارع تام: have + eaten."],
       ["She ___ TV when I called.",["has watched","was watching","did watch"],1,"ماضٍ مستمر: was watching."],
-      ["This house ___ in 1990.",["built","was built","is building"],1,"مبني للمجهول ماضٍ: was built."],
+      ["This house ___ in 1990.",["did build","was built","is building"],1,"مبني للمجهول ماضٍ: was built."],
       ["If I ___ rich, I would travel.",["am","were","will be"],1,"الشرط الثاني: were."],
       ["You ___ see a doctor. You look sick.",["should","must not","can't"],0,"نصيحة: should."],
       ["The man ___ lives next door is a pilot.",["who","which","where"],0,"للأشخاص: who."],
       ["This is the ___ film I've ever seen.",["good","better","best"],2,"التفضيل: the best."],
       ["She enjoys ___ books.",["read","reading","to read"],1,"بعد enjoy نستخدم v+ing."],
       ["The opposite of \"increase\" is:",["decrease","grow","rise"],0,"عكس increase: decrease."],
-      ["Tom missed the bus, so he was late. Why?",["He woke up early","He missed the bus","He walked fast"],1,"فاته الباص."],
+      ["Tom missed the bus, so he was late. Why?",["He woke up early","He missed the bus","He walked very fast"],1,"فاته الباص."],
       ["They ___ to Jeddah next week.",["do travel","will travel","did travel"],1,"مستقبل: will travel."],
       ["I'm interested ___ science.",["in","on","at"],0,"interested in."]
     ],
@@ -803,7 +803,7 @@ const BANK5 = {
     en:[
       ["She has ___ her homework.",["do","did","done"],2,"مضارع تام: has + done."],
       ["They ___ football when it started to rain.",["has played","were playing","did play"],1,"حدث مستمر قطعه آخر: were playing."],
-      ["This book is ___ than that one.",["interesting","more interesting","most interesting"],1,"مقارنة الطويلة: more ... than."],
+      ["This book is ___ than that one.",["very interesting","more interesting","most interesting"],1,"مقارنة الطويلة: more ... than."],
       ["___ does the train leave?",["When","Who","Which"],0,"للوقت نستخدم When."],
       ["The plural of \"leaf\" is:",["leafs","leaves","leafes"],1,"جمع شاذ: leaves."],
       ["I have lived here ___ 2019.",["for","since","from"],1,"مع سنة محددة: since."],
@@ -867,7 +867,7 @@ const BANK6 = {
     en:[
       ["She told me that she ___ busy.",["is","was","will be"],1,"كلام منقول: was."],
       ["If I had known, I ___ come.",["will have","would be","would have"],2,"الشرط الثالث: would have come."],
-      ["The bridge ___ built next year.",["will be","was","has been"],0,"مبني للمجهول مستقبل: will be built."],
+      ["The bridge ___ built next year.",["will be","was being","has been"],0,"مبني للمجهول مستقبل: will be built."],
       ["I've been studying English ___ five years.",["since","for","during"],1,"مع مدة: for."],
       ["That's the house ___ roof is red.",["who","which","whose"],2,"للملكية: whose."],
       ["He must ___ forgotten the meeting.",["have","has","had"],0,"استنتاج ماضٍ: must have forgotten."],
@@ -879,7 +879,7 @@ const BANK6 = {
       ["I'd rather ___ at home tonight.",["stay","staying","to stay"],0,"بعد would rather مصدر بدون to."],
       ["Although he trained hard, he lost. Did he win?",["Yes","No","He didn't race"],1,"lost = خسر."],
       ["___ finishing his work, he went home.",["After","During","While"],0,"After + v-ing."],
-      ["Choose the correct sentence:",["By 2020, she has graduated","By 2020, she had graduated","By 2020, she graduate"],1,"الماضي التام: had graduated."],
+      ["Choose the correct sentence:",["By 2020, she has graduated","By 2020, she had graduated","By 2020, she will graduate"],1,"الماضي التام: had graduated."],
       ["The opposite of \"permanent\" is:",["temporary","strong","fixed"],0,"عكس permanent: temporary."]
     ],
     ma:[
@@ -906,7 +906,7 @@ const BANK6 = {
       ["You ___ smoke here. It's forbidden.",["mustn't","don't have to","should"],0,"منع: mustn't."],
       ["I look forward to ___ you.",["see","seeing","saw"],1,"بعد to (كحرف جر) نستخدم v-ing."],
       ["He has been living here ___ 2015.",["for","since","from"],1,"مع سنة: since."],
-      ["This test is ___ than the last one.",["difficult","more difficult","most difficult"],1,"مقارنة: more difficult than."],
+      ["This test is ___ than the last one.",["very difficult","more difficult","most difficult"],1,"مقارنة: more difficult than."],
       ["The opposite of \"ancient\" is:",["modern","old","huge"],0,"عكس ancient: modern."],
       ["Lina studies hard, so she gets high marks. Why?",["She is lucky","She studies hard","She sleeps early"],1,"تذاكر بجد."],
       ["They ___ football since 3 o'clock.",["have played since","have been playing","did play then"],1,"مضارع تام مستمر: have been playing."],
@@ -936,14 +936,14 @@ const BANK6 = {
       ["My birthday is ___ May.",["in","on","at"],0,"مع الأشهر نستخدم in."],
       ["___ is your favourite colour?",["What","Who","When"],0,"للسؤال عن شيء: What."],
       ["There isn't ___ water in the glass.",["many","much","few"],1,"غير معدود (water): much."],
-      ["The time 6:30 is ___ .",["half past six","six o'clock","quarter to six"],0,"6:30 = half past six."],
+      ["The time 6:30 is ___ .",["half past six","six o'clock sharp","quarter to six"],0,"6:30 = half past six."],
       ["Sara reads a book every night. What does Sara like?",["swimming","reading","cooking"],1,"تقرأ كتابًا → reading."],
       ["The opposite of \"difficult\" is:",["hard","easy","fast"],1,"عكس difficult: easy."],
-      ["\"She has been to Makkah\" means she ___ .",["will go","visited it before","is going now"],1,"المضارع التام: زارها من قبل."],
+      ["\"She has been to Makkah\" means she ___ .",["will go soon","visited it before","is going now"],1,"المضارع التام: زارها من قبل."],
       ["The plural of \"tooth\" is:",["tooths","teeth","toothes"],1,"جمع شاذ: teeth."]
     ],
     ma:[
-      ["ما قيمة الرقم 5 في العدد 3.45؟",["5 أعشار من الواحد","5 أجزاء من مئة","5 آحاد صحيحة"],1,"المنزلة الثانية بعد الفاصلة = أجزاء من مئة."],
+      ["ما قيمة الرقم 5 في العدد 3.45؟",["5 أعشار من الواحد","5 أجزاء من مئة","5 آحاد صحيحةٍ كاملة"],1,"المنزلة الثانية بعد الفاصلة = أجزاء من مئة."],
       ["احسب: 125 × 4",["500","480","520"],0,"= 500."],
       ["احسب: 936 ÷ 8",["117","107","127"],0,"= 117."],
       ["احسب: ½ + ¼",["¾","⅔","⅗"],0,"2/4 + 1/4 = 3/4."],
@@ -997,7 +997,7 @@ const BANK7 = {
       ["It's high time we ___ home.",["go","went","going"],1,"بعد It's high time نستخدم الماضي: went."],
       ["No sooner had he arrived ___ it started to rain.",["then","when","than"],2,"No sooner ... than."],
       ["Were I you, I ___ accept the offer.",["would","will","did"],0,"شرط بصيغة مقلوبة: would."],
-      ["She denied ___ the money.",["to take","having taken","take"],1,"بعد deny نستخدم v-ing/having + p.p."],
+      ["She denied ___ the money.",["to take","having taken","did take"],1,"بعد deny نستخدم v-ing/having + p.p."],
       ["Little ___ he know the truth.",["does","done","did"],2,"مع Little في البداية (نفي): did he know."],
       ["The book, ___ cover is torn, is mine.",["whose","which","who"],0,"للملكية لغير العاقل: whose."],
       ["I look forward to ___ from you.",["hear","hearing","heard"],1,"بعد to (حرف جر): v-ing."],
@@ -1133,7 +1133,7 @@ const REMEDIAL = {
     items:[
       ["I have lived here ___ 2019.",["for","since","from"],1,"مع نقطة زمنية (سنة محددة) نستخدم since.","en"],
       ["I have known him ___ five years.",["since","for","at"],1,"مع مدة زمنية (5 سنوات) نستخدم for.","en"],
-      ["This book is ___ than that one.",["interesting","more interesting","most interesting"],1,"الكلمة الطويلة نقارنها بـ more ... than.","en"],
+      ["This book is ___ than that one.",["very interesting","more interesting","most interesting"],1,"الكلمة الطويلة نقارنها بـ more ... than.","en"],
       ["He is the ___ boy in the class.",["tall","taller","tallest"],2,"الأطول بين الكل → التفضيل: the tallest.","en"],
       ["احسب: 15 × 15",["215","225","250"],1,"15×15 = 225.","ma"],
       ["احسب: %30 من 250",["65","75","80"],1,"(30÷100)×250 = 75.","ma"],
@@ -1249,7 +1249,7 @@ const ARABIC = {
        كُتبت لهما إلى هناك حيث تُستعمل فعلًا، لا هنا حيث لا تُعرض. */
     dictation:["إنَّ مَعَ العُسْرِ يُسْرًا.","مَنْ جَدَّ وَجَدَ وَمَنْ زَرَعَ حَصَدَ.","العَقْلُ السَّلِيمُ فِي الجِسْمِ السَّلِيمِ.","الكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ.","خَيْرُ النَّاسِ أَنْفَعُهُمْ لِلنَّاسِ."],
     quiz:[
-      ["أعرب كلمة «محمدٌ» في: محمدٌ مسافرٌ.",["مبتدأ مرفوع","فاعل","مفعول به"],0,"محمدٌ مبتدأ مرفوع بالضمة."],
+      ["أعرب كلمة «محمدٌ» في: محمدٌ مسافرٌ.",["مبتدأ مرفوع","فاعلٌ مرفوع","مفعول به"],0,"محمدٌ مبتدأ مرفوع بالضمة."],
       ["جمع كلمة «أستاذ»:",["أستاذون","أساتذة","أستاذات"],1,"جمع تكسير: أساتذة."],
       ["ضد كلمة «الإيجاز»:",["الاختصار","الإطناب","الوضوح"],1,"ضد الإيجاز: الإطناب."],
       ["مرادف «البلاغة»:",["الفصاحة","الكتابة","السرعة"],0,"مرادفها: الفصاحة."],
@@ -1268,7 +1268,7 @@ const ARABIC = {
       ["جمع «قنديل»:",["قناديل","قندولات","أقندلة"],0,"جمع تكسير: قناديل."],
       ["مرادف «الوطن»:",["البلد","البحر","الجبل"],0,"مرادفها: البلد."],
       ["ضد «التفاؤل»:",["الأمل","التشاؤم","الفرح"],1,"ضدها: التشاؤم."],
-      ["الإملاء الصحيح:",["ان شاء الله","إن شاء الله","إنشاء الله"],1,"الصحيح: إن شاء الله."],
+      ["الإملاء الصحيح:",["ان شاء الله","إن شاء الله","إنشاءُ الله تعالى"],1,"الصحيح: إن شاء الله."],
       ["الفاعل في «كتبَ الطالبُ الدرسَ»:",["الدرسَ","الطالبُ","كتبَ"],1,"الفاعل: الطالبُ."],
       ["نوع «لن» في «لن يذهبَ»:",["حرف نصب","حرف جزم","حرف جر"],0,"حرف نصب."]
     ]
