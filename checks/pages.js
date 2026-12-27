@@ -18539,10 +18539,13 @@ const LEN_SKIP = new Set(['DOSE_Q_SETS', '__freshPend']);
    لأنّ كاتبَ المشتّتِ يبالغ ليجعله خاطئًا، فيصير التطرّفُ وسمًا. */
 const TELL_WORDS = ['only','always','never','all','entirely','completely','whole',
   'quite','simply','exactly','any','nothing','everything','every',
-  'كذلك','أيضا','معا','جميعا','كلها','كله','اصلا','فقط','وحده','وحدها','تماما','البته','دائما'];
+  'كذلك','أيضا','معا','جميعا','كلها','كله','اصلا','فقط','وحده','وحدها','تماما','البته','البتة','دائما'];
+/* التاءُ المربوطةُ لا تُردُّ هاءً هنا عمدًا: «وحدةُ الزمنِ» ليست «وحدَه»،
+   ولو رُدَّت لعُدَّ كلُّ قياسٍ فيه «وحدة» حشوًا. ولذا كُتبت «البتة»
+   بالوجهَين في القائمةِ أعلاه. */
 const __tellNorm = s => String(s == null ? '' : s).replace(/<[^>]+>/g, ' ')
   .replace(/\s+/g, ' ').trim().replace(/[ًٌٍَُِّْـ]/g, '')
-  .replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').toLowerCase();
+  .replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').toLowerCase();
 const __tellSet = new Set(TELL_WORDS.map(__tellNorm));
 const hasTell = s => __tellNorm(s).replace(/[^\p{L}\p{N}\s]/gu, ' ')
   .split(/\s+/).filter(Boolean).some(w => __tellSet.has(w));
