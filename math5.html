@@ -11,6 +11,7 @@
 <script src="typed.js?v=e4bc3c0b"></script>
 <script src="gate.js?v=0c9e80d4"></script>
 <script src="rules-print.js?v=176ae217"></script>
+<script src="math5-papers.js?v=0c934c9a"></script>
 <script src="attempts-queue.js?v=9b84f60d"></script>
 <style>
   :root{
@@ -60,7 +61,7 @@
   .fr .frn{padding:0 5px;border-bottom:1.7px solid currentColor}
   .fr .frd{padding:0 5px}
 </style>
-<script src="build-check.js?v=cdc3c3b5ed" defer></script>
+<script src="build-check.js?v=4ef63eb85c" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -1008,6 +1009,8 @@ if(!NAMES[who]){
       '<button data-tab="f5" aria-selected="false">6) العبارات والمعادلات</button>'+
       '<button data-tab="f6" aria-selected="false">7) الكسور الاعتيادية</button>'+
       '<button data-tab="all" aria-selected="false">اختبار شامل 📝</button>'+
+      '<button data-tab="wrqa" aria-selected="false">ورقة الأستاذ أ 📄</button>'+
+      '<button data-tab="wrqb" aria-selected="false">ورقة الأستاذ ب 📄</button>'+
       '<button data-tab="rem" aria-selected="false">علاجي 💪</button>'+
     '</div>'+
     (DOSE_ON ? '<section class="panel active" id="dose"></section>' : '')+
@@ -1019,6 +1022,8 @@ if(!NAMES[who]){
     '<section class="panel" id="f4"></section>'+
     '<section class="panel" id="f5"></section>'+
     '<section class="panel" id="f6"></section>'+
+    '<section class="panel" id="wrqa"></section>'+
+    '<section class="panel" id="wrqb"></section>'+
     '<section class="panel" id="rem"></section>'+
     '<footer>الرياضيات · الصف الخامس الابتدائي · أرقام جديدة كل مرة — من إعداد المعلّم</footer>';
 
@@ -1102,7 +1107,41 @@ if(!NAMES[who]){
     return out;
   }
 
+  /* ═══ أوراقُ أستاذِ أسامة — نموذجان كاملان ═══════════════════════
+     أرسل الأبُ في ٢٧ ديسمبرَ ٢٠٢٦ أربعةَ ملفّاتٍ من أستاذِ الرياضيات
+     وقال: «مع الأجوبة — يقول تساعدكم جدًّا». وهما نموذجا اختبارِ
+     نهايةِ الفصلِ الأوّلِ ١٤٤٨هـ بمفتاحَيهما، في math5-papers.js.
+
+     وأُفرِدا تبويبَين اثنَين لا سحبًا عشوائيًّا: الورقةُ وحدةٌ واحدةٌ
+     يجلس لها أسامةُ كما يجلس للاختبار، فتُعرَض أسئلتُها السِّتُّ
+     والثلاثون كلُّها. والخلطُ يبقى في ترتيبِ الأسئلةِ وترتيبِ
+     الخياراتِ — فالثابتُ ما يُسأل لا موضعُ جوابِه.
+
+     وأسئلةُ الإكمالِ والإجاباتِ القصيرةِ تُكتَب كتابةً (typed) لأنّها
+     في الورقةِ بلا خيارات، فلا نخترع لها مشتّتاتٍ لم يكتبها المعلّم. */
+  var PAPERS = (window.MATH5_PAPERS || { a:[], b:[], label:{}, note:"" });
+  /* ووسمُ المولّدِ «wrqa#3» لا اسمَ دالّةٍ مؤلَّف: __bankAr يقرأ ما قبل
+     الشبكةِ ويردّ وسمَ التبويبِ العربيَّ، فلا يظهر في تقريرِ الأبِ
+     اسمُ دالّةٍ كما وقع مرّةً في math9. */
+  function paperGens(list, key){
+    return list.map(function(it, i){
+      var f = function(){
+        var o = it[1].slice(), c = o[it[2]];
+        shuffle(o);
+        var q = [it[0], o, o.indexOf(c), it[3]];
+        if(it[4]) q[4] = it[4];
+        return q;
+      };
+      f.__bank = key;
+      try { Object.defineProperty(f, "name", { value: key + "#" + (i + 1) }); } catch(e){}
+      return f;
+    });
+  }
+  var WRQ_A = paperGens(PAPERS.a, "wrqa"), WRQ_B = paperGens(PAPERS.b, "wrqb");
+
   var CFG = {
+    wrqa:{gens:WRQ_A, n:WRQ_A.length, typed:0, intro:"📄 <b>ورقة الأستاذ — "+(PAPERS.label&&PAPERS.label.a||"النموذج (أ)")+"</b><br>"+(PAPERS.note||""), label:"رياضيات خ٥ — ورقة الأستاذ · نموذج أ 📄"},
+    wrqb:{gens:WRQ_B, n:WRQ_B.length, typed:0, intro:"📄 <b>ورقة الأستاذ — "+(PAPERS.label&&PAPERS.label.b||"النموذج (ب)")+"</b><br>"+(PAPERS.note||""), label:"رياضيات خ٥ — ورقة الأستاذ · نموذج ب 📄"},
     dose:{gens:DOSE_GENS, n:10, intro:"<b>💊 الجرعة المركّزة</b> — ثلاثُ مهاراتٍ قِيست من أخطائك أنت، لا من ترتيبِ الكتاب.", label:DOSE_LABEL},
     all: {gens:ALL, n:15, intro:"اختبار شامل على الفصول السبعة — <b>أرقام جديدة كل مرة</b>.", label:"رياضيات — شامل"},
     pv:  {gens:PV,  n:10, intro:"<b>الفصل 1 — القيمة المنزلية:</b> منازل الأعداد الكاملة (آحاد… ملايين)، القيمة المنزلية، الصيغتان التحليلية والقياسية، المقارنة والترتيب، والتقريب.", label:"رياضيات ف1 — القيمة المنزلية"},
@@ -1147,7 +1186,14 @@ if(!NAMES[who]){
     }
     html += '<div class="intro">'+c.intro+'</div>';
     /* سؤالان في الجولة يُكتب جوابُهما بدل الاختيار — انظر typed.js */
-    var typedPick = (window.TYPED ? TYPED.pick(items, 2, "math", function(q){ return q[1][q[2]]; }) : {});
+    /* ⚠️ ولا يُحوَّل سؤالٌ من ورقةِ الأستاذِ إلى الكتابةِ بالقرعة: الورقةُ
+       تُعرَض كما كتبها المعلّمُ — ما كان اختيارًا يبقى اختيارًا، وما كان
+       إكمالًا أو إجابةً قصيرةً يُكتَب. (c.typed === 0 في تبويبَيها.) */
+    var typedN = (c.typed === 0) ? 0 : 2;
+    var typedPick = (window.TYPED && typedN ? TYPED.pick(items, typedN, "math", function(q){ return q[1][q[2]]; }) : {});
+    /* وسؤالُ ورقةِ الأستاذِ الّذي جاء في الورقةِ بلا خيارات (إكمالٌ أو
+       إجابةٌ قصيرةٌ أو مقاليّ) يُكتَب جوابُه دائمًا لا يُختار. */
+    items.forEach(function(q,i){ if(q[4] === "typed") typedPick[i] = 1; });
     items.forEach(function(q,i){
       html += '<div class="q" data-i="'+i+'"'+(typedPick[i]?' data-typed="1"':'')+'><div class="num">سؤال '+(i+1)+'</div><div class="stem">'+q[0]+'</div>';
       if(typedPick[i]){ html += TYPED.inputHtml("math"); }
