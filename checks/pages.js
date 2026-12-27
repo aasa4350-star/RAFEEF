@@ -18739,7 +18739,7 @@ function trickTellPath(){
     'license.html': -3, 'lughati.html': -4, 'lughati5.html': -3,
     'lughati8.html': -5, 'lughati9.html': 2, 'math4.html': 0,
     'phys10.html': -9, 'science4.html': -4,
-    'science5.html': -2, 'science8.html': 7, 'science9.html': 4
+    'science5.html': -2, 'science8.html': 7, 'science9.html': -6
   };
   for (const f of Object.keys(CAP)){
     const st = __lenStats.get(f);
@@ -18790,7 +18790,7 @@ function answerLongPath(){
     'math4.html': 0, 'phys10.html': 0, 'practice.html': 0,
     'quiz.html': 0, 'reading.html': 0,
     'science4.html': 0, 'science5.html': 0, 'science8.html': 0,
-    'science9.html': 6   /* أوراقُ الأستاذِ وحدَها */
+    'science9.html': 0   /* سُوّيت: لا خيارَ أقصرُ وحدَه */
   };
   let scanned = 0;
   for (const f of Object.keys(CAP)){
@@ -19035,7 +19035,7 @@ function deepLongPath(){
      الأستاذِ نفسُها لا فقراتٌ جديدة، وسائرُ الصفحاتِ بقيت صفرًا. */
   const CAP = {
     'reading.html':  [0, 2900, 0],
-    'science9.html': [31, 580, 6],
+    'science9.html': [31, 580, 0],
     'kangaroo.html': [0, 270,  0],
     'english9.html': [0, 140,  0],
     'practice.html': [0, 3100, 0],
