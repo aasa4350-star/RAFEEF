@@ -735,7 +735,7 @@ window.READING_LONG = {
 ["In many families everybody has a job at home. In Badr's family, his father feeds the animals before sunrise. His mother cuts the grass on Saturday. Badr and his sister wash the dishes after dinner, one day each. Nobody does everything, and nobody does nothing. Badr says the work finishes quickly when all of them work together.",
  [["When does Badr's father feed the animals?",["before sunrise","after dinner","on Saturday"],0],
   ["Who cuts the grass?",["his mother","his father","his sister"],0],
-  ["How do Badr and his sister wash the dishes?",["one day each","together every day","never"],0],
+  ["How do Badr and his sister wash the dishes?",["one day each","together every day","rarely"],0],
   ["What does Badr say about the work?",["it finishes quickly when they all work together","it is far too hard for them to finish","it is only his mother's job"],0]]],
 
 ["Here are two families. The first family wakes up at five o'clock, because the children walk to a school far away. The second family wakes up at half past six, because their school is near. Both families eat breakfast together, and the children in both families get dressed before they eat. The clocks are different, but the habits are the same.",

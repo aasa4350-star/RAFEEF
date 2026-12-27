@@ -134,7 +134,7 @@ var STORIES = [
  [["What were the engineers trying to do?",["Remove a faint noise from their measurements.","Detect the very origin of the universe.","Build a new antenna.","Study the behaviour of pigeons."],0],
   ["What was notable about the hiss?",["It was the same in every direction and at every hour.","It appeared during the night.","It came from the direction of the one nearby city instead.","It stopped when the birds were removed."],0],
   ["What had the physicists predicted?",["A faint glow remaining from a hot, dense early universe.","A noise caused by birds nesting inside the metal antenna.","A fault in the antenna design.","A signal from a distant planet."],0],
-  ["What is the irony the writer points out?",["The noise they wanted to remove was the discovery others were seeking.","The physicists had the wrong calculation.","The pigeons themselves had caused the faint signal from the sky all along.","The antenna was repaired too late."],0]]]
+  ["What is the irony the writer points out?",["The noise they wanted to remove was the discovery others were seeking.","The physicists had the wrong calculation.","The pigeons themselves had caused the faint signal from the distant sky above.","The antenna was repaired too late."],0]]]
 
 ];
 
