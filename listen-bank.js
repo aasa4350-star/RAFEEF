@@ -1015,39 +1015,39 @@ S("Your washing machine is still under guarantee, so the repair itself costs not
 S("The water will be cut off in the whole street tomorrow from eight in the morning until noon while the main pipe is replaced. Please fill what you need tonight. The company says the work may finish earlier, not later.",
  [["How long will the water be cut off?",["From eight until noon","Until late tomorrow night","For two full days","Until the late evening"],
    "‏from eight in the morning until noon."],
-  ["What does the company say about the time?",["It may finish earlier, not later","It will certainly be late again","It cannot be known","It will last two days"],
+  ["What does the company say about the time?",["It may finish earlier, not later","It will certainly be late again","It cannot be known for sure","It will last for two days"],
    "‏the work may finish earlier, not later."]]);
 
 /* ═══ العمل ═══ */
 S("The meeting has been moved to the small room on the third floor because the large one is being painted. Bring your own copy of the report; the printer there is out of order and we have not had time to fix it.",
- [["Why has the room changed?",["The large room is being painted","The small room is much quieter","More people are coming","The lift is broken"],
+ [["Why has the room changed?",["The large room is being painted","The small room is much quieter","More people are coming this time","The lift there is badly broken"],
    "‏because the large one is being painted."],
-  ["Why must they bring their own copy?",["The printer there is out of order","The report is secret","There is no paper left in it","The meeting is short"],
+  ["Why must they bring their own copy?",["The printer there is out of order","The report is secret and not shared","There is no paper left in it","The meeting is short and starts early"],
    "‏the printer there is out of order."]]);
 
 S("I will not be able to send the figures before Wednesday. The accounts for November only closed yesterday, and I would rather give you numbers that are right than numbers that are early.",
  [["When will the figures be sent?",["Not before Wednesday","Today","Yesterday","At the end of November"],
    "‏I will not be able to send the figures before Wednesday."],
-  ["What is the speaker's reason?",["Accuracy matters more than speed","The office is closed today","The computer is broken","Nobody asked for them"],
+  ["What is the speaker's reason?",["Accuracy matters more than speed","The office is closed today","The computer is badly broken","Nobody asked him for them"],
    "‏numbers that are right than numbers that are early."]]);
 
 S("Welcome to the team. Your first week will be with Mr Faris, who will show you how we record orders. Do not worry about speed at the beginning; every new person here takes about a month to become quick.",
- [["What will happen in the first week?",["Mr Faris will train the new worker","The new worker will work on reception","There will be a written test","The team will travel"],
+ [["What will happen in the first week?",["Mr Faris will train the new worker","The new worker will work on reception","There will be a long written test","The team will travel for the week"],
    "‏Your first week will be with Mr Faris, who will show you."],
-  ["What does the speaker say about speed?",["It takes about a month to become quick","It must be learned within the first week","It is the most important thing","It cannot be learned"],
+  ["What does the speaker say about speed?",["It takes about a month to become quick","It must be learned within the first week","It is the most important thing of work","It cannot be learned by a new worker"],
    "‏every new person here takes about a month to become quick."]]);
 
 /* ═══ الرياضة والصحّة ═══ */
 S("The match on Friday will be played without spectators because of the repairs to the north stand. Tickets already bought will be valid for the next home match, or the money can be returned at the club office.",
- [["Why will there be no spectators?",["The north stand is being repaired","The weather is bad","The match was moved","Far too few tickets were sold"],
+ [["Why will there be no spectators?",["The north stand is being repaired","The weather is bad that day","The match was moved to Friday","Far too few tickets were sold"],
    "‏because of the repairs to the north stand."],
-  ["What can ticket holders do?",["Use them for the next home match or get the money back","Watch from outside","Exchange them for food and drink at the ground on the day","Nothing at all"],
+  ["What can ticket holders do?",["Use them for the next home match or get the money back","Watch the match from outside the ground on a large screen there","Exchange them for food and drink at the ground on the day","Nothing can be done with them once the match has been played"],
    "‏valid for the next home match, or the money can be returned."]]);
 
 S("Your ankle is not broken, but the muscle around it is badly stretched. Keep your weight off it for ten days and put ice on it twice a day. Running again before then will make it worse, not stronger.",
- [["What is wrong with the ankle?",["A badly stretched muscle","A broken bone","An infection","No serious injury found"],
+ [["What is wrong with the ankle?",["A badly stretched muscle","A clearly broken bone","An infection in it","No serious injury found"],
    "‏not broken, but the muscle … badly stretched."],
-  ["What is the warning?",["Running too early will make it worse","Ice should not be used on it","Ten days is not enough","He should see another doctor"],
+  ["What is the warning?",["Running too early will make it worse","Ice should not be used on it","Ten days of rest is not enough","He should see another doctor about it"],
    "‏Running again before then will make it worse."]]);
 
 S("The pharmacy does not have this medicine in stock today, but the branch near the hospital does. If you cannot go there, we can order it and it will arrive here tomorrow before midday.",
@@ -1058,15 +1058,15 @@ S("The pharmacy does not have this medicine in stock today, but the branch near 
 
 /* ═══ السكن والجيرة ═══ */
 S("The lift in our building has been out of order since Saturday. The company says the part is coming from abroad and may take two weeks. Until then, please do not leave bags in the stairway; someone may fall.",
- [["Why will the repair take so long?",["The part is coming from abroad","The company is closed","Nobody has reported it","The old lift must be replaced"],
+ [["Why will the repair take so long?",["The part is coming from abroad","The company is closed this month","Nobody has reported it as yet","The old lift must be replaced"],
    "‏the part is coming from abroad and may take two weeks."],
   ["What are residents asked not to do?",["Leave bags in the stairway","Use the lift","Open the windows","Park in front of the door"],
    "‏please do not leave bags in the stairway."]]);
 
 S("I am sorry about the noise last night. We were moving furniture in before the weekend because the lorry could only come at that hour. It will not happen again — everything is inside now.",
- [["Why was there noise?",["Furniture was being moved in","A large party was held","Repairs were being done","The neighbours were arguing"],
+ [["Why was there noise?",["Furniture was being moved in","A large party was held","Repairs were being done there","The upstairs neighbours were arguing"],
    "‏We were moving furniture in."],
-  ["Why was it done so late?",["The lorry could only come then","It was much cooler at night","The lift was free then","The neighbours were away"],
+  ["Why was it done so late?",["The lorry could only come then","It was much cooler at night","The lift was free that night","The neighbours were away that night"],
    "‏the lorry could only come at that hour."]]);
 
 /* ═══ المواصلات والطريق ═══ */
@@ -1079,7 +1079,7 @@ S("Take the second turning on the right, not the first; the first only leads to 
 S("The road to the airport is closed for two hours this afternoon for a cycling race. Drivers should use the ring road instead and allow an extra twenty minutes. The closure begins at one o'clock exactly.",
  [["Why is the road closed?",["For a cycling race","For repairs","Because of an accident","Because of the weather"],
    "‏for a cycling race."],
-  ["What should drivers allow?",["An extra twenty minutes","An extra two hours","No extra time","A different airport"],
+  ["What should drivers allow?",["An extra twenty minutes","An extra two hours","No extra time whatever","Some other airport instead"],
    "‏allow an extra twenty minutes."]]);
 
 /* ═══ المتاجر والطلبات ═══ */
@@ -1092,11 +1092,11 @@ S("The shirt you ordered is out of stock in blue, so we have sent the grey one i
 S("Your order will arrive between four and six this evening. The driver will call you before he comes. If nobody answers, he will leave it with the security man at the gate rather than take it back.",
  [["When will the order arrive?",["Between four and six this evening","Tomorrow morning","Within an hour of this telephone call","At the weekend"],
    "‏between four and six this evening."],
-  ["What happens if nobody answers?",["It is left with the security man","It is taken back to the shop","It is left at the door","The order is cancelled"],
+  ["What happens if nobody answers?",["It is left with the security man","It is taken back to the shop","It is left right at the door","The order is cancelled by the shop"],
    "‏he will leave it with the security man at the gate."]]);
 
 S("You can return anything within fourteen days if it has not been used and you have the receipt. Food and medicine cannot be returned at all, and that rule comes from the ministry, not from us.",
- [["What are the conditions for returning goods?",["Within fourteen days, unused, with the receipt","Within a month with no other conditions","Only on the same day","Only with the box"],
+ [["What are the conditions for returning goods?",["Within fourteen days, unused, with the receipt","Within a month with no other conditions","Just on the same day of buying","Just with the box it came in"],
    "‏within fourteen days if it has not been used and you have the receipt."],
   ["What cannot be returned?",["Food and medicine","Clothes","Electrical goods","Anything bought in a sale"],
    "‏Food and medicine cannot be returned at all."]]);
@@ -1104,7 +1104,7 @@ S("You can return anything within fourteen days if it has not been used and you 
 S("I asked for the small size and this is the large one. I do not want the money back; I would simply like the right size. The receipt is here, and I bought it less than an hour ago.",
  [["What does the customer want?",["The correct size","Her money returned","A different colour","A discount on the price"],
    "‏I do not want the money back; I would simply like the right size."],
-  ["When was the item bought?",["Less than an hour ago","Yesterday","Last week","She does not remember when"],
+  ["When was the item bought?",["Less than an hour ago","On the day before this","Some time in last week","She does not remember when"],
    "‏I bought it less than an hour ago."]]);
 
 /* ═══ المطعم ═══ */
@@ -1115,9 +1115,9 @@ S("I am sorry, the fish is finished this evening. The chicken and the lamb are b
    "‏the chicken takes about ten minutes less."]]);
 
 S("The bill includes a service charge of ten per cent, so there is no need to add anything. If you were not happy with the service, tell the manager and it will be taken off without any argument.",
- [["What is already in the bill?",["A ten per cent service charge","A delivery charge","A discount","A tip of five per cent"],
+ [["What is already in the bill?",["A ten per cent service charge","A charge for home delivery here","A discount of ten per cent","A tip of five per cent"],
    "‏The bill includes a service charge of ten per cent."],
-  ["What can an unhappy customer do?",["Tell the manager to have it removed","Pay only half","Leave without paying","Complain to the ministry about the shop"],
+  ["What can an unhappy customer do?",["Tell the manager to have it removed","Pay just half of the final bill","Leave the place without paying the bill","Complain to the ministry about the shop"],
    "‏tell the manager and it will be taken off."]]);
 
 /* ═══ المدرسة والجامعة ═══ */
@@ -1128,9 +1128,9 @@ S("The results will be published on the website on Sunday at noon, not in the bu
    "‏five working days to ask for their paper to be looked at again."]]);
 
 S("Anyone who misses more than a quarter of the classes cannot sit the final exam, whatever his marks are. Medical absence does not count against you, but the paper from the clinic must reach the office within a week.",
- [["What stops a student sitting the exam?",["Missing more than a quarter of the classes","Low marks in the homework through the term","Arriving late once","Missing one class"],
+ [["What stops a student sitting the exam?",["Missing more than a quarter of the classes","Low marks in the homework through the term","Arriving late once at the start of term","Missing one class at the start of term"],
    "‏misses more than a quarter of the classes cannot sit the final exam."],
-  ["What is said about medical absence?",["It does not count if the paper arrives within a week","It is rarely accepted","It needs no paper","It counts like the other absences whatever the paper may say"],
+  ["What is said about medical absence?",["It does not count if the paper arrives within a week","It is rarely accepted by the office of the school here","It needs no paper from the doctor who saw the student","It counts like the other absences whatever the paper may say"],
    "‏Medical absence does not count against you, but the paper … within a week."]]);
 
 S("The lecture is at eight, but the hall is locked until ten to eight. Please wait in the corridor and do not knock on the door; another group is finishing a test inside and the noise disturbs them.",
@@ -1142,44 +1142,44 @@ S("The lecture is at eight, but the hall is locked until ten to eight. Please wa
 S("Bring a pencil, not a pen, for the answer sheet, because the machine cannot read ink. Mobile phones must be left in the bag at the front of the room; having one in your pocket counts as cheating.",
  [["Why is a pencil needed?",["The machine cannot read ink","Pens are not allowed in the building","Pencils are easier to correct","The sheet is thin"],
    "‏the machine cannot read ink."],
-  ["What counts as cheating?",["Having a phone in your pocket","Leaving the phone in the bag","Using a pencil","Arriving late"],
+  ["What counts as cheating?",["Having a phone in your pocket","Leaving the phone in the bag","Using a pencil in the hall","Arriving late to the exam hall"],
    "‏having one in your pocket counts as cheating."]]);
 
 /* ═══ العيادة والموعد ═══ */
 S("The doctor is running about half an hour behind this morning because of an emergency. If you cannot wait, I can move you to four o'clock today or to the same time tomorrow, whichever suits you.",
  [["Why is the doctor late?",["Because of an emergency","Because he arrived late","Because the clinic opened late","Because of too many patients"],
    "‏running about half an hour behind … because of an emergency."],
-  ["What is the patient offered?",["A later time today or the same time tomorrow","A different doctor at the same time this afternoon","Money back","Nothing at all"],
+  ["What is the patient offered?",["A later time today or the same time tomorrow","A different doctor at the same time this afternoon","The money he paid for the visit back again","Nothing but a place on the list next week"],
    "‏move you to four o'clock today or to the same time tomorrow."]]);
 
 S("Take one tablet after breakfast and one after dinner, never on an empty stomach. If you forget one, do not take two together; just take the next one at its usual time.",
  [["When should the tablets be taken?",["After meals","Before meals","At any time","Yes, at night"],
    "‏after breakfast and … after dinner, never on an empty stomach."],
-  ["What if a dose is forgotten?",["Take the next one at its usual time","Take two together","Stop the medicine","Start again from the beginning of the course"],
+  ["What if a dose is forgotten?",["Take the next one at its usual time","Take two of them together the next time","Stop the medicine and ask the doctor again","Start again from the beginning of the course"],
    "‏do not take two together; just take the next one at its usual time."]]);
 
 /* ═══ الاتّصال الهاتفيّ ═══ */
 S("I am calling about the advertisement for the flat. Is it still free? And does the price include water and electricity, or are they paid separately? I would like to see it before the weekend if possible.",
- [["What is the caller asking about?",["A flat in an advertisement","A job","A used car for sale","A school place"],
+ [["What is the caller asking about?",["A flat in an advertisement","A job in the advertisement","A used car for sale","A place at the school"],
    "‏calling about the advertisement for the flat."],
-  ["What does he want to know about the price?",["Whether water and electricity are included","Whether it can be reduced further","Whether it is paid monthly","Whether it includes furniture"],
+  ["What does he want to know about the price?",["Whether water and electricity are included","Whether it can be reduced further","Whether it is paid each month","Whether it includes the furniture too"],
    "‏does the price include water and electricity."]]);
 
 S("He is not at his desk at the moment. He should be back after two. Would you like to leave your number, or shall I ask him to call you on the one we already have on the file?",
- [["Where is the person wanted?",["Away from his desk until after two","On holiday for a second week now","In another branch","At home ill"],
+ [["Where is the person wanted?",["Away from his desk until after two","On holiday for a second week now","In another branch of the same company","At home ill for the second day"],
    "‏not at his desk … back after two."],
-  ["What two choices are offered?",["Leave a number or be called on the one on file","Call again or write a letter","Wait or come in person","Speak to a colleague now or send an email to him"],
+  ["What two choices are offered?",["Leave a number or be called on the one on file","Call again later in the day or write him a letter","Wait on the line or come in person to the office","Speak to a colleague now or send an email to him"],
    "‏leave your number, or … call you on the one we already have."]]);
 
 /* ═══ إعلاناتٌ عامّة ═══ */
 S("The library will close two hours early on Wednesday for the yearly count of the books. Anything borrowed that week may be kept three extra days without a fine, since the system will be switched off.",
- [["Why will the library close early?",["For the yearly count of the books","For repairs","Because of a public holiday this week","Because of few readers"],
+ [["Why will the library close early?",["For the yearly count of the books","For the repairs that are being done","Because of a public holiday this week","Because of the few readers that week"],
    "‏for the yearly count of the books."],
-  ["What is allowed that week?",["Keeping borrowed books three extra days","Borrowing many more books than usual","Taking books without recording them","Returning books late all month"],
+  ["What is allowed that week?",["Keeping borrowed books three extra days","Borrowing many more books than usual","Taking the books without recording them","Returning the books late each month"],
    "‏may be kept three extra days without a fine."]]);
 
 S("Because of the sandstorm, outdoor activities are cancelled today and all classes will be held inside. Parents collecting children should use the side gate; the main gate will stay closed until the wind drops.",
- [["Why are outdoor activities cancelled?",["Because of a sandstorm","Because of rain","Because of an exam","Because of repairs"],
+ [["Why are outdoor activities cancelled?",["Because of a sandstorm","Because of heavy rain","Because of an exam","Because of urgent repairs"],
    "‏Because of the sandstorm."],
   ["Which gate should parents use?",["The side gate","The main gate","The back gate","Any gate"],
    "‏Parents … should use the side gate."]]);
@@ -1187,29 +1187,29 @@ S("Because of the sandstorm, outdoor activities are cancelled today and all clas
 S("The swimming pool will be shut for cleaning on Monday and Tuesday. Members who come on those days may use the pool at the other branch free of charge; just show your card at the desk there.",
  [["When is the pool shut?",["Monday and Tuesday","The whole week","Only Monday","At the weekend"],
    "‏shut for cleaning on Monday and Tuesday."],
-  ["What may members do instead?",["Use the other branch free of charge","Get their money back","Swim in the early morning hours instead","Wait until the next week"],
+  ["What may members do instead?",["Use the other branch free of charge","Get their money back from the club","Swim in the early morning hours instead","Wait until the next week begins again"],
    "‏may use the pool at the other branch free of charge."]]);
 
 S("Please note that the car park behind the building is for visitors only. Staff cars left there after nine will be marked, and a second warning means the car is moved to the far park at the owner's cost.",
  [["Who may use the car park behind the building?",["Visitors","Staff","Anyone after nine","Nobody"],
    "‏the car park behind the building is for visitors only."],
-  ["What happens after a second warning?",["The car is moved at the owner's cost","The car is locked","A fine is paid at the front desk","Nothing happens"],
+  ["What happens after a second warning?",["The car is moved at the owner's cost","The car is locked where it stands now","A fine is paid at the front desk","Nothing happens to the car or its owner"],
    "‏a second warning means the car is moved … at the owner's cost."]]);
 
 S("The new bus timetable starts on the first of next month. The seven o'clock bus will leave at ten to seven instead, and a new bus will be added at half past eight for people who work later.",
- [["What happens to the seven o'clock bus?",["It will leave at ten to seven","It will be cancelled","It will leave at half past eight","It will run twice"],
+ [["What happens to the seven o'clock bus?",["It will leave at ten to seven","It will be cancelled for that day","It will leave at half past eight","It will run twice in the morning"],
    "‏The seven o'clock bus will leave at ten to seven instead."],
   ["Who is the new bus for?",["People who work later","Students","Visitors","People going to the airport"],
    "‏a new bus … for people who work later."]]);
 
 S("Keys found in the hall have been taken to the office on the ground floor. The owner should describe them before taking them; we have had two people this month claiming keys that were not theirs.",
- [["Where are the keys now?",["In the ground floor office","In the hall","With the night security man","At the police station"],
+ [["Where are the keys now?",["In the ground floor office","In the main entrance hall","With the night security man","At the nearby police station"],
    "‏taken to the office on the ground floor."],
   ["Why must the owner describe them?",["Because people have claimed keys that were not theirs","Because the office is busy at this time of year","Because there are many keys","Because of a new rule"],
    "‏two people this month claiming keys that were not theirs."]]);
 
 S("The wifi password has been changed this morning. The new one is written on the card at the reception desk, and it changes every month for safety. Please do not send it to people outside the building.",
- [["Where is the new password?",["On a card at the reception desk","In an email sent to everyone today","On the router","With the manager only"],
+ [["Where is the new password?",["On a card at the reception desk","In an email sent to everyone today","On the router in the main office","With the manager of the main office"],
    "‏written on the card at the reception desk."],
   ["How often does it change?",["Every month","Every week","Every day","Only when there is a problem"],
    "‏it changes every month for safety."]]);
@@ -1217,20 +1217,20 @@ S("The wifi password has been changed this morning. The new one is written on th
 S("We cannot accept the form without a copy of the identity card. You may send the copy by email today and bring the original when you come on Sunday; the form itself is already complete and correct.",
  [["What is missing?",["A copy of the identity card","A signature at the end of the form","A photograph","The fee"],
    "‏cannot accept the form without a copy of the identity card."],
-  ["What is said about the form?",["It is already complete and correct","It must be written out again","It has the wrong date","It is the wrong form"],
+  ["What is said about the form?",["It is already complete and correct","It must be written out again","It has the wrong date written","It is the wrong form altogether"],
    "‏the form itself is already complete and correct."]]);
 
 S("The exhibition is free for school groups but you must book, because only forty people are allowed inside at one time. Groups that arrive without booking are usually asked to come back in the afternoon.",
- [["Why must groups book?",["Only forty people are allowed inside at once","The exhibition costs money","The building is far away from the city","There is one guide only"],
+ [["Why must groups book?",["Only forty people are allowed inside at once","The exhibition costs money for each of them","The building is far away from the city","There is one guide for the large building"],
    "‏only forty people are allowed inside at one time."],
-  ["What happens to groups without a booking?",["They are usually asked to return in the afternoon","They are turned away for good with no exception","They pay a fee","They wait at the door"],
+  ["What happens to groups without a booking?",["They are usually asked to return in the afternoon","They are turned away for good with no exception","They pay a fee at the door of it","They wait at the door until a guide comes"],
    "‏asked to come back in the afternoon."]]);
 
 /* ═══ متفرّقات ═══ */
 S("The photographs you sent are too small to print at that size. If you have the originals from the camera, send those instead; the ones from the phone message have already been made smaller by the application.",
- [["What is wrong with the photographs?",["They are too small to print at that size","They are the wrong colour for the printed page","They arrived too late","They show the wrong building"],
+ [["What is wrong with the photographs?",["They are too small to print at that size","They are the wrong colour for the printed page","They arrived too late for the printing of it","They show the wrong building in each of them"],
    "‏too small to print at that size."],
-  ["Why are the phone pictures small?",["The application made them smaller","The camera was old","They were taken at night","They were sent twice"],
+  ["Why are the phone pictures small?",["The application made them smaller","The camera was rather old","They were taken at night","They were sent out twice"],
    "‏already been made smaller by the application."]]);
 
 S("The course is in the evening, from six to eight, twice a week for two months. It is suitable for people who already read English but find speaking difficult; it is not for complete beginners.",
@@ -1240,13 +1240,13 @@ S("The course is in the evening, from six to eight, twice a week for two months.
    "‏not for complete beginners."]]);
 
 S("I have read your letter and I agree with most of it, but the date in the second paragraph is wrong: the agreement was signed in March, not in May. Please correct it before it is sent.",
- [["What does the speaker think of the letter?",["He agrees with most of it","He disagrees with part of it","He has not read it","He finds it too short"],
+ [["What does the speaker think of the letter?",["He agrees with most of it","He disagrees with part of it","He has not read it yet","He finds it a bit short"],
    "‏I agree with most of it."],
   ["What must be corrected?",["The date of the agreement","The name in the first line","The address","The signature"],
    "‏the date in the second paragraph is wrong."]]);
 
 S("Because the sun is strong between eleven and three, the work on the roof will be done early in the morning and again after four. Nobody is allowed up there in the middle of the day.",
- [["When will the roof work be done?",["Early morning and after four","Between eleven and three today","Yes, at night","Night hours"],
+ [["When will the roof work be done?",["Early morning and after four","Between eleven and three today","Late at night each day","During the hours of night"],
    "‏early in the morning and again after four."],
   ["Why is the middle of the day avoided?",["The sun is strong then","The workers rest then","The roof is wet then","It is the prayer time"],
    "‏the sun is strong between eleven and three."]]);
@@ -1254,13 +1254,13 @@ S("Because the sun is strong between eleven and three, the work on the roof will
 S("The price you were given last month is no longer valid because the materials have gone up. The new price is nine hundred riyals, and I can hold it for ten days only if you confirm in writing.",
  [["Why has the price changed?",["The materials have gone up","The work is bigger","The old price was a mistake","The customer waited too long"],
    "‏the materials have gone up."],
-  ["How can the new price be held?",["By confirming in writing within ten days","By paying half of the price today","By calling the manager","It cannot be held"],
+  ["How can the new price be held?",["By confirming in writing within ten days","By paying half of the price today","By calling the manager of the branch","It cannot be held at that price"],
    "‏hold it for ten days only if you confirm in writing."]]);
 
 S("He speaks very quickly on the telephone, so write down the number as he says it and read it back to him. It is better to take one extra minute than to call the wrong person twice.",
- [["What is the advice about the number?",["Write it down and read it back","Ask him to send it by message","Remember it carefully","Ask someone else to listen"],
+ [["What is the advice about the number?",["Write it down and read it back","Ask him to send it by message","Remember it carefully until the call ends","Ask someone else to listen to it"],
    "‏write down the number as he says it and read it back."],
-  ["What reason is given?",["Checking is better than calling the wrong person","He may not answer the telephone again today","The line is bad","He changes his number often"],
+  ["What reason is given?",["Checking is better than calling the wrong person","He may not answer the telephone again today","The line is bad and hard to hear","He changes his number often without telling anybody"],
    "‏better to take one extra minute than to call the wrong person twice."]]);
 
 S("The battery lasts about six hours if you use the screen at half brightness. At full brightness it is nearer four. Charging it overnight every night will shorten its life within a year or so.",
