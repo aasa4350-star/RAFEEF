@@ -53,7 +53,7 @@
   #copyBox{width:100%;min-height:150px;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-size:.85rem;line-height:1.7;display:none}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
 </style>
-<script src="build-check.js?v=f387b20e0c" defer></script>
+<script src="build-check.js?v=81400b27ba" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -1327,29 +1327,16 @@ function tabs(){
    الحلّ: نطلب صفحةً بعد صفحة بـ offset حتى تنقص الدفعة عن الحجم.
    (جرّبنا ترويسة Range أوّلًا — تسمح بها CORS لكنّ المتصفّح يرفض ضبطها،
    و offset يؤدّي الغرض نفسه بلا ترويسةٍ مخصّصة ولا طلب preflight.) */
-var PAGE = 1000, MAX_PAGES = 20;
+/* ومنذ ٢٨ ديسمبرَ ٢٠٢٦ الترقيمُ واحدٌ للصفحتَين: RR.fetchAll يطلب
+   الصفحاتِ أفواجًا لا سلسلةً (انظر تعليقَه في report-rules.js)، فنُسقط
+   النسخةَ المكرّرةَ هنا ونناديه بأعمدتِنا الثلاثة وحدَها.
+   ⚠️ ولا تُصفَّ الصفحةُ عند جلبها: RR.usable يقرأ حدودَ التصفير من صفوف
+   العلامة ثمّ يستثنيها، فلو طُبّق على كلّ صفحةٍ وحدها ضاعت العلامةُ
+   الواقعةُ في صفحةٍ أخرى وبقيت جلساتُ الكلمات القديمة. فتُجمع الصفحاتُ
+   خامًا ويُصفّى المجموعُ مرّةً واحدة في load(). */
 function fetchAll(){
-  var out = [];
-  function page(i){
-    if(i >= MAX_PAGES) return Promise.resolve(out);
-    return fetch(SUPA_URL+"/rest/v1/attempts?select=student,created_at,meta"+
-                 "&order=created_at.desc&limit="+PAGE+"&offset="+(i*PAGE),
-      { headers:{ "apikey":SUPA_KEY, "Authorization":"Bearer "+SUPA_KEY } })
-      .then(function(r){
-        if(!r.ok) throw new Error("HTTP "+r.status);
-        return r.json();
-      })
-      .then(function(rows){
-        if(!Array.isArray(rows)) rows = [];
-        /* ⚠️ لا تُصفَّ الصفحةُ هنا: RR.usable يقرأ حدودَ التصفير من صفوف
-           العلامة ثمّ يستثنيها، فلو طُبّق على كلّ صفحةٍ وحدها ضاعت
-           العلامةُ الواقعةُ في صفحةٍ أخرى وبقيت جلساتُ الكلمات القديمة.
-           فتُجمع الصفحاتُ خامًا ويُصفّى المجموعُ مرّةً واحدة في load(). */
-        out = out.concat(rows);
-        return rows.length < PAGE ? out : page(i+1);
-      });
-  }
-  return page(0);
+  return RR.fetchAll(SUPA_URL+"/rest/v1/attempts?select=student,created_at,meta"+
+                     "&order=created_at.desc", SUPA_KEY);
 }
 
 function load(){
