@@ -18737,7 +18737,7 @@ function trickTellPath(){
     'bio10.html': -5, 'chem10.html': -5, 'islamic5.html': -7,
     'kangaroo.html': -2, 'khassa.html': -5, 'khitaba.html': -7,
     'license.html': -3, 'lughati.html': -4, 'lughati5.html': -3,
-    'lughati8.html': -5, 'lughati9.html': 2, 'math4.html': 0,
+    'lughati8.html': -5, 'lughati9.html': -7, 'math4.html': 0,
     'phys10.html': -9, 'science4.html': -4,
     'science5.html': -2, 'science8.html': 7, 'science9.html': -6
   };
