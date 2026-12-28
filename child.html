@@ -74,7 +74,7 @@
   @keyframes sp{to{transform:rotate(360deg)}}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
 </style>
-<script src="build-check.js?v=81400b27ba" defer></script>
+<script src="build-check.js?v=d13a588cb8" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"><p class="empty"><span class="spin"></span> جارٍ التحميل...</p></div>
@@ -320,7 +320,7 @@ async function main(){
     const SUBJ_EMOJI={"لغتي":"📗","إنجليزي":"🔤","رياضيات":"🔢","علوم":"🔬","عربي":"🕌"};
     /* الملاحظة تُعرض ٤٨ ساعة ثمّ تسقط — انظر report-rules.js */
     const fresh=p=> !window.RR || RR.freshFlag(p);
-    const durTxt=p=>{ let s=``; const d=p.meta.dur; if(d!=null){ const spw=p.meta.total?Math.round(d/p.meta.total):d; const warn=(p.meta.total && spw<2 && fresh(p))?` <span style="color:var(--bad)">⚠️ سريع جدًا</span>`:``; s+=` · ⏱️ ${d}ث (${spw}ث/سؤال)${warn}`; } if(p.meta.exits && fresh(p)){ s+=` · <span style="color:var(--bad)">🚪 خرج من الصفحة ${p.meta.exits} مرة${p.meta.away?` (غاب ${p.meta.away}ث)`:``} ⚠️</span>`; } return s; };
+    const durTxt=p=>{ let s=``; const d=p.meta.dur; if(d!=null){ const spw=p.meta.total?Math.round(d/p.meta.total):d; const warn=(p.meta.total && spw<2 && fresh(p))?` <span style="color:var(--bad)">⚠️ سريع جدًا</span>`:``; s+=` · ⏱️ ${d}ث (${spw}ث/سؤال)${warn}`; } if(p.meta.exits && fresh(p)){ s+=` · <span style="color:var(--bad)">🚪 خرج من الصفحة ${p.meta.exits} مرة${p.meta.away?` (غاب ${p.meta.away}ث)`:``} ⚠️</span>`; } if(p.meta.peeks && fresh(p)){ s+=` · <span style="color:var(--bad)">👀 نظر خارج الصفحة ${p.meta.peeks} مرة</span>`; } return s; };
     const untrustedTxt=p=>{ if(p.meta.trusted!==false) return ``;
       /* و«rush» ورقةٌ موقوتةٌ سُلّمت في أقلَّ من ربعِ زمنِها — انظر
          تعليقَ home.html: لا تُجمَع مع «حلٍّ سريعٍ ودرجةٍ منخفضة». */
@@ -453,7 +453,7 @@ async function main(){
       const allW=vocabT.reduce((s,p)=>s+(p.meta.total||0),0), allC=vocabT.reduce((s,p)=>s+(p.meta.correct||0),0);
       const untrustedN=vocabWk.filter(p=> p.meta.trusted===false && fresh(p)).length;
       const lpct=vTotal?Math.round(vLearned/vTotal*100):0, rpct=rW?Math.round(rC/rW*100):0, npct=nW?Math.round(nC/nW*100):0, apct=allW?Math.round(allC/allW*100):0;
-      const isFlag=p=> fresh(p) && (p.meta.trusted===false || p.meta.exits>0 || (p.meta.dur!=null && p.meta.total && (p.meta.dur/p.meta.total)<2));
+      const isFlag=p=> fresh(p) && (p.meta.trusted===false || p.meta.exits>0 || p.meta.peeks>=2 || (p.meta.dur!=null && p.meta.total && (p.meta.dur/p.meta.total)<2));
       const mIco=p=> p.meta.mode==="review"?"🔁":p.meta.mode==="new"?"📚":"📖";
       const flagged=vocabWk.filter(isFlag), show=vocabWk.filter(p=>!isFlag(p)).slice(0,3).concat(flagged).sort((a,b)=> (a.created_at<b.created_at)?1:-1).slice(0,8);
       const revList=show.map(p=>{ const pc=pct(p.meta.correct,p.meta.total); const dt=(p.meta.dur==null)?` · ⏱️ —`:durTxt(p); const ut=untrustedTxt(p); return `<li>${mIco(p)} ${RR.stamp(saTime(RR.when(p)))} — <b>${p.meta.correct}/${p.meta.total} (${pc}%)</b>${dt}${ut}</li>`; }).join("");

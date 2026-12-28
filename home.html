@@ -79,7 +79,7 @@
   @keyframes sp{to{transform:rotate(360deg)}}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:28px}
 </style>
-<script src="build-check.js?v=81400b27ba" defer></script>
+<script src="build-check.js?v=d13a588cb8" defer></script>
 </head>
 <body>
 <div class="wrap"><div id="app"></div><div id="report"></div><footer id="foot"></footer></div>
@@ -461,7 +461,7 @@ async function loadReport(){
         : (p.meta.why==="fast") ? (' <b style="color:var(--bad)">🚫 نقر — '+(p.meta.secPerQ!=null?p.meta.secPerQ+'ث/سؤال':'')+' · غير محتسبة</b>') : null;
       if(why) return why;
       return fresh(p) ? ' <b style="color:var(--bad)">🚫 غير محتسبة</b>' : ''; };
-    var durTxt=function(p){ var s=''; var d=p.meta.dur; if(d!=null){ var spw=p.meta.total?Math.round(d/p.meta.total):d; var warn=(p.meta.total && spw<2 && fresh(p))?' <span style="color:var(--bad)">⚠️ سريع جدًا</span>':''; s+=' · ⏱️ '+d+'ث ('+spw+'ث/سؤال)'+warn; } if(p.meta.exits && fresh(p)){ s+=' · <span style="color:var(--bad)">🚪 خرج من الصفحة '+p.meta.exits+' مرة'+(p.meta.away?' (غاب '+p.meta.away+'ث)':'')+' ⚠️</span>'; } return s; };
+    var durTxt=function(p){ var s=''; var d=p.meta.dur; if(d!=null){ var spw=p.meta.total?Math.round(d/p.meta.total):d; var warn=(p.meta.total && spw<2 && fresh(p))?' <span style="color:var(--bad)">⚠️ سريع جدًا</span>':''; s+=' · ⏱️ '+d+'ث ('+spw+'ث/سؤال)'+warn; } if(p.meta.exits && fresh(p)){ s+=' · <span style="color:var(--bad)">🚪 خرج من الصفحة '+p.meta.exits+' مرة'+(p.meta.away?' (غاب '+p.meta.away+'ث)':'')+' ⚠️</span>'; } if(p.meta.peeks && fresh(p)){ s+=' · <span style="color:var(--bad)">👀 نظر خارج الصفحة '+p.meta.peeks+' مرة</span>'; } return s; };
     /* بلاغ الأب (٣١ أغسطس ٢٠٢٦): «احذف قسم لغتي حق أسامة، لأنه حق صفّ
        رابع وأسامة صفّ خامس». انظر الشرح الكامل في child.html. */
     /* ⚠️ كان الإخفاء بالمادّة كلّها: { osama: ["لغتي"] } — بلاغ الأب
@@ -538,7 +538,7 @@ async function loadReport(){
       var allW=vocabT.reduce(function(s,p){return s+(p.meta.total||0);},0), allC=vocabT.reduce(function(s,p){return s+(p.meta.correct||0);},0);
       var untrustedN=vocabWk.filter(function(p){ return p.meta.trusted===false && fresh(p); }).length;
       var lpct=vTotal?Math.round(vLearned/vTotal*100):0, rpct=rW?Math.round(rC/rW*100):0, apct=allW?Math.round(allC/allW*100):0;
-      var isFlag=function(p){ return fresh(p) && (p.meta.trusted===false || p.meta.exits>0 || (p.meta.dur!=null && p.meta.total && (p.meta.dur/p.meta.total)<2)); };
+      var isFlag=function(p){ return fresh(p) && (p.meta.trusted===false || p.meta.exits>0 || p.meta.peeks>=2 || (p.meta.dur!=null && p.meta.total && (p.meta.dur/p.meta.total)<2)); };
       var mIco=function(p){ return p.meta.mode==="review"?"🔁":p.meta.mode==="new"?"📚":"📖"; };
       var flagged=vocabWk.filter(isFlag), show=vocabWk.filter(function(p){return !isFlag(p);}).slice(0,3).concat(flagged).sort(function(a,b){ return (a.created_at<b.created_at)?1:-1; }).slice(0,8);
       var revList=show.map(function(p){ var pc=pct(p.meta.correct,p.meta.total); var ut=untrustedTxt(p); return '<li>'+mIco(p)+' '+RR.stamp(saTime(rowTime(p)))+' — <b>'+p.meta.correct+'/'+p.meta.total+' ('+pc+'%)</b>'+durTxt(p)+ut+'</li>'; }).join("");

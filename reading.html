@@ -120,7 +120,7 @@
   .hint{color:var(--muted);font-size:.85rem;margin:2px 4px 0}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
 </style>
-<script src="build-check.js?v=81400b27ba" defer></script>
+<script src="build-check.js?v=d13a588cb8" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -1148,7 +1148,31 @@ function compSkill(qt){
 }
 
 // ===== كشف الخروج من الصفحة أثناء الحل (استعانة بمترجم/تطبيق ثاني) =====
-var AWAY = { total:0, exits:0, hiddenAt:null, onReturn:null };
+var AWAY = { total:0, exits:0, peeks:0, hiddenAt:null, onReturn:null };
+/* ═══ النافذةُ جنبَ النافذةِ لا تختفي، والنظرةُ الخاطفةُ لا تُحسب ═══
+   بلاغُ الأب (٢٨ ديسمبرَ ٢٠٢٦) بصورةِ شاشةٍ فيها لسانان مفتوحان:
+   «كذا ما يبان أنه طالع من البرنامج — حسن يسويها في البي سي كذلك
+   على جنب». وهو محقّ، وفيها ثغرتان لا واحدة:
+
+   ١) على الحاسوب: يفتح قائمةَ الكلمات في نافذةٍ بجانبِ نافذةِ الحفظ،
+      فالصفحةُ لا تختفي قطُّ — visibilitychange لا تُطلَق أصلًا، فلا
+      يُسجَّل شيء. وأمّا window blur فتُطلَق: الفأرةُ انتقلت إلى نافذةٍ
+      أخرى. وقد كان blur مرفوضًا هنا بحقٍّ (انظر أدناه) لأنّ الجوّال
+      يُطلقها للوحةِ المفاتيحِ ونوافذِ النظام — وهذه عللُ اللمسِ لا
+      عللُ الفأرة. فنسمعها على أجهزةِ الفأرةِ وحدَها.
+
+   ٢) على الجوّال: يبدّل اللسانَ ويقرأ الكلمةَ ويرجع في ثلاثِ ثوانٍ،
+      وعتبتُنا خمس — فيسقط كلُّ ذلك صامتًا. ولا أرفع العتبةَ ولا
+      أخفضها: الخمسُ موضوعةٌ لئلّا يُتّهم طفلٌ بإشعارٍ عابر، وهي في
+      موضعها. فتبقى «الخروج» كما هي، ويُعَدُّ ما دونها عدًّا منفصلًا
+      باسمِه: «نظرة». فالأبُ يرى الاثنين ويحكم — ولا يُعاقَب أحدٌ على
+      نظرة. */
+var PEEK_MIN_MS = 1000;      /* أقلُّ من ثانيةٍ: نقرةٌ طائشةٌ لا نظرة */
+var BLUR_MOUSE = (function(){
+  try{ return !!(window.matchMedia &&
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches) &&
+    !("ontouchstart" in window); }catch(e){ return false; }
+})();
 // أثناء استخدام المايك (إملاء لوحة المفاتيح أو تقييم Azure) يخفي الآيفون الصفحة لحظة — لا نحسبها خروجًا
 window.__paBusy = 0; window.__micGrace = 0;
 function _isMicEl(t){ return !!(t && /(^|\s)(pinp|kmic|dinp)(\s|$)/.test(t.className||"")); }
@@ -1188,13 +1212,20 @@ var AWAY_IGNORE_MS = 5000;   /* لا AWAY_EJECT هنا: هذه الصفحة لا
    لم أهتدِ إليه بعدُ في آيفون حسن — فالنتيجة واحدة: يتوقّف عن الحفظ.
    ويبقى العدّ ووسمُ trusted كما هما، فالأب يرى في التقرير أنّ الجلسة فيها
    خروج، وهذا يكفي للإنصاف. والقذف باقٍ في quiz.html وحدها — فهي الاختبار. */
-function _awayIn(){ if(AWAY.hiddenAt!=null){ var dur=Date.now()-AWAY.hiddenAt; AWAY.total += dur; AWAY.hiddenAt=null; if(dur<=AWAY_IGNORE_MS) return; /* غيابٌ قصير: إشعارٌ أو نظرةٌ عابرة، لا خروج */ if(_micActive()) return; /* رجع أثناء/بعد استخدام المايك مباشرة — لا يُحسب */ AWAY.exits++; if(AWAY.onReturn){ try{ AWAY.onReturn(); }catch(e){} } } }
+function _awayIn(){ if(AWAY.hiddenAt!=null){ var dur=Date.now()-AWAY.hiddenAt; AWAY.total += dur; AWAY.hiddenAt=null; if(_micActive()) return; /* رجع أثناء/بعد استخدام المايك مباشرة — لا يُحسب */ if(dur<=AWAY_IGNORE_MS){ if(dur>=PEEK_MIN_MS) AWAY.peeks++; return; } /* غيابٌ قصير: نظرةٌ تُعَدُّ ولا تُعاقَب */ AWAY.exits++; if(AWAY.onReturn){ try{ AWAY.onReturn(); }catch(e){} } } }
 /* ejectSession حُذفت من هذه الصفحة عمدًا — انظر الشرح أعلاه. */
 document.addEventListener("visibilitychange", function(){ if(document.hidden) _awayOut(); else _awayIn(); });
-/* لا نستمع لـ blur/focus — انظر الشرح أعلاه: تُطلقهما نوافذ النظام والصوت
+/* وعلى أجهزةِ الفأرةِ وحدَها نسمع blur/focus كذلك: بها وحدَها تُمسَك
+   النافذةُ المفتوحةُ على جنب. ولا تُقذَف جلسةٌ هنا بحال، فأسوأُ ما
+   يصنعه إنذارٌ كاذبٌ أن يُعَدَّ «خروجًا» في سطرِ التقرير. */
+if(BLUR_MOUSE){
+  window.addEventListener("blur",  function(){ _awayOut(); });
+  window.addEventListener("focus", function(){ _awayIn();  });
+}
+/* ولا نسمعهما على اللمس — انظر الشرح أعلاه: تُطلقهما نوافذ النظام والصوت
    ولوحة المفاتيح، فتصير إنذاراتٍ كاذبة على طفلٍ جالسٍ في مكانه. */
-function awaySnap(){ return { total:AWAY.total, exits:AWAY.exits }; }
-function awaySince(s){ var extra = AWAY.hiddenAt!=null ? (Date.now()-AWAY.hiddenAt) : 0; return { away: Math.round((AWAY.total - s.total + extra)/1000), exits: AWAY.exits - s.exits + (AWAY.hiddenAt!=null?1:0) }; }
+function awaySnap(){ return { total:AWAY.total, exits:AWAY.exits, peeks:AWAY.peeks }; }
+function awaySince(s){ var extra = AWAY.hiddenAt!=null ? (Date.now()-AWAY.hiddenAt) : 0; return { away: Math.round((AWAY.total - s.total + extra)/1000), exits: AWAY.exits - s.exits + (AWAY.hiddenAt!=null?1:0), peeks: AWAY.peeks - (s.peeks||0) }; }
 var EXIT_WARN_HTML = '<div data-exitwarn style="display:none;background:var(--bad-bg);border:1px solid var(--bad);color:var(--bad);border-radius:12px;padding:12px;margin-bottom:12px;font-weight:800;text-align:center">⚠️ انتبه: خرجت من الصفحة أثناء الحل، فهذه الجلسة قد لا تُحتسب. أكمل عادي — بس لا تفتح تطبيقًا ثانيًا وأنت تحل.</div>';
 function wireExitWarn(sec){ AWAY.onReturn = function(){ var wb=sec.querySelector("[data-exitwarn]"); if(wb) wb.style.display="block"; }; }
 
@@ -3507,16 +3538,16 @@ if(!META[who] || !DATA[who]){
       /* والقسمةُ على طولِ الورقةِ هنا أيضًا — انظر تعليلَ savePartial */
       freshCommit("dict"); saveScore(ar?"إملاء عربي ✍️":"إملاء إنجليزي ✍️", correct, total, { dur:Math.round((Date.now()-t0)/1000),
         missed:missedList(), lang:(ar?"ar":"en"), pid:attId, dose:dose, hard:dose,
-        away:aw.away, exits:aw.exits, trusted:(aw.exits===0),
+        away:aw.away, exits:aw.exits, peeks:aw.peeks, trusted:(aw.exits===0),
         answered:savedN, partial:(savedN<total), wOk:wOk, wTot:wTot,
         fixed:dFixed, repeats:dRepN,
         heard:{ c:h.c, t:h.t, n:h.n } });
     }
     var t0=Date.now(), aw0=awaySnap(); wireExitWarn(sec);
-    function maybeSave(){ if(savedN<total && Object.keys(tried).length===total){ savedN=total; saved=true; var dur=Math.round((Date.now()-t0)/1000); var aw=awaySince(aw0); freshCommit("dict"); saveScore(ar?"إملاء عربي ✍️":"إملاء إنجليزي ✍️", correct, total, {dur:dur, away:aw.away, exits:aw.exits, trusted:(aw.exits===0), missed:missedList(), lang:(ar?"ar":"en"), pid:attId, dose:dose, hard:dose, heard:heardSum(), wOk:wOk, wTot:wTot}); /* الجرعةُ تُضبَط بالجلسةِ التامّةِ وحدَها: الجزئيّةُ قد تكون سطرًا واحدًا فتُحرّكها بلا دليل */ dictDoseAfter(curLang, correct, total); } }
+    function maybeSave(){ if(savedN<total && Object.keys(tried).length===total){ savedN=total; saved=true; var dur=Math.round((Date.now()-t0)/1000); var aw=awaySince(aw0); freshCommit("dict"); saveScore(ar?"إملاء عربي ✍️":"إملاء إنجليزي ✍️", correct, total, {dur:dur, away:aw.away, exits:aw.exits, peeks:aw.peeks, trusted:(aw.exits===0), missed:missedList(), lang:(ar?"ar":"en"), pid:attId, dose:dose, hard:dose, heard:heardSum(), wOk:wOk, wTot:wTot}); /* الجرعةُ تُضبَط بالجلسةِ التامّةِ وحدَها: الجزئيّةُ قد تكون سطرًا واحدًا فتُحرّكها بلا دليل */ dictDoseAfter(curLang, correct, total); } }
     /* والقسمةُ على طولِ الورقةِ لا على ما أجاب — نفسُ علّةِ القراءةِ
        وتعليلُها عند savePartial هناك (بلاغُ الأبِ ٩ ديسمبرَ ٢٠٢٦). */
-    function savePartial(){ var n=Object.keys(tried).length; if(n<1||n<=savedN) return;   /* كان ثلاثةً: فدرسٌ أجاب فيه سؤالَين لا يظهر في التقرير أصلًا — بلاغُ الأب «حلّ ٣ دروس وما طلع إلا درسان» */ savedN=n; saved=true; var dur=Math.round((Date.now()-t0)/1000); var aw=awaySince(aw0); freshCommit("dict"); saveScore(ar?"إملاء عربي ✍️":"إملاء إنجليزي ✍️", correct, total, {dur:dur, away:aw.away, exits:aw.exits, trusted:(aw.exits===0), missed:missedList(), lang:(ar?"ar":"en"), pid:attId, dose:dose, heard:heardSum(), wOk:wOk, wTot:wTot, answered:n, partial:(n<total)}); }
+    function savePartial(){ var n=Object.keys(tried).length; if(n<1||n<=savedN) return;   /* كان ثلاثةً: فدرسٌ أجاب فيه سؤالَين لا يظهر في التقرير أصلًا — بلاغُ الأب «حلّ ٣ دروس وما طلع إلا درسان» */ savedN=n; saved=true; var dur=Math.round((Date.now()-t0)/1000); var aw=awaySince(aw0); freshCommit("dict"); saveScore(ar?"إملاء عربي ✍️":"إملاء إنجليزي ✍️", correct, total, {dur:dur, away:aw.away, exits:aw.exits, peeks:aw.peeks, trusted:(aw.exits===0), missed:missedList(), lang:(ar?"ar":"en"), pid:attId, dose:dose, heard:heardSum(), wOk:wOk, wTot:wTot, answered:n, partial:(n<total)}); }
     /* ═══ بلاغ الأب (٧ سبتمبر ٢٠٢٦): «حسن دخل قراءة إنجليزي وإملاء
        إنجليزي قبل شوي، بس ما طلع لي» — وكان محقًّا ═══════════════════
 
@@ -4053,7 +4084,7 @@ if(!META[who] || !DATA[who]){
        الصفِّ باسمِه (answered) فلا يضيع شيءٌ ولا يُكذَب على الأب.
        ⚠️ ويبقى الحفظُ الجزئيُّ قائمًا كما كان: المرادُ ألّا تضيعَ قراءتُه
        إذا غادرَ الصفحة (بلاغُ الأبِ ٧ سبتمبر)، لا أن تُجمَّل درجتُه. */
-    function savePartial(){ var n=Object.keys(ans).length; if(n<1||n<=savedN) return;   /* كان ثلاثةً: فدرسٌ أجاب فيه سؤالَين لا يظهر في التقرير أصلًا — بلاغُ الأب «حلّ ٣ دروس وما طلع إلا درسان» */ savedN=n; saved=true; var dur=Math.round((Date.now()-t0)/1000); var aw=awaySince(aw0); __markReadNow(); saveScore(ar?"قراءة عربي 📖":"قراءة إنجليزي 📖", correct, total, {dur:dur, away:aw.away, exits:aw.exits, trusted:(aw.exits===0), skills:skills, item:_pid, noMic:noMic, pid:attId, answered:n, partial:(n<total)}); }
+    function savePartial(){ var n=Object.keys(ans).length; if(n<1||n<=savedN) return;   /* كان ثلاثةً: فدرسٌ أجاب فيه سؤالَين لا يظهر في التقرير أصلًا — بلاغُ الأب «حلّ ٣ دروس وما طلع إلا درسان» */ savedN=n; saved=true; var dur=Math.round((Date.now()-t0)/1000); var aw=awaySince(aw0); __markReadNow(); saveScore(ar?"قراءة عربي 📖":"قراءة إنجليزي 📖", correct, total, {dur:dur, away:aw.away, exits:aw.exits, peeks:aw.peeks, trusted:(aw.exits===0), skills:skills, item:_pid, noMic:noMic, pid:attId, answered:n, partial:(n<total)}); }
     /* ═══ ما دون ثلاثِ إجاباتٍ: أثرٌ لا درجة ═══════════════════════
        جواب الأب حين سألتُه ماذا فعل حسن (٢٥ سبتمبر ٢٠٢٦): «مدري عنه
        صراحةً، لكن ممكن أنّه حلّ الأسئلة ولم يقرأها — ممكن طبعًا».
@@ -4123,7 +4154,7 @@ if(!META[who] || !DATA[who]){
           if(savedN<total && Object.keys(ans).length===total){
             savedN=total; saved=true;
             var dur=Math.round((Date.now()-t0)/1000), aw=awaySince(aw0);
-            var _x={dur:dur, away:aw.away, exits:aw.exits, trusted:(aw.exits===0), skills:skills, item:_pid, noMic:noMic, pid:attId};
+            var _x={dur:dur, away:aw.away, exits:aw.exits, peeks:aw.peeks, trusted:(aw.exits===0), skills:skills, item:_pid, noMic:noMic, pid:attId};
             try{ _x.maxRz=READ_DIAG.maxRz; _x.partOnly=READ_DIAG.partOnly; }catch(e){}
             __markReadNow(); saveScore(ar?"قراءة عربي 📖":"قراءة إنجليزي 📖", correct, total, _x);
           }
@@ -5501,7 +5532,7 @@ if(!META[who] || !DATA[who]){
       savedN = answered;
       var aw = awaySince(aw0);
       freshCommit("vocdose"); saveScore(VD_LABEL, correct, answered,
-        { dur:Math.round((Date.now()-t0)/1000), away:aw.away, exits:aw.exits,
+        { dur:Math.round((Date.now()-t0)/1000), away:aw.away, exits:aw.exits, peeks:aw.peeks,
           trusted:(aw.exits === 0), pid:attId, lang:"en",
           skills:{ "معنى كلمة من السياق":{ c:correct, t:answered } } });
     }
@@ -5820,7 +5851,7 @@ if(!META[who] || !DATA[who]){
       else underMsg(false);
       savedN = answered;
       saveScore(dose ? LD_LABEL : "فهم المسموع 🎧", correct, answered,
-        { dur:durS, away:aw.away, exits:aw.exits, needSec:needS, underAudio:underAudio,
+        { dur:durS, away:aw.away, exits:aw.exits, peeks:aw.peeks, needSec:needS, underAudio:underAudio,
           needHeard:N.heardFloor, needDlg:N.dlg, needQ:N.q,
           trusted:(aw.exits===0 && replayN===0 && qReadN===0 && !underAudio),
           why:(underAudio ? "underAudio" : (replayN ? "replay" : (qReadN ? "qread" : undefined))),
@@ -6624,7 +6655,7 @@ if(!META[who] || !DATA[who]){
           /* الأرقام الثلاثة للتقرير: ما رآه · ما هو قيد التثبيت · ما يعرفه فعلًا */
           known:srKnown(ownedList(getLearned())), learning:srLearning(ownedList(getLearned())), unrecalled:srDebt(getLearned()),
         taught:_taught.slice(0,12), stuck:_stuckN, proofs:_proofs,
-          dur:dur, away:aw.away, exits:aw.exits, trusted:trusted, pid:attId }); }
+          dur:dur, away:aw.away, exits:aw.exits, peeks:aw.peeks, trusted:trusted, pid:attId }); }
       if(!trusted){
         doneMsg.className="fb no"; doneMsg.innerHTML="⚠️ عدّادك تقدّم عادي، بس انتبه: خرجت من الصفحة "+aw.exits+" مرة أثناء الحل — لا تفتح تطبيقًا ثانيًا وأنت تذاكر.";
       } else if(isNew && advanced){
@@ -6641,7 +6672,7 @@ if(!META[who] || !DATA[who]){
       saveScore("كلمات إنجليزي 🔤", correct, tn, { mode:"review", learned:vocLearnedNum(), vocTotal:VOC_TOTAL, missed:missedList(), fixed:fixedN, reps:repN, shown:__vShown.slice(0,40), repeat:__vRepeat,
         known:srKnown(ownedList(getLearned())), learning:srLearning(ownedList(getLearned())), unrecalled:srDebt(getLearned()),
         taught:_taught.slice(0,12), stuck:_stuckN, proofs:_proofs,
-        dur:dur, away:aw.away, exits:aw.exits, trusted:(aw.exits===0), pid:attId });
+        dur:dur, away:aw.away, exits:aw.exits, peeks:aw.peeks, trusted:(aw.exits===0), pid:attId });
     }
     /* ═══ تبديلُ التبويب ليس نهايةَ الجلسة ═══════════════════════════
        بلاغ الأب (٦ سبتمبر ٢٠٢٦): «هم يُتمّون الجلسة أصلًا» — ردًّا على
