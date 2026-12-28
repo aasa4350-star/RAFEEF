@@ -766,7 +766,7 @@ S("I used to think a good presentation needed many slides. Then I watched a coll
 S("Please note the clinic no longer takes appointments by message. Call between eight and eleven, or use the website at any hour. If you have had an appointment with us in the last year, the website will already know your details.",
  [["How can an appointment be made?",["By phone in the morning or online any time","By message to the clinic at the night hours","At the clinic itself during the hours of work","By a letter that is sent to the clinic"],
    "‏Call between eight and eleven, or use the website at any hour. — هاتفًا من الثامنةِ إلى الحاديةَ عشرةَ أو بالموقعِ أيَّ وقت."],
-  ["Who already has details on the website?",["Patients seen in the last year","The patients who are new here","The patients from other clinics","Patients over sixty years of age"],
+  ["Who already has details on the website?",["Patients seen in the last year","The patients who are new here","The patients from the other clinics","Patients over sixty years of age"],
    "‏had an appointment with us in the last year. — مَن زارهم في السنةِ الماضية."]]);
 
 S("The examination hall has no clock, so wear a watch. There will be an announcement when thirty minutes remain and again at ten. Do not ask the invigilators the time: they are told not to answer, and it wastes your minutes.",
