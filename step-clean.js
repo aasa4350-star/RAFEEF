@@ -40,7 +40,7 @@ S("pres","___ the committee announced the new dates yet?",["Has","Have","Did","I
 S("pres","My uncle ___ olive trees on his farm every spring.",["plants","is planting","has planted","plant"],"‏every spring عادةٌ متكرّرة ⇐ المضارع البسيط، ومع he نضيف s."),
 S("pres","Careful — the ink ___ through the thin paper.",["is soaking","will soak","had soaked","has soaked"],"‏— Careful تُنبِّه إلى ما يجري أمامك الآن ⇐ المضارع المستمرّ."),
 /* ═══ الماضي ═══ */
-S("past","The lamp went out because the oil ___ completely.",["had burned","burned","has burned","was burning"],"نفادُ الزيتِ سبقَ انطفاءَ المصباح ⇐ الماضي التامّ: had + p.p."),
+S("past","The lamp went out because the oil ___ completely.",["had burned","will burn","has burned","was burning"],"نفادُ الزيتِ سبقَ انطفاءَ المصباح ⇐ الماضي التامّ: had + p.p."),
 S("past","He ___ the rope twice before it finally held.",["tied","had tied","has tied","tying"],"حدثٌ ماضٍ منتهٍ معدودُ المرّات ⇐ الماضي البسيط."),
 S("past","The divers ___ since dawn when the storm reached the bay.",["had been working","will be working","have been working","are being worked"],"مدّةٌ متّصلةٌ انتهت عند حدثٍ ماضٍ ⇐ الماضي التامّ المستمرّ."),
 /* ═══ for / since / used to ═══ */
@@ -84,8 +84,8 @@ S("prep","The key was hidden ___ the mat by the door.",["under","on top","betwee
 S("prep","She is ___ honest worker, and everyone trusts her.",["an","a","the","—"],"‏honest تبدأ بصوتِ عِلّةٍ (الهاءُ صامتة) ⇐ an."),
 S("prep","They arrived ___ the station just after midnight.",["at","to","in","on"],"‏arrive at لمكانٍ محدَّد، وarrive in للمدنِ والبلدان."),
 /* ═══ المبني للمجهول ═══ */
-S("pass","The old bridge ___ last winter after the flood.",["was rebuilt","rebuilt","has rebuilt","is rebuilding"],"الفاعلُ مجهولٌ والزمنُ ماضٍ ⇐ was + p.p."),
-S("pass","These jars ___ by hand in a small workshop.",["are made","make","are making","have made"],"الفاعلُ غيرُ مذكورٍ والفعلُ واقعٌ على الجِرار ⇐ are + p.p."),
+S("pass","The old bridge ___ last winter after the flood.",["was rebuilt","will rebuild","has rebuilt","is rebuilding"],"الفاعلُ مجهولٌ والزمنُ ماضٍ ⇐ was + p.p."),
+S("pass","These jars ___ by hand in a small workshop.",["are made","was made","are making","have made"],"الفاعلُ غيرُ مذكورٍ والفعلُ واقعٌ على الجِرار ⇐ are + p.p."),
 S("pass","The results ___ before the end of the week.",["will be announced","will be announcing","have been announcing","will have announced"],"مجهولٌ في المستقبل ⇐ will be + p.p."),
 /* ═══ الترقيم والحروف الكبيرة ═══ */
 S("punct","Which sentence is written correctly?",["We visited Madinah in April.","we visited madinah in April.","We visited madinah In april.","we Visited Madinah in april."],"أوّلُ الجملةِ واسمُ المدينةِ واسمُ الشهرِ بحرفٍ كبير، وما سواها صغير."),
@@ -96,7 +96,7 @@ S("order","Choose the correct order.",["She rarely goes to the market alone.","S
 S("order","___ the workers finished the roof before the rain?",["Had","Did had","Have had","Was"],"سؤالُ الماضي التامّ: Had + فاعلٌ + تصريفٌ ثالث."),
 S("order","Which sentence has no error?",["Hardly had he spoken when the lights went out.","Hardly he had spoken when the lights went out.","Hardly had he spoke when the lights went out.","Hardly did he had spoken when the lights went out."],"‏Hardly في أوّلِ الجملةِ تقلب الترتيب: had + فاعلٌ + تصريفٌ ثالث."),
 /* ═══ الكلام المنقول ═══ */
-S("rep","\"I will return the tools tomorrow,\" he said. → He said he ___ the tools the next day.",["would return","will return","returns","had returned"],"‏will تصير would في الكلامِ المنقول، وtomorrow تصير the next day."),
+S("rep","\"I will return the tools tomorrow,\" he said. → He said he ___ the tools the next day.",["would return","will return","has returned","had returned"],"‏will تصير would في الكلامِ المنقول، وtomorrow تصير the next day."),
 S("rep","She asked me ___ I had seen the receipt.",["whether","that","what","did"],"سؤالٌ منقولٌ بلا أداةِ استفهامٍ ⇐ whether / if، والترتيبُ ترتيبُ الخبر."),
 S("rep","\"Don't open the valve,\" the foreman warned. → The foreman warned us ___ the valve.",["not to open","to not open","that don't open","for not opening"],"النهيُ المنقولُ: warned + مفعولٌ + not to + مصدر."),
 /* ═══ تطابق الفاعل والفعل ═══ */
@@ -122,7 +122,7 @@ C.push(
 S("pres","___ the results been sent to the school yet?",["Have","Has","Did","Are"],"‏results جمعٌ ⇐ have، وyet تُلزِم الحاضرَ التامّ."),
 S("pres","___ your brother finished the application form?",["Has","Have","Did","Is"],"‏your brother مفرَدٌ ⇐ has + تصريفٌ ثالث."),
 S("pres","The workers ___ the pipe since early morning.",["have been repairing","will be repairing","had been repairing","have been repaired"],"‏since + بدايةٌ وفعلٌ مستمرٌّ ⇐ have been + v-ing."),
-S("past","The gate ___ shut before the last lorry arrived.",["had been","was been","has been","were"],"حدثٌ سبق حدثًا ماضيًا ⇐ had been."),
+S("past","The gate ___ shut before the last lorry arrived.",["had been","was been","has been","is being"],"حدثٌ سبق حدثًا ماضيًا ⇐ had been."),
 S("since","They have known each other ___ they were at school.",["since","for","from","while"],"‏since + جملةٌ تُحدِّد نقطةَ البداية."),
 S("time","___ finishing the first draft, he put it aside for a week.",["After","Afterwards","Later","Then"],"‏after + v-ing، وما سواها ظروفٌ لا تدخل على المصدرِ هكذا."),
 S("cond","Unless the pump ___ repaired, the tank will stay empty.",["is","will be","was","would be"],"‏unless شرطٌ من النوعِ الأوّل ⇐ مضارعٌ بعدها، لا will."),
@@ -133,7 +133,7 @@ S("comp","This road is ___ than the coastal one, though both are long.",["narrow
 S("vform","He suggested ___ the meeting until Sunday.",["postponing","to postpone","postpone","postponed"],"‏suggest يتبعه v-ing."),
 S("modal","She ___ have taken the earlier bus; her car is still here.",["must","should","can","would"],"استنتاجٌ شبهُ مؤكَّدٍ عن الماضي ⇐ must have + p.p."),
 S("prep","The letter was written ___ pencil, not in ink.",["in","by","with","on"],"‏in pencil / in ink للأداةِ الكاتبةِ بهذا المعنى."),
-S("pass","The fence ___ every spring by the farm workers.",["is repainted","repaints","is repainting","has repainted"],"فعلٌ متكرّرٌ واقعٌ على السور ⇐ is + p.p."),
+S("pass","The fence ___ every spring by the farm workers.",["is repainted","was repainted","is repainting","has repainted"],"فعلٌ متكرّرٌ واقعٌ على السور ⇐ is + p.p."),
 S("punct","Which sentence is written correctly?",["On Monday we travelled to Abha with Khalid.","on monday we travelled to abha with khalid.","On monday We travelled to Abha with khalid.","on Monday we Travelled to abha with Khalid."],"اليومُ والمدينةُ والاسمُ وأوّلُ الجملةِ بحرفٍ كبير."),
 S("order","___ he explained the rule, the class understood it at once.",["Once","Once that","Than","Since that"],"‏once تربط جملتين مباشرةً بلا that."),
 S("order","Which sentence has no error?",["Never have I seen such a crowded hall.","Never I have seen such a crowded hall.","Never have I saw such a crowded hall.","Never did I have seen such a crowded hall."],"‏never في الصدرِ تقلب الترتيب: have + فاعلٌ + تصريفٌ ثالث."),
@@ -158,7 +158,7 @@ S("order","Could you explain why ___ ?",["the machine stopped","did the machine 
 S("order","They have signed it, ___ ?",["haven't they","didn't they","don't they","aren't they"],"الذيلُ يأخذ مساعدَ الجملةِ منفيًّا: haven't they."),
 S("advb","The gap was ___ narrow for the pipe to pass.",["too","enough","so","very"],"‏too + صفةٌ + for + مفعولٌ + to."),
 S("count","We did not take ___ rope for the whole descent.",["enough","too","many","a few"],"‏rope غيرُ معدودٍ هنا، وenough قبل الاسم."),
-S("count","There were ___ volunteers, so the work stopped early.",["too few","too little","too much","enough"],"‏volunteers معدودٌ والنقصُ too few.")
+S("count","There were ___ volunteers, so the work stopped early.",["too few","too little","too much","quite enough"],"‏volunteers معدودٌ والنقصُ too few.")
 );
 
 /* ═══ دفعةٌ رابعةٌ — ١٩ ديسمبرَ ٢٠٢٦ ═════════════════════════════════
@@ -172,10 +172,10 @@ S("pres","___ the files been copied to the second drive?",["Have","Has","Did","W
 S("pres","How many times ___ he repeated the test?",["has","did","is","does"],"سؤالٌ عن عددِ مرّاتٍ حتّى الآن ⇐ has + تصريفٌ ثالث."),
 S("past","___ the alarm rung before you noticed the smoke?",["Had","Did","Has","Was"],"سابقٌ على حدثٍ ماضٍ ⇐ Had + تصريفٌ ثالث."),
 S("past","Who ___ the window open last night?",["left","did leave","has left","leaving"],"‏who فاعلٌ فلا يُستعمَل did، والزمنُ ماضٍ منتهٍ ⇐ left."),
-S("order","Which question is correctly formed?",["Where has she been working?","Where she has been working?","Where has been she working?","Where she been working?"],"أداةٌ + مساعدٌ + فاعلٌ + been + v-ing."),
+S("order","Which question is correctly formed?",["Where has she been working?","Where she has been working?","Where has been she working?","Where she did been working?"],"أداةٌ + مساعدٌ + فاعلٌ + been + v-ing."),
 S("order","Do you remember where ___ ?",["you left the folder","did you leave the folder","left you the folder","you did leave the folder"],"سؤالٌ مضمَّنٌ ⇐ ترتيبُ الخبرِ بلا did."),
 S("order","She has already paid, ___ ?",["hasn't she","didn't she","doesn't she","isn't she"],"الذيلُ بالمساعدِ نفسِه منفيًّا: hasn't she."),
-S("order","Hardly ___ the room when the bell rang.",["had he entered","he had entered","did he entered","he entered"],"‏hardly في الصدرِ تقلب الترتيب بالماضي التامّ."),
+S("order","Hardly ___ the room when the bell rang.",["had he entered","he had entered","did he entered","he did entered"],"‏hardly في الصدرِ تقلب الترتيب بالماضي التامّ."),
 S("modal","___ the samples be kept cold?",["Should","Does","Has","Are should"],"ناقصٌ في سؤالٍ مجهول: Should + فاعلٌ + be + تصريفٌ ثالث."),
 S("modal","You ___ not have paid twice; the first receipt was valid.",["should","must","can","would"],"لومٌ على فعلٍ ماضٍ ⇐ should not have + تصريفٌ ثالث."),
 S("pass","___ the announcement made before or after the meeting?",["Was","Did","Has","Were"],"‏the announcement مفرَدٌ ومجهولٌ ماضٍ ⇐ Was + تصريفٌ ثالث."),
@@ -185,7 +185,7 @@ S("rel","The clerk ___ we spoke to was helpful.",["whom","which","whose","where"
 S("pron","Each of the candidates must bring ___ own documents.",["his or her","his and their","him or her","her and their"],"‏each of يُعامَل معاملةَ المفرَد، والصيغةُ القياسيّةُ his or her."),
 S("count","How ___ progress has the team made?",["much","many","few","a few"],"‏progress غيرُ معدودٍ ⇐ how much."),
 S("count","There wasn't ___ space for the extra chairs.",["enough","too","many","a few"],"‏space غيرُ معدودٍ، وenough قبل الاسم."),
-S("comp","This route is ___ the old one, though both take an hour.",["as long as","longer as","so long as","as longer as"],"التساوي: as + صفةٌ + as."),
+S("comp","This route is ___ the old one, though both take an hour.",["as long as","more long as","so long as","as longer as"],"التساوي: as + صفةٌ + as."),
 S("vform","They postponed ___ the decision until Sunday.",["making","to make","make","made"],"‏postpone يتبعه v-ing."),
 S("sva","___ the rest of the forms been collected?",["Have","Has","Did","Was"],"‏the rest of + جمعٍ يأخذ جمعًا ⇐ Have been."),
 S("sva","Neither of the two answers ___ acceptable.",["is","are","were","have"],"‏neither of يُعامَل معاملةَ المفرَدِ في الاستعمالِ القياسيّ."),
@@ -210,15 +210,15 @@ S("pres","Listen — somebody ___ at the back door.",["is knocking","will knock"
 S("pres","She ___ for the keys since breakfast.",["has been looking","will be looking","had been looking","would be looking"],"مدّةٌ متّصلةٌ بدأت في الماضي ولم تنتهِ ⇐ الحاضرُ التامُّ المستمرّ."),
 S("pres","I don't think she ___ what the letter means.",["understands","is understanding","has understanding","understand"],"‏understand فعلُ حالةٍ لا يأتي مستمرًّا، والفاعلُ she ⇐ understands."),
 /* ═══ الماضي ═══ */
-S("past","While I ___ the form, the clerk called my name.",["was filling in","filled in","had filled in","have filled in"],"فعلٌ ممتدٌّ قطعَه حدثٌ قصيرٌ ⇐ الماضي المستمرّ مع while."),
-S("past","They ___ the gate by the time we arrived.",["had locked","locked","have locked","were locking"],"‏by the time + ماضٍ تُلزِم سابقًا عليه ⇐ الماضي التامّ."),
+S("past","While I ___ the form, the clerk called my name.",["was filling in","did fill in","had filled in","have filled in"],"فعلٌ ممتدٌّ قطعَه حدثٌ قصيرٌ ⇐ الماضي المستمرّ مع while."),
+S("past","They ___ the gate by the time we arrived.",["had locked","will lock","have locked","were locking"],"‏by the time + ماضٍ تُلزِم سابقًا عليه ⇐ الماضي التامّ."),
 S("past","She ___ to Abha last winter and liked it.",["went","has gone","had gone","going"],"زمنٌ ماضٍ محدَّدٌ منتهٍ (last winter) ⇐ الماضي البسيط."),
-S("past","He ___ his wallet, so he could not pay.",["had lost","has lost","loses","was losing"],"الضياعُ سبقَ العجزَ عن الدفعِ وكلاهما ماضٍ ⇐ الماضي التامّ."),
+S("past","He ___ his wallet, so he could not pay.",["had lost","has lost","will lose","was losing"],"الضياعُ سبقَ العجزَ عن الدفعِ وكلاهما ماضٍ ⇐ الماضي التامّ."),
 /* ═══ for / since / used to ═══ */
 S("since","We have waited here ___ half an hour.",["for","since","from","along"],"‏for + مدّةٌ (half an hour)."),
 S("since","Nothing has changed ___ the new road opened.",["since","for","ago","yet"],"‏since + نقطةُ بدايةٍ (حدثٌ ماضٍ)."),
 S("since","There ___ a well in that square, but it was filled in.",["used to be","used to being","is used to be","was used to be"],"حالٌ ماضيةٌ انقطعت ⇐ used to + مصدرٌ مجرَّد."),
-S("since","He is not ___ the cold here yet.",["used to","used","use to","using to"],"الاعتيادُ على شيءٍ: be used to + اسمٍ أو v-ing."),
+S("since","He is not ___ the cold here yet.",["used to","used for","use to","using to"],"الاعتيادُ على شيءٍ: be used to + اسمٍ أو v-ing."),
 /* ═══ أدوات الربط الزمنيّة ═══ */
 S("time","___ the paint had dried, we moved the shelves back.",["Once","During","Despite","Although"],"‏Once بمعنى «متى ما» تربط جملتَين، وDuring تدخل على اسمٍ لا جملة."),
 S("time","Wait here ___ I come back.",["until","since","by","during"],"‏until بمعنى «حتّى» لنهايةِ انتظارٍ مستمرّ."),
@@ -226,7 +226,7 @@ S("time","___ we were waiting, the sky cleared.",["While","During","Meanwhile","
 S("time","He had hardly sat down ___ the phone rang.",["when","than","that","while"],"‏hardly … when قرينتان لا تُفارِق إحداهما الأخرى."),
 /* ═══ الشرط ═══ */
 S("cond","If you ___ the switch, the fan stops.",["press","will press","pressed","would press"],"نتيجةٌ دائمةٌ (النوعُ الصفريّ): if + مضارعٌ بسيطٌ في الطرفَين."),
-S("cond","We would have caught the bus if we ___ earlier.",["had left","left","would leave","have left"],"النوعُ الثالث: if + had + تصريفٌ ثالث."),
+S("cond","We would have caught the bus if we ___ earlier.",["had left","will leave","would leave","have left"],"النوعُ الثالث: if + had + تصريفٌ ثالث."),
 S("cond","Unless the rain ___, the match will be cancelled.",["stops","will stop","stopped","would stop"],"‏unless بمعنى if not: مضارعٌ بسيطٌ بعدها ولا will."),
 S("cond","If I had more time, I ___ the whole chapter again.",["would read","will read","would have read","had read"],"النوعُ الثاني: if + ماضٍ بسيط، والجوابُ would + مصدر."),
 /* ═══ الجمل الوصفيّة ═══ */
@@ -246,9 +246,9 @@ S("count","We bought ___ bread for the trip.",["some","a","few","many"],"غير�
 S("count","There weren't ___ chairs for the guests.",["enough","much","a little","less"],"‏chairs معدودٌ، وenough تصلح للنفيِ قبل الاسم."),
 /* ═══ المقارنة والتفضيل ═══ */
 S("comp","This road is ___ than the coastal one.",["narrower","more narrow","narrowest","as narrow"],"صفةٌ من مقطعَين تنتهي بـy/ow تأخذ er."),
-S("comp","Of the three routes, this is ___.",["the shortest","shorter","the shorter","most short"],"ثلاثةٌ فأكثرُ ⇐ التفضيلُ بـthe + est."),
+S("comp","Of the three routes, this is ___.",["the shortest","more short","the shorter","most short"],"ثلاثةٌ فأكثرُ ⇐ التفضيلُ بـthe + est."),
 S("comp","The second test was ___ difficult as the first.",["as","so","more","than"],"التساوي: as + صفةٌ + as في المُثبَت."),
-S("comp","The more you practise, ___ you become.",["the faster","faster","the fastest","more fast"],"التلازمُ: the + مقارنةٌ … the + مقارنة."),
+S("comp","The more you practise, ___ you become.",["the faster","much faster","the fastest","more fast"],"التلازمُ: the + مقارنةٌ … the + مقارنة."),
 /* ═══ الفعل + to / ing ═══ */
 S("vform","They agreed ___ the deadline.",["to extend","on extending","for extending","to extending"],"‏agree يتبعه المصدرُ بـto."),
 S("vform","I don't mind ___ early.",["starting","to start","start","started"],"‏mind يتبعه v-ing."),
@@ -265,7 +265,7 @@ S("prep","The meeting was postponed ___ Monday.",["until","since","from","by"],"
 S("prep","He is ___ engineer at the plant.",["an","a","one","the"],"نكرةٌ تبدأ بصوتِ حركةٍ ⇐ an."),
 S("prep","Put the receipt ___ the file, not on it.",["in","at","on","over"],"داخلَ الشيءِ ⇐ in، والمقابلةُ في الجملةِ تفسّرها."),
 /* ═══ المبنيّ للمجهول ═══ */
-S("pass","The gates ___ at nine every evening.",["are closed","close it","are closing","closed"],"عادةٌ متكرّرةٌ في المجهول: are + تصريفٌ ثالث."),
+S("pass","The gates ___ at nine every evening.",["are closed","close it","are closing","has closed"],"عادةٌ متكرّرةٌ في المجهول: are + تصريفٌ ثالث."),
 S("pass","Our car ___ when we got back.",["had been moved","had been moving","will be moved","has been moving"],"مجهولٌ سابقٌ على حدثٍ ماضٍ: had been + تصريفٌ ثالث."),
 S("pass","The results will ___ next week.",["be published","have published","be publishing","been published"],"بعد will: be + تصريفٌ ثالث."),
 S("pass","This dish ___ with rice.",["is usually served","usually has served","is usually serving","was usually serving"],"الطبقُ يُقدَّم ولا يُقدِّم ⇐ مجهولٌ في المضارع."),
@@ -277,13 +277,13 @@ S("punct","Which sentence is written correctly?",["It rained all day; we stayed 
 /* ═══ ترتيب الكلمات وتحديد الخطأ ═══ */
 S("order","Which question is correctly formed?",["How long have they been waiting?","How long they have been waiting?","How long has they been waiting?","How long have been they waiting?"],"أداةٌ + مساعدٌ + فاعلٌ + been + v-ing."),
 S("order","Could you tell me ___ ?",["when the office opens","when does the office open","when opens the office","when the office does open"],"سؤالٌ مضمَّنٌ ⇐ ترتيبُ الخبرِ بلا مساعدٍ مقدَّم."),
-S("order","Never before ___ such a long queue at the gate.",["had we seen","we had seen","did we saw","we saw"],"‏Never before في الصدرِ تقلب الترتيب: مساعدٌ + فاعلٌ + تصريفٌ ثالث."),
+S("order","Never before ___ such a long queue at the gate.",["had we seen","we had seen","did we saw","we did saw"],"‏Never before في الصدرِ تقلب الترتيب: مساعدٌ + فاعلٌ + تصريفٌ ثالث."),
 S("order","Which sentence is correct?",["He speaks English very well.","He speaks very well English.","He speaks English well very.","Very well he speaks English."],"الترتيبُ: فعلٌ + مفعولٌ + كيف، ولا يُفصَل المفعولُ عن فعلِه."),
 /* ═══ الكلام المنقول ═══ */
-S("rep","He said that he ___ the report the day before.",["had finished","has finished","finished","will finish"],"النقلُ يُرجِع الزمنَ خطوةً: الماضي التامُّ مع the day before."),
+S("rep","He said that he ___ the report the day before.",["had finished","has finished","is finishing","will finish"],"النقلُ يُرجِع الزمنَ خطوةً: الماضي التامُّ مع the day before."),
 S("rep","She asked me where I ___.",["lived","do I live","did I live","living"],"السؤالُ المنقولُ خبرٌ: فاعلٌ + فعلٌ بلا قلبٍ ولا do."),
 S("rep","They told us ___ in the corridor.",["not to wait","to not wait","that don't wait","for not waiting"],"الأمرُ المنقولُ منفيًّا: not + to + مصدر."),
-S("rep","\u201cI will call tomorrow,\u201d he said. He said he ___ the next day.",["would call","will call","would called","called"],"‏will تصير would، وtomorrow تصير the next day."),
+S("rep","\u201cI will call tomorrow,\u201d he said. He said he ___ the next day.",["would call","will call","would called","is calling"],"‏will تصير would، وtomorrow تصير the next day."),
 /* ═══ تطابق الفعل مع الفاعل ═══ */
 S("sva","The list of items ___ on the desk.",["is","are","were","have"],"الفاعلُ list مفرَدٌ، وof items نعتٌ لا يغيّر التطابق."),
 S("sva","Ten kilometres ___ a long walk.",["is","are","were","have been"],"المقدارُ يُعامَل معاملةَ الوحدةِ الواحدة ⇐ is."),
