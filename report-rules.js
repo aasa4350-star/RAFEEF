@@ -721,23 +721,49 @@
        وreport.html وحدها كانت تُرقّم صفحاتِ الطلب، فنُقل الترقيمُ هنا
        ليشترك فيه الجميع. وlimit/offset لا ترويسة Range: المتصفّح يرفض
        ضبطَ Range من الجافاسكربت وإن سمحت بها CORS. */
+    /* ═══ والصفحاتُ تُطلب أفواجًا لا واحدةً بعد واحدة ════════════════
+       طلبُ الأبِ (٢٨ ديسمبرَ ٢٠٢٦) بعد أن قِيس زمنُ لوحةِ المتابعةِ
+       حيًّا فكان تسعًا وعشرين ثانية: «سرعها». وعلّةُ البطءِ أنّ
+       الصفحاتِ كانت تُطلَب واحدةً تلو الأخرى: ثمانيةُ طلباتٍ على
+       التوالي، ولكلِّ واحدٍ منها طلبُ إذنٍ (OPTIONS) قبله لأنّ
+       الترويساتِ مخصَّصة — فستّةَ عشرَ ذهابًا وإيابًا في سلسلةٍ
+       واحدة، كلُّ حلقةٍ تنتظر ما قبلها.
+
+       فصارت تُطلب أربعًا معًا: زمنُ الفوجِ زمنُ أبطأِ طلبٍ فيه لا
+       مجموعَها. والنتيجةُ نفسُها حرفًا بحرف: نضمُّ الصفحاتِ بترتيبِ
+       أرقامها، ونقف عند أوّلِ صفحةٍ ناقصةٍ ونطرح ما بعدها من الفوجِ
+       (فما بعد الناقصةِ خارجُ الجدولِ أصلًا). وأكثرُ ما نُهدِره ثلاثةُ
+       طلباتٍ فارغةٍ في الفوجِ الأخير، وهي أرخصُ من انتظارِ سلسلة. */
     PAGE: 1000,
     MAX_PAGES: 20,
+    BURST: 4,
     fetchAll: function(url, key){
       var self = this, out = [];
       var sep = (url.indexOf("?") > -1) ? "&" : "?";
+      var hdr = { headers:{ "apikey":key, "Authorization":"Bearer "+key } };
       function page(i){
-        if(i >= self.MAX_PAGES) return Promise.resolve(out);
-        return fetch(url + sep + "limit=" + self.PAGE + "&offset=" + (i * self.PAGE),
-          { headers:{ "apikey":key, "Authorization":"Bearer "+key } })
+        return fetch(url + sep + "limit=" + self.PAGE + "&offset=" + (i * self.PAGE), hdr)
           .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
-          .then(function(rows){
-            if(!Array.isArray(rows)) rows = [];
-            out = out.concat(rows);
-            return (rows.length < self.PAGE) ? out : page(i+1);
-          });
+          .then(function(rows){ return Array.isArray(rows) ? rows : []; });
       }
-      return page(0);
+      function wave(i){
+        if(i >= self.MAX_PAGES) return Promise.resolve(out);
+        var n = Math.min(self.BURST, self.MAX_PAGES - i), jobs = [];
+        for(var k = 0; k < n; k++) jobs.push(page(i + k));
+        return Promise.all(jobs).then(function(pages){
+          for(var k = 0; k < pages.length; k++){
+            out = out.concat(pages[k]);
+            if(pages[k].length < self.PAGE) return out;   /* انتهى الجدول */
+          }
+          return wave(i + n);
+        });
+      }
+      /* والصفحةُ الأولى وحدَها: أكثرُ الجداولِ صفحةٌ واحدة، فلا نُتعب
+         الخادمَ بثلاثةِ طلباتٍ فارغةٍ إلّا إذا عرفنا أنّ بعدها مزيدًا. */
+      return page(0).then(function(rows){
+        out = out.concat(rows);
+        return (rows.length < self.PAGE) ? out : wave(1);
+      });
     },
 
     /* ═══ قراءةُ القطعة بصوته نشاطُ قراءةٍ لا نشاطُ نطقٍ فحسب ═══════
