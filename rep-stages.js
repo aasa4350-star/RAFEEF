@@ -72,13 +72,13 @@
   /* ═══ وزيادةُ «الناقلِ والأمرِ والنهي» — أربعةَ عشرَ بندًا ضيّقة ═══ */
   var VERB_MORE = [
     S("He told me ___ the door open.",
-      ["to leave","leaving","that leave","leave"],
+      ["to leave","on leaving","that leave","for leaving"],
       "‏tell + مفعولٌ + مصدرٌ بـto: told me <b>to leave</b>."),
     S("She asked the student ___ his phone away.",
       ["to put","putting","that he puts","put"],
       "الطلبُ: ask + مفعولٌ + <b>to put</b>."),
     S("The coach told them ___ before the match.",
-      ["not to eat","to not eat","not eating","no eat"],
+      ["not to eat","to not eat","for not eating","no to eat"],
       "النهيُ <b>not to eat</b>: not تسبق to ولا تتوسّطها."),
     S("He ___ us that the road was closed.",
       ["told","said","said to","spoke"],
