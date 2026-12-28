@@ -18739,7 +18739,7 @@ function trickTellPath(){
     'license.html': -3, 'lughati.html': -4, 'lughati5.html': -3,
     'lughati8.html': -5, 'lughati9.html': -7, 'math4.html': 0,
     'phys10.html': -9, 'science4.html': -4,
-    'science5.html': -2, 'science8.html': 7, 'science9.html': -6
+    'science5.html': -2, 'science8.html': -4, 'science9.html': -6
   };
   for (const f of Object.keys(CAP)){
     const st = __lenStats.get(f);
