@@ -18733,7 +18733,7 @@ function trickTellPath(){
   const CAP = {
     /* ══ بنوكُ ستيب (قراءةُ حسنٍ واستماعُه) مُسِحت فصارت عند التخمين ══
        والباقي رقمُه ما قِيس اليومَ، يُخفَّض كلّما أُصلِحت صفحة. */
-    'practice.html': -6, 'reading.html': 5, 'quiz.html': 0,
+    'practice.html': -6, 'reading.html': -7, 'quiz.html': 0,
     'bio10.html': -5, 'chem10.html': -5, 'islamic5.html': -7,
     'kangaroo.html': -2, 'khassa.html': -5, 'khitaba.html': -7,
     'license.html': -3, 'lughati.html': -4, 'lughati5.html': -3,

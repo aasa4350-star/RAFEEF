@@ -215,11 +215,11 @@
   ["How much can a three-hundred-metre bridge grow?",["more than ten centimetres","about one short centimetre","about one full metre","about half a metre"],0],
   ["What would happen if both ends were fixed?",["the bridge would push against its supports until something cracked","the bridge would become a great deal stronger than before","nothing would happen to the bridge during the hot summer","the road surface would sink a little at both ends"],0],
   ["What happens to the teeth on a very hot day?",["they close together","they open wider","they are removed","they are covered with tar"],0],
-  ["What do engineers base the width on?",["the longest expected hot spell","the day of building","the width of the road","the weight of the traffic"],0]]],
+  ["What do engineers base the width on?",["the longest expected hot spell","the day of the building","the width of the road","the weight of the traffic"],0]]],
 
 ["Until the middle of the twentieth century, the floor of the ocean was drawn as an almost featureless plain. Marie Tharp, who was not permitted to join the research ships because she was a woman, worked instead from the columns of depth measurements they sent back. Line by line she converted the numbers into a drawing, and a long valley appeared running down the centre of the Atlantic. Her colleague called it girl talk and asked her to check again. She checked, and it was still there. The valley turned out to mark the place where the sea floor is splitting apart, and it became one of the strongest pieces of evidence for the movement of continents, an idea most geologists had rejected for forty years.",
- [["How was the ocean floor drawn before Tharp's work?",["as an almost featureless plain","as a deep valley","as a range of mountains","as a chain of islands"],0],
-  ["Why could she not join the research ships?",["because she was a woman","because she had no training","because she was ill","because the ships were full"],0],
+ [["How was the ocean floor drawn before Tharp's work?",["as an almost featureless plain","as a single deep valley","as a range of mountains","as a chain of islands"],0],
+  ["Why could she not join the research ships?",["because she was a woman","because she had no training","because she was often ill","because the ships were full"],0],
   ["What did she work from?",["columns of depth measurements","photographs of the floor","samples of old rock","interviews with old sailors"],0],
   ["What did her colleague say at first?",["he dismissed it and asked her to check again","he published it at once without looking at it","he said it was obvious to anyone who looked","he refused to look at it for several days"],0],
   ["What did the valley turn out to show?",["that the sea floor is splitting apart","that the ocean is rather more shallow","that the ships had measured it wrongly","that the Atlantic is slowly drying up"],0]]],
@@ -255,7 +255,7 @@
 ["In the exam I read the question as asking which statement was true. It asked which was not true. I answered it carefully, completely and wrongly, and I lost six marks on a question whose content I knew well. Afterwards our teacher said something I have not forgotten: she said that she could teach us the chemistry, but she could not take the exam with us, and that half the marks lost in her subject were lost before any chemistry was needed. Now I read every question twice and underline the small words before I write anything at all, and I feel slightly foolish doing it in front of the others, which is a very cheap price to pay for six marks.",
  [["What did the question actually ask?",["which statement was not true","which single statement was true","which single statement was longest","which single statement was clearest"],0],
   ["How many marks did the writer lose?",["six","two","sixteen","ten"],0],
-  ["Did the writer know the content?",["yes, she knew it well","no, she had not studied","only part of it","she had seen it once"],0],
+  ["Did the writer know the content?",["yes, she knew it well","no, she had not studied","just a part of it","she had seen it once"],0],
   ["What did the teacher say about lost marks?",["half of them are lost before any chemistry is needed","they cannot be avoided by a student in the hall","they all come from the hard questions at the end","they are usually given back when the student asks again"],0],
   ["What does the writer do now?",["reads each question twice and underlines small words","answers quickly","leaves hard questions","asks the teacher about the words during the exam"],0]]],
 
