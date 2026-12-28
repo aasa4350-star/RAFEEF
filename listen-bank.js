@@ -347,17 +347,17 @@ S("The delivery came, but one of the three boxes is missing. — I'm sorry about
 S("This is a message for Khalid. Your appointment on Monday has been moved to Tuesday at the same time. Please press one to confirm, or call us back before Sunday evening.",
  [["What has changed?",["The day of the appointment","The time of the appointment","The place of the appointment","The doctor at the appointment"],
    "‏moved to Tuesday at the same time — اليومُ تغيّر لا الساعة."],
-  ["What should he do if he cannot press one?",["Call back before Sunday evening","Come on Monday morning anyway","Send a message","Wait for another call"],
+  ["What should he do if he cannot press one?",["Call back before Sunday evening","Come on Monday morning anyway","Send a short text message","Wait for another phone call"],
    "‏call us back before Sunday evening."]]);
 
 S("Because of the sandstorm, schools in the eastern districts will start two hours late tomorrow. Schools in the north will open at the usual time. Drivers should be careful on the ring road.",
- [["Which schools start late?",["Those in the eastern districts","Those in the far north","All schools","None of them"],
+ [["Which schools start late?",["Those in the eastern districts","Those in the far north","Schools across the city districts","None of the city schools"],
    "‏schools in the eastern districts will start two hours late."],
-  ["What are drivers warned about?",["To be careful on the ring road","To avoid the centre of the city","To stay at home","To use public transport"],
+  ["What are drivers warned about?",["To be careful on the ring road","To avoid the centre of the city","To stay at home for the morning","To use the public transport this morning"],
    "‏Drivers should be careful on the ring road."]]);
 
 S("Flight three-oh-eight to Riyadh is delayed by one hour because of a technical check. Passengers may stay in the lounge, and we will announce the new boarding time at six.",
- [["Why is the flight delayed?",["Because of a technical check","Because of the weather","Because the crew is late","Because of a strike"],
+ [["Why is the flight delayed?",["Because of a technical check","Because of the bad weather","Because the crew is late","Because of a short strike"],
    "‏because of a technical check."],
   ["When will the new boarding time be announced?",["At six","In one hour","At three-oh-eight","Tomorrow"],
    "‏we will announce the new boarding time at six."]]);
@@ -365,11 +365,11 @@ S("Flight three-oh-eight to Riyadh is delayed by one hour because of a technical
 S("Thank you for staying with us. Checkout is at twelve, but if you need a late checkout we can give you until two for no extra charge today. Just tell reception this morning.",
  [["What is the normal checkout time?",["Twelve","Two","Ten","Eleven"],
    "‏Checkout is at twelve."],
-  ["What must the guest do to get a late checkout?",["Tell reception this morning","Pay an extra fee","Book another night","Call after twelve"],
+  ["What must the guest do to get a late checkout?",["Tell reception this morning","Pay an extra fee","Book one more night","Call after twelve noon"],
    "‏Just tell reception this morning."]]);
 
 S("One ticket to Abha, please. — The morning bus is full, but there are seats on the two o'clock one. It arrives at nine in the evening, and it stops once for a meal.",
- [["Which bus can he take?",["The two o'clock bus","The early morning bus","The evening bus","Any bus"],
+ [["Which bus can he take?",["The two o'clock bus","The early morning bus","The late evening bus","Each of the buses"],
    "‏The morning bus is full, but there are seats on the two o'clock one."],
   ["How many stops does it make?",["One","Two","None","Three"],
    "‏it stops once for a meal."]]);
@@ -377,17 +377,17 @@ S("One ticket to Abha, please. — The morning bus is full, but there are seats 
 S("The swimming pool will close for maintenance from the first to the tenth of next month. Members will not pay for those days, and the time will be added to the end of their subscription.",
  [["How long will the pool be closed?",["Ten days","One month","One week","Two weeks"],
    "من الأوّلِ إلى العاشر ⇐ عشرةُ أيّام."],
-  ["What happens to the members' money?",["The days are added to their subscription","It is returned to them in cash","It is lost","They pay half"],
+  ["What happens to the members' money?",["The days are added to their subscription","It is returned to them in cash","It is lost and not given back","They pay half of it next month"],
    "‏the time will be added to the end of their subscription."]]);
 
 S("The second-hand bicycle is in good condition, but the front tyre needs changing. I'm asking three hundred riyals, and I can deliver it free if you live inside the city.",
- [["What is wrong with the bicycle?",["The front tyre needs changing","The brakes are worn out","It is very old","The seat is missing"],
+ [["What is wrong with the bicycle?",["The front tyre needs changing","The brakes are worn out","It is very old now","The seat is badly broken"],
    "‏the front tyre needs changing."],
-  ["When is delivery free?",["If the buyer lives inside the city","If he pays for it in cash","If he buys today","Always"],
+  ["When is delivery free?",["If the buyer lives inside the city","If he pays for it in cash","If he buys it on that day","At each hour of the working day"],
    "‏I can deliver it free if you live inside the city."]]);
 
 S("Volunteers are needed for the book fair next weekend. You do not need experience, but you must be able to work both days, Friday and Saturday, from four until eight.",
- [["What is required of volunteers?",["To work both days","To have experience","To bring books","To pay a fee"],
+ [["What is required of volunteers?",["To work both days","To have some experience","To bring their books","To pay a fee"],
    "‏you must be able to work both days."],
   ["What hours will they work?",["From four until eight","From eight until four","Night hours","Early in the morning"],
    "‏from four until eight."]]);
@@ -401,7 +401,7 @@ S("I have two tickets for the match, but my friend cannot come now. If anyone wa
 S("Please remember that the hall must be empty by five, because another group uses it after us. Take your chairs back to the store room and switch off the lights before you leave.",
  [["Why must the hall be empty by five?",["Another group uses it","It is cleaned then","The building closes","The lights go off"],
    "‏because another group uses it after us."],
-  ["What are two things they must do?",["Return the chairs and switch off the lights","Lock the front door and leave the key","Clean the floor and close the windows","Move the tables and open the windows"],
+  ["What are two things they must do?",["Return the chairs and switch off the lights","Lock the front door and leave the key","Clean the floor and close the two windows","Move the tables and open the two windows"],
    "‏Take your chairs back to the store room and switch off the lights."]]);
 
 /* ═══ توسيعُ ٢٠ نوفمبر ٢٠٢٦ — تسعون نصًّا ═══════════════════════
@@ -418,7 +418,7 @@ S("Good morning. This is a reminder that the school bus will not stop at the cor
 S("Hello, I bought these shoes last Thursday, but when I got home I found that one of them has a mark on the side. I still have the receipt. I would prefer another pair in the same size rather than my money back.",
  [["What is wrong with the shoes?",["One has a mark on it","They are the wrong size","They are the wrong colour for the printed page","They are too expensive"],
    "‏a mark on the side — علامةٌ في الجانب."],
-  ["What does the customer want?",["Another pair the same size","His money returned to him","A larger size","A discount"],
+  ["What does the customer want?",["Another pair the same size","His money returned to him","A larger size of it","A discount on the price"],
    "قال: another pair in the same size rather than my money back."]]);
 
 S("Attention passengers on flight six-two-one to Dubai. Boarding will begin at gate fourteen, not gate four as printed on your ticket. Passengers travelling with small children may board first. We expect to leave on time.",
@@ -430,29 +430,29 @@ S("Attention passengers on flight six-two-one to Dubai. Boarding will begin at g
 S("Thank you for calling the clinic. Doctor Salem is not available on Wednesday, but he can see you on Thursday at four, or on Saturday morning. If the pain becomes worse before then, please come to the emergency department.",
  [["When can the patient see the doctor?",["On Thursday afternoon","On Wednesday afternoon","On Friday morning","On Saturday evening"],
    "‏Thursday at four — أي بعد الظهر."],
-  ["What should the patient do if the pain gets worse?",["Go to the emergency department","Wait until Saturday","Call again on Wednesday morning","Take more medicine"],
+  ["What should the patient do if the pain gets worse?",["Go to the emergency department","Wait until the next Saturday","Call again on Wednesday morning","Take more of the medicine"],
    "قال: please come to the emergency department."]]);
 
 S("Excuse me, I am looking for the city library. Walk straight to the end of this street, then turn left at the bank. It is the tall grey building opposite the post office. It takes about five minutes on foot.",
  [["Where should the person turn?",["Left at the bank","Right at the bank","Left at the post office","Right at the library"],
    "‏turn left at the bank. — يسارًا عند المصرف."],
-  ["What is the library opposite?",["The post office","The bank","A school","The large hospital"],
+  ["What is the library opposite?",["The post office","The main bank","A girls' school","The large hospital"],
    "‏opposite the post office — مقابلَ مكتبِ البريد."]]);
 
 S("I am afraid your parcel has not arrived yet. According to our system it left the warehouse on Monday and is now in the city, but the driver could not find your address. Could you confirm the building number for me?",
- [["What is the problem with the parcel?",["The driver could not find the address","It was sent to another branch","It was damaged","It went to another city by mistake"],
+ [["What is the problem with the parcel?",["The driver could not find the address","It was sent to another nearby branch","It was damaged on the way there","It went to another city by mistake"],
    "‏the driver could not find your address. — السائقُ لم يجد العنوان."],
   ["What does the speaker ask for?",["The building number","A new address","Payment","A signature at the end of the form"],
    "قال: confirm the building number."]]);
 
 S("Welcome to the museum. Photography is allowed in the main hall but not in the room with the old manuscripts, because the light damages the paper. Bags larger than a laptop must be left at the desk near the entrance.",
- [["In which room is photography forbidden?",["In the manuscripts room","In the main hall","At the entrance","In the garden"],
+ [["In which room is photography forbidden?",["In the manuscripts room","In the main hall","At the main entrance","In the outer garden"],
    "‏not in the room with the old manuscripts. — لا في غرفةِ المخطوطات."],
-  ["Why is it not allowed there?",["The light harms the paper","The room is too small","Visitors make noise","The objects are new"],
+  ["Why is it not allowed there?",["The light harms the paper","The room is too small","Visitors make too much noise","The objects there are new"],
    "‏the light damages the paper. — الضوءُ يُتلِف الورق."]]);
 
 S("Our meeting tomorrow will be shorter than planned. I have to leave at eleven for another appointment, so let us begin with the budget and leave the new website until next week. Please read the figures before you come.",
- [["Why will the meeting be shorter?",["The speaker has another appointment","The room is needed elsewhere","Fewer people will come","The subject is easy"],
+ [["Why will the meeting be shorter?",["The speaker has another appointment","The room is needed elsewhere","Fewer people will come today","The subject is quite easy"],
    "‏I have to leave at eleven for another appointment. — عنده موعدٌ آخرُ في الحاديةَ عشرة."],
   ["What will be discussed tomorrow?",["The budget","The new website","Both equally","Neither"],
    "‏begin with the budget and leave the website until next week. — الميزانيّةُ اليومَ والموقعُ الأسبوعَ القادم."]]);
@@ -460,13 +460,13 @@ S("Our meeting tomorrow will be shorter than planned. I have to leave at eleven 
 S("I have been studying English for three years, but I still find listening the hardest part. Reading is easier because I can go back and look again. When people speak quickly I lose the first word and then everything after it.",
  [["Which skill does the speaker find hardest?",["Listening","Reading","Writing","Speaking"],
    "قال: I still find listening the hardest part."],
-  ["Why is reading easier for the speaker?",["He can look again","It is shorter","He reads slowly","He likes the subject"],
+  ["Why is reading easier for the speaker?",["He can look again","It is much shorter","He reads rather slowly","He likes the subject"],
    "‏I can go back and look again. — في القراءةِ يرجع وينظر ثانيةً."]]);
 
 S("This is an announcement for all residents. The water will be cut off tomorrow between nine in the morning and two in the afternoon while the pipes are cleaned. Please fill a container tonight. We are sorry for the trouble.",
- [["When will the water be cut off?",["From nine until two","From two until nine","Night hours","Tonight"],
+ [["When will the water be cut off?",["From nine until two","From two until nine","During the night hours","Late in the night"],
    "‏between nine in the morning and two in the afternoon. — من التاسعةِ صباحًا إلى الثانيةِ بعد الظهر."],
-  ["What are residents advised to do?",["Fill a container tonight","Leave the top floor","Call the office","Boil the water"],
+  ["What are residents advised to do?",["Fill a container tonight","Leave the top floor","Call the main office","Boil the tap water"],
    "قال: please fill a container tonight."]]);
 
 S("The restaurant is full at the moment, but a table by the window will be free in about twenty minutes. If you prefer, we have seats outside now. The kitchen closes at ten thirty, so there is still plenty of time.",
@@ -476,7 +476,7 @@ S("The restaurant is full at the moment, but a table by the window will be free 
    "‏The kitchen closes at ten thirty. — المطبخُ يُغلِق العاشرةَ والنصف."]]);
 
 S("Your essay was well organised and your examples were clear, but you used the same three words again and again. Next time choose different words for the same idea. Also check your last paragraph: you repeated the introduction.",
- [["What did the teacher praise?",["The organisation and examples","The vocabulary and spelling","The length","The handwriting"],
+ [["What did the teacher praise?",["The organisation and examples","The vocabulary and spelling","The length of it","The handwriting of it"],
    "‏well organised and your examples were clear. — أثنى على التنظيمِ والأمثلة."],
   ["What was wrong with the last paragraph?",["It repeated the introduction","It was too short","It had no examples","It was missing"],
    "قال: you repeated the introduction."]]);
@@ -484,19 +484,19 @@ S("Your essay was well organised and your examples were clear, but you used the 
 S("I would like to open an account, please. I have my identity card and a letter from my employer, but I do not have a bill with my address on it. Can I bring that tomorrow, or must I wait until I have everything?",
  [["What document is missing?",["A bill showing the address","The identity card of the customer","The employer's letter","A photograph"],
    "قال: I do not have a bill with my address on it."],
-  ["What does the customer ask?",["Whether he can bring it tomorrow","Whether the new account is free","How much to deposit","Where the branch is"],
+  ["What does the customer ask?",["Whether he can bring it tomorrow","Whether the new account is free","How much he should first deposit","Where the other branch is found"],
    "‏Can I bring that tomorrow. — سأل: أجيءُ بها غدًا؟"]]);
 
 S("Rain is expected from Thursday evening until Saturday morning, with strong wind on Friday. If you are travelling north, leave early: the mountain road is often closed when the wind is this strong. Sunday should be clear.",
  [["When is the wind strongest?",["On Friday","On Thursday","On Saturday","On Sunday"],
    "‏with strong wind on Friday. — الريحُ الشديدةُ يومَ الجمعة."],
-  ["Why should travellers leave early?",["The mountain road may close","The traffic is very heavy","Petrol stations shut","Buses stop running"],
+  ["Why should travellers leave early?",["The mountain road may close","The traffic is very heavy","The petrol stations will shut","The buses will stop running"],
    "‏the mountain road is often closed when the wind is this strong. — طريقُ الجبلِ يُغلَق مع هذه الريح."]]);
 
 S("My brother and I share a room, and he studies late while I like to sleep early. We argued about it for a month until we agreed on a rule: the big light goes off at ten, and after that he uses a small lamp at his desk.",
- [["What was the disagreement about?",["When to turn off the light","Who cleans the room","The size of the meeting room","Noise from outside"],
+ [["What was the disagreement about?",["When to turn off the light","Who cleans the room each day","The size of the meeting room","Noise from the street outside it"],
    "الخلافُ على وقتِ النوم والضوء."],
-  ["How was it settled?",["The big light goes off at ten and he uses a lamp","The brother moved out of the room and went to another one","They stopped studying","They bought curtains"],
+  ["How was it settled?",["The big light goes off at ten and he uses a lamp","The brother moved out of the room and went to another one","They stopped studying in that room and each went to his own","They bought thick curtains for the window and hung them up there"],
    "‏the big light goes off at ten, and after that he uses a small lamp. — الضوءُ الكبيرُ يُطفأ العاشرةَ ثمّ مصباحٌ صغير."]]);
 
 S("Tickets bought online cost twenty-five, and tickets bought at the door cost thirty. Students pay half price with a valid card. The doors open at six, but the performance does not begin until seven, so come early for a good seat.",
@@ -506,7 +506,7 @@ S("Tickets bought online cost twenty-five, and tickets bought at the door cost t
    "‏the performance does not begin until seven. — العرضُ يبدأ السابعة."]]);
 
 S("I applied for the job three weeks ago and I have not heard anything. I am calling to ask whether the position has been filled, because I have another offer and I must answer it by Sunday. I would rather work with you.",
- [["Why is the caller phoning?",["To ask whether the job is still open","To accept the job","To refuse the job","To ask about the salary and the hours"],
+ [["Why is the caller phoning?",["To ask whether the job is still open","To accept the job that was offered him","To refuse the job that was offered him","To ask about the salary and the hours"],
    "‏to ask whether the position has been filled. — يسأل: هل شُغِلت الوظيفة؟"],
   ["What is the caller's deadline?",["Sunday","Three weeks","Monday","Tomorrow"],
    "‏I must answer it by Sunday. — عليه الجوابُ قبل الأحد."]]);
@@ -518,7 +518,7 @@ S("The hotel has a room on the second floor with a view of the street, or a quie
    "‏Breakfast is included in both. — الفطورُ في الغرفتَين كلتَيهما."]]);
 
 S("Please read the question twice before you answer. Last year many students lost marks not because they did not know the material but because they answered a different question from the one on the paper. Take two minutes to plan.",
- [["Why did students lose marks last year?",["They answered the wrong question","They ran out of time","They did not study","They wrote too little"],
+ [["Why did students lose marks last year?",["They answered the wrong question","They ran out of time","They did not study enough","They wrote far too little"],
    "‏they answered a different question from the one on the paper. — أجابوا سؤالًا غيرَ المكتوب."],
   ["What does the speaker advise?",["Reading twice and planning","Writing quickly","Answering the easy questions first","Asking the teacher"],
    "‏read the question twice … Take two minutes to plan. — اقرأه مرّتَين وخطِّط دقيقتَين."]]);
@@ -526,35 +526,35 @@ S("Please read the question twice before you answer. Last year many students los
 S("I used to drive to work, but parking near the office became impossible and I was spending an hour looking for a space. Now I take the train and walk the last part. It takes the same time, but I arrive in a better mood.",
  [["Why did the speaker stop driving?",["Parking was impossible","The car broke down","The train is cheaper","The office moved"],
    "‏parking near the office became impossible. — الوقوفُ قربَ المكتبِ تعذّر."],
-  ["What does the speaker say about the journey now?",["It takes the same time but he feels better","It is a great deal faster than it was","It is much slower","It is more expensive"],
+  ["What does the speaker say about the journey now?",["It takes the same time but he feels better","It is a great deal faster than it was","It is much slower than it was before now","It is more expensive than it was before now"],
    "‏It takes the same time, but I arrive in a better mood. — الوقتُ نفسُه والمِزاجُ أحسن."]]);
 
 S("The library will be closed for two weeks in July while the shelves are replaced. Books borrowed in June may be kept until August without a fine. The reading room upstairs will stay open for students with examinations.",
- [["What will stay open in July?",["The reading room upstairs","The main lending library","The borrowing desk","Cheques"],
+ [["What will stay open in July?",["The reading room upstairs","The main lending library","The main borrowing desk","The children's reading room"],
    "‏The reading room upstairs will stay open. — قاعةُ المطالعةِ في الأعلى تبقى مفتوحة."],
-  ["What happens to books borrowed in June?",["They may be kept until August","They must be returned in June","They are lost","A fine is charged"],
+  ["What happens to books borrowed in June?",["They may be kept until August","They must be returned in June","They are lost from the record","A small fine is charged daily"],
    "‏may be kept until August without a fine. — تُبقى إلى أغسطس بلا غرامة."]]);
 
 S("Could you look at this photograph? We are trying to decide which one to put on the front page. The first one is sharper, but the second one shows the whole crowd. I think the crowd matters more than the detail here.",
- [["What is the advantage of the second photograph?",["It shows the whole crowd","It is sharper","It is sharper in colour","It is larger"],
+ [["What is the advantage of the second photograph?",["It shows the whole crowd","It is sharper than that","It is sharper in colour","It is larger than that"],
    "‏the second one shows the whole crowd. — الثانيةُ تُظهِر الحشدَ كلَّه."],
-  ["Which does the speaker prefer?",["The second one","The first one","Neither","Both equally"],
+  ["Which does the speaker prefer?",["The second one","The first one","Neither of them","Both of them"],
    "‏the crowd matters more than the detail — فيُفضّل الثانية."]]);
 
 S("I need to return this book, but I have lost the receipt. I can show you the message that came to my phone when I paid. If a receipt is necessary, I understand, but I hope the message is enough because I paid by card.",
  [["What has the customer lost?",["The receipt","The book","The card","The phone"],
    "قال: I have lost the receipt."],
-  ["What can the customer show instead?",["A message on the phone","Another receipt","A bank statement on paper","Cheques"],
+  ["What can the customer show instead?",["A message on the phone","Another receipt from the shop","A bank statement on paper","A cheque from the bank"],
    "‏the message that came to my phone when I paid. — الرسالةُ التي وصلت هاتفَه عند الدفع."]]);
 
 S("Our team plays on Saturday at five. The pitch is the one behind the new school, not the old one near the market. Bring both shirts, because if the other team wears white we will have to change. Be there by half past four.",
- [["Which pitch will be used?",["The one behind the new school","The one near the old market","The school hall","The city stadium"],
+ [["Which pitch will be used?",["The one behind the new school","The one near the old market","The hall inside the old school","The stadium in the city centre"],
    "‏behind the new school, not the old one near the market. — خلفَ المدرسةِ الجديدةِ لا القديمة."],
-  ["Why should players bring both shirts?",["In case the other team wears white","Because it may rain","Because one of them is too small","For the photograph"],
+  ["Why should players bring both shirts?",["In case the other team wears white","Because it may rain during the match","Because one of them is too small","For the photograph after the match ends"],
    "‏if the other team wears white we will have to change. — إن لبِس الخَصمُ الأبيضَ لزِم التغيير."]]);
 
 S("The course lasts eight weeks, with one evening class and one online session each week. There is no final examination, but you must hand in four short pieces of work. Students who miss more than three classes cannot receive the certificate.",
- [["How is the course assessed?",["By four short pieces of work","By one final written examination paper","By class attendance","By an interview"],
+ [["How is the course assessed?",["By four short pieces of work","By one final written examination paper","By the attendance of the class","By an interview at the end"],
    "‏no final examination, but … four short pieces of work. — لا اختبارَ نهائيٌّ بل أربعةُ أعمالٍ قصيرة."],
   ["How many classes may a student miss?",["Three","Four","Eight","None"],
    "‏more than three classes — فثلاثٌ هي الحدّ."]]);
@@ -562,35 +562,35 @@ S("The course lasts eight weeks, with one evening class and one online session e
 S("I am sorry, the price on the shelf was not changed after the offer ended last week. The correct price is forty. I understand that is annoying, and since the mistake was ours I will give you the lower price this time.",
  [["Why was the price on the shelf wrong?",["The offer had ended and the label was not changed","The product was new and had just come to the shop","The customer misread it","The system failed"],
    "‏the price on the shelf was not changed after the offer ended. — السعرُ لم يُحدَّث بعد انتهاءِ العرض."],
-  ["What will the customer pay?",["The lower price","Forty riyals altogether","Cheques","Double"],
+  ["What will the customer pay?",["The lower price","Forty riyals altogether","By a cheque","Double the price"],
    "‏I will give you the lower price this time. — سيُعطيه السعرَ الأقلَّ هذه المرّة."]]);
 
 S("Before you use the machine, read the sticker on the side. It must be switched off at the wall before you open the top, and the filter has to be dry. Most of the problems we are called about come from a wet filter.",
- [["What must be done before opening the top?",["Switch it off at the wall","Remove the filter","Fill it with cold water first","Read the manual"],
+ [["What must be done before opening the top?",["Switch it off at the wall","Remove the filter from the top","Fill it with cold water first","Read the manual of the machine"],
    "‏It must be switched off at the wall before you open the top. — يُفصَل من الحائطِ قبل فتحِ الغطاء."],
   ["What causes most problems?",["A wet filter","A broken switch","Too much use","Old stickers"],
    "‏Most of the problems … come from a wet filter. — أكثرُ الأعطالِ من مُرشِّحٍ رطب."]]);
 
 S("My grandfather left school at twelve and taught himself to read the newspaper. He used to say that the hardest part was not the words but believing that a man his age could still learn. He read every day until he was eighty.",
- [["What did the grandfather teach himself?",["To read the newspaper","To write long letters","A second language","Mathematics"],
+ [["What did the grandfather teach himself?",["To read the newspaper","To write long letters","A second new language","The simple school mathematics"],
    "‏taught himself to read the newspaper. — علّم نفسَه قراءةَ الصحيفة."],
-  ["What did he find hardest?",["Believing he could still learn","The long words in it","Finding newspapers","His poor eyesight"],
+  ["What did he find hardest?",["Believing he could still learn","The long words in it","Finding the newspapers each day","His own poor weak eyesight"],
    "قال: not the words but believing that a man his age could still learn."]]);
 
 S("Please note that the lecture has moved to the hall on the ground floor because more students registered than expected. The slides will be online on Sunday, but the examples we do together in class will not be, so come if you can.",
- [["Why did the lecture move?",["More students registered than expected","The room was badly damaged","The lecturer changed","It was too noisy"],
+ [["Why did the lecture move?",["More students registered than expected","The room was badly damaged","The lecturer himself was changed","It was far too noisy"],
    "‏more students registered than expected. — المسجّلون أكثرُ من المتوقَّع."],
   ["What will not be online?",["The examples done in class","The slides","The reading list for the term","The timetable"],
    "‏the examples we do together in class will not be. — أمثلةُ الصفِّ لن تُنشَر."]]);
 
 S("I ordered the blue one, and the one that came is black. I do not mind the colour very much, but I bought it as a gift and the person asked for blue. Can you send the blue one and collect this at the same time?",
- [["What is the problem with the order?",["The colour is wrong","The size is wrong","It arrived late","It is damaged"],
+ [["What is the problem with the order?",["The colour is wrong","The size is wrong","It arrived rather late","It is badly damaged"],
    "‏I ordered the blue one, and the one that came is black. — طلب الأزرقَ فجاءه الأسود."],
-  ["What does the speaker ask the shop to do?",["An exchange at the same visit","A refund of the full money","A discount","An apology"],
+  ["What does the speaker ask the shop to do?",["An exchange at the same visit","A refund of the full money","A discount on the next order","An apology from the shop owner"],
    "‏send the blue one and collect this at the same time. — تبديلٌ في الزيارةِ نفسِها."]]);
 
 S("The train to the airport leaves from platform three every twenty minutes. It is faster than the bus and the ticket costs the same, but there is no space for very large suitcases, so take the bus if you are carrying one.",
- [["Why might someone choose the bus?",["To carry a very large suitcase","Because it is faster","Because it is cheaper","Because it is much more frequent"],
+ [["Why might someone choose the bus?",["To carry a very large suitcase","Because it is a bit faster","Because it is a bit cheaper","Because it is much more frequent"],
    "‏no space for very large suitcases, so take the bus if you are carrying one. — لا مكانَ للحقائبِ الكبيرةِ فالباصُ أولى."],
   ["How often does the train run?",["Every twenty minutes","Three times hourly","Each hour","Twice a day"],
    "‏every twenty minutes. — كلَّ عشرين دقيقة."]]);
@@ -598,115 +598,115 @@ S("The train to the airport leaves from platform three every twenty minutes. It 
 S("I have marked the test papers. The average was better than last time, and nobody failed. However, almost everyone lost marks on question seven, so we will go through that question together before we start the new chapter.",
  [["What will the class do next?",["Go through question seven","Start the new chapter at once","Take the test again","Correct each other's papers"],
    "‏we will go through that question together before we start the new chapter. — سؤالُ سبعةٍ قبل الفصلِ الجديد."],
-  ["What does the teacher say about the results?",["Better than last time, with no failures","Worse than last time","The same as the last time again","A few students passed"],
+  ["What does the teacher say about the results?",["Better than last time, with no failures","Worse than it was the last time","The same as the last time again","A few of the students passed it"],
    "‏The average was better than last time, and nobody failed. — المعدّلُ أحسنُ ولا راسبَ فيهم."]]);
 
 S("Excuse me, is this seat taken? I have a ticket for seat fourteen but someone is sitting in it, and he says his ticket also says fourteen. I think one of us has yesterday's date. Could you check them both, please?",
- [["What is the problem on the train?",["Two passengers have the same seat number","The seat is broken","The passenger has lost his own ticket","The train is full"],
+ [["What is the problem on the train?",["Two passengers have the same seat number","The seat is broken in that carriage","The passenger has lost his own ticket","The train is full of other passengers"],
    "‏his ticket also says fourteen. — تذكرتُه أيضًا أربعةَ عشر — مقعدٌ واحدٌ لاثنَين."],
-  ["What does the passenger suspect?",["One ticket is for the wrong day","The other man is lying about it","The seat number is missing","The train changed"],
+  ["What does the passenger suspect?",["One ticket is for the wrong day","The other man is lying about it","The seat number is missing from it","The train was changed at the station"],
    "‏one of us has yesterday's date. — يُرجّح أنّ إحدى التذكرتَين بتاريخِ أمس."]]);
 
 S("The shop opens at nine, but deliveries arrive at seven, so somebody must be here early. We take turns: one week each. If you cannot come on your week, swap with someone and tell me, and do not simply leave the door locked.",
- [["How is the early duty arranged?",["Each person takes a week in turn","The manager comes in early by himself","Nobody comes early","Two people come together"],
+ [["How is the early duty arranged?",["Each person takes a week in turn","The manager comes in early by himself","Nobody comes early at the shop now","Two people come in early each day"],
    "‏We take turns: one week each. — بالتناوبِ أسبوعًا لكلِّ واحد."],
-  ["What must someone do if they cannot come?",["Swap and tell the speaker","Stay at home","Call the delivery driver directly","Open the shop late"],
+  ["What must someone do if they cannot come?",["Swap and tell the speaker","Stay at home that day","Call the delivery driver directly","Open the shop rather late"],
    "‏swap with someone and tell me. — يُبادِل غيرَه ويُخبِر المسؤول."]]);
 
 S("I enjoyed the film, but it was half an hour too long. The first part was excellent and I forgot I was watching a screen, then the story stopped moving and the same point was made three times. The ending was worth waiting for.",
- [["What did the speaker dislike?",["The middle, where the story stopped moving","The beginning, where the story moved slowly","The ending","The sound"],
+ [["What did the speaker dislike?",["The middle, where the story stopped moving","The beginning, where the story moved slowly","The ending, which came far too quickly","The sound, which was often rather poor"],
    "‏the story stopped moving and the same point was made three times. — الوسطُ توقّفت فيه الحكايةُ وأُعيدت الفكرةُ ثلاثًا."],
-  ["What does the speaker say about the ending?",["It was worth waiting for","It was disappointing","It was far too quick","It was confusing"],
+  ["What does the speaker say about the ending?",["It was worth waiting for","It was rather disappointing indeed","It was far too quick","It was rather confusing indeed"],
    "‏The ending was worth waiting for. — النهايةُ استحقّت الانتظار."]]);
 
 S("Do not put the medicine in the kitchen cupboard above the cooker: heat makes it weaker. Keep it somewhere cool and dark, and check the date on the box every few months. Anything older than the date should be taken to the pharmacy.",
  [["Why is the cupboard above the cooker unsuitable?",["Heat weakens the medicine","It is too high","It is too dark","Children can reach it"],
    "‏heat makes it weaker. — الحرارةُ تُضعِف الدواء."],
-  ["What should be done with old medicine?",["Take it to the pharmacy","Throw it in the bin","Keep it for later","Give it away"],
+  ["What should be done with old medicine?",["Take it to the pharmacy","Throw it in the bin","Keep it for later use","Give it away to others"],
    "‏should be taken to the pharmacy. — يُردُّ إلى الصيدليّة."]]);
 
 S("The new system saves time once you learn it, but the first week is slower than the old way. Nearly everyone who complained in the first week stopped complaining by the third. Please be patient and write down what confuses you.",
- [["What does the speaker say about the first week?",["It is slower than the old way","It is faster","It is the same as it was","It is the easiest"],
+ [["What does the speaker say about the first week?",["It is slower than the old way","It is faster than the old way","It is the same as it was","It is the easiest of the three"],
    "‏the first week is slower than the old way. — الأسبوعُ الأوّلُ أبطأُ من القديم."],
-  ["What does the speaker ask people to do?",["Be patient and note what confuses them","Return to the old system once again","Work longer hours","Train each other"],
+  ["What does the speaker ask people to do?",["Be patient and note what confuses them","Return to the old system once again","Work for longer hours in the week","Train each other during the work hours"],
    "‏be patient and write down what confuses you. — الصبرُ وتدوينُ ما يُلبِس."]]);
 
 S("My flight was cancelled and the next one was full, so I took a train instead and arrived six hours late. The airline paid for the train, which I did not expect. I was angry at the airport and much less angry by the evening.",
  [["How did the speaker finally travel?",["By train","By a later flight","By car","By bus"],
    "‏I took a train instead. — رَكِب القطارَ بدلًا من الطائرة."],
-  ["What surprised the speaker?",["The airline paid for the train","The train was empty","The flight left ahead of time","Nobody apologised"],
+  ["What surprised the speaker?",["The airline paid for the train","The train was empty of people","The flight left ahead of time","Nobody apologised to him for it"],
    "‏The airline paid for the train, which I did not expect. — الشركةُ دفعت ثمنَ القطارِ وهو لم يتوقّع ذلك."]]);
 
 S("If you are new to the gym, start with twenty minutes and add five minutes a week. People who begin with an hour usually stop within a month. The exercise you keep doing is worth more than the exercise you do perfectly once.",
- [["What is advised for beginners?",["Twenty minutes, adding five a week","A full hour from the start","Three hours a week","Nothing for the first month"],
+ [["What is advised for beginners?",["Twenty minutes, adding five a week","A full hour from the start","Three hours in a single week","No exercise for the first month"],
    "‏start with twenty minutes and add five minutes a week. — عشرون دقيقةً ثمّ خمسٌ كلَّ أسبوع."],
-  ["What is the speaker's main point?",["Continuing matters more than doing it perfectly once","Short exercise is useless","Beginners should rest","The gym is far too expensive for him"],
+  ["What is the speaker's main point?",["Continuing matters more than doing it perfectly once","Short exercise is useless for a beginner here","Beginners should rest a week before they start","The gym is far too expensive for him"],
    "‏The exercise you keep doing is worth more than the exercise you do perfectly once. — الدوامُ على القليلِ خيرٌ من كمالٍ مرّةً واحدة."]]);
 
 S("I am sorry to say the position has been given to someone else. Your interview was strong and the committee discussed you for a long time. If a similar job opens here in the next few months, I would like to call you first.",
- [["What is the news?",["Someone else was given the job","The job is still open now","The interview must be repeated","The job was cancelled"],
+ [["What is the news?",["Someone else was given the job","The job is still open now","The interview must be repeated again","The job was cancelled by them"],
    "‏the position has been given to someone else. — الوظيفةُ أُعطِيت غيرَه."],
-  ["What does the speaker offer?",["To call first about a similar job","A different job in another branch now","Advice on interviews","Money for travel"],
+  ["What does the speaker offer?",["To call first about a similar job","A different job in another branch now","Advice on the interviews of the future","Money for the travel to the branch"],
    "‏I would like to call you first. — يَعِد بأن يتّصل به أوّلًا إن فُتِح مثلُها."]]);
 
 S("Please remember to bring your own water bottle on the trip. There is a tap at the site but nothing is sold there, and the walk from the car park takes half an hour in the sun. Wear a hat and comfortable shoes.",
  [["What is available at the site?",["A tap","A shop","A restaurant","Cheques"],
    "‏There is a tap at the site but nothing is sold there. — حَنفيّةٌ موجودةٌ ولا بيعَ هناك."],
-  ["How long is the walk from the car park?",["Half an hour","Ten minutes","An hour","Just five minutes"],
+  ["How long is the walk from the car park?",["Half an hour","About ten minutes","About an hour","Just five minutes"],
    "‏takes half an hour in the sun. — نصفُ ساعةٍ في الشمس."]]);
 
 S("The engine noise you described is probably the belt, not the gearbox. The belt is cheap and we can change it today. If the noise continues afterwards, bring the car back and we will look at the gearbox without charging you again.",
  [["What does the mechanic think is wrong?",["The belt","The gearbox","The engine itself","The brakes"],
    "‏probably the belt, not the gearbox. — الحزامُ لا ناقلُ الحركة."],
-  ["What happens if the noise continues?",["They will check the gearbox at no extra charge","The customer must pay for the repair work again","The car will be replaced","Little can be done"],
+  ["What happens if the noise continues?",["They will check the gearbox at no extra charge","The customer must pay for the repair work again","The car will be replaced with another of them","Little can be done about it by the garage"],
    "‏we will look at the gearbox without charging you again. — يُفحَص ناقلُ الحركةِ بلا أجرٍ ثانٍ."]]);
 
 S("I learned more from the month I spent helping in my uncle's shop than from a year of reading about business. Nobody explained anything; I watched what happened when a customer was unhappy, and I remembered it because it mattered.",
- [["Where did the speaker learn most?",["In the uncle's shop","From books","At school","From a short course"],
+ [["Where did the speaker learn most?",["In the uncle's shop","From the old books","At the old school","From a short course"],
    "‏I learned more from the month I spent helping in my uncle's shop. — شهرٌ في دكّانِ عمِّه أنفعُ من سنةِ قراءة."],
-  ["Why does the speaker remember the lessons?",["Because they mattered at the time","Because they were written down carefully","Because they were repeated","Because they were simple"],
+  ["Why does the speaker remember the lessons?",["Because they mattered at the time","Because they were written down carefully","Because they were repeated each day","Because they were simple"],
    "‏I remembered it because it mattered. — ثبت في ذهنِه لأنّه كان ذا أثر."]]);
 
 S("Our office will move to the fourth floor at the end of the month. The lift is often slow in the morning, so the stairs may be quicker. The new space is smaller, which means we will share desks and book a desk the day before.",
- [["What is the disadvantage of the new office?",["It is smaller, so desks are shared","It has no lift","It is further away","It is right on the ground floor"],
+ [["What is the disadvantage of the new office?",["It is smaller, so desks are shared","It has no lift in the building","It is further away from the station","It is right on the ground floor"],
    "‏The new space is smaller, which means we will share desks. — المكانُ أصغرُ فتُشترَك المكاتب."],
-  ["How will desks be arranged?",["Booked the day before","By first to arrive","By seniority","Not at all"],
+  ["How will desks be arranged?",["Booked the day before","By first to arrive","By the staff seniority","In no fixed order"],
    "‏book a desk the day before. — يُحجَز المكتبُ قبلَه بيوم."]]);
 
 S("The recipe says thirty minutes, but in my oven it needs forty. Every oven is different, so look at the colour rather than the clock. When a knife comes out clean it is ready, and five minutes more will not improve it.",
- [["What does the speaker advise watching?",["The colour rather than the clock","The clock on the kitchen wall","The temperature","The written recipe"],
+ [["What does the speaker advise watching?",["The colour rather than the clock","The clock on the kitchen wall","The temperature of the hot oven","The recipe written in the book"],
    "‏look at the colour rather than the clock. — اللونُ لا الساعة."],
-  ["How can you tell it is ready?",["A knife comes out clean","It smells sweet","Thirty full minutes have passed","It stops rising"],
+  ["How can you tell it is ready?",["A knife comes out clean","It smells sweet and warm","Thirty full minutes have passed","It stops rising in height"],
    "‏When a knife comes out clean it is ready. — إذا خرجت السكّينُ نظيفةً فقد استوى."]]);
 
 S("You may use a dictionary in the first part of the examination but not in the second. Phones must be switched off, not silent, and left in your bag at the front of the room. You will have ten minutes to read before you write.",
- [["When is a dictionary allowed?",["In the first part only","In the second part only","Throughout","Never"],
+ [["When is a dictionary allowed?",["In the first part only","In the second part only","In both parts of it","In neither part of it"],
    "‏in the first part … but not in the second. — في الجزءِ الأوّلِ وحدَه."],
-  ["What must be done with phones?",["Switched off and left at the front","Set to silent","Kept in a pocket during the test","Given to the teacher"],
+  ["What must be done with phones?",["Switched off and left at the front","Set to silent and kept in hand","Kept in a pocket during the test","Given to the teacher at the start"],
    "‏switched off, not silent, and left in your bag at the front. — مُطفأةٌ لا صامتةٌ وفي الحقيبةِ أمامًا."]]);
 
 S("I have been teaching this class for six years and the question I am asked most often is whether grammar matters. It matters less than people fear and more than they hope: nobody fails for one mistake, and nobody passes with fifty.",
  [["What question is the speaker asked most?",["Whether grammar matters","How long the course is","How to pass","Which book to buy"],
    "‏whether grammar matters. — هل للقواعدِ أثرٌ؟"],
-  ["What is the speaker's answer?",["Less than feared but more than hoped","It does not matter","It is the thing that matters most","It depends on the teacher"],
+  ["What is the speaker's answer?",["Less than feared but more than hoped","It does not matter to him now","It is the thing that matters most","It depends on the teacher of it"],
    "‏It matters less than people fear and more than they hope. — أقلُّ مـمّا يخافون وأكثرُ مـمّا يرجون."]]);
 
 S("The parcel locker is behind the supermarket. You will get a code by message; type it on the screen and the door opens. If the locker is full the driver leaves the parcel at the desk inside instead, and the message will say so.",
- [["How is the locker opened?",["By typing a code from a message","With a key from the office desk","By the driver","With a card"],
+ [["How is the locker opened?",["By typing a code from a message","With a key from the office desk","By the driver who brought it there","With a card from the front desk"],
    "‏You will get a code by message; type it on the screen. — رمزٌ في رسالةٍ يُكتَب على الشاشة."],
-  ["What happens if the locker is full?",["The parcel is left at the desk inside","It is returned","It is delivered to the home address instead","It waits a day"],
+  ["What happens if the locker is full?",["The parcel is left at the desk inside","It is returned to the sender that day","It is delivered to the home address instead","It waits a day at the depot nearby"],
    "‏the driver leaves the parcel at the desk inside. — يُترَك الطلبُ عند المكتبِ في الداخل."]]);
 
 S("I asked for a window seat and got one, but I did not think about the wing. I could see nothing for four hours except metal. Next time I will choose a row in front of it, even if it costs a little more.",
  [["What was the problem with the seat?",["The wing blocked the view","It was by the aisle","It did not recline","It was at the back"],
    "‏I could see nothing … except metal — الجناحُ حجب المنظر."],
-  ["What will the speaker do next time?",["Choose a row in front of the wing","Choose an aisle seat","Not take a window seat on long flights","Fly at night"],
+  ["What will the speaker do next time?",["Choose a row in front of the wing","Choose an aisle seat near the front door","Not take a window seat on long flights","Fly at night rather than in the day"],
    "‏choose a row in front of it. — صفًّا أمامَ الجناح."]]);
 
 S("Our class is collecting books for the hospital. They must be in good condition and suitable for children, and please do not bring textbooks: the hospital asked for stories. The box is outside the staff room until Thursday.",
  [["What kind of books are wanted?",["Children's stories in good condition","Textbooks","Books about science and ancient history","Books in English only"],
    "‏suitable for children … the hospital asked for stories. — قصصٌ للأطفالِ لا كتبًا دراسيّة."],
-  ["Where should books be left?",["Outside the staff room","At the main hospital","In the library","With the teacher"],
+  ["Where should books be left?",["Outside the staff room","At the main hospital","In the school library","With the class teacher"],
    "‏The box is outside the staff room. — الصندوقُ خارجَ غرفةِ المعلّمين."]]);
 
 S("The bill includes service, so there is no need to add anything. If you would like to pay separately, tell us before we bring the machine, because afterwards we have to cancel the whole amount and start again.",
@@ -718,19 +718,19 @@ S("The bill includes service, so there is no need to add anything. If you would 
 S("I signed up for the morning session because I thought I would be fresher, but I am not a morning person and I spent the first hour half asleep. I have moved to the evening group and I am learning twice as fast.",
  [["Why did the speaker choose the morning?",["Expecting to be fresher","It was cheaper","It was the only one","A friend was in it"],
    "‏I thought I would be fresher. — ظنّ أنّه أنشطُ في الصباح."],
-  ["What was the result of moving?",["Learning twice as fast","No difference","Missing even more classes","Learning more slowly"],
+  ["What was the result of moving?",["Learning twice as fast","Making no real difference","Missing even more classes","Learning a bit slower"],
    "‏I am learning twice as fast. — صار تعلّمُه ضِعفَ ما كان."]]);
 
 S("Please do not reply to the message you received this morning asking for your password. It did not come from us. We never ask for a password by message, and anyone who does is not from this company, whatever the address looks like.",
- [["What should people not do?",["Reply with their password","Change their password","Open the company website","Call the office"],
+ [["What should people not do?",["Reply with their password","Change their own password","Open the company website","Call the main office"],
    "‏do not reply to the message … asking for your password. — لا يُجاب من يطلب كلمةَ السِّرّ."],
-  ["What does the company say about passwords?",["They never ask for one by message","They ask for one once a year","They ask only by phone","They ask in writing"],
+  ["What does the company say about passwords?",["They never ask for one by message","They ask for one once a year","They ask for one by phone instead","They ask for one in writing instead"],
    "‏We never ask for a password by message. — الشركةُ لا تطلبها برسالةٍ أبدًا."]]);
 
 S("The road will be one lane each way for six weeks. Journeys at eight in the morning may take twice as long, but after ten the delay is small. If you can start work later for these weeks, this is the time to ask.",
- [["When is the delay worst?",["At eight in the morning","After ten","In the evening after work","At night"],
+ [["When is the delay worst?",["At eight in the morning","After ten in the morning","In the evening after work","At night after the work"],
    "‏at eight in the morning may take twice as long. — الثامنةُ صباحًا الضِّعف."],
-  ["What does the speaker suggest drivers do?",["Asking to start work later","Using another road","Walking","Working from home each day"],
+  ["What does the speaker suggest drivers do?",["Asking to start work later","Using another road each morning","Walking to the work instead","Working from home each day"],
    "‏If you can start work later for these weeks, this is the time to ask. — يُطلَب تأخيرُ بدايةِ الدوامِ هذه الأسابيع."]]);
 
 S("I kept a list of every word I looked up, and after two months I noticed that I had looked up the same forty words again and again. I made cards for those forty and the problem disappeared. The list was more useful than the dictionary.",
@@ -742,41 +742,41 @@ S("I kept a list of every word I looked up, and after two months I noticed that 
 S("Visitors must sign in at reception and wear the badge where it can be seen. If you leave the building during the day, sign out and in again, even for a few minutes: in an emergency the list is what tells us who is inside.",
  [["What must visitors do with the badge?",["Wear it visibly","Keep it in a pocket","Return it","Show it only once"],
    "‏wear the badge where it can be seen. — البطاقةُ ظاهرةٌ لا مخفيّة."],
-  ["Why must visitors sign out and in?",["The list shows who is inside in an emergency","To record the working hours of each visiting guest","To collect post","For the car park"],
+  ["Why must visitors sign out and in?",["The list shows who is inside in an emergency","To record the working hours of each visiting guest","To collect the post that has come for them","For the car park at the back of it"],
    "‏in an emergency the list is what tells us who is inside. — في الطوارئِ القائمةُ تُبيّن مَن في المبنى."]]);
 
 S("My neighbour knocked on the door at midnight to say my car lights were on. I had been in a hurry and forgotten them. If he had not come, the battery would have been flat in the morning and I would have missed an interview.",
- [["Why did the neighbour knock?",["The car lights were left on","The car was blocking the road","There was a noise","To borrow something"],
+ [["Why did the neighbour knock?",["The car lights were left on","The car was blocking the road","There was a noise outside it","To borrow something from the house"],
    "‏my car lights were on. — أنوارُ سيّارتِه مُشعَلة."],
-  ["What would have happened otherwise?",["A flat battery and a missed interview","A fine","A stolen car and a long walk","Cheques"],
+  ["What would have happened otherwise?",["A flat battery and a missed interview","A fine of some riyals to pay","A stolen car and a long walk","A long wait for the next bus"],
    "‏the battery would have been flat … I would have missed an interview. — لفَرَغت البطّاريّةُ وفاتته المقابلة."]]);
 
 S("The course fee can be paid in three parts, but the first part must be paid before the first class. If you stop attending after the second month there is no refund, so please be sure you can give the time before you start.",
  [["When is the first payment due?",["Before the first class","After the first month","At the end","In three parts throughout"],
    "‏the first part must be paid before the first class. — القِسطُ الأوّلُ قبل الحصّةِ الأولى."],
-  ["What happens if someone leaves after two months?",["No money is returned","Half is returned","All is returned","The place is held"],
+  ["What happens if someone leaves after two months?",["No money is returned","Half is given back","The money is returned","The place is held"],
    "‏there is no refund. — لا تُردُّ النقود."]]);
 
 S("I used to think a good presentation needed many slides. Then I watched a colleague speak for ten minutes with one picture and hold everyone's attention. The slides were never the point: I was using them to avoid preparing properly.",
  [["What changed the speaker's view?",["A colleague who used one picture","A book about presenting to an audience","A failed presentation","A training course"],
    "‏I watched a colleague speak for ten minutes with one picture. — زميلٌ تكلّم عشرَ دقائقَ بصورةٍ واحدة."],
-  ["What does the speaker admit?",["Slides were a way to avoid preparing","Slides are usually wrong","He cannot speak well","Pictures are usually better than written words"],
+  ["What does the speaker admit?",["Slides were a way to avoid preparing","The slides are usually wrong in them","He cannot speak well before a crowd","Pictures are usually better than written words"],
    "‏I was using them to avoid preparing properly. — كانت الشرائحُ هربًا من الإعدادِ الجيّد."]]);
 
 S("Please note the clinic no longer takes appointments by message. Call between eight and eleven, or use the website at any hour. If you have had an appointment with us in the last year, the website will already know your details.",
- [["How can an appointment be made?",["By phone in the morning or online any time","By message to the clinic at the night hours","At the clinic","By letter"],
+ [["How can an appointment be made?",["By phone in the morning or online any time","By message to the clinic at the night hours","At the clinic itself during the hours of work","By a letter that is sent to the clinic"],
    "‏Call between eight and eleven, or use the website at any hour. — هاتفًا من الثامنةِ إلى الحاديةَ عشرةَ أو بالموقعِ أيَّ وقت."],
-  ["Who already has details on the website?",["Patients seen in the last year","New patients","Nobody","Patients over sixty years of age"],
+  ["Who already has details on the website?",["Patients seen in the last year","The patients who are new here","None of the patients there yet","Patients over sixty years of age"],
    "‏had an appointment with us in the last year. — مَن زارهم في السنةِ الماضية."]]);
 
 S("The examination hall has no clock, so wear a watch. There will be an announcement when thirty minutes remain and again at ten. Do not ask the invigilators the time: they are told not to answer, and it wastes your minutes.",
- [["How will students know the time?",["By their own watch and two announcements","From a clock out in the hall","By asking the invigilators","They will not know"],
+ [["How will students know the time?",["By their own watch and two announcements","From a clock out in the hall","By asking the invigilators in the hall","They will not know the time then"],
    "لا ساعةَ في القاعة، فساعةُ اليد وإعلانان."],
-  ["When is the second announcement?",["When ten minutes remain","When thirty minutes remain","At the start","At the end"],
+  ["When is the second announcement?",["When ten minutes remain","When thirty minutes remain","At the very start","At the very end"],
    "‏again at ten — عند بقاءِ عشرِ دقائق."]]);
 
 S("I have looked at your application. The qualifications are fine, but you have left the second page empty, and we cannot process it without the dates of your previous jobs. Send that page and I will put it in this week's group.",
- [["What is wrong with the application?",["The second page is empty","The qualifications are not enough","It arrived late","The name is missing"],
+ [["What is wrong with the application?",["The second page is empty","The qualifications are not enough","It arrived after the date","The name is quite missing"],
    "‏you have left the second page empty. — الصفحةُ الثانيةُ فارغة."],
   ["What will happen when it is complete?",["It joins this week's group","It is sent back again","It waits a month","It is refused"],
    "‏I will put it in this week's group. — تُضَمُّ إلى دفعةِ هذا الأسبوع."]]);
@@ -1102,7 +1102,7 @@ S("You can return anything within fourteen days if it has not been used and you 
    "‏Food and medicine cannot be returned at all."]]);
 
 S("I asked for the small size and this is the large one. I do not want the money back; I would simply like the right size. The receipt is here, and I bought it less than an hour ago.",
- [["What does the customer want?",["The correct size","Her money returned","A different colour","A discount"],
+ [["What does the customer want?",["The correct size","Her money returned","A different colour","A discount on the price"],
    "‏I do not want the money back; I would simply like the right size."],
   ["When was the item bought?",["Less than an hour ago","Yesterday","Last week","She does not remember when"],
    "‏I bought it less than an hour ago."]]);
