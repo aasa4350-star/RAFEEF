@@ -17,6 +17,7 @@
 <script src="book-en9.js?v=bf5572db"></script>
 <script src="rev-en9.js?v=640d2c99"></script>
 <script src="fin-en9.js?v=c60e3c85"></script>
+<script src="rev-abrar-en9.js?v=7e832829"></script>
 <script src="write-guided.js?v=a59adac1"></script>
 <script src="study-en4.js?v=5236f7f5"></script>
 <style>
@@ -95,7 +96,7 @@
     font-family:"Comic Sans MS","Chalkboard SE","Comic Neue",cursive;
   }
 </style>
-<script src="build-check.js?v=43a09a3e47" defer></script>
+<script src="build-check.js?v=4a2649e0e2" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -5128,6 +5129,45 @@ function finCount(m){
   return n;
 }
 
+/* ═══ مراجعةُ الأستاذة أبرار — ٣٠ ديسمبرَ ٢٠٢٦ ═══════════════════════
+   ورقةُ مراجعةٍ شاملةٌ محلولةٌ أرسلها الأبُ وسأل «هذي وش بالضبط؟»، ثمّ
+   قال «أضفها». أربعةٌ وثلاثون وثلاثُ مئةِ بندٍ في rev-abrar-en9.js
+   (وفيه ما غُيِّر في النقلِ والأخطاءُ الثمانيةُ التي صُحِّحت).
+
+   وثلاثةُ تبويباتٍ لا واحد: الورقةُ ثلاثةُ أبوابٍ متمايزةٍ (قواعدُ
+   ومفرداتٌ وإملاء)، ومن أخطأ في الإملاءِ لا يُفيده أن يُخلَط له مع
+   القواعد. والمجموعةُ تُخلط مرّةً ثمّ تُسحَب بندًا بندًا فلا يتكرّر
+   بندٌ في الجولةِ الواحدة. */
+var AB_DECK = {};
+function abrarPick(key){
+  var B = ((window.REV_ABRAR || {}).bank || {})[key];
+  if(!B || !B.length) return null;
+  var d = AB_DECK[key];
+  if(!d || !d.length){ d = AB_DECK[key] = B.slice(); shuffle(d); }
+  var it = d.pop();
+  var right = it[1][0], o = it[1].slice();
+  shuffle(o);
+  return [en(it[0]), o.map(en), o.indexOf(right), it[2]];
+}
+function abrarGens(keys){
+  var B = (window.REV_ABRAR || {}).bank || {}, out = [];
+  keys.forEach(function(k){
+    if(!B[k] || !B[k].length) return;
+    var f = function(){ return abrarPick(k); };
+    try{ Object.defineProperty(f, "name", { value: "ab_" + k }); }catch(e){}
+    /* المولّدُ يتكرّر بقدرِ حجمِ بابِه، فيخرج التوزيعُ على قدرِ الورقة
+       لا بالتساوي بين أبوابٍ أحدُها ضِعفُ الآخر */
+    var w = Math.max(1, Math.round(B[k].length / 12));
+    for(var i = 0; i < w; i++) out.push(f);
+  });
+  return out;
+}
+function abrarCount(keys){
+  var B = (window.REV_ABRAR || {}).bank || {}, n = 0;
+  keys.forEach(function(k){ if(B[k]) n += B[k].length; });
+  return n;
+}
+
   var CFG = {
     rv4:{tab:"و٤ Revision", gens:RV4, n:12, label:"إنجليزي م٣ — مراجعة الوحدة 4",
       intro:'<b>📝 ورقةُ المراجعة — <span class=ltr>Unit 4: What Do I Need to Buy?</span></b> '+
@@ -5294,6 +5334,37 @@ function finCount(m){
     if(FIN_IDS.length)
       CHAPS = Object.assign({ fin:{ name:"📄 نماذج النهائي", ids:FIN_IDS,
         unit:'📄 <b>نماذجُ الاختبارِ النهائيّ</b> — ورقتانِ من ورقِ المعلّمينَ منقولتانِ حرفًا بحرف، وثلاثٌ من عندنا على بنيتِهما' } }, CHAPS);
+  })();
+
+  /* ═══ وبابُ مراجعةِ الأستاذة أبرار ═══════════════════════════════ */
+  var AB_IDS = [];
+  (function(){
+    var R = window.REV_ABRAR;
+    if(!R || !R.bank) return;
+    var GROUPS = [
+      ["abg", ["gramA","gramB"], "القواعد 📐", "القواعد",
+       "<span class=ltr>Grammar A</span> اختر الصحيح · <span class=ltr>Grammar B</span> افعل كما هو مطلوب"],
+      ["abv", ["vocabA","vocabB","vocabC","vocabD","vocabE","vocabF"], "المفردات 📚", "المفردات",
+       "الكلمةُ تحتَ الصورة · التوصيل · الاختيار · الأضداد · الكلمةُ الشاذّة · الإكمالُ من الصندوق"],
+      ["abs", ["spellA","spellB","spellD","spellE"], "الإملاء ✏️", "الإملاء",
+       "الحرفُ الناقص · اختر الحرف · اختر الإملاءَ الصحيح · رتِّب الحروف"]
+    ];
+    GROUPS.forEach(function(G){
+      var n = abrarCount(G[1]), g = abrarGens(G[1]);
+      if(!n || !g.length) return;
+      AB_IDS.push(G[0]);
+      CFG[G[0]] = { tab: G[2], gens: g, n: 20,
+        label: "إنجليزي م٣ — مراجعة أبرار: " + G[3],
+        intro: '<b>📚 ' + R.meta.name + ' — ' + G[2] + '</b>' +
+          '<div style="margin-top:6px;color:var(--muted);font-size:.9rem">' + R.meta.src + '</div>' +
+          '<div style="margin-top:8px;line-height:2">' + G[4] + '</div>' +
+          '<div style="margin-top:8px">في هذا البابِ <b>' + n + '</b> بندًا، ويُعرَض منها عشرون في كلِّ جولةٍ — والأقلُّ عرضًا أوّلًا.</div>' };
+    });
+    /* وموضعُها بعدَ النماذجِ لا قبلَها: النماذجُ أقربُ إلى شكلِ الورقةِ
+       التي يجلس لها غدًا، والمراجعةُ أوسعُ منها وأبعدُ عن شكلِها. */
+    if(AB_IDS.length)
+      CHAPS = Object.assign({}, CHAPS.fin ? { fin:CHAPS.fin } : {}, { abrar:{ name:"📚 مراجعة الأستاذة", ids:AB_IDS,
+        unit:'📚 <b>ورقةُ المراجعةِ الشاملة</b> — <span class="ltr">Abrar AlZoubi · Final Revision (1st Term)</span> · ٣٣٤ بندًا منقولةً حرفًا بحرف' } }, CHAPS);
   })();
 
   /* وتُفتح الجرعةُ أوّلًا: هي أوّلُ بابٍ في الشريطِ وهي من قياسِ أخطائِه
