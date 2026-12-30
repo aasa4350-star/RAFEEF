@@ -111,10 +111,24 @@ function items(R){
   return out;
 }
 
-function build(R, topics, solved){
+/* ═══ وأقسامُ الورقةِ الثلاثةُ تُطبَع كلٌّ وحدَه ══════════════════
+   طلبُ الأبِ (٣٠ ديسمبرَ ٢٠٢٦): «ارسل كل قسم لحاله بي دي اف».
+   والقسمُ هنا عنوانُ الورقةِ الكبير (Grammar · Vocabulary ·
+   Orthography) لا الحرفُ الصغيرُ تحتَه — فالورقةُ نفسُها ثلاثةُ
+   عناوينَ كبيرةٍ واثنا عشرَ حرفًا تحتَها.
+   والخلطُ هو الخلطُ نفسُه في الملفِّ الجامع: البذرةُ واحدةٌ وتُسحَب
+   الأقسامُ منه، فلا يختلف ترتيبُ خيارٍ بين ورقةٍ وأخرى. */
+const PARTS = [
+  ["grammar",    "Grammar — القواعد",      ["gramA","gramB"]],
+  ["vocabulary", "Vocabulary — المفردات",  ["vocabA","vocabB","vocabC","vocabD","vocabE","vocabF"]],
+  ["orthography","Orthography — الإملاء",  ["spellA","spellB","spellD","spellE"]]
+];
+
+function build(R, topics, solved, partName){
   const total = topics.reduce((a, t) => a + t.qs.length, 0);
   let n = 0;
-  let h = '<div class="cover"><h1>📚 ' + esc(R.meta.name) + '</h1>' +
+  let h = '<div class="cover"><h1>📚 ' + esc(R.meta.name) +
+    (partName ? ' — ' + esc(partName) : '') + '</h1>' +
     '<div class="sub">' + rich(R.meta.src) + ' — ' + ARB(total) + ' بندًا</div>' +
     (solved ? '<div class="key">نموذجُ الإجابة — للمصحِّح</div>' : '') + '</div>';
   if (!solved)
@@ -132,7 +146,7 @@ function build(R, topics, solved){
         '</div>' + (solved ? '<div class="why">' + rich(q.why) + '</div>' : '') + '</div>';
     }
   }
-  h += '<div class="foot">' + esc(R.meta.name) + ' — ' +
+  h += '<div class="foot">' + esc(R.meta.name) + (partName ? ' — ' + esc(partName) : '') + ' — ' +
     (solved ? 'نموذج الإجابة' : 'ورقة الطالب') +
     ' — مولَّدة من بنك الموقع (tools/gen-abrar-pdf.js)</div>';
   return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">' +
@@ -154,6 +168,14 @@ function build(R, topics, solved){
   }
 
   const topics = items(R);
+
+  /* ولا يخرج قسمٌ ناقصٌ ولا يسقط حرفٌ من الورقة: كلُّ عنوانٍ في
+     الورقةِ يقع في قسمٍ واحدٍ لا أكثرَ ولا أقلّ */
+  const covered = [].concat(...PARTS.map(p => p[2]));
+  for (const k of R.sections)
+    if (covered.filter(x => x === k).length !== 1)
+      throw new Error('القسمُ «' + k + '» ليس في قسمٍ واحدٍ من الثلاثة');
+
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
   const pg = await (await browser.newContext()).newPage();
   const made = [];
@@ -162,6 +184,16 @@ function build(R, topics, solved){
     await pg.setContent(build(R, topics, solved), { waitUntil: 'load' });
     await pg.pdf({ path: path.join(OUTDIR, nm + '.pdf'), format: 'A4', printBackground: true });
     made.push(nm + '.pdf');
+
+    for (const [slug, title, keys] of PARTS){
+      const sub = topics.filter(t => keys.some(k => (R.label[k] || k) === t.topic));
+      if (!sub.length) throw new Error('قسمُ «' + title + '» خرج فارغًا');
+      const nm2 = 'en9-abrar-' + slug + (solved ? '-answers' : '');
+      await pg.setContent(build(R, sub, solved, title), { waitUntil: 'load' });
+      await pg.pdf({ path: path.join(OUTDIR, nm2 + '.pdf'), format: 'A4', printBackground: true });
+      made.push(nm2 + '.pdf');
+      if (!solved) console.log('  • ' + title + ': ' + sub.reduce((a, t) => a + t.qs.length, 0) + ' بندًا');
+    }
   }
   await browser.close();
 
