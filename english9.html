@@ -16,6 +16,7 @@
 <script src="pace.js?v=429b625e"></script>
 <script src="book-en9.js?v=bf5572db"></script>
 <script src="rev-en9.js?v=640d2c99"></script>
+<script src="fin-en9.js?v=c60e3c85"></script>
 <script src="write-guided.js?v=a59adac1"></script>
 <script src="study-en4.js?v=5236f7f5"></script>
 <style>
@@ -94,7 +95,7 @@
     font-family:"Comic Sans MS","Chalkboard SE","Comic Neue",cursive;
   }
 </style>
-<script src="build-check.js?v=d13a588cb8" defer></script>
+<script src="build-check.js?v=43a09a3e47" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -5087,6 +5088,46 @@ var RV4 = [rv4Gram, rv4Gram, rv4Vocab];
 var RV5 = [rv5Gram, rv5Gram, rv5Pass, rv5Spell];
 var RV6 = [rv6Gram, rv6Gram, rv6Gram, rv6Vocab];
 
+/* ═══ نماذجُ النهائيّ — ٣٠ ديسمبرَ ٢٠٢٦ ══════════════════════════════
+   أرسل الأبُ ورقتَي اختبارٍ قبلَ نهائيِّ الإنجليزيِّ بيومٍ وقال: «حط
+   نفسها لحسن · وحط زيادة لحسن نفس الطريقة لكن من عندك». فالورقتانِ
+   منقولتانِ حرفًا بحرفٍ في fin-en9.js (وفيه تفصيلُ ما غُيِّر في النقلِ
+   ولِمَ)، وثلاثةُ نماذجَ بعدَهما من صنعِنا على بنيتِهما.
+
+   وسحبُ النموذجِ بمجموعةٍ لا بقرعةٍ مستقلّة: النموذجُ ورقةٌ كاملةٌ
+   (أربعون بندًا وثمانيةٌ وأربعون في الأوّل)، ولو سُحب كلُّ بندٍ
+   بقرعةٍ لتكرّرت بنودٌ وسقطت أخرى فخرجت الورقةُ ناقصةً — والمقصودُ
+   أن يرى الورقةَ كلَّها كما يراها في القاعة. فالمجموعةُ تُخلط مرّةً
+   ثمّ تُسحَب بندًا بندًا، فإذا فرغت أُعيد خلطُها. */
+var FIN_DECK = {};
+function finPick(key){
+  var B = ((window.FIN_EN9 || {}).bank || {})[key.slice(0, 2)];
+  B = B ? B[key.slice(2)] : null;
+  if(!B || !B.length) return null;
+  var d = FIN_DECK[key];
+  if(!d || !d.length){ d = FIN_DECK[key] = B.slice(); shuffle(d); }
+  var it = d.pop();
+  var right = it[1][0], o = it[1].slice();
+  shuffle(o);
+  return [en(it[0]), o.map(en), o.indexOf(right), it[2]];
+}
+/* مولّدٌ لكلِّ قسمٍ في كلِّ نموذج — واسمُه يُقرأ في تقريرِ المهارات */
+function finGens(m){
+  var S = (window.FIN_EN9 || {}).sections || [], b = (((window.FIN_EN9||{}).bank)||{})[m] || [], out = [];
+  S.forEach(function(k){
+    if(!b[k] || !b[k].length) return;
+    var f = function(){ return finPick(m + k); };
+    try{ Object.defineProperty(f, "name", { value: m + k }); }catch(e){}
+    out.push(f);
+  });
+  return out;
+}
+function finCount(m){
+  var S = (window.FIN_EN9 || {}).sections || [], b = (((window.FIN_EN9||{}).bank)||{})[m] || [], n = 0;
+  S.forEach(function(k){ if(b[k]) n += b[k].length; });
+  return n;
+}
+
   var CFG = {
     rv4:{tab:"و٤ Revision", gens:RV4, n:12, label:"إنجليزي م٣ — مراجعة الوحدة 4",
       intro:'<b>📝 ورقةُ المراجعة — <span class=ltr>Unit 4: What Do I Need to Buy?</span></b> '+
@@ -5227,6 +5268,34 @@ var RV6 = [rv6Gram, rv6Gram, rv6Gram, rv6Vocab];
       '<b>لا تقل</b> <span class=ltr style="color:var(--bad)">…until he will finish</span> &nbsp;·&nbsp; <b>قل</b> <span class=ltr style="color:var(--good)">…until he finishes</span><br>'+
       '<b>لا تقل</b> <span class=ltr style="color:var(--bad)">…when they will be on vacation</span> &nbsp;·&nbsp; <b>قل</b> <span class=ltr style="color:var(--good)">…when they are on vacation</span></div>' };
 
+  /* ═══ نماذجُ النهائيّ: تبويبٌ لكلِّ نموذجٍ وورقتُه كاملةٌ في لوحةٍ ═══
+     و n عددُ بنودِ النموذجِ نفسِه لا اثنَي عشرَ: هذي ورقةُ اختبارٍ لا
+     تمرينَ درس، ومن حلَّ نصفَها لم يَقِسْ شيئًا. والمقدّمةُ فيها فقرةُ
+     الفراغاتِ والقطعةُ كاملتَين — تبقى فوقَ الورقةِ ما دام يُجيب،
+     كما هما في الصفحةِ الأولى من ورقةِ المدرسة. */
+  var FIN_IDS = [];
+  (function(){
+    var F = window.FIN_EN9;
+    if(!F || !F.meta || !F.bank) return;
+    F.meta.order.forEach(function(m){
+      var md = F.meta[m], n = finCount(m), g = finGens(m);
+      if(!n || !g.length) return;
+      FIN_IDS.push(m);
+      CFG[m] = { tab: md.name.split("—")[0].trim() + (md.mine ? " ✍️" : " 📄"),
+        gens: g, n: n, label: "إنجليزي م٣ — " + md.name,
+        intro: '<b>📄 ' + md.name + '</b><div style="margin-top:6px;color:var(--muted);font-size:.9rem">' +
+          md.src + '</div>' +
+          '<div style="margin-top:10px;background:var(--bg);border-radius:12px;padding:10px 12px;line-height:2">' +
+          '<span class=ltr style="display:block;text-align:left">' + md.comp + '</span></div>' +
+          '<div style="margin-top:8px;background:var(--bg);border-radius:12px;padding:10px 12px;line-height:2">' +
+          '<span class=ltr style="display:block;text-align:left">' + md.pass + '</span></div>' +
+          '<div style="margin-top:8px">عددُ البنود: <b>' + n + '</b> — ومثلُها درجاتُ الورقة.</div>' };
+    });
+    if(FIN_IDS.length)
+      CHAPS = Object.assign({ fin:{ name:"📄 نماذج النهائي", ids:FIN_IDS,
+        unit:'📄 <b>نماذجُ الاختبارِ النهائيّ</b> — ورقتانِ من ورقِ المعلّمينَ منقولتانِ حرفًا بحرف، وثلاثٌ من عندنا على بنيتِهما' } }, CHAPS);
+  })();
+
   /* وتُفتح الجرعةُ أوّلًا: هي أوّلُ بابٍ في الشريطِ وهي من قياسِ أخطائِه
      هو. وكان يُفتح الفتريُّ قبلَها، ونُزع في ١٩ أكتوبر ٢٠٢٦. */
   /* ═══ وأوراقُ المراجعةِ هي المفتوحةُ حتّى يمضيَ الاختبار ═══════════
@@ -5237,8 +5306,15 @@ var RV6 = [rv6Gram, rv6Gram, rv6Gram, rv6Vocab];
      الشريطِ بعدَها فلا يضيع، إنّما لا يتصدّر. */
   var REV_UNTIL = Date.parse("2026-12-15T00:00:00+03:00");
   var REV_ON = (Date.now() < REV_UNTIL) && !!(window.REV_EN9);
-  var curCh = REV_ON ? "rev" : "dose",
-      curId = REV_ON ? "rv4" : "doseq";
+  /* ═══ وتتصدّرُ نماذجُ النهائيِّ حتّى يمضيَ ═══════════════════════
+     موعدُه في exam-plan.js ← BY_SUBJ: إنجليزيُّ حسنٍ ٣١ ديسمبرَ ٢٠٢٦.
+     فتُفتح النماذجُ حتّى صباحِ اليومِ الذي بعدَه ثمّ ترجع الجرعةُ من
+     نفسِها — كما صُنع بأوراقِ المراجعةِ قبلَها، لأنّ التحويلَ اليدويَّ
+     يُنسى. والتبويباتُ تبقى في الشريطِ بعدَ ذلك فلا يضيع شيء. */
+  var FIN_UNTIL = Date.parse("2027-01-01T00:00:00+03:00");
+  var FIN_ON = (Date.now() < FIN_UNTIL) && FIN_IDS.length > 0;
+  var curCh = FIN_ON ? "fin" : (REV_ON ? "rev" : "dose"),
+      curId = FIN_ON ? FIN_IDS[0] : (REV_ON ? "rv4" : "doseq");
 
   function panelOf(id){
     var pan = document.getElementById("p_"+id);
