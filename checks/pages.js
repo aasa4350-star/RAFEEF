@@ -14579,8 +14579,12 @@ function mathDosePath(){
   if (!/var EXAM_WIZ = \(who === "hasan"\) && WIZ_N > 0 &&\s*\n\s*Date\.now\(\) <= Date\.parse\("2027-01-03T23:59:59\+03:00"\);/.test(src))
     E('شرطُ الاختبارِ الوزاريِّ غيرُ مؤقَّتٍ بتاريخِه — فيبقى البابُ مفتوحًا بعد انقضائه');
   if (!/var curCh = EXAM_WIZ \? "wiz" : \(EXAM_V4 \? "c4" : \(DOSE_ON \? "dose" : "c1"\)\);/.test(src) ||
-      !/var curId = EXAM_WIZ \? "wiz" : \(EXAM_V4 \? "rev4" : \(DOSE_ON \? "dose" : "h1"\)\);/.test(src))
+      !/var curId = EXAM_WIZ \? SEASON_IDS\[0\] : \(EXAM_V4 \? "rev4" : \(DOSE_ON \? "dose" : "h1"\)\);/.test(src))
     E('الصفحةُ لا تعود إلى الجرعةِ بعد انقضاءِ الاختبار');
+  /* وبابُ ما قبلَ الوزاريِّ يضمُّ الجرعةَ والورقةَ، والجرعةُ أوّلُهما:
+     الورقةُ قاست فبانَ الضعفُ، والجرعةُ علاجُه. */
+  if (!/var SEASON_IDS = \[\];[\s\S]{0,400}?SEASON_IDS\.push\("dose3"\)[\s\S]{0,200}?SEASON_IDS\.push\("wiz"\)/.test(src))
+    E('جرعةُ الفصلِ الثالثِ ليست أوّلَ بابِ ما قبلَ الوزاريِّ — والورقةُ قاست والجرعةُ تعالج');
   return out;
 }
 

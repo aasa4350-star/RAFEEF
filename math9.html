@@ -14,6 +14,7 @@
 <script src="attempts-queue.js?v=9b84f60d"></script>
 <script src="pace.js?v=429b625e"></script>
 <script src="wiz-math9.js?v=64612a4c"></script>
+<script src="dose3-math9.js?v=4e0711c4"></script>
 <style>
   :root{
     --accent:#0d9488; --accent-deep:#115e59;
@@ -90,7 +91,7 @@
   .fr .frn{padding:0 5px;border-bottom:1.7px solid currentColor}
   .fr .frd{padding:0 5px}
 </style>
-<script src="build-check.js?v=4ae0712543" defer></script>
+<script src="build-check.js?v=f861007280" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -3786,7 +3787,53 @@ if(!NAMES[who]){
     });
   })();
 
+  /* ═══ جرعةُ الفصلِ الثالث — ٣١ ديسمبرَ ٢٠٢٦ ═══════════════════════
+     حلَّ حسنٌ الوزاريَّ المطبوعَ فكان الفصلُ الثالثُ واحدًا من ثمانية،
+     فقال الأبُ: «اعمل» الجرعة. وأبوابُها الستّةُ مقابلةٌ لأخطائِه
+     بعينِها لا لترتيبِ الكتاب (انظر رأسَ dose3-math9.js).
+
+     واثنا عشرَ سؤالًا في الجولةِ لا ستّةٌ وثلاثون: الجرعةُ تُعاد
+     مرّاتٍ، والمجموعةُ تُخلَط فلا يتكرّر بندٌ في الجولةِ الواحدة. */
+  var D3_DECK = {};
+  function d3Pick(key){
+    var B = ((window.DOSE3_MATH9 || {}).bank || {})[key];
+    if(!B || !B.length) return null;
+    var d = D3_DECK[key];
+    if(!d || !d.length){ d = D3_DECK[key] = B.slice(); shuffle(d); }
+    var it = d.pop();
+    var right = it[1][0], o = it[1].slice();
+    shuffle(o);
+    return [it[0], o, o.indexOf(right), it[2]];
+  }
+  var D3_GENS = [], D3_N = 0;
+  (function(){
+    var W = window.DOSE3_MATH9;
+    if(!W || !W.bank) return;
+    W.sections.forEach(function(k){
+      var b = W.bank[k];
+      if(!b || !b.length) return;
+      D3_N += b.length;
+      var f = function(){ return d3Pick(k); };
+      try{ Object.defineProperty(f, "name", { value: "d3_" + k }); }catch(e){}
+      for(var i = 0; i < b.length; i++) D3_GENS.push(f);
+    });
+  })();
+
   var CFG = {
+    dose3:{tab:"جرعة الفصل الثالث 💉", gens:D3_GENS, n:12,
+         label:"رياضيات م٣ — جرعة الفصل الثالث 💉",
+         intro:'<b>💉 جرعةُ الفصلِ الثالث — الدوالُّ الخطّية</b>'+
+           '<div style="margin-top:6px;color:var(--muted);font-size:.9rem">من ورقتِك أنت: الفصلُ الثالثُ كان <b>١ من ٨</b>. وهذي ستّةُ أبوابٍ، كلُّ بابٍ مقابلُ خطأٍ وقعتَ فيه.</div>'+
+           '<div style="margin-top:8px;line-height:2">'+
+           '• الميلُ معاملُ <span class=ax>س</span> <b>بإشارتِه</b>، والمقطعُ الصاديُّ هو العددُ المفرد.<br>'+
+           '• المقطعُ السينيُّ عند <span class=ax>ص = 0</span>، والصاديُّ عند <span class=ax>س = 0</span>.<br>'+
+           '• قبل قراءةِ الميلِ من الصورةِ القياسيّةِ <b>اعزل</b> <span class=ax>ص</span> أوّلًا.<br>'+
+           '• المتوازيانِ: الميلُ <b>هو هو</b>. والمتعامدانِ: <b>مقلوبٌ وبإشارةٍ معاكسة</b>.<br>'+
+           '• الأفقيُّ <span class=ax>ص = عدد</span> ميلُه صفر، والرأسيُّ <span class=ax>س = عدد</span> ميلُه غيرُ معرَّف.</div>'+
+           '<div style="margin-top:8px;background:var(--bg);border-radius:12px;padding:10px 12px;line-height:2.1">'+
+           '<b>لا تقل</b> <span class=ax style="color:var(--bad)">ميل ص = −3س + 7 هو 3</span> &nbsp;·&nbsp; <b>قل</b> <span class=ax style="color:var(--good)">−3</span><br>'+
+           '<b>لا تقل</b> <span class=ax style="color:var(--bad)">ميل عمود ص = 4س − 1 هو 4</span> &nbsp;·&nbsp; <b>قل</b> <span class=ax style="color:var(--good)">−1/4</span><br>'+
+           '<b>لا تقل</b> <span class=ax style="color:var(--bad)">ميل س = −2 هو −2</span> &nbsp;·&nbsp; <b>قل</b> <span class=ax style="color:var(--good)">غيرُ معرَّف</span></div>'},
     wiz:{tab:"اختبار وزاري 📋", gens:WIZ_GENS, n:WIZ_N,
          label:"رياضيات م٣ — اختبار وزاري 📋",
          intro:'<b>📋 اختبارٌ وزاريٌّ — أربعون سؤالًا</b>'+
@@ -3871,15 +3918,18 @@ if(!NAMES[who]){
      الصحيح. ثمّ يعود البابُ إلى الجرعةِ من نفسِه بلا تدخّل. */
   var EXAM_WIZ = (who === "hasan") && WIZ_N > 0 &&
                  Date.now() <= Date.parse("2027-01-03T23:59:59+03:00");
-  if(WIZ_N > 0){
-    CHAPS = Object.assign({ wiz:{ name:"📋 اختبار وزاري", ids:["wiz"],
-      unit:'📋 <b>اختبارٌ وزاريٌّ</b> — أربعون سؤالًا على فصولِ الفصلِ الدراسيِّ الأوّلِ الخمسة، ثمانيةٌ لكلِّ فصل' } }, CHAPS);
-  } else {
-    delete CFG.wiz;
+  /* والجرعةُ قبل الورقةِ في البابِ الواحد: الورقةُ قاست فبانَ الضعفُ،
+     والجرعةُ هي علاجُه — فتُفتَح هي أوّلًا ثمّ يعيد الورقةَ بعدَها. */
+  var SEASON_IDS = [];
+  if(D3_N > 0) SEASON_IDS.push("dose3"); else delete CFG.dose3;
+  if(WIZ_N > 0) SEASON_IDS.push("wiz");  else delete CFG.wiz;
+  if(SEASON_IDS.length){
+    CHAPS = Object.assign({ wiz:{ name:"📋 قبل الوزاري", ids:SEASON_IDS,
+      unit:'📋 <b>قبل الاختبارِ الوزاريّ</b> — جرعةُ الفصلِ الثالثِ (موضعُ ضعفِك في الورقة) ثمّ الورقةُ كاملةً أربعين سؤالًا' } }, CHAPS);
   }
 
   var curCh = EXAM_WIZ ? "wiz" : (EXAM_V4 ? "c4" : (DOSE_ON ? "dose" : "c1"));
-  var curId = EXAM_WIZ ? "wiz" : (EXAM_V4 ? "rev4" : (DOSE_ON ? "dose" : "h1"));
+  var curId = EXAM_WIZ ? SEASON_IDS[0] : (EXAM_V4 ? "rev4" : (DOSE_ON ? "dose" : "h1"));
   /* ودرسُ الخطّةِ يُفتَح بعينِه: «math9.html?who=hasan&tab=s2». وبطاقةُ
      الخطّةِ تَصِل إلى درسٍ لم يُفتَح قطُّ، فلو فتحت أوّلَ الصفحةِ كان
      على الابنِ أن يبحث عنه في خمسةِ فصولٍ — ومن بحثَ قد لا يَجد.
