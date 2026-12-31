@@ -13,6 +13,7 @@
 <script src="rules-print.js?v=176ae217"></script>
 <script src="attempts-queue.js?v=9b84f60d"></script>
 <script src="pace.js?v=429b625e"></script>
+<script src="wiz-math9.js?v=64612a4c"></script>
 <style>
   :root{
     --accent:#0d9488; --accent-deep:#115e59;
@@ -89,7 +90,7 @@
   .fr .frn{padding:0 5px;border-bottom:1.7px solid currentColor}
   .fr .frd{padding:0 5px}
 </style>
-<script src="build-check.js?v=4a2649e0e2" defer></script>
+<script src="build-check.js?v=08c1c25eda" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -3750,7 +3751,48 @@ if(!NAMES[who]){
       '<b>الهدف <span dir="ltr">80%</span> في ثلاث جلسات</b> — '+need+'.</div></div>';
   }
 
+  /* ═══ الاختبارُ الوزاريُّ — ٣١ ديسمبرَ ٢٠٢٦ ═══════════════════════
+     قال الأبُ: «حسن عنده اختبار رياضيات يوم الاحد من وزارة التعليم ·
+     حط له 40 سؤال». فأربعون سؤالًا في wiz-math9.js، ثمانيةٌ من كلِّ
+     فصلٍ من فصولِ الفصلِ الدراسيِّ الأوّلِ الخمسة.
+
+     والورقةُ تُعرَض كاملةً (n = أربعون) لا عشرةً كبقيّةِ التبويبات:
+     هذي ورقةُ اختبارٍ تُقاس بها، ومن حلَّ ربعَها لم يَقِسْ شيئًا.
+     والمجموعةُ تُخلَط مرّةً ثمّ تُسحَب بندًا بندًا فلا يتكرّر بندٌ
+     ولا يسقط آخرُ في الجولةِ الواحدة. */
+  var WIZ_DECK = {};
+  function wizPick(key){
+    var B = ((window.WIZ_MATH9 || {}).bank || {})[key];
+    if(!B || !B.length) return null;
+    var d = WIZ_DECK[key];
+    if(!d || !d.length){ d = WIZ_DECK[key] = B.slice(); shuffle(d); }
+    var it = d.pop();
+    var right = it[1][0], o = it[1].slice();
+    shuffle(o);
+    return [it[0], o, o.indexOf(right), it[2]];
+  }
+  var WIZ_GENS = [], WIZ_N = 0;
+  (function(){
+    var W = window.WIZ_MATH9;
+    if(!W || !W.bank) return;
+    W.sections.forEach(function(k){
+      var b = W.bank[k];
+      if(!b || !b.length) return;
+      WIZ_N += b.length;
+      var f = function(){ return wizPick(k); };
+      try{ Object.defineProperty(f, "name", { value: "wiz_" + k }); }catch(e){}
+      /* المولّدُ يتكرّر بعددِ بنودِ فصلِه فتخرج الورقةُ بنسبِ الورقةِ نفسِها */
+      for(var i = 0; i < b.length; i++) WIZ_GENS.push(f);
+    });
+  })();
+
   var CFG = {
+    wiz:{tab:"اختبار وزاري 📋", gens:WIZ_GENS, n:WIZ_N,
+         label:"رياضيات م٣ — اختبار وزاري 📋",
+         intro:'<b>📋 اختبارٌ وزاريٌّ — أربعون سؤالًا</b>'+
+           '<div style="margin-top:6px;color:var(--muted);font-size:.9rem">ثمانيةُ أسئلةٍ من كلِّ فصلٍ من فصولِ الفصلِ الدراسيِّ الأوّلِ الخمسة — بعددِ أسئلةِ الورقةِ الحقيقيّة.</div>'+
+           '<div style="margin-top:8px;line-height:2">ف١ المعادلات · ف٢ العلاقات والدوال · ف٣ الدوال الخطّية · ف٤ المتباينات · ف٥ أنظمة المعادلات</div>'+
+           '<div style="margin-top:8px">ولا سؤالَ فيها يحتاج رسمًا: الميلُ والمقاطعُ تُحسَب من المعادلةِ أو من نقطتَين مكتوبتَين.</div>'},
     dose:{tab:"جرعة مركّزة 💊", gens:DOSE5, n:10, label:DOSE_LABEL,
           intro:"<b>اقرأ الأمثلة فوق أوّلًا</b>، ثمّ حِلّ العشرة. وهي من الصيغ الخمس وحدها — لا من ترتيب الكتاب."},
     allh1:{tab:"اختبار شامل 📝", gens:ALLH1, n:12, intro:"<b>اختبار شامل</b> على دروس الفصل الأول الخمسة.", label:"رياضيات م٣ — شامل ف١"},
@@ -3820,8 +3862,24 @@ if(!NAMES[who]){
      الجرعةِ بلا تدخّلٍ منّي — فلا يبقى بابٌ يَفتح على مناسبةٍ انقضت
      ولا أعتمد على أن أتذكّرَ رفعَه. */
   var EXAM_V4 = (who === "hasan") && Date.now() <= Date.parse("2026-12-06T23:59:59+03:00");
-  var curCh = EXAM_V4 ? "c4" : (DOSE_ON ? "dose" : "c1");
-  var curId = EXAM_V4 ? "rev4" : (DOSE_ON ? "dose" : "h1");
+
+  /* ═══ وبابُ الوزاريِّ يتصدّر حتّى يمضيَ ثمّ ينصرف وحدَه ═══════════
+     قال الأبُ (٣١ ديسمبرَ ٢٠٢٦): «اختبار رياضيات يوم الاحد». والأحدُ
+     ٣ يناير ٢٠٢٧، وفي exam-plan.js موعدُ رياضياتِه ٢ يناير (قالَه في
+     ٢٢ ديسمبر) — فالمهلةُ تمتدُّ إلى آخرِ الأحدِ لتسَعَ اليومَين،
+     ولا يُغيَّر الموعدُ المكتوبُ هناك إلّا بقولِه صريحًا أيُّهما
+     الصحيح. ثمّ يعود البابُ إلى الجرعةِ من نفسِه بلا تدخّل. */
+  var EXAM_WIZ = (who === "hasan") && WIZ_N > 0 &&
+                 Date.now() <= Date.parse("2027-01-03T23:59:59+03:00");
+  if(WIZ_N > 0){
+    CHAPS = Object.assign({ wiz:{ name:"📋 اختبار وزاري", ids:["wiz"],
+      unit:'📋 <b>اختبارٌ وزاريٌّ</b> — أربعون سؤالًا على فصولِ الفصلِ الدراسيِّ الأوّلِ الخمسة، ثمانيةٌ لكلِّ فصل' } }, CHAPS);
+  } else {
+    delete CFG.wiz;
+  }
+
+  var curCh = EXAM_WIZ ? "wiz" : (EXAM_V4 ? "c4" : (DOSE_ON ? "dose" : "c1"));
+  var curId = EXAM_WIZ ? "wiz" : (EXAM_V4 ? "rev4" : (DOSE_ON ? "dose" : "h1"));
   /* ودرسُ الخطّةِ يُفتَح بعينِه: «math9.html?who=hasan&tab=s2». وبطاقةُ
      الخطّةِ تَصِل إلى درسٍ لم يُفتَح قطُّ، فلو فتحت أوّلَ الصفحةِ كان
      على الابنِ أن يبحث عنه في خمسةِ فصولٍ — ومن بحثَ قد لا يَجد.
