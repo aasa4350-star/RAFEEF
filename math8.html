@@ -12,6 +12,7 @@
 <script src="gate.js?v=0c9e80d4"></script>
 <script src="rules-print.js?v=176ae217"></script>
 <script src="attempts-queue.js?v=9b84f60d"></script>
+<script src="wiz-math8.js?v=2128c6e8"></script>
 <style>
   :root{
     --accent:#7c3aed; --accent-deep:#5b21b6;
@@ -69,7 +70,7 @@
   .fr .frn{padding:0 5px;border-bottom:1.7px solid currentColor}
   .fr .frd{padding:0 5px}
 </style>
-<script src="build-check.js?v=5694f3f874" defer></script>
+<script src="build-check.js?v=ba5f7e98b8" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -1442,8 +1443,47 @@ if(!NAMES[who]){
     '<div id="panels"></div>'+
     '<footer>الرياضيات · ثاني متوسط · مطابق للكتاب · أرقام جديدة كل مرة</footer>';
 
+  /* ═══ الاختبارُ الوزاريُّ لرفيف — ٣١ ديسمبرَ ٢٠٢٦ ══════════════════
+     قال الأبُ: «ورفيف كذلك رياضيات الاحد 3 يناير»، ثمّ «اعمل لها».
+     فأربعون سؤالًا في wiz-math8.js، ثمانيةٌ من كلِّ فصلٍ من فصولِ
+     الجزءِ الأوّلِ الخمسة — كما صُنع لحسنٍ في math9.html.
+
+     والورقةُ تُعرَض كاملةً (n = أربعون) لا عشرةً كبقيّةِ التبويبات:
+     هذي ورقةُ قياسٍ لا تمرينَ درس. والمجموعةُ تُخلَط مرّةً ثمّ تُسحَب
+     بندًا بندًا، فلا يتكرّر بندٌ ولا يسقط آخرُ في الجولةِ الواحدة. */
+  var WIZ_DECK = {};
+  function wizPick(key){
+    var B = ((window.WIZ_MATH8 || {}).bank || {})[key];
+    if(!B || !B.length) return null;
+    var d = WIZ_DECK[key];
+    if(!d || !d.length){ d = WIZ_DECK[key] = B.slice(); shuffle(d); }
+    var it = d.pop();
+    var right = it[1][0], o = it[1].slice();
+    shuffle(o);
+    return [it[0], o, o.indexOf(right), it[2]];
+  }
+  var WIZ_GENS = [], WIZ_N = 0;
+  (function(){
+    var W = window.WIZ_MATH8;
+    if(!W || !W.bank) return;
+    W.sections.forEach(function(k){
+      var b = W.bank[k];
+      if(!b || !b.length) return;
+      WIZ_N += b.length;
+      var f = function(){ return wizPick(k); };
+      try{ Object.defineProperty(f, "name", { value: "wiz_" + k }); }catch(e){}
+      for(var i = 0; i < b.length; i++) WIZ_GENS.push(f);
+    });
+  })();
+
   var CFG = {
     all1:{tab:"اختبار شامل 📝", gens:ALL1, n:12, intro:"<b>اختبار شامل</b> على دروس الفصل الأول التسعة.", label:"رياضيات م٢ — شامل ف١"},
+    wiz:{tab:"اختبار وزاري 📋", gens:WIZ_GENS, n:WIZ_N,
+         label:"رياضيات م٢ — اختبار وزاري 📋",
+         intro:'<b>📋 اختبارٌ وزاريٌّ — أربعون سؤالًا</b>'+
+           '<div style="margin-top:6px;color:var(--muted);font-size:.9rem">ثمانيةُ أسئلةٍ من كلِّ فصلٍ من فصولِ الجزءِ الأوّلِ الخمسة — بعددِ أسئلةِ الورقةِ الحقيقيّة.</div>'+
+           '<div style="margin-top:8px;line-height:2">ف١ الأعداد النسبية · ف٢ الأعداد الحقيقية وفيثاغورس · ف٣ التناسب والتشابه · ف٤ النسبة المئوية · ف٥ الهندسة</div>'+
+           '<div style="margin-top:8px">ولا سؤالَ فيها يحتاج رسمًا: الانعكاسُ والانسحابُ والدورانُ من إحداثيّاتٍ مكتوبة.</div>'},
     n1:{tab:"1-1 الأعداد النسبية", gens:N1, n:10, intro:"<b>الدرس <span class=en>1-1</span> — الأعداد النسبية:</b> أي عددٍ يمكن كتابته على صورة كسرٍ يسمّى عددًا نسبيًّا. كسره العشري إمّا منتهٍ أو دوري.", label:"رياضيات م٢ — 1-1 الأعداد النسبية"},
     n2:{tab:"1-2 المقارنة والترتيب", gens:N2, n:10, intro:"<b>الدرس <span class=en>1-2</span> — مقارنة الأعداد النسبية وترتيبها:</b> نوحّد المقامين (أو نستعمل الكسور العشرية) ثم نقارن.", label:"رياضيات م٢ — 1-2 المقارنة والترتيب"},
     n3:{tab:"1-3 الضرب", gens:N3, n:10, intro:"<b>الدرس <span class=en>1-3</span> — ضرب الأعداد النسبية:</b> نضرب البسط في البسط والمقام في المقام. إشارتان متشابهتان ⇐ موجب، ومختلفتان ⇐ سالب.", label:"رياضيات م٢ — 1-3 الضرب"},
@@ -1525,6 +1565,22 @@ if(!NAMES[who]){
      يُفتَح لأحدٍ سواها ولا يُحشَر في شريطِ من لا اختبارَ له.
      وأوّلُ المتاحِ هو المفتوح: فرفيفُ تفتح على فترتِها، وغيرُها على
      الفصلِ الأوّلِ كما كان. */
+  /* ═══ وبابُ الوزاريِّ يتصدّر لرفيفَ حتّى يمضيَ الأحد ═══════════════
+     وموعدُه في exam-plan.js ← BY_SUBJ: رياضياتُ رفيف ٣ يناير ٢٠٢٧.
+     وبعدَه لا يُحذَف البابُ — يُؤخَّر إلى آخرِ الشريطِ فتعود فترتُها
+     هي المفتوحة، فلا يبقى بابٌ يَفتح على مناسبةٍ انقضت ولا تضيع
+     الورقةُ على من أرادها بعدَ الاختبار. */
+  if(WIZ_N > 0){
+    var WIZ_CH = { wiz:{ name:"📋 اختبار وزاري", only:"rafeef",
+      unit:'📋 <b>اختبارٌ وزاريٌّ</b> — أربعون سؤالًا على فصولِ الجزءِ الأوّلِ الخمسة، ثمانيةٌ لكلِّ فصل',
+      ids:["wiz"] } };
+    CHAPS = (Date.now() <= Date.parse("2027-01-03T23:59:59+03:00"))
+      ? Object.assign({}, WIZ_CH, CHAPS)
+      : Object.assign({}, CHAPS, WIZ_CH);
+  } else {
+    delete CFG.wiz;
+  }
+
   var CHAP_KEYS = Object.keys(CHAPS).filter(function(c){
     return !CHAPS[c].only || CHAPS[c].only === who;
   });
