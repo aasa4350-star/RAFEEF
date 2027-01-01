@@ -89,6 +89,8 @@ const CSS = `
         border-right:2.5px solid #0d9488; border-radius:1.5mm; font-size:9pt; color:#334 }
   .en{ direction:ltr; unicode-bidi:isolate; font-family:"DejaVu Sans",sans-serif }
   .ax{ direction:rtl; unicode-bidi:isolate; display:inline-block }
+  .mx{ direction:ltr; unicode-bidi:isolate; display:inline-block }
+  .ar{ direction:rtl; unicode-bidi:isolate }
   .foot{ margin-top:5mm; padding-top:2mm; border-top:1px solid #e4e9ee;
          color:#5b6b78; font-size:8.5pt; text-align:center; page-break-before:avoid }
 `;

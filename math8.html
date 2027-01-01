@@ -12,7 +12,7 @@
 <script src="gate.js?v=0c9e80d4"></script>
 <script src="rules-print.js?v=176ae217"></script>
 <script src="attempts-queue.js?v=9b84f60d"></script>
-<script src="wiz-math8.js?v=2128c6e8"></script>
+<script src="wiz-math8.js?v=4f6c7d93"></script>
 <style>
   :root{
     --accent:#7c3aed; --accent-deep:#5b21b6;
@@ -53,6 +53,8 @@
   .stem{font-weight:700;margin:5px 0 9px;font-size:1.1rem}
   .en{direction:ltr;unicode-bidi:isolate;display:inline-block}
   .ax{direction:rtl;unicode-bidi:isolate;display:inline-block;font-weight:inherit}
+  .mx{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:inherit}
+  .ar{direction:rtl;unicode-bidi:isolate}
   .opts{display:grid;gap:8px}
   .opts button{border:1.5px solid var(--line);background:transparent;color:var(--ink);padding:12px 14px;border-radius:12px;font-size:1.1rem;cursor:pointer;font-family:inherit;direction:ltr;text-align:center;font-variant-numeric:tabular-nums}
   .opts button.correct{background:var(--good-bg);border-color:var(--good);color:var(--good);font-weight:700}
@@ -70,7 +72,7 @@
   .fr .frn{padding:0 5px;border-bottom:1.7px solid currentColor}
   .fr .frd{padding:0 5px}
 </style>
-<script src="build-check.js?v=0a807c4969" defer></script>
+<script src="build-check.js?v=c2bc220d07" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -171,7 +173,30 @@ function mn(s){
   });
   return '<span class="en">'+t+'</span>';
 }
-function ax(s){ return '<span class="ax">'+s+'</span>'; }
+/* ═══ المقدارُ الرياضيُّ يُكتَب من اليسار كما في الكتاب — ١ يناير ٢٠٢٧ ═══
+   صحّح الأبُ ورقةَ حسنٍ المطبوعةَ بالأحمر، فتبيّن أنّ وسمَ ax (اتّجاهُه
+   من اليمين) يقلب ما بداخلَه قلبًا يغيّر المعنى. وقِيس في المتصفّح:
+     «(0 ، −3)» تُطبَع «(−3 ، 0)»  — الزوجُ المرتَّبُ ينعكس
+     «س < 4»    تُطبَع «س > 4»     — وإشارةُ المتباينةِ تنعكس
+   والثانيةُ أخطرُ، وفي الورقةِ أربعون مقدارًا فيه إشارةُ متباينة.
+   والعلّةُ أنّ القوسَ والإشارةَ حروفٌ «محايدة» تتبع اتّجاهَ السطر.
+   فيُغلَّف المقدارُ بـmx من اليسار، وتُعزَل كلمةُ العربيّةِ داخلَه
+   بـar لتبقى على اتّجاهِها («أو» و«عدد» و«جـ»).
+   ⚠️ إلّا أن يكون الوسمُ على كلامٍ لا على مقدار — مثل
+   «التغيّر في ص ÷ التغيّر في س» و«0 ÷ فرق السينات = 0» — فلو قُلِب
+   من اليسارِ لانقلب ترتيبُ كلماتِه. وعلامتُه كلمتان عربيّتان فأكثر
+   (حرفانِ فصاعدًا لكلٍّ منهما)، فهذا يبقى على ax. */
+var AR_RUN = /[\u0621-\u064A\u0670\u0640][\u0621-\u064A\u0670\u0640\u064B-\u0652]*/g;
+function MX(t){
+  var s = String(t), w = s.match(AR_RUN) || [], big = 0;
+  for (var i = 0; i < w.length; i++)
+    if (w[i].replace(/[\u064B-\u0652\u0640]/g, '').length > 1) big++;
+  if (big >= 2) return '<span class="ax">' + s + '</span>';
+  return '<span class="mx">' +
+    s.replace(AR_RUN, function(x){ return '<span class="ar">' + x + '</span>'; }) +
+    '</span>';
+}
+function ax(s){ return MX(s); }
 function nz(a,b){ var v=ri(a,b); return v===0 ? (Math.random()<0.5?1:-1)*ri(1,b) : v; }
 function gcdi(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ var t=b; b=a%b; a=t; } return a||1; }
 /* عاملُ المقياس ومعدّلُ التغيّر يُكتبان كسرًا، فإن كان المقامُ واحدًا فهو
