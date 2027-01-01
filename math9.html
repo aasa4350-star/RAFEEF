@@ -14,7 +14,7 @@
 <script src="attempts-queue.js?v=9b84f60d"></script>
 <script src="pace.js?v=429b625e"></script>
 <script src="wiz-math9.js?v=f9aff08a"></script>
-<script src="dose3-math9.js?v=29322050"></script>
+<script src="dose3-math9.js?v=2f7fa95a"></script>
 <style>
   :root{
     --accent:#0d9488; --accent-deep:#115e59;
@@ -93,7 +93,7 @@
   .fr .frn{padding:0 5px;border-bottom:1.7px solid currentColor}
   .fr .frd{padding:0 5px}
 </style>
-<script src="build-check.js?v=c2bc220d07" defer></script>
+<script src="build-check.js?v=6ef1815c0f" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -3909,8 +3909,11 @@ if(!NAMES[who]){
        ٣ الصورةُ القياسيّة    ⇐ 2-3 و 3-2
        ٤ كتابةُ المعادلة      ⇐ 3-2 و 3-3
        ٥ التوازي والتعامد     ⇐ 3-4
-       ٦ الأفقيُّ والرأسيّ     ⇐ 3-1 و 3-4                         */
-  var D3_MIX = { s1:[T1], s2:[T1, R3], s3:[R3, T2], s4:[T2, T3], s5:[T4], s6:[T1, T4] };
+       ٦ الأفقيُّ والرأسيّ     ⇐ 3-1 و 3-4
+       ٧ جرِّبْ جوابَك        ⇐ 2-4 و 3-3 و 5-1 و 4-4 (أبوابُ أخطائِه
+                              الأربعةِ في الورقةِ الثانية)           */
+  var D3_MIX = { s1:[T1], s2:[T1, R3], s3:[R3, T2], s4:[T2, T3], s5:[T4], s6:[T1, T4],
+                 s7:[R4, T3, S1, V4] };
   var D3_PER = 2;
   function d3FixedGen(it, k){
     var f = function(){
@@ -3947,10 +3950,10 @@ if(!NAMES[who]){
   }
 
   var CFG = {
-    dose3:{tab:"جرعة الفصل الثالث 💉", gens:D3_GENS, n:12, pick:d3Paper,
+    dose3:{tab:"جرعة الفصل الثالث 💉", gens:D3_GENS, n:14, pick:d3Paper,
          label:"رياضيات م٣ — جرعة الفصل الثالث 💉",
          intro:'<b>💉 جرعةُ الفصلِ الثالث — الدوالُّ الخطّية</b>'+
-           '<div style="margin-top:6px;color:var(--muted);font-size:.9rem">من ورقتِك أنت: الفصلُ الثالثُ كان <b>١ من ٨</b>. وهذي ستّةُ أبوابٍ، كلُّ بابٍ مقابلُ خطأٍ وقعتَ فيه — و<b>أسئلةٌ جديدةٌ في كلِّ مرّة</b>.</div>'+
+           '<div style="margin-top:6px;color:var(--muted);font-size:.9rem">من ورقتِك أنت: الفصلُ الثالثُ كان <b>١ من ٨</b>. وهذي سبعةُ أبوابٍ، كلُّ بابٍ مقابلُ خطأٍ وقعتَ فيه — و<b>أسئلةٌ جديدةٌ في كلِّ مرّة</b>.</div>'+
            '<div style="margin-top:8px;line-height:2">'+
            '• الميلُ معاملُ <span class=ax>س</span> <b>بإشارتِه</b>، والمقطعُ الصاديُّ هو العددُ المفرد.<br>'+
            '• المقطعُ السينيُّ عند <span class=ax>ص = 0</span>، والصاديُّ عند <span class=ax>س = 0</span>.<br>'+
