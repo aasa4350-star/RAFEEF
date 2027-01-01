@@ -18,14 +18,35 @@ const { chromium } = require('playwright');
 
 const ROOT = path.join(__dirname, '..');
 const OUTDIR = path.join(ROOT, 'pdf');
+const PAGE = 'math8.html', WHO = 'rafeef';
 
-function readBank(){
-  const w = {};
-  new Function('window', fs.readFileSync(path.join(ROOT, 'wiz-math8.js'), 'utf8'))(w);
-  const R = w.WIZ_MATH8;
-  if (!R || !R.bank || !R.meta || !Array.isArray(R.sections))
-    throw new Error('بنكُ وزاريِّ رفيف لا يُقرأ (wiz-math8.js)');
-  return R;
+const { runPage } = require('./page-run.js');
+
+/* ═══ الورقةُ تُبنى من الصفحةِ لا من ملفٍّ ثابت — ١ يناير ٢٠٢٧ ══════
+   قال الأبُ: «كل شي يتجدد». وكانت الطباعةُ تقرأ البنكَ الثابتَ فتخرج
+   الورقةُ نفسُها في كلِّ مرّة. فصارت تشغّل الصفحةَ وتنادي ساحبَها
+   (wizPaper) — وهو الذي يسحب ثمانيةً من كلِّ فصلٍ من مولّداتِ الفصلِ
+   نفسِه — فكلُّ طباعةٍ ورقةٌ جديدة، وهي ورقةُ الشاشةِ بعينِها. */
+function readPaper(){
+  const ctx = runPage(PAGE, WHO);
+  const R = ctx.WIZ_MATH8;
+  if (!R || !R.label) throw new Error('رؤوسُ الورقةِ لا تُقرأ من ' + PAGE);
+  if (typeof ctx.wizPaper !== 'function')
+    throw new Error('ساحبُ الورقةِ (wizPaper) لا يُقرأ من ' + PAGE + ' — لا تُطبَع ورقةٌ من صفحةٍ لم تُشغَّل');
+  const per = ctx.WIZ_PER || 8;
+  const keys = (ctx.WIZ_POOL || []).map(p => p[0]);
+  if (!keys.length) throw new Error('فصولُ الورقةِ (WIZ_POOL) لا تُقرأ');
+  const q = ctx.wizPaper();
+  if (q.length !== per * keys.length)
+    throw new Error('الورقةُ خرجت ' + q.length + ' بندًا والمنتظَرُ ' + (per * keys.length));
+  /* والساحبُ يُلحِق فصلًا بعد فصلٍ بترتيبِ WIZ_POOL، فتُقسَم بالقطع */
+  const topics = keys.map((k, i) => ({
+    key: k,
+    topic: R.label[k] || k,
+    qs: q.slice(i * per, (i + 1) * per).map(x => ({ stem:x[0], opts:x[1], ans:x[2], why:x[3] }))
+  }));
+  topics.forEach(t => { if (t.qs.length !== per) throw new Error('فصلُ «' + t.topic + '» خرج ' + t.qs.length + ' بندًا'); });
+  return { meta: R.meta, topics };
 }
 
 function rng(seed){
@@ -72,58 +93,46 @@ const CSS = `
 `;
 
 function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-function rich(t){
-  return esc(t)
-    .replace(/&lt;(\/?)b&gt;/g, '<$1b>')
-    .replace(/&lt;br&gt;/g, '<br>')
-    .replace(/&lt;span class=['"]ltr['"]&gt;/g, '<span class="en">')
-    /* ومقادِيرُ الجبرِ في هذا البنكِ موسومةٌ بـax: عربيّةُ الاتّجاهِ
-       معزولةٌ عمّا حولَها، فلا ينقلب «س = −9» ولا «(3 ، 2)». */
-    .replace(/&lt;span class=['"]ax['"]&gt;/g, '<span class="ax">')
-    .replace(/&lt;(\/?)b&gt;/g, '<$1b>')
-    .replace(/&lt;\/span&gt;/g, '</span>')
-    /* ورموزُ المقارنةِ مكتوبةٌ في البنكِ كيانًا (&lt;) لأنّها داخلَ HTML،
-       فتُعاد هنا كيانًا واحدًا لا نصًّا «&amp;lt;» */
-    .replace(/&amp;lt;/g, '&lt;').replace(/&amp;gt;/g, '&gt;')
-    .replace(/ · /g, ' • ');
-}
 
-function items(R){
-  const out = [];
-  let seed = 7771;
-  const trial = s => {
-    const rr = rng(s); for (let i = 0; i < 20; i++) rr();
-    const pos = [0, 0, 0, 0]; let run = 1, mx = 1, prev = -1, tot = 0;
-    for (const k of R.sections){
-      for (const q of (R.bank[k] || [])){
-        const o = shuf(q[1], rr), a = o.indexOf(q[1][0]);
-        if (q[1].length >= 4){ pos[a]++; tot++; if (a === prev){ run++; if (run > mx) mx = run; } else run = 1; prev = a; }
-      }
+/* ═══ نصوصُ المولّداتِ تُمرَّر كما هي ═══════════════════════════════
+   كانت تُهرَّب ثمّ يُستثنى وسمٌ أو وسمان، فلمّا صارت الورقةُ تُسحَب من
+   مولّداتِ الصفحةِ خرجت «<span class="en">3</span>» نصًّا مطبوعًا في
+   الورقة: المولّداتُ تكتب en وax وb وbr ورسومَ SVG كاملةً.
+   والمصدرُ كلُّه من كودِنا نحن لا من مُدخَلِ أحد، فلا معنى للتهريبِ
+   هنا — ولا يُمرَّر بهذا الباب نصٌّ خارجيّ. ويبقى تبديلُ الفاصلة:
+   « · » نقطةٌ مرفوعةٌ تشبه الصفرَ العربيَّ في خطِّ الطباعة. */
+function rich(t){ return String(t == null ? '' : t).replace(/ · /g, ' • '); }
+
+/* ═══ ومواضعُ الجوابِ تُوزَن ═══════════════════════════════════════
+   الخياراتُ تأتي مخلوطةً من الصفحة، فقد يتكرّر موضعُ الجوابِ تِباعًا
+   في ورقةٍ بعينِها. فتُعاد القرعةُ ببذرةٍ تُجرَّب حتّى لا يشذَّ موضعٌ
+   عن الربعِ شذوذًا بيّنًا ولا يتكرّر أكثرَ من ثلاثٍ متتالية — وإلّا
+   حَلَّها من عدَّ «د · د · د» بلا قراءة. والنسختانِ المحلولةُ
+   والخاليةُ تُبنيان من النتيجةِ نفسِها فتتطابقان. */
+function balance(topics){
+  const all = [];
+  topics.forEach(t => t.qs.forEach(q => all.push(q)));
+  const trial = s0 => {
+    const rr = rng(s0); for (let i = 0; i < 20; i++) rr();
+    const pos = [0, 0, 0, 0]; let run = 1, mx = 1, prev = -1, tot = 0, out = [];
+    for (const q of all){
+      const right = q.opts[q.ans];
+      const o = shuf(q.opts, rr), a = o.indexOf(right);
+      out.push([o, a]);
+      if (q.opts.length >= 4){ pos[a]++; tot++; if (a === prev){ run++; if (run > mx) mx = run; } else run = 1; prev = a; }
     }
-    const lo = Math.floor(tot / 4 * 0.85), hi = Math.ceil(tot / 4 * 1.15);
-    return mx <= 3 && pos.every(x => x >= lo && x <= hi);
+    const lo = Math.floor(tot / 4 * 0.6), hi = Math.ceil(tot / 4 * 1.4);
+    return (mx <= 3 && pos.every(x => x >= lo && x <= hi)) ? out : null;
   };
-  let s0 = seed, tries = 0;
-  while (!trial(s0) && tries < 8000){ s0 = (Math.imul(s0, 1103515245) + 54321) >>> 0; tries++; }
-  if (tries >= 8000) throw new Error('لم تُوجد بذرةٌ متوازنةُ المواضع');
-  const r = rng(s0);
-  for (let i = 0; i < 20; i++) r();
-  for (const k of R.sections){
-    const b = R.bank[k] || [];
-    if (!b.length) continue;
-    out.push({ topic: R.label[k] || k, qs: b.map(q => {
-      const o = shuf(q[1], r);
-      return { stem:q[0], opts:o, ans:o.indexOf(q[1][0]), why:q[2] };
-    }) });
-  }
-  return out;
+  let s0 = (Date.now() % 100000) + 7771, tries = 0, got = null;
+  while (!(got = trial(s0)) && tries < 8000){ s0 = (Math.imul(s0, 1103515245) + 54321) >>> 0; tries++; }
+  if (!got) throw new Error('لم تُوجد بذرةٌ متوازنةُ المواضع');
+  let i = 0;
+  topics.forEach(t => t.qs.forEach(q => { q.opts = got[i][0]; q.ans = got[i][1]; i++; }));
+  return topics;
 }
 
-/* ═══ وأقسامُ الورقةِ الثلاثةُ تُطبَع كلٌّ وحدَه ══════════════════
-   ومع الورقةِ الكاملةِ يخرج كلُّ فصلٍ من الخمسةِ في ملفٍّ وحدَه،
-   فمن ضعُف في فصلٍ طبعَ ثمانيتَه وحدَها.
-   والخلطُ هو الخلطُ نفسُه في الملفِّ الجامع: البذرةُ واحدةٌ وتُسحَب
-   الأقسامُ منه، فلا يختلف ترتيبُ خيارٍ بين ورقةٍ وأخرى. */
+/* ═══ ومع الورقةِ الكاملةِ يخرج كلُّ فصلٍ في ملفٍّ وحدَه ═══════════ */
 const PARTS = [
   ["c1", "الفصل الأول — الأعداد النسبية",               ["c1"]],
   ["c2", "الفصل الثاني — الأعداد الحقيقية وفيثاغورس",   ["c2"]],
@@ -163,26 +172,29 @@ function build(R, topics, solved, partName){
 
 (async () => {
   if (!fs.existsSync(OUTDIR)) fs.mkdirSync(OUTDIR, { recursive: true });
-  const R = readBank();
+  const P = readPaper();
+  const R = { meta: P.meta };
 
-  /* لا تُطبَع ورقةٌ من بنكٍ ناقص */
-  for (const k of Object.keys(R.bank)){
-    if (R.sections.indexOf(k) < 0) throw new Error('قسمٌ «' + k + '» ليس في ترتيبِ الأقسام');
-    if (!R.label[k]) throw new Error('قسمٌ «' + k + '» بلا عنوانٍ عربيّ');
-    R.bank[k].forEach((q, j) => {
-      if (!Array.isArray(q) || typeof q[0] !== 'string' || !Array.isArray(q[1]) ||
-          q[1].length < 3 || !q[2]) throw new Error('بندٌ معطوبٌ: ' + k + ' #' + (j + 1));
+  /* ═══ لا تُطبَع ورقةٌ ناقصةٌ ولا مجهولةُ القسم ══════════════════
+     الورقةُ تُسحَب الآن عند كلِّ تشغيل، فالتحقّقُ على ما خرج لا على
+     ملفٍّ ثابت: كلُّ بندٍ له متنٌ وأربعةُ خياراتٍ (أو ثلاثةٌ على الأقلّ)
+     وفهرسُ صوابٍ في المدى وشرحٌ، وكلُّ فصلٍ من الخمسةِ له ملفُّه. */
+  const topics = balance(P.topics);
+  topics.forEach(t => {
+    if (!t.qs.length) throw new Error('فصلُ «' + t.topic + '» خرج فارغًا');
+    t.qs.forEach((q, j) => {
+      if (typeof q.stem !== 'string' || !q.stem.trim()) throw new Error('بندٌ بلا متن: ' + t.key + ' #' + (j + 1));
+      if (!Array.isArray(q.opts) || q.opts.length < 3) throw new Error('بندٌ خياراتُه ناقصة: ' + t.key + ' #' + (j + 1));
+      if (!(q.ans >= 0 && q.ans < q.opts.length)) throw new Error('فهرسُ الصوابِ خارجَ المدى: ' + t.key + ' #' + (j + 1));
+      if (new Set(q.opts).size !== q.opts.length) throw new Error('خياراتٌ مكرَّرة: ' + t.key + ' #' + (j + 1));
+      if (!q.why) throw new Error('بندٌ بلا شرح: ' + t.key + ' #' + (j + 1));
     });
-  }
-
-  const topics = items(R);
-
-  /* ولا يخرج قسمٌ ناقصٌ ولا يسقط حرفٌ من الورقة: كلُّ عنوانٍ في
-     الورقةِ يقع في قسمٍ واحدٍ لا أكثرَ ولا أقلّ */
+  });
   const covered = [].concat(...PARTS.map(p => p[2]));
-  for (const k of R.sections)
-    if (covered.filter(x => x === k).length !== 1)
-      throw new Error('القسمُ «' + k + '» ليس في قسمٍ واحدٍ من الثلاثة');
+  topics.forEach(t => {
+    if (covered.filter(x => x === t.key).length !== 1)
+      throw new Error('الفصلُ «' + t.key + '» ليس في ملفٍّ واحدٍ من ملفّاتِ الفصول');
+  });
 
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
   const pg = await (await browser.newContext()).newPage();
@@ -194,7 +206,7 @@ function build(R, topics, solved, partName){
     made.push(nm + '.pdf');
 
     for (const [slug, title, keys] of PARTS){
-      const sub = topics.filter(t => keys.some(k => (R.label[k] || k) === t.topic));
+      const sub = topics.filter(t => keys.indexOf(t.key) >= 0);
       if (!sub.length) throw new Error('قسمُ «' + title + '» خرج فارغًا');
       const nm2 = 'math8-wiz-' + slug + (solved ? '-answers' : '');
       await pg.setContent(build(R, sub, solved, title), { waitUntil: 'load' });

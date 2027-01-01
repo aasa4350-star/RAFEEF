@@ -91,7 +91,7 @@
   .fr .frn{padding:0 5px;border-bottom:1.7px solid currentColor}
   .fr .frd{padding:0 5px}
 </style>
-<script src="build-check.js?v=b8fb1b1a0c" defer></script>
+<script src="build-check.js?v=40d966e2b8" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -3818,10 +3818,15 @@ if(!NAMES[who]){
       var fx = ((window.WIZ_MATH9 || {}).bank || {})[pr[0]] || [];
       fx.forEach(function(it){ pool.push(wizFixedGen(it, pr[0])); });
       if(!pool.length) return;
-      var got = 0, t = 0;
+      /* ⚠️ والمولّدُ لا يُسحَب مرّتَين ما بقي غيرُه: جُرِّبت القرعةُ
+         المستقلّةُ فخرج في ورقةٍ واحدةٍ سؤالانِ من بابِ القيمةِ
+         المطلقةِ ولم يخرج بابٌ آخرُ البتّة. فتُخلَط البِركةُ مرّةً
+         ثمّ تُمشّى بالترتيب، وتُعاد من أوّلِها إن نفدت. */
+      shuffle(pool);
+      var got = 0, t = 0, i = 0;
       while(got < WIZ_PER && t < 800){
         t++;
-        var f = pool[Math.floor(Math.random() * pool.length)], q;
+        var f = pool[i % pool.length], q; i++;
         try{ q = f(); }catch(e){ continue; }
         if(!q || !q[0] || seen[q[0]]) continue;
         seen[q[0]] = 1;
@@ -3864,11 +3869,63 @@ if(!NAMES[who]){
     });
   })();
 
+  /* ═══ والجرعةُ تتجدّد كذلك — ١ يناير ٢٠٢٧ ═══════════════════════
+     قال الأبُ: «كل شي يتجدد». وكانت الجرعةُ ستّةً وثلاثين بندًا ثابتًا
+     يُعرَض منها اثنا عشرَ، فجلس حسنٌ مرّتَين وكانت نتيجتُه ٩/١٢ في
+     كلتَيهما — وبعضُ ما رآه في الثانيةِ رآه في الأولى.
+
+     فصار لكلِّ بابٍ من أبوابِها الستّةِ بِركةٌ: بنودُه الثابتةُ
+     (المقطوعةُ من أخطائِه في الورقة) + مولّداتُ الدروسِ التي تقابله
+     في الكتاب. فالبابُ يبقى على هدفِه والأعدادُ تتجدّد.
+
+     والمقابلةُ بالدرس لا بالاسم:
+       ١ الميلُ من الصيغة     ⇐ 3-1
+       ٢ المقطعان            ⇐ 3-1 و 2-3
+       ٣ الصورةُ القياسيّة    ⇐ 2-3 و 3-2
+       ٤ كتابةُ المعادلة      ⇐ 3-2 و 3-3
+       ٥ التوازي والتعامد     ⇐ 3-4
+       ٦ الأفقيُّ والرأسيّ     ⇐ 3-1 و 3-4                         */
+  var D3_MIX = { s1:[T1], s2:[T1, R3], s3:[R3, T2], s4:[T2, T3], s5:[T4], s6:[T1, T4] };
+  var D3_PER = 2;
+  function d3FixedGen(it, k){
+    var f = function(){
+      var right = it[1][0], o = it[1].slice();
+      shuffle(o);
+      return [it[0], o, o.indexOf(right), it[2]];
+    };
+    try{ Object.defineProperty(f, "name", { value: "d3_" + k }); }catch(e){}
+    return f;
+  }
+  function d3Paper(seed){
+    var W = window.DOSE3_MATH9;
+    if(!W || !W.bank) return [];
+    var out = [], seen = {}, k;
+    if(seed) for(k in seed) seen[k] = 1;
+    W.sections.forEach(function(sk){
+      var pool = [];
+      (W.bank[sk] || []).forEach(function(it){ pool.push(d3FixedGen(it, sk)); });
+      (D3_MIX[sk] || []).forEach(function(arr){ pool = pool.concat(arr || []); });
+      if(!pool.length) return;
+      shuffle(pool);                      /* مولّدٌ لكلِّ بندٍ ما أمكن */
+      var got = 0, t = 0, i = 0;
+      while(got < D3_PER && t < 400){
+        t++;
+        var f = pool[i % pool.length], q; i++;
+        try{ q = f(); }catch(e){ continue; }
+        if(!q || !q[0] || seen[q[0]]) continue;
+        seen[q[0]] = 1;
+        try{ q.__g = f.name || ("d3_" + sk); q.__gf = f; }catch(e){}
+        out.push(q); got++;
+      }
+    });
+    return out;
+  }
+
   var CFG = {
-    dose3:{tab:"جرعة الفصل الثالث 💉", gens:D3_GENS, n:12,
+    dose3:{tab:"جرعة الفصل الثالث 💉", gens:D3_GENS, n:12, pick:d3Paper,
          label:"رياضيات م٣ — جرعة الفصل الثالث 💉",
          intro:'<b>💉 جرعةُ الفصلِ الثالث — الدوالُّ الخطّية</b>'+
-           '<div style="margin-top:6px;color:var(--muted);font-size:.9rem">من ورقتِك أنت: الفصلُ الثالثُ كان <b>١ من ٨</b>. وهذي ستّةُ أبوابٍ، كلُّ بابٍ مقابلُ خطأٍ وقعتَ فيه.</div>'+
+           '<div style="margin-top:6px;color:var(--muted);font-size:.9rem">من ورقتِك أنت: الفصلُ الثالثُ كان <b>١ من ٨</b>. وهذي ستّةُ أبوابٍ، كلُّ بابٍ مقابلُ خطأٍ وقعتَ فيه — و<b>أسئلةٌ جديدةٌ في كلِّ مرّة</b>.</div>'+
            '<div style="margin-top:8px;line-height:2">'+
            '• الميلُ معاملُ <span class=ax>س</span> <b>بإشارتِه</b>، والمقطعُ الصاديُّ هو العددُ المفرد.<br>'+
            '• المقطعُ السينيُّ عند <span class=ax>ص = 0</span>، والصاديُّ عند <span class=ax>س = 0</span>.<br>'+

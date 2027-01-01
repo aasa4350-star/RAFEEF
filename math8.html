@@ -70,7 +70,7 @@
   .fr .frn{padding:0 5px;border-bottom:1.7px solid currentColor}
   .fr .frd{padding:0 5px}
 </style>
-<script src="build-check.js?v=b8fb1b1a0c" defer></script>
+<script src="build-check.js?v=40d966e2b8" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -1504,10 +1504,15 @@ if(!NAMES[who]){
       var fx = ((window.WIZ_MATH8 || {}).bank || {})[pr[0]] || [];
       fx.forEach(function(it){ pool.push(wizFixedGen(it, pr[0])); });
       if(!pool.length) return;
-      var got = 0, t = 0;
+      /* ⚠️ والمولّدُ لا يُسحَب مرّتَين ما بقي غيرُه: جُرِّبت القرعةُ
+         المستقلّةُ فخرج في ورقةٍ واحدةٍ سؤالانِ من بابِ القيمةِ
+         المطلقةِ ولم يخرج بابٌ آخرُ البتّة. فتُخلَط البِركةُ مرّةً
+         ثمّ تُمشّى بالترتيب، وتُعاد من أوّلِها إن نفدت. */
+      shuffle(pool);
+      var got = 0, t = 0, i = 0;
       while(got < WIZ_PER && t < 800){
         t++;
-        var f = pool[Math.floor(Math.random() * pool.length)], q;
+        var f = pool[i % pool.length], q; i++;
         try{ q = f(); }catch(e){ continue; }
         if(!q || !q[0] || seen[q[0]]) continue;
         seen[q[0]] = 1;
