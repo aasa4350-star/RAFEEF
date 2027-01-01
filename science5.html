@@ -57,7 +57,7 @@
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
   .locked{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 18px;text-align:center;color:var(--muted)}
 </style>
-<script src="build-check.js?v=0abfa6e3d1" defer></script>
+<script src="build-check.js?v=0a807c4969" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -692,7 +692,10 @@ function genDistinct(gens, n){
   }
   return out;
 }
-function genN(gens, n){ var out=[], seen={}, t=0; while(out.length<n && t<n*30){ var f=gp(gens), q; try{ q=f(); }catch(e){ t++; continue; } t++; if(!q||seen[q[0]]) continue; seen[q[0]]=1; try{ q.__g=f.name||""; q.__gf=f; }catch(e){} out.push(q); } return out; }
+/* وseed نصوصٌ عُرِضت قريبًا تُتفادى — أمرُ الأب «كل شي يتجدد» (١ يناير ٢٠٢٧) */
+function genN(gens, n, seed){ var out=[], seen={}, t=0;
+  if(seed) Object.keys(seed).forEach(function(k){ seen[k]=1; });
+  while(out.length<n && t<n*30){ var f=gp(gens), q; try{ q=f(); }catch(e){ t++; continue; } t++; if(!q||seen[q[0]]) continue; seen[q[0]]=1; try{ q.__g=f.name||""; q.__gf=f; }catch(e){} out.push(q); } return out; }
 
 var app = document.getElementById("app");
 if(!NAMES[who]){
@@ -707,7 +710,44 @@ if(!NAMES[who]){
     '<div id="panels"></div>'+
     '<footer>العلوم · خامس ابتدائي · ٦ فصول · أسئلة جديدة كل مرة</footer>';
 
+  /* ═══ اختبارُ العلومِ النهائيّ — ١ يناير ٢٠٢٧ ═══════════════════════
+     قال الأبُ: «حط اختبار علوم اسامه وسعود نهائي». والنهائيُّ يوم
+     الأحدِ ٣ يناير (exam-plan.js ← FINALS).
+
+     وثلاثون سؤالًا: خمسةٌ من كلِّ فصلٍ من الفصولِ الستّةِ — فالورقةُ
+     تمسح الكتابَ كلَّه ولا يُرجَّح فصلٌ على فصل. وتُسحَب من مولّداتِ
+     الفصولِ نفسِها (ALL1G..ALL6G) فأسئلتُها جديدةٌ في كلِّ مرّة، وهو
+     ما أمر به الأبُ في ورقتَي الرياضيّاتِ قبلَها. */
+  var FIN_POOL = [["c1", ALL1G], ["c2", ALL2G], ["c3", ALL3G], ["c4", ALL4G],
+                  ["c5", ALL5G], ["c6", ALL6G]];
+  var FIN_PER = 5;
+  function finPaper(seed){
+    var out = [], seen = {}, k;
+    if(seed) for(k in seed) seen[k] = 1;
+    FIN_POOL.forEach(function(pr){
+      var pool = (pr[1] || []).slice();
+      if(!pool.length) return;
+      shuffle(pool);                    /* مولّدٌ لكلِّ بندٍ ما أمكن */
+      var got = 0, t = 0, i = 0;
+      while(got < FIN_PER && t < 400){
+        t++;
+        var f = pool[i % pool.length], q; i++;
+        try{ q = f(); }catch(e){ continue; }
+        if(!q || !q[0] || seen[q[0]]) continue;
+        seen[q[0]] = 1;
+        try{ q.__g = f.name || ("fin_" + pr[0]); q.__gf = f; }catch(e){}
+        out.push(q); got++;
+      }
+    });
+    return out;
+  }
+
   var CFG = {
+    fin:{tab:"اختبار نهائي 📋", gens:ALL1G.concat(ALL2G, ALL3G, ALL4G, ALL5G, ALL6G),
+      n:FIN_PER * FIN_POOL.length, pick:finPaper,
+      label:"علوم خ٥ — اختبار نهائي 📋",
+      intro:"<b>📋 اختبارٌ نهائيّ — ثلاثون سؤالًا</b> خمسةٌ من كلِّ فصلٍ من فصولِ الكتابِ الستّة، و<b>أسئلةٌ جديدةٌ في كلِّ مرّة</b> لا تتكرّر.",
+      pg:"الكتاب كلُّه — الفصول ١–٦"},
     l11:{tab:"1 تصنيف المخلوقات", gens:L11G, n:10, intro:"<b>الدرس الأوّل — تصنيف المخلوقات الحيّة:</b> لماذا نصنّف، ومستويات التصنيف السبعة، والتسمية الثنائيّة، والممالك الستّ، والفطريّات والطلائعيّات والبكتيريا، والمفتاح التصنيفيّ.", pg:"ص ٢٤", label:"علوم خ٥ — 1-1 تصنيف المخلوقات الحيّة"},
     l12:{tab:"2 النباتات", gens:L12G, n:10, intro:"<b>الدرس الثاني — النباتات:</b> اللاوعائيّة والوعائيّة، والبذريّة واللابذريّة، ومعرّاة ومغطّاة البذور، والخشب واللحاء، والبناء الضوئيّ والنتح، وأجزاء الزهرة، وتكيّف الصبّار.", pg:"ص ٣٨", label:"علوم خ٥ — 1-2 النباتات"},
     all1:{tab:"شامل ف١ 📝", gens:ALL1G, n:12, intro:"<b>اختبار شامل</b> على درسَي الفصل الأوّل: ممالك المخلوقات الحيّة.", pg:"الفصل الأوّل ص ٢٢ · مراجعة الفصل ونموذج الاختبار ص ٥٠", label:"علوم خ٥ — شامل ف١"},
@@ -742,7 +782,26 @@ if(!NAMES[who]){
     c6: {name:"٦ الموارد", unit:'📙 الوحدة الثالثة: الأرضُ ومواردُها · <b>الفصل السادس: حمايةُ مواردِ الأرض</b>', ids:["l61","l62","all6"]}
   };
 
-  var curCh = "c1", curId = "l11";
+  /* وبابُ النهائيِّ يتصدّر حتّى يمضيَ الأحد، ثمّ يرجع إلى ذيلِ الشريطِ
+     ولا يُحذَف — فلا يَفتح على مناسبةٍ انقضت ولا تضيع الورقةُ بعدَها. */
+  var FIN_ON = Date.now() <= Date.parse("2027-01-03T23:59:59+03:00");
+  var FIN_CH = { fin:{ name:"📋 اختبار نهائي", ids:["fin"],
+    unit:'📋 <b>الاختبارُ النهائيّ</b> — ثلاثون سؤالًا على فصولِ الكتابِ الستّة، خمسةٌ لكلِّ فصل' } };
+  CHAPS = FIN_ON ? Object.assign({}, FIN_CH, CHAPS) : Object.assign({}, CHAPS, FIN_CH);
+
+  /* ═══ ذاكرةُ آخرِ ما عُرِض ══════════════════════════════════════
+     حدُّها ستّون: ورقةُ النهائيِّ ثلاثون بندًا، فحدٌّ بثلاثين تستهلكه
+     جولةٌ واحدةٌ ولا يبقى لما قبلَها. */
+  var MEM_MAX = 60;
+  function memKey(id){ return "s5_recent_" + who + "_" + id; }
+  function memRead(id){ try{ var a = JSON.parse(localStorage.getItem(memKey(id)) || "[]"); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
+  function memWrite(id, stems){
+    var out = [], s2 = {};
+    stems.forEach(function(k){ if(k && !s2[k]){ s2[k] = 1; out.push(k); } });
+    try{ localStorage.setItem(memKey(id), JSON.stringify(out.slice(0, MEM_MAX))); }catch(e){}
+  }
+
+  var curCh = FIN_ON ? "fin" : "c1", curId = FIN_ON ? "fin" : "l11";
   /* ودرسُ الخطّةِ يُفتَح بعينِه من الرابط (?tab=). والوسمُ من العنوانِ
      فلا يُركَّب منه مُحدِّدٌ إلّا بعد حصرِه في حروفٍ وأرقام. */
   (function(){
@@ -766,7 +825,10 @@ if(!NAMES[who]){
   }
   function render(id){
     var c = CFG[id], sec = panelOf(id);
-    var items = genN(c.gens, c.n);
+    var recent = memRead(id), seed = {};
+    recent.forEach(function(k){ if(k) seed[k] = 1; });
+    var items = c.pick ? c.pick(seed) : genN(c.gens, c.n, seed);
+    memWrite(id, items.map(function(q){ return (q && q[0]) || ""; }).concat(recent));
     var html = '<div class="intro">'+c.intro+
       /* رقم الصفحة من فهرس الكتاب: الابن يفتح الدرس نفسه حين يخطئ فيه */
       (c.pg ? '<div style="margin-top:8px;font-size:.88rem;opacity:.82">📖 في كتاب العلوم: '+c.pg+'</div>' : '')+

@@ -52,7 +52,7 @@
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
   .locked{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 18px;text-align:center;color:var(--muted)}
 </style>
-<script src="build-check.js?v=0abfa6e3d1" defer></script>
+<script src="build-check.js?v=0a807c4969" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -524,18 +524,65 @@ function genDistinct(gens, n){
   }
   return out;
 }
-function genN(gens, n){ var out=[], seen={}, t=0; while(out.length<n && t<n*30){ var f=gp(gens), q; try{ q=f(); }catch(e){ t++; continue; } t++; if(!q||seen[q[0]]) continue; seen[q[0]]=1; try{ q.__g=f.name||""; q.__gf=f; }catch(e){} out.push(q); } return out; }
+/* وseed نصوصٌ عُرِضت قريبًا تُتفادى — أمرُ الأب «كل شي يتجدد» (١ يناير ٢٠٢٧) */
+function genN(gens, n, seed){ var out=[], seen={}, t=0;
+  if(seed) Object.keys(seed).forEach(function(k){ seen[k]=1; });
+  while(out.length<n && t<n*30){ var f=gp(gens), q; try{ q=f(); }catch(e){ t++; continue; } t++; if(!q||seen[q[0]]) continue; seen[q[0]]=1; try{ q.__g=f.name||""; q.__gf=f; }catch(e){} out.push(q); } return out; }
 
 var app = document.getElementById("app");
 if(!NAMES[who]){
   app.innerHTML = '<div class="locked">افتح الرابط مع اسم الابن، مثل: ?who=saud</div>';
 } else {
+  /* ═══ اختبارُ العلومِ النهائيّ — ١ يناير ٢٠٢٧ ═══════════════════════
+     قال الأبُ: «حط اختبار علوم اسامه وسعود نهائي»، والنهائيُّ يومَ
+     الأحدِ ٣ يناير (exam-plan.js ← FINALS).
+
+     وعشرون سؤالًا للرابعِ الابتدائيِّ لا ثلاثون: بقدرِ ورقتِه. وتُوزَّع
+     على الوحداتِ الثلاثِ بقدرِ ما فيها من دروس — ثمانيةٌ للأولى
+     (أربعةُ دروس) وستّةٌ لكلٍّ من الثانيةِ والثالثةِ (درسان لكلٍّ).
+     وتُسحَب من مولّداتِ الدروسِ نفسِها فأسئلتُها جديدةٌ في كلِّ مرّة. */
+  var FIN_ON = Date.now() <= Date.parse("2027-01-03T23:59:59+03:00");
+  var FIN_PLAN = [["cells", 2], ["clas", 2], ["inv", 2], ["vert", 2],
+                  ["nutri", 3], ["health", 3], ["eco", 3], ["food", 3]];
+  function finPaper(seed){
+    var out = [], seen = {}, k;
+    if(seed) for(k in seed) seen[k] = 1;
+    FIN_PLAN.forEach(function(pr){
+      var c = CFG[pr[0]]; if(!c) return;
+      var pool = (c.gens || []).slice();
+      if(!pool.length) return;
+      shuffle(pool);
+      var got = 0, t = 0, i = 0;
+      while(got < pr[1] && t < 300){
+        t++;
+        var f = pool[i % pool.length], q; i++;
+        try{ q = f(); }catch(e){ continue; }
+        if(!q || !q[0] || seen[q[0]]) continue;
+        seen[q[0]] = 1;
+        try{ q.__g = f.name || ("fin_" + pr[0]); q.__gf = f; }catch(e){}
+        out.push(q); got++;
+      }
+    });
+    return out;
+  }
+
+  /* ═══ ذاكرةُ آخرِ ما عُرِض ══════════════════════════════════════ */
+  var MEM_MAX = 50;
+  function memKey(id){ return "s4_recent_" + who + "_" + id; }
+  function memRead(id){ try{ var a = JSON.parse(localStorage.getItem(memKey(id)) || "[]"); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
+  function memWrite(id, stems){
+    var out = [], s2 = {};
+    stems.forEach(function(k){ if(k && !s2[k]){ s2[k] = 1; out.push(k); } });
+    try{ localStorage.setItem(memKey(id), JSON.stringify(out.slice(0, MEM_MAX))); }catch(e){}
+  }
+
   app.innerHTML =
     '<header class="top"><p class="eyebrow">'+GRADES[who]+' · العلوم</p><h1>🧪 العلوم — '+name+'</h1></header>'+
     '<div class="bar"><a href="quiz.html?who='+who+'">📝 اختبر نفسك</a><a href="math4.html?who='+who+'">🔢 الرياضيات</a></div>'+
     '<div class="unit">📘 <b>المخلوقات الحية</b> · <b>التغذية والصحة</b> · <b>الأنظمة البيئية</b></div>'+
     '<div class="tabs" role="tablist">'+
-      '<button data-tab="cells" aria-selected="true">الخلية 🔬</button>'+
+      '<button data-tab="fin" aria-selected="'+(FIN_ON?"true":"false")+'">اختبار نهائي 📋</button>'+
+      '<button data-tab="cells" aria-selected="'+(FIN_ON?"false":"true")+'">الخلية 🔬</button>'+
       '<button data-tab="clas" aria-selected="false">التصنيف 🌿</button>'+
       '<button data-tab="inv" aria-selected="false">اللافقاريات 🐛</button>'+
       '<button data-tab="vert" aria-selected="false">الفقاريات 🐟</button>'+
@@ -546,8 +593,9 @@ if(!NAMES[who]){
       '<button data-tab="all" aria-selected="false">اختبار شامل 📝</button>'+
       '<button data-tab="rem" aria-selected="false">علاجي 💪</button>'+
     '</div>'+
+    '<section class="panel'+(FIN_ON?" active":"")+'" id="fin"></section>'+
     '<section class="panel" id="all"></section>'+
-    '<section class="panel active" id="cells"></section>'+
+    '<section class="panel'+(FIN_ON?"":" active")+'" id="cells"></section>'+
     '<section class="panel" id="clas"></section>'+
     '<section class="panel" id="inv"></section>'+
     '<section class="panel" id="vert"></section>'+
@@ -559,6 +607,9 @@ if(!NAMES[who]){
     '<footer>العلوم · الصف الرابع · الوحدة الأولى «المخلوقات الحية» · مطابق للكتاب — من إعداد المعلّم</footer>';
 
   var CFG = {
+    fin:  {gens:ALLG,  n:20, pick:finPaper,
+           intro:"<b>📋 اختبارٌ نهائيّ — عشرون سؤالًا</b> على الوحداتِ الثلاثِ كلِّها، و<b>أسئلة جديدة كل مرة</b> لا تتكرّر.",
+           label:"علوم و١-٣ — اختبار نهائي"},
     all:  {gens:ALLG,  n:16, intro:"اختبار شامل: المخلوقات الحية + التغذية والصحة + الأنظمة البيئية — <b>أسئلة جديدة كل مرة</b>.", label:"علوم — شامل"},
     cells:{gens:CELLSG,n:8,  intro:"<b>الخلية:</b> الوحدة الأساسية للبناء، أجزاؤها، والفرق بين الخلية النباتية والحيوانية.", label:"علوم و1 — الخلية"},
     clas: {gens:CLASG, n:7,  intro:"<b>تصنيف المخلوقات:</b> صفات المخلوق الحي، مستويات البناء (خلية ← نسيج ← عضو)، الممالك.", label:"علوم و1 — التصنيف"},
@@ -571,7 +622,10 @@ if(!NAMES[who]){
   };
   function render(id){
     var c = CFG[id], sec = document.getElementById(id);
-    var items = genN(c.gens, c.n);
+    var recent = memRead(id), seed = {};
+    recent.forEach(function(k){ if(k) seed[k] = 1; });
+    var items = c.pick ? c.pick(seed) : genN(c.gens, c.n, seed);
+    memWrite(id, items.map(function(q){ return (q && q[0]) || ""; }).concat(recent));
     // 📚 اتعلّم أولًا: فيديو شرح الدرس (من عين) قبل الأسئلة — مستثنى من كشف الخروج
     var html = '';
     var topic=null; for(var ti=0;ti<REMTOPICS.length;ti++){ if(REMTOPICS[ti].id===id){ topic=REMTOPICS[ti]; break; } }
