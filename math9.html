@@ -91,7 +91,7 @@
   .fr .frn{padding:0 5px;border-bottom:1.7px solid currentColor}
   .fr .frd{padding:0 5px}
 </style>
-<script src="build-check.js?v=f861007280" defer></script>
+<script src="build-check.js?v=b8fb1b1a0c" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -3787,6 +3787,51 @@ if(!NAMES[who]){
     });
   })();
 
+  /* ═══ ورقةٌ جديدةٌ في كلِّ جلسةٍ — ١ يناير ٢٠٢٧ ═══════════════════
+     قال الأبُ: «شف نتيجة اختبار رفيف وحسن في رياضيات المركزي · وانتبه
+     لاهي تتكرر نفس الاسألة». وقِيس فإذا هو كذلك: البنكُ أربعون بندًا
+     والورقةُ أربعون، فالجلسةُ الثانيةُ هي الورقةُ الأولى بعينِها —
+     وجلست رفيفُ مرّتَين (٤٠/٤٠ ثمّ ٣٩/٤٠ بثلاثِ ثوانٍ للسؤال)،
+     فالدرجةُ تقيس حفظَ مواضعِ الإجاباتِ لا الفهم.
+
+     فصارت الورقةُ تُسحَب من <b>مولّداتِ الفصولِ نفسِها</b> — وهي التي
+     تبني دروسَه كلَّ يومٍ وأعدادُها جديدةٌ في كلِّ مرّة — ومعها بنودُ
+     الورقةِ الثابتةِ الأربعون بوصفِها عناصرَ في البِركة. فلكلِّ فصلٍ
+     ثمانيةٌ كما كانت، والنسبةُ محفوظة، والأسئلةُ لا تُعاد.
+     والبنكُ الثابتُ باقٍ كما هو: منه تُطبَع أوراقُ الـ PDF. */
+  var WIZ_POOL = [["c1", ALLH1], ["c2", ALLR2], ["c3", ALLT3], ["c4", ALLV4], ["c5", ALLS5]];
+  var WIZ_PER  = 8;
+  function wizFixedGen(it, k){
+    var f = function(){
+      var right = it[1][0], o = it[1].slice();
+      shuffle(o);
+      return [it[0], o, o.indexOf(right), it[2]];
+    };
+    try{ Object.defineProperty(f, "name", { value: "wiz_" + k }); }catch(e){}
+    return f;
+  }
+  function wizPaper(seed){
+    var out = [], seen = {}, k;
+    if(seed) for(k in seed) seen[k] = 1;
+    WIZ_POOL.forEach(function(pr){
+      var pool = (pr[1] || []).slice();
+      var fx = ((window.WIZ_MATH9 || {}).bank || {})[pr[0]] || [];
+      fx.forEach(function(it){ pool.push(wizFixedGen(it, pr[0])); });
+      if(!pool.length) return;
+      var got = 0, t = 0;
+      while(got < WIZ_PER && t < 800){
+        t++;
+        var f = pool[Math.floor(Math.random() * pool.length)], q;
+        try{ q = f(); }catch(e){ continue; }
+        if(!q || !q[0] || seen[q[0]]) continue;
+        seen[q[0]] = 1;
+        try{ q.__g = f.name || ("wiz_" + pr[0]); q.__gf = f; }catch(e){}
+        out.push(q); got++;
+      }
+    });
+    return out;
+  }
+
   /* ═══ جرعةُ الفصلِ الثالث — ٣١ ديسمبرَ ٢٠٢٦ ═══════════════════════
      حلَّ حسنٌ الوزاريَّ المطبوعَ فكان الفصلُ الثالثُ واحدًا من ثمانية،
      فقال الأبُ: «اعمل» الجرعة. وأبوابُها الستّةُ مقابلةٌ لأخطائِه
@@ -3834,10 +3879,10 @@ if(!NAMES[who]){
            '<b>لا تقل</b> <span class=ax style="color:var(--bad)">ميل ص = −3س + 7 هو 3</span> &nbsp;·&nbsp; <b>قل</b> <span class=ax style="color:var(--good)">−3</span><br>'+
            '<b>لا تقل</b> <span class=ax style="color:var(--bad)">ميل عمود ص = 4س − 1 هو 4</span> &nbsp;·&nbsp; <b>قل</b> <span class=ax style="color:var(--good)">−1/4</span><br>'+
            '<b>لا تقل</b> <span class=ax style="color:var(--bad)">ميل س = −2 هو −2</span> &nbsp;·&nbsp; <b>قل</b> <span class=ax style="color:var(--good)">غيرُ معرَّف</span></div>'},
-    wiz:{tab:"اختبار وزاري 📋", gens:WIZ_GENS, n:WIZ_N,
+    wiz:{tab:"اختبار وزاري 📋", gens:WIZ_GENS, n:WIZ_PER * WIZ_POOL.length, pick:wizPaper,
          label:"رياضيات م٣ — اختبار وزاري 📋",
          intro:'<b>📋 اختبارٌ وزاريٌّ — أربعون سؤالًا</b>'+
-           '<div style="margin-top:6px;color:var(--muted);font-size:.9rem">ثمانيةُ أسئلةٍ من كلِّ فصلٍ من فصولِ الفصلِ الدراسيِّ الأوّلِ الخمسة — بعددِ أسئلةِ الورقةِ الحقيقيّة.</div>'+
+           '<div style="margin-top:6px;color:var(--muted);font-size:.9rem">ثمانيةُ أسئلةٍ من كلِّ فصلٍ من فصولِ الفصلِ الدراسيِّ الأوّلِ الخمسة — بعددِ أسئلةِ الورقةِ الحقيقيّة، و<b>أسئلةٌ جديدةٌ في كلِّ مرّة</b> لا تتكرّر.</div>'+
            '<div style="margin-top:8px;line-height:2">ف١ المعادلات · ف٢ العلاقات والدوال · ف٣ الدوال الخطّية · ف٤ المتباينات · ف٥ أنظمة المعادلات</div>'+
            '<div style="margin-top:8px">ولا سؤالَ فيها يحتاج رسمًا: الميلُ والمقاطعُ تُحسَب من المعادلةِ أو من نقطتَين مكتوبتَين.</div>'},
     dose:{tab:"جرعة مركّزة 💊", gens:DOSE5, n:10, label:DOSE_LABEL,
@@ -3967,9 +4012,12 @@ if(!NAMES[who]){
     var c = CFG[id], sec = panelOf(id);
     var recent = memRead(id), seed = {};
     recent.forEach(function(k){ if(k) seed[k]=1; });
-    var items = genN(c.gens, c.n, seed);
+    /* ولقسمٍ ساحبُه الخاصّ إن كان له: الورقةُ الوزاريّةُ تلزمها نسبةٌ
+       ثابتةٌ من كلِّ فصلٍ (ثمانيةٌ) لا سحبٌ عشوائيٌّ يُرجِّح فصلًا على
+       فصل. وهو الهيكلُ نفسُه في math8.html. */
+    var items = c.pick ? c.pick(seed) : genN(c.gens, c.n, seed);
     /* لو قصرت الجولة لأنّ البنك صغير، نكمّلها بالسماح بالقديم — فلا تنقص الأسئلة */
-    if(items.length < c.n){
+    if(!c.pick && items.length < c.n){
       var s2={}; items.forEach(function(q){ if(q&&q[0]) s2[q[0]]=1; });
       items = items.concat(genN(c.gens, c.n - items.length, s2));
     }

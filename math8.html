@@ -70,7 +70,7 @@
   .fr .frn{padding:0 5px;border-bottom:1.7px solid currentColor}
   .fr .frd{padding:0 5px}
 </style>
-<script src="build-check.js?v=f861007280" defer></script>
+<script src="build-check.js?v=b8fb1b1a0c" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -1476,12 +1476,54 @@ if(!NAMES[who]){
     });
   })();
 
+  /* ═══ ورقةٌ جديدةٌ في كلِّ جلسةٍ — ١ يناير ٢٠٢٧ ═══════════════════
+     قال الأبُ: «انتبه لاهي تتكرر نفس الاسألة». وقِيس فإذا البنكُ أربعون
+     والورقةُ أربعون، فالجلسةُ الثانيةُ هي الأولى بعينِها: جلست رفيفُ
+     مرّتَين (٤٠/٤٠ ثمّ ٣٩/٤٠، بثلاثِ ثوانٍ للسؤال) فالدرجةُ تقيس
+     حفظَ المواضعِ لا الفهم.
+
+     فصارت الورقةُ تُسحَب من مولّداتِ الفصولِ نفسِها — وأعدادُها جديدةٌ
+     في كلِّ مرّة — ومعها بنودُ الورقةِ الثابتةِ في البِركة. ولكلِّ
+     فصلٍ ثمانيةٌ كما كانت. والبنكُ الثابتُ باقٍ لطباعةِ الـ PDF. */
+  var WIZ_POOL = [["c1", ALL1], ["c2", ALL2], ["c3", ALL3], ["c4", ALL4], ["c5", ALL5]];
+  var WIZ_PER  = 8;
+  function wizFixedGen(it, k){
+    var f = function(){
+      var right = it[1][0], o = it[1].slice();
+      shuffle(o);
+      return [it[0], o, o.indexOf(right), it[2]];
+    };
+    try{ Object.defineProperty(f, "name", { value: "wiz_" + k }); }catch(e){}
+    return f;
+  }
+  function wizPaper(seed){
+    var out = [], seen = {}, k;
+    if(seed) for(k in seed) seen[k] = 1;
+    WIZ_POOL.forEach(function(pr){
+      var pool = (pr[1] || []).slice();
+      var fx = ((window.WIZ_MATH8 || {}).bank || {})[pr[0]] || [];
+      fx.forEach(function(it){ pool.push(wizFixedGen(it, pr[0])); });
+      if(!pool.length) return;
+      var got = 0, t = 0;
+      while(got < WIZ_PER && t < 800){
+        t++;
+        var f = pool[Math.floor(Math.random() * pool.length)], q;
+        try{ q = f(); }catch(e){ continue; }
+        if(!q || !q[0] || seen[q[0]]) continue;
+        seen[q[0]] = 1;
+        try{ q.__g = f.name || ("wiz_" + pr[0]); q.__gf = f; }catch(e){}
+        out.push(q); got++;
+      }
+    });
+    return out;
+  }
+
   var CFG = {
     all1:{tab:"اختبار شامل 📝", gens:ALL1, n:12, intro:"<b>اختبار شامل</b> على دروس الفصل الأول التسعة.", label:"رياضيات م٢ — شامل ف١"},
-    wiz:{tab:"اختبار وزاري 📋", gens:WIZ_GENS, n:WIZ_N,
+    wiz:{tab:"اختبار وزاري 📋", gens:WIZ_GENS, n:WIZ_PER * WIZ_POOL.length, pick:wizPaper,
          label:"رياضيات م٢ — اختبار وزاري 📋",
          intro:'<b>📋 اختبارٌ وزاريٌّ — أربعون سؤالًا</b>'+
-           '<div style="margin-top:6px;color:var(--muted);font-size:.9rem">ثمانيةُ أسئلةٍ من كلِّ فصلٍ من فصولِ الجزءِ الأوّلِ الخمسة — بعددِ أسئلةِ الورقةِ الحقيقيّة.</div>'+
+           '<div style="margin-top:6px;color:var(--muted);font-size:.9rem">ثمانيةُ أسئلةٍ من كلِّ فصلٍ من فصولِ الجزءِ الأوّلِ الخمسة — بعددِ أسئلةِ الورقةِ الحقيقيّة، و<b>أسئلةٌ جديدةٌ في كلِّ مرّة</b> لا تتكرّر.</div>'+
            '<div style="margin-top:8px;line-height:2">ف١ الأعداد النسبية · ف٢ الأعداد الحقيقية وفيثاغورس · ف٣ التناسب والتشابه · ف٤ النسبة المئوية · ف٥ الهندسة</div>'+
            '<div style="margin-top:8px">ولا سؤالَ فيها يحتاج رسمًا: الانعكاسُ والانسحابُ والدورانُ من إحداثيّاتٍ مكتوبة.</div>'},
     n1:{tab:"1-1 الأعداد النسبية", gens:N1, n:10, intro:"<b>الدرس <span class=en>1-1</span> — الأعداد النسبية:</b> أي عددٍ يمكن كتابته على صورة كسرٍ يسمّى عددًا نسبيًّا. كسره العشري إمّا منتهٍ أو دوري.", label:"رياضيات م٢ — 1-1 الأعداد النسبية"},
