@@ -93,7 +93,7 @@
   .fr .frn{padding:0 5px;border-bottom:1.7px solid currentColor}
   .fr .frd{padding:0 5px}
 </style>
-<script src="build-check.js?v=6ef1815c0f" defer></script>
+<script src="build-check.js?v=b98481c7a1" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -4258,7 +4258,9 @@ if(!NAMES[who]){
       }
       /* والمكتوب يُسجَّل بـ j = −١: لم يختر مشتّتًا بل كتب جوابَه */
       if(qEl.dataset.typed){
-        TYPED.wire(qEl, items[i][1][ans], "math", function(__ok){ answer(__ok, -1); });
+        TYPED.wire(qEl, items[i][1][ans], "math", function(__ok){
+          if(!__ok) ytAttach(qEl.querySelector(".explain"), items[i]);
+          answer(__ok, -1); });
         return;
       }
       var __need = qMinSec(qEl);
@@ -4278,7 +4280,8 @@ if(!NAMES[who]){
           qEl.querySelectorAll(".opts button").forEach(function(b){ b.disabled=true; });
           var __ok = (+btn.dataset.j===ans);
           if(__ok){ btn.classList.add("correct"); }
-          else{ btn.classList.add("wrong"); qEl.querySelectorAll(".opts button")[ans].classList.add("correct"); }
+          else{ btn.classList.add("wrong"); qEl.querySelectorAll(".opts button")[ans].classList.add("correct");
+                ytAttach(qEl.querySelector(".explain"), items[i]); }
           answer(__ok, +btn.dataset.j);
         });
       });
@@ -4346,6 +4349,52 @@ if(!NAMES[who]){
     if(name && window.__g2t[name]) return window.__g2t[name];
     if(fn){ for(var i=0;i<window.__g2tp.length;i++) if(window.__g2tp[i][0]===fn) return window.__g2tp[i][1]; }
     return null;
+  }
+
+  /* ═══ ورابطُ الشرحِ يُعرَض على الخطأِ ساعةَ يقع — ١ يناير ٢٠٢٧ ═══════
+     قال حسنٌ لأبيه: «حط رابط يوتيوب على الدروس اللي أخطأ فيها».
+
+     ونصُّ البحثِ لكلِّ درسٍ موجودٌ أصلًا في REMTOPICS[].yt، لكنّه كان
+     لا يُعرَض إلّا في «علاجي» — وعلاجي لا يعرف الدرسَ حتّى يختبره
+     كلَّه. فالذي يحتاجه هو الرابطُ على السؤالِ الذي أخطأه، في لحظةِ
+     خطئه، وهو يقرأ سببَه.
+
+     ودرسُ السؤالِ يُعرَف من مولّدِه بـtopicOfGen، فلا يُكتَب رابطٌ
+     باليدِ لكلِّ بند. وبنودُ الجرعةِ الثابتةُ ليس لها مولّدُ درسٍ،
+     فلها جدولٌ صريحٌ بالدرسِ الذي يقابل كلَّ باب. */
+  var D3_LESSON = { d3_s1:"t1", d3_s2:"r3", d3_s3:"r3", d3_s4:"t2", d3_s5:"t4", d3_s6:"t1" };
+  /* والبابُ السابعُ عادةٌ لا درسٌ في الكتاب، فله نصُّ بحثِه هو.
+     وبنودُ الورقةِ الوزاريّةِ الثابتةُ موسومةٌ بالفصلِ لا بالدرس،
+     فلها رابطُ فصلِها — وهو دون رابطِ الدرسِ لكنّه خيرٌ من لا شيء. */
+  var YT_EXTRA = {
+    d3_s7:"شرح التحقق من صحة الحل بالتعويض في المعادلة ثالث متوسط",
+    wiz_c1:"عين دروس الفصل الأول المعادلات الخطية ثالث متوسط",
+    wiz_c2:"عين دروس الفصل الثاني العلاقات والدوال الخطية ثالث متوسط",
+    wiz_c3:"عين دروس الفصل الثالث الدوال الخطية ثالث متوسط",
+    wiz_c4:"عين دروس الفصل الرابع المتباينات الخطية ثالث متوسط",
+    wiz_c5:"عين دروس الفصل الخامس أنظمة المعادلات الخطية ثالث متوسط"
+  };
+  function ytFor(q){
+    var g = q && q.__g, phrase = YT_EXTRA[g] || "";
+    if(!phrase){
+      var tid = D3_LESSON[g] || topicOfGen(g, q && q.__gf), t = null;
+      for(var i=0; i<REMTOPICS.length; i++) if(REMTOPICS[i].id === tid) t = REMTOPICS[i];
+      if(t) phrase = "عين دروس " + (t.yt || t.name);
+    }
+    if(!phrase) return "";
+    return '<div style="margin-top:8px"><a href="https://www.youtube.com/results?search_query='+
+      encodeURIComponent(phrase)+'" target="_blank" rel="noopener" data-eduvid '+
+      'style="display:inline-block;text-decoration:none;background:#dc2626;color:#fff;'+
+      'padding:8px 13px;border-radius:11px;font-weight:800;font-size:.88rem">'+
+      '🎬 شاهد شرح هذا الدرس</a></div>';
+  }
+  /* ولا يُحسَب فتحُ الشرحِ خروجًا من الصفحة (حارسُ «نظر خارج الصفحة») */
+  function ytAttach(ex, q){
+    if(!ex || ex.querySelector("[data-eduvid]")) return;
+    var lk = ytFor(q); if(!lk) return;
+    ex.insertAdjacentHTML("beforeend", lk);
+    var a = ex.querySelector("[data-eduvid]");
+    if(a) a.addEventListener("click", function(){ window.__eduExempt = true; });
   }
   function saveTopicTallies(tally){
     Object.keys(tally).forEach(function(tid){
