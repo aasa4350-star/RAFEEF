@@ -70,7 +70,7 @@
   .fr .frn{padding:0 5px;border-bottom:1.7px solid currentColor}
   .fr .frd{padding:0 5px}
 </style>
-<script src="build-check.js?v=40d966e2b8" defer></script>
+<script src="build-check.js?v=0abfa6e3d1" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -1345,7 +1345,11 @@ var ALL5 = G1.concat(G2).concat(G3).concat(G4).concat(G5).concat(G6).concat(G7).
 
 /* نَسِم كلّ سؤالٍ باسم مولّده (q.__g) لنعرف من أيّ درسٍ جاء — يحتاجه
    الاختبار الشامل ليُغذّي «علاجي» بنتيجة كلّ درسٍ على حدة. */
-function genN(gens, n){ var out=[], seen={}, t=0; while(out.length<n && t<n*20){ var f=gp(gens), q; try{ q=f(); }catch(e){ t++; continue; } t++; if(!q||seen[q[0]]) continue; seen[q[0]]=1; try{ q.__g=f.name||""; q.__gf=f; }catch(e){} out.push(q); } return out; }
+/* وseed نصوصٌ عُرِضت قريبًا تُتفادى — كما في math9.html. والمحاولاتُ
+   ثلاثون للسؤالِ لا عشرون: البِركةُ تضيق حين يُستثنى منها ما عُرِض. */
+function genN(gens, n, seed){ var out=[], seen={}, t=0;
+  if(seed) Object.keys(seed).forEach(function(k){ seen[k]=1; });
+  while(out.length<n && t<n*30){ var f=gp(gens), q; try{ q=f(); }catch(e){ t++; continue; } t++; if(!q||seen[q[0]]) continue; seen[q[0]]=1; try{ q.__g=f.name||""; q.__gf=f; }catch(e){} out.push(q); } return out; }
 
 /* وسمٌ عربيٌّ لكلِّ مولّدٍ — يُخزَّن مع النتيجةِ فيصير التقريرُ على
    مستوى المهارةِ داخلَ الدرسِ لا الدرسِ كلِّه. وأُلِّف من نصِّ كلِّ
@@ -1647,11 +1651,36 @@ if(!NAMES[who]){
   }
   function leaveCur(){ var cur=document.querySelector(".panel.active"); if(cur && typeof cur._leave==="function") cur._leave(); }
 
+  /* ═══ ذاكرةُ آخرِ ما عُرِض — ١ يناير ٢٠٢٧ ════════════════════════
+     قال الأبُ «كل شي يتجدد». وكانت هذي الصفحةُ بلا ذاكرةٍ بخلافِ
+     math9.html: تُسحَب الأسئلةُ بقرعةٍ مستقلّةٍ في كلِّ جولةٍ فيعود
+     بعضُها. وقِيس على الورقةِ الوزاريّةِ بعد تجديدِها فكان تسعةٌ من
+     أربعين تتكرّر بين جولتَين. فتُحفَظ نصوصُ آخرِ ما عُرِض لكلِّ
+     تبويبٍ على حدةٍ وتُتفادى.
+     والحدُّ ثمانون لا أربعون: ورقةُ الوزاريِّ وحدَها أربعون بندًا،
+     فحدٌّ بأربعين تستهلكه جولةٌ واحدةٌ ولا يبقى لما قبلَها. */
+  var MEM_MAX = 80;
+  function memKey(id){ return "m8_recent_" + who + "_" + id; }
+  function memRead(id){ try{ var a = JSON.parse(localStorage.getItem(memKey(id)) || "[]"); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
+  function memWrite(id, stems){
+    var out = [], s = {};
+    stems.forEach(function(k){ if(k && !s[k]){ s[k] = 1; out.push(k); } });
+    try{ localStorage.setItem(memKey(id), JSON.stringify(out.slice(0, MEM_MAX))); }catch(e){}
+  }
+
   function render(id){
     var c = CFG[id], sec = panelOf(id);
+    var recent = memRead(id), seed = {};
+    recent.forEach(function(k){ if(k) seed[k] = 1; });
     /* وللاختبارِ المحدَّدِ ساحبُه: سؤالان من كلِّ درسٍ لا سحبٌ عشوائيٌّ
        يُسقِط درسًا من التسعة. وما عداه على السحبِ المعتاد. */
-    var items = c.pick ? c.pick() : genN(c.gens, c.n);
+    var items = c.pick ? c.pick(seed) : genN(c.gens, c.n, seed);
+    /* ولو قصرت الجولةُ لأنّ البنكَ صغيرٌ أُكمِلت بالسماحِ بالقديم */
+    if(!c.pick && items.length < c.n){
+      var s2 = {}; items.forEach(function(q){ if(q && q[0]) s2[q[0]] = 1; });
+      items = items.concat(genN(c.gens, c.n - items.length, s2));
+    }
+    memWrite(id, items.map(function(q){ return (q && q[0]) || ""; }).concat(recent));
     /* المقاليّاتُ — إن كان للقسمِ مقاليّات. انظر X2_ESSAYS. */
     var ESS = (c.essays || []).map(function(f){ return f(); });
     var EMARK = c.emark || 3, EMAX = ESS.length * EMARK;
