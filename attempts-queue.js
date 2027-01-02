@@ -217,6 +217,74 @@
 
   AQ.nudge = function(){ badge(); schedule(); };
 
+  /* ═══ فتحُ مقطعِ الشرحِ يُسجَّل كما تُسجَّل الجلسة — ٢ يناير ٢٠٢٧ ═══
+     سأل الأبُ عن تقريرِ حسنٍ في الرياضيات: «وش راجع من دروس، وش افتح
+     من مقاطع، وش حل من تمارين». فالأوّلُ والثالثُ في القاعدة، وأمّا
+     المقاطعُ فلم يكن يُسجَّل منها شيء: زرُّ «🎬 شاهد شرح الدرس» يفتح
+     بحثَ يوتيوب ويضع علامةً مؤقّتةً في المتصفّحِ (__eduExempt) تمنع
+     عدَّه خروجًا من الصفحة، وتزول بإغلاقِها. فقلتُ له: لا أعرف ولا
+     أقول ما لم أقِسْه. فقال: «ايه» — أي سجِّلْه.
+
+     والموضعُ هنا لا في صفحةٍ بعينِها: أزرارُ الشرحِ في ثلاثين صفحةً
+     وكلُّها موسومةٌ data-eduvid، فمستمعٌ واحدٌ في طورِ الالتقاط يكفيها
+     جميعًا — ولا تُعدَّل صفحةٌ واحدة.
+
+     ونصُّ البحثِ يُؤخَذ من الرابطِ نفسِه (search_query)، فلا يحتاج
+     كلُّ زرٍّ أن يُوسَم من جديد.
+
+     ⚠️ والصفُّ ليس جلسةً: درجتُه صفرٌ من صفر، فلو عُدَّ في المتوسّطات
+     أفسدها. ولذلك أُضيف kind:"video" إلى MARKERS في report-rules.js
+     كما فُعِل بـvocabreset وأخواتِها — فيُعرَض ولا يُحسَب.
+
+     وضغطتان على الزرِّ نفسِه في دقيقةٍ واحدةٍ ضغطةٌ واحدة: الطفلُ يرجع
+     من يوتيوب فيضغط ثانيةً، وليست مشاهدةً ثانية. */
+  var NAMES_AR = { saud:"سعود", osama:"أسامة", rafeef:"رفيف", hasan:"حسن" };
+  var GRADES_AR = { saud:"رابع ابتدائي", osama:"خامس ابتدائي",
+                    rafeef:"ثاني متوسط", hasan:"ثالث متوسط" };
+  function whoNow(){
+    try{ return new URLSearchParams(location.search).get("who") || ""; }catch(e){ return ""; }
+  }
+  function phraseOf(a){
+    try{
+      var u = new URL(a.getAttribute("href"), location.href);
+      return u.searchParams.get("search_query") || u.searchParams.get("q") || "";
+    }catch(e){ return ""; }
+  }
+  function recentlyLogged(k){
+    try{
+      var t = +localStorage.getItem("vidlog_" + k) || 0;
+      if(Date.now() - t < 60000) return true;
+      localStorage.setItem("vidlog_" + k, String(Date.now()));
+    }catch(e){}
+    return false;
+  }
+  document.addEventListener("click", function(ev){
+    try{
+      var t = ev.target, a = null;
+      while(t && t !== document){
+        if(t.nodeType === 1 && t.hasAttribute && t.hasAttribute("data-eduvid")){ a = t; break; }
+        t = t.parentNode;
+      }
+      if(!a) return;
+      var cfg = window.APP_CONFIG || {};
+      if(!cfg.supaUrl || !cfg.supaKey || !window.AQ) return;
+      var who = whoNow();
+      var nm = (window.NAMES && window.NAMES[who]) || NAMES_AR[who];
+      if(!nm) return;                       /* لا نكتب صفًّا بلا صاحب */
+      var q = phraseOf(a);
+      var page = (location.pathname.split("/").pop() || "").replace(/\.html$/, "");
+      if(recentlyLogged(page + "|" + who + "|" + q)) return;
+      AQ.post(cfg.supaUrl + "/rest/v1/attempts", cfg.supaKey, {
+        student: nm,
+        grade: (window.GRADES && window.GRADES[who]) || GRADES_AR[who] || "",
+        en_correct:0, en_total:0, ma_correct:0, ma_total:0, wrong:[],
+        meta: { kind:"video", page:page, q:q,
+                label:(a.textContent || "").trim().slice(0, 60),
+                lesson:(a.getAttribute("data-yt-lesson") || "") }
+      });
+    }catch(e){}
+  }, true);
+
   if(document.readyState === "complete") setTimeout(tryFlush, 800);
   else window.addEventListener("load", function(){ setTimeout(tryFlush, 800); });
   window.addEventListener("online", function(){ stepI = 0; tryFlush(); });

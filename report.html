@@ -10,7 +10,7 @@
 <script src="void-rows.js?v=4e960ed4"></script>
 <script src="step-months.js?v=2b53914f"></script>
 <script src="exam-plan.js?v=7b008c8f"></script>
-<script src="report-rules.js?v=800d7160"></script>
+<script src="report-rules.js?v=d34d9f73"></script>
 <style>
   :root{
     --accent:#0f766e; --accent-deep:#115e59;
@@ -53,7 +53,7 @@
   #copyBox{width:100%;min-height:150px;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-size:.85rem;line-height:1.7;display:none}
   footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
 </style>
-<script src="build-check.js?v=b98481c7a1" defer></script>
+<script src="build-check.js?v=a185f21815" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -120,7 +120,7 @@ function saTime(iso){
 }
 function esc(s){ return String(s==null?"":s).replace(/[&<>]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]; }); }
 
-var ALL = [], current = KIDS[0][0];
+var ALL = [], VIDEOS = [], current = KIDS[0][0];
 
 /* التحصيلي (SAAT) وSTEP اختباران للثانوي — فوق مستوى أبنائنا (ابتدائي/متوسط).
    نفصل جلساتهما فلا تُحسب في تقييم المستوى، بل تُعرض كتهيئة مبكرة.
@@ -276,6 +276,43 @@ function sessionsOf(student){
                trusted: m.trusted !== false };
     })
     .sort(function(a, b){ return String(b.t).localeCompare(String(a.t)); });
+}
+
+/* ═══ بطاقةُ مقاطعِ الشرح — ٢ يناير ٢٠٢٧ ══════════════════════════
+   سأل الأبُ عن حسنٍ في الرياضيات: «وش راجع من دروس، وش افتح من
+   مقاطع، وش حل من تمارين». فكان الأوّلُ والثالثُ في القاعدةِ والثاني
+   ليس فيها شيءٌ منه، فقلتُ له: لا أعرف ولا أقول ما لم أقِسْه. فقال:
+   «ايه» — فصار فتحُ الزرِّ يُسجَّل (attempts-queue.js) ويُعرَض هنا.
+
+   ⚠️ وهو أثرٌ لا جلسة: لا يدخل متوسّطًا ولا عدَّ جلسات (MARKERS في
+   report-rules.js) — وإلّا صار مَن يشاهد أكثرَ أضعفَ في الورق. */
+function videoCardHtml(student){
+  var v = (VIDEOS || []).filter(function(r){ return r.student === student; });
+  if(!v.length) return "";
+  var by = {};
+  v.forEach(function(r){
+    var m = r.meta || {}, k = (m.q || m.label || m.page || "—");
+    var b = by[k] || (by[k] = { n:0, last:"", page:m.page || "" });
+    b.n++;
+    var t = m.at || r.created_at || "";
+    if(t > b.last) b.last = t;
+  });
+  var rows = Object.keys(by).map(function(k){ return { k:k, v:by[k] }; })
+    .sort(function(a,b){ return String(b.v.last).localeCompare(String(a.v.last)); });
+  var DAY = 864e5, wk = Date.now() - 7*DAY;
+  var last7 = v.filter(function(r){ return Date.parse((r.meta&&r.meta.at)||r.created_at) >= wk; }).length;
+  return '<div class="card"><h2>🎬 مقاطع الشرح التي فتحها</h2>'+
+    '<p class="note"><b>'+v.length+'</b> فتحة · منها <b>'+last7+'</b> هذا الأسبوع · '+
+      '<b>'+rows.length+'</b> درسًا مختلفًا. '+
+      'وهي أثرٌ لا جلسة: لا تدخل متوسّطًا ولا عدَّ جلسات.</p>'+
+    '<ul class="sk">'+ rows.slice(0, 20).map(function(x){
+      return '<li><span class="pill">×'+x.v.n+'</span>'+
+        '<span class="nm">'+esc(String(x.k).replace(/^عين دروس /, ""))+
+        '<span style="display:block;font-weight:400;font-size:.78rem;color:var(--muted)">'+
+          saDate(x.v.last)+(x.v.page ? ' · '+esc(x.v.page) : '')+'</span></span></li>';
+    }).join('')+'</ul>'+
+    (rows.length > 20 ? '<p class="note">وبقيّة الدروس '+(rows.length-20)+'.</p>' : '')+
+    '</div>';
 }
 
 var SESS_SHOW = 25;
@@ -1187,6 +1224,7 @@ function render(){
           : 'التسجيل التفصيلي بدأ حديثًا — خلّه يحلّ اختبارات وارجع بعد يومين.')+
       (d.skipped ? '<br><br>⚠️ فيه '+d.skipped+' جلسة مستبعدة (خروج من الصفحة أو سرعة مريبة).' : '')+'</div>'+
       sc+
+      videoCardHtml(current)+
       examPlanCardHtml(current)+
       stepPlanCardHtml(current)+
       cleanVsOpenHtml(current)+
@@ -1229,6 +1267,7 @@ function render(){
     (thin.length ? '<div class="card"><h2>🕓 تحتاج أسئلة أكثر قبل الحكم</h2>'+
        '<p class="note">أقلّ من '+MIN_N+' أسئلة — الرقم فيها غير موثوق.</p>'+listHtml(thin, true)+'</div>' : '')+
     sessionsCardHtml(current)+
+    videoCardHtml(current)+
     examPlanCardHtml(current)+
     stepPlanCardHtml(current)+
     cleanVsOpenHtml(current)+
@@ -1346,7 +1385,13 @@ function load(){
   .then(function(data){
     /* الصفحات تُجمع خامًا (انظر التعليق في fetchAll) ويُصفّى المجموعُ هنا
        مرّةً واحدة: استثناءٌ، وحدُّ تصفير الكلمات، وإزالةُ التكرار. */
-    ALL = RR.usable(Array.isArray(data) ? data : []);
+    var raw = Array.isArray(data) ? data : [];
+    /* ═══ صفوفُ المقاطعِ تُحفَظ قبل التصفية — ٢ يناير ٢٠٢٧ ══════════
+       kind:"video" في MARKERS فتُسقِطُه RR.usable عن كلِّ متوسّطٍ وعدّ
+       جلسات، وهذا هو الصواب: فتحُ مقطعٍ أثرٌ لا جلسة. لكنّ الأبَ سأل
+       «وش افتح من مقاطع» — فيُحتفَظ بها هنا خامًا لبطاقتِها وحدَها. */
+    VIDEOS = raw.filter(function(r){ return r && r.meta && r.meta.kind === "video"; });
+    ALL = RR.usable(raw);
     var withSkills = ALL.filter(function(r){ return r.meta && r.meta.skills; }).length;
     st.style.display = "none";
     if(!withSkills){
