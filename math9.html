@@ -93,7 +93,7 @@
   .fr .frn{padding:0 5px;border-bottom:1.7px solid currentColor}
   .fr .frd{padding:0 5px}
 </style>
-<script src="build-check.js?v=1a4bc82e4f" defer></script>
+<script src="build-check.js?v=150c28fdec" defer></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -295,8 +295,24 @@ function zOpts(correct, cands){
    ومشتِّتان. والجوابُ الصحيحُ لفقرةٍ أخرى من البابِ نفسِه مشتِّتٌ صادقٌ
    لهذه: صحيحٌ في موضعِه خاطئٌ هنا، ومن بابِ السؤالِ فلا يُستبعَد بالشكل.
    فلا يُفتعَل خيارٌ، ويبلغ العددُ أربعةً حيث يُمكن. */
+/* ═══ ومشتِّتُ الإخوةِ لا يصلح لسؤالِ «هل…؟» — ٢ يناير ٢٠٢٧ ═════════
+   في ورقةِ الخلطِ خرج سؤالُ «هل يمكن كتابةُ معادلةِ الرأسيِّ س = 3
+   بصيغةِ الميلِ والمقطع؟» وجوابُه «لا؛ لأنّ ميله غير معرّف»، ومعه
+   مشتِّتٌ من إخوتِه نصُّه «لأنّ التغيّرَ في س يساوي صفرًا والقسمةَ على
+   صفرٍ غير معرّفة» — وهو كلامٌ صحيحٌ في نفسِه لكنّه لا يُجيب «هل»،
+   فاختاره حسنٌ وهو يفهم. فالمشتِّتُ الصادقُ في سؤالِ «هل» يجب أن
+   يكون جوابًا بنعم أو لا مثلَه، وإلّا فُقِد وجهُ المقارنة. */
+function yesNo(t){ return /^\s*(نعم|لا[؛،\s])/.test(String(t).replace(/<[^>]+>/g,'').trim()); }
 function sOptsC(C, c){
   var sib = C.filter(function(z){ return z !== c; }).map(function(z){ return z[1]; });
+  var stem = String(c[0]).replace(/<[^>]+>/g,'').trim();
+  if (/^هل\s/.test(stem) && yesNo(c[1])){
+    var kin = sib.filter(yesNo);
+    /* وإن لم يبقَ ما يكفي، فالمشتِّتاتُ الأصليّةُ وحدَها أولى من
+       رابعٍ لا يُجيب السؤال — وسوpts تردّ null فيتخطّاها المولّد. */
+    var o = sOpts(c[1], c[2].concat(shuffle(kin.slice())));
+    if (o) return o;
+  }
   return sOpts(c[1], c[2].concat(shuffle(sib.slice())));
 }
 /* خيارات نصّية متمايزة */
