@@ -60,10 +60,39 @@ function rng(seed){
   return () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
 }
 
-function readPaper(seed){
+/* ═══ ولا يتكرّر بندٌ بين نموذجٍ وآخر — ٢ يناير ٢٠٢٧ ══════════════
+   طلب الأبُ نموذجًا ثانيًا للفصلِ نفسِه. والمولّداتُ تُخرِج أعدادًا
+   جديدةً في كلِّ تشغيل، لكنّ بعضَ المولّداتِ قليلُ الحالاتِ فقد يعود
+   متنٌ بعينِه. فتُحفَظ متونُ ما طُبِع ويُتفادى في الطباعةِ التالية —
+   وهي ذاكرةُ math8.html وmath9.html نفسُها، منقولةً إلى الورق. */
+const MEMFILE = path.join(__dirname, 'c2-recent.json');
+/* والمقارنةُ على النصِّ المجرَّدِ لا على الوسومِ: الورقةُ المطبوعةُ
+   لا وسمَ فيها، فتُقرأ ذاكرتُها من الملفِّ المطبوعِ نفسِه عند اللزوم. */
+const plain = t => String(t).replace(/<[^>]+>/g, '')
+  .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+  .replace(/[\u200e\u200f\u061c]/g, '').replace(/\s+/g, ' ').trim();
+/* ⚠️ والبصمةُ أرقامُ المتنِ لا حروفُه: الورقةُ المطبوعةُ تُقرأ بـ
+   pdftotext فيخرج عربيُّها مشوَّشَ الحروف (العلاقات ← العالقات)،
+   والأرقامُ تخرج سليمةً دائمًا. فبصمةُ السؤالِ أرقامُه بترتيبِها —
+   وسؤالان من مولّدٍ واحدٍ بأرقامٍ واحدةٍ هما سؤالٌ واحد. */
+const fp = t => (plain(t).match(/−?-?\d+(?:\.\d+)?/g) || []).join('|') || plain(t).slice(0, 40);
+const MEM_MAX = 120;
+function memRead(){
+  try{ const j = JSON.parse(fs.readFileSync(MEMFILE, 'utf8'));
+       return { n: j.n || 0, stems: Array.isArray(j.stems) ? j.stems : [] }; }
+  catch(e){ return { n: 0, stems: [] }; }
+}
+function memWrite(prev, stems){
+  const all = stems.concat(prev.stems.filter(x => stems.indexOf(x) < 0));
+  try{ fs.writeFileSync(MEMFILE, JSON.stringify({ n: prev.n + 1, stems: all.slice(0, MEM_MAX) }, null, 1) + '\n'); }
+  catch(e){}
+}
+
+function readPaper(seed, mem){
   const ctx = runPage('math9.html', 'hasan');
   const r = rng(seed);
   const seen = {}, topics = [];
+  (mem && mem.stems || []).forEach(function(x){ seen[x] = 1; });
   for (const [title, key, per] of PLAN){
     const gens = ctx[key];
     if (!Array.isArray(gens) || !gens.length)
@@ -77,16 +106,35 @@ function readPaper(seed){
       t++;
       const f = pool[i % pool.length]; i++;
       let q; try { q = f(); } catch (e) { continue; }
-      if (!q || !q[0] || seen[q[0]]) continue;
+      if (!q || !q[0] || seen[fp(q[0])]) continue;
       /* ⚠️ ولا سؤالَ يحتاج رسمًا — كما في الورقةِ الوزاريّةِ سواء:
          مولّدُ مخطَّطِ الأسهمِ يرسم بـSVG يعتمد على تنسيقِ الصفحة،
          فإذا طُبِع خرج شكلانِ أسودانِ لا سهمَ فيهما. جُرِّب فرُئي. */
       if (/<svg|<canvas/i.test(q[0] + (q[1] || []).join(''))) continue;
-      seen[q[0]] = 1;
+      seen[fp(q[0])] = 1;
       qs.push({ stem: q[0], opts: q[1], ans: q[2], why: q[3], g: f.name || key });
+    }
+    /* ⚠️ وإن ضاقت حالاتُ المولّدِ عن بندٍ جديدٍ تمامًا، يُسمَح بما
+       سبقت طباعتُه بدل أن تخرج الورقةُ ناقصةً — والتكرارُ يُعَدُّ
+       ويُطبَع في آخرِ التشغيلِ فلا يمرّ صامتًا. */
+    let reused = 0;
+    if (qs.length < per){
+      const fresh = {};
+      qs.forEach(q => fresh[fp(q.stem)] = 1);
+      let j = 0, t2 = 0;
+      while (qs.length < per && t2 < 600){
+        t2++;
+        const f = pool[j % pool.length]; j++;
+        let q; try { q = f(); } catch (e) { continue; }
+        if (!q || !q[0] || fresh[fp(q[0])]) continue;
+        if (/<svg|<canvas/i.test(q[0] + (q[1] || []).join(''))) continue;
+        fresh[fp(q[0])] = 1; reused++;
+        qs.push({ stem: q[0], opts: q[1], ans: q[2], why: q[3], g: f.name || key });
+      }
     }
     if (qs.length !== per)
       throw new Error('بابُ «' + title + '» خرج ' + qs.length + ' بندًا والمنتظَرُ ' + per);
+    if (reused) topics.reused = (topics.reused || 0) + reused;
     topics.push({ title, key, qs });
   }
   return topics;
@@ -160,10 +208,11 @@ const TIP =
   '• <b>موقعُ النقطة</b>: سينيُّها صفرٌ ⇐ على المحور <b>الصاديّ</b>، وصاديُّها صفرٌ ⇐ على <b>السينيّ</b>.<br>' +
   '• وفي <b>الميل</b> و<b>الصورةِ القياسيّة</b> راقب الإشارةَ عند النقل.';
 
-function build(topics, solved){
+function build(topics, solved, model){
   const total = topics.reduce((a, t) => a + t.qs.length, 0);
   let n = 0;
-  let h = '<div class="cover"><h1>📘 الفصل الثاني — العلاقات والدوال الخطية</h1>' +
+  let h = '<div class="cover"><h1>📘 الفصل الثاني — العلاقات والدوال الخطية' +
+    (model > 1 ? ' — النموذج ' + AR(model) : '') + '</h1>' +
     '<div class="sub">ورقةٌ مركَّزةٌ لحسن • أبوابُها موزونةٌ بمواضعِ خطئِه في ورقةِ اليوم — ' +
     ARB(total) + ' بندًا</div>' +
     (solved ? '<div class="key">نموذجُ الإجابة — للمصحِّح</div>' : '') + '</div>';
@@ -194,7 +243,11 @@ function build(topics, solved){
 
 (async () => {
   if (!fs.existsSync(OUTDIR)) fs.mkdirSync(OUTDIR, { recursive: true });
-  const topics = balance(readPaper((Date.now() ^ 0x9e3779b9) >>> 0));
+  const mem = memRead();
+  const drawn = readPaper((Date.now() ^ 0x9e3779b9) >>> 0, mem);
+  const reused = drawn.reused || 0;
+  const topics = balance(drawn);
+  const MODEL = mem.n + 1;
 
   /* ولا تُطبَع ورقةٌ ناقصة */
   topics.forEach(t => t.qs.forEach((q, j) => {
@@ -209,8 +262,8 @@ function build(topics, solved){
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
   const pg = await (await browser.newContext()).newPage();
   for (const solved of [false, true]){
-    const nm = 'math9-c2' + (solved ? '-answers' : '');
-    await pg.setContent(build(topics, solved), { waitUntil: 'load' });
+    const nm = 'math9-c2' + (MODEL > 1 ? '-' + MODEL : '') + (solved ? '-answers' : '');
+    await pg.setContent(build(topics, solved, MODEL), { waitUntil: 'load' });
     await pg.pdf({ path: path.join(OUTDIR, nm + '.pdf'), format: 'A4', printBackground: true });
     console.log('  • pdf/' + nm + '.pdf');
   }
@@ -220,7 +273,10 @@ function build(topics, solved){
   topics.forEach(t => t.qs.forEach(q => pos[q.ans]++));
   const gens = new Set();
   topics.forEach(t => t.qs.forEach(q => gens.add(q.g)));
-  console.log('✅ ' + AR(topics.reduce((a, t) => a + t.qs.length, 0)) + ' بندًا · ' +
+  memWrite(mem, [].concat(...topics.map(t => t.qs.map(q => fp(q.stem)))));
+  console.log('✅ النموذج ' + AR(MODEL) + ' · ' +
+              AR(topics.reduce((a, t) => a + t.qs.length, 0)) + ' بندًا · ' +
               AR(topics.length) + ' أبواب · مولّداتٌ مختلفة: ' + AR(gens.size) +
-              ' · مواضعُ الجواب أ/ب/ج/د: ' + pos.map(AR).join('/'));
+              ' · مواضعُ الجواب أ/ب/ج/د: ' + pos.map(AR).join('/') +
+              ' · تكرَّر من نموذجٍ سابق: ' + AR(reused));
 })();
