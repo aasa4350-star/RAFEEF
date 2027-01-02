@@ -1,0 +1,226 @@
+/* ═════════════════════════════════════════════════════════════════
+   gen-c2-paper-pdf.js — ورقةُ الفصلِ الثاني وحدَه لحسن
+   ═════════════════════════════════════════════════════════════════
+   حلَّ حسنٌ الورقةَ الوزاريّةَ في ٢ يناير ٢٠٢٧ فكانت ١٨ من ٤٠،
+   والفصلُ الثاني وحدَه **٢ من ٨** — وهو أضعفُ فصولِه. واختبارُه
+   غدًا، فقال الأبُ: «اطبع».
+
+   ═══ والأبوابُ موزونةٌ بأخطائِه لا بترتيبِ الكتاب ══════════════
+   هذي مواضعُ سقوطِه في الفصلِ الثاني من ورقةِ اليوم:
+
+     ٩  معدَّلُ التغيُّر من جدول — أعطى ٤ وهي الفرقُ في عمودِ الأشهر
+     ١٠ الصورةُ القياسيّة       — أخطأ نقلَ الحدِّ وإشارتَه
+     ١٢ الميلُ من نقطتَين       — أعطى −٢ والصوابُ ٢
+     ١٣ المتتابعةُ الحسابيّة    — أعطى ٣٠ وهي قيمةُ الحدِّ لا رتبتُه
+     ١٤ المجالُ                 — خلَط الإحداثيَّ السينيَّ بالصاديّ
+     ١٦ موقعُ النقطة            — قال «السينيّ» وسينيُّها صفر
+
+   فالدرسان ٢-١ و٢-٥ خمسةٌ خمسة، و٢-٣ أربعة، والبقيّةُ اثنان اثنان
+   — عشرون بندًا. وهي من مولّداتِ الصفحةِ نفسِها، فأعدادُها جديدةٌ في
+   كلِّ طباعةٍ ولا تتكرّر ورقةٌ مرّتَين.
+
+   ═══ وكلُّ بندٍ يُفحَص قبل أن يُطبَع ═══════════════════════════
+   متنٌ وأربعةُ خياراتٍ لا يتكرّر فيها خيارٌ وفهرسُ صوابٍ في المدى
+   وشرح — وإلّا لم تُطبَع الورقة.
+
+   التشغيل:  node tools/gen-c2-paper-pdf.js
+   ═════════════════════════════════════════════════════════════════ */
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const { chromium } = require('playwright');
+
+const ROOT = path.join(__dirname, '..');
+const OUTDIR = path.join(ROOT, 'pdf');
+const { runPage } = require('./page-run.js');
+
+const AR = n => String(n).split('').map(d => '٠١٢٣٤٥٦٧٨٩'[+d] || d).join('');
+const ARB = n => '<bdi>' + AR(n) + '</bdi>';
+const LET = ['أ', 'ب', 'ج', 'د'];
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const rich = t => String(t == null ? '' : t).replace(/ · /g, ' • ');
+
+/* البابُ: اسمُه · مجموعةُ مولّداتِه في الصفحة · عددُ بنودِه */
+const PLAN = [
+  ["٢-١ العلاقات والمستوى الإحداثي",  "R1", 5],
+  ["٢-٢ الدوال",                      "R2", 2],
+  ["٢-٣ تمثيل المعادلات والصورة القياسية", "R3", 4],
+  ["٢-٤ الحل بيانيًّا وأصفار الدالة",  "R4", 2],
+  ["٢-٥ معدل التغير والميل",          "R5", 5],
+  ["٢-٦ المتتابعات الحسابية",         "R6", 2]
+];
+
+function shuffle(a, r){
+  const o = a.slice();
+  for (let i = o.length - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; }
+  return o;
+}
+function rng(seed){
+  let s = (seed >>> 0) || 1;
+  return () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
+}
+
+function readPaper(seed){
+  const ctx = runPage('math9.html', 'hasan');
+  const r = rng(seed);
+  const seen = {}, topics = [];
+  for (const [title, key, per] of PLAN){
+    const gens = ctx[key];
+    if (!Array.isArray(gens) || !gens.length)
+      throw new Error('مجموعةُ مولّداتِ «' + key + '» لا تُقرأ من math9.html');
+    /* تُخلَط البِركةُ مرّةً ثمّ تُمشّى بالترتيب، فلا يُسحَب مولّدٌ
+       مرّتَين ما بقي غيرُه — كما في wizPaper وللعلّةِ نفسِها. */
+    const pool = shuffle(gens, r);
+    const qs = [];
+    let i = 0, t = 0;
+    while (qs.length < per && t < 600){
+      t++;
+      const f = pool[i % pool.length]; i++;
+      let q; try { q = f(); } catch (e) { continue; }
+      if (!q || !q[0] || seen[q[0]]) continue;
+      /* ⚠️ ولا سؤالَ يحتاج رسمًا — كما في الورقةِ الوزاريّةِ سواء:
+         مولّدُ مخطَّطِ الأسهمِ يرسم بـSVG يعتمد على تنسيقِ الصفحة،
+         فإذا طُبِع خرج شكلانِ أسودانِ لا سهمَ فيهما. جُرِّب فرُئي. */
+      if (/<svg|<canvas/i.test(q[0] + (q[1] || []).join(''))) continue;
+      seen[q[0]] = 1;
+      qs.push({ stem: q[0], opts: q[1], ans: q[2], why: q[3], g: f.name || key });
+    }
+    if (qs.length !== per)
+      throw new Error('بابُ «' + title + '» خرج ' + qs.length + ' بندًا والمنتظَرُ ' + per);
+    topics.push({ title, key, qs });
+  }
+  return topics;
+}
+
+/* مواضعُ الجوابِ تُوزَن: تُجرَّب بذورٌ حتّى لا يتكرّر حرفٌ أكثرَ من
+   ثلاثِ مرّاتٍ تِباعًا ولا يغيب حرفٌ — وهي علّةُ «د سبعَ مرّاتٍ» */
+function balance(topics){
+  let best = null;
+  for (let seed = 1; seed <= 400; seed++){
+    const r = rng(seed * 7919);
+    const out = topics.map(t => ({ title: t.title, key: t.key, qs: t.qs.map(q => {
+      const right = q.opts[q.ans];
+      const o = shuffle(q.opts, r);
+      return Object.assign({}, q, { opts: o, ans: o.indexOf(right) });
+    })}));
+    const pos = [0, 0, 0, 0];
+    let run = 1, mx = 1, prev = -1;
+    out.forEach(t => t.qs.forEach(q => {
+      pos[q.ans]++;
+      if (q.ans === prev){ run++; if (run > mx) mx = run; } else run = 1;
+      prev = q.ans;
+    }));
+    const tot = pos.reduce((a, b) => a + b, 0);
+    const ok = mx <= 3 && pos.every(p => p >= tot * 0.12 && p <= tot * 0.42);
+    const score = mx * 100 + Math.max(...pos) - Math.min(...pos);
+    if (ok) return out;
+    if (!best || score < best.score) best = { out, score };
+  }
+  return best.out;
+}
+
+const CSS = `
+  @page { size:A4; margin:13mm 11mm 14mm }
+  *{ box-sizing:border-box }
+  body{ font-family:"FreeSerif","DejaVu Sans",sans-serif; color:#14202b; margin:0; line-height:1.8; font-size:10.5pt }
+  .cover{ text-align:center; padding:3mm 0 3mm; border-bottom:2.5px solid #0d9488; margin-bottom:4mm }
+  .cover h1{ margin:0 0 1.5mm; font-size:16pt; color:#115e59 }
+  .cover .sub{ font-size:9.5pt; color:#5b6b78 }
+  .cover .key{ display:inline-block; margin-top:2mm; background:#115e59; color:#fff;
+               padding:1mm 4mm; border-radius:2mm; font-size:9.5pt; font-weight:700 }
+  .name{ display:flex; gap:6mm; margin:3mm 0 4mm; font-size:10pt; color:#334 }
+  .name span{ flex:1; border-bottom:1px dotted #90a0ad; padding-bottom:1mm }
+  h2{ font-size:11.5pt; color:#0d9488; margin:5mm 0 2mm; padding-bottom:1mm;
+      border-bottom:1.5px solid #cfe9e5; page-break-after:avoid }
+  .q{ margin:0 0 2.4mm; page-break-inside:avoid }
+  .q .st{ font-weight:700 }
+  .q .st .n{ color:#0d9488 }
+  .opts{ display:grid; grid-template-columns:1fr 1fr; gap:0.6mm 4mm; margin:0.8mm 0 0; padding-right:6mm }
+  .opt{ padding:0.5mm 1.6mm; border-radius:1.5mm }
+  .opt .l{ color:#5b6b78; font-weight:700 }
+  .ok{ background:#d8f3ee; border:1px solid #0d9488 }
+  .ok .l{ color:#115e59 }
+  .why{ margin:1mm 6mm 0 0; padding:1.2mm 2.6mm; background:#f5f8f9;
+        border-right:2.5px solid #0d9488; border-radius:1.5mm; font-size:9pt; color:#334 }
+  .tip{ margin:0 0 4mm; padding:2mm 3.5mm; background:#fff7ed; border:1.2px solid #fdba74;
+        border-radius:2mm; font-size:9.5pt; line-height:1.9 }
+  .en{ direction:ltr; unicode-bidi:isolate; font-family:"DejaVu Sans",sans-serif }
+  .ax{ direction:rtl; unicode-bidi:isolate; display:inline-block }
+  .mx{ direction:ltr; unicode-bidi:isolate; display:inline-block }
+  .ar{ direction:rtl; unicode-bidi:isolate }
+  .foot{ margin-top:5mm; padding-top:2mm; border-top:1px solid #e4e9ee;
+         color:#5b6b78; font-size:8.5pt; text-align:center; page-break-before:avoid }
+`;
+
+const TIP =
+  '<b>قبل أن تبدأ — أربعُ قواعدَ سقطتَ فيها اليوم:</b><br>' +
+  '• <b>معدَّلُ التغيُّر</b> = التغيُّر في العمودِ الثاني ÷ التغيُّر في الأوّل — لا تأخذ رقمًا من الجدولِ كما هو.<br>' +
+  '• <b>المتتابعة</b>: إن سُئلت عن <b>الرتبة</b> فالجوابُ ترتيبُ الحدِّ لا قيمتُه.<br>' +
+  '• <b>المجال</b> = الإحداثيّاتُ <b>السينيّة</b> (الأولى من كلِّ زوج)، و<b>المدى</b> الصاديّة.<br>' +
+  '• <b>موقعُ النقطة</b>: سينيُّها صفرٌ ⇐ على المحور <b>الصاديّ</b>، وصاديُّها صفرٌ ⇐ على <b>السينيّ</b>.<br>' +
+  '• وفي <b>الميل</b> و<b>الصورةِ القياسيّة</b> راقب الإشارةَ عند النقل.';
+
+function build(topics, solved){
+  const total = topics.reduce((a, t) => a + t.qs.length, 0);
+  let n = 0;
+  let h = '<div class="cover"><h1>📘 الفصل الثاني — العلاقات والدوال الخطية</h1>' +
+    '<div class="sub">ورقةٌ مركَّزةٌ لحسن • أبوابُها موزونةٌ بمواضعِ خطئِه في ورقةِ اليوم — ' +
+    ARB(total) + ' بندًا</div>' +
+    (solved ? '<div class="key">نموذجُ الإجابة — للمصحِّح</div>' : '') + '</div>';
+  if (!solved){
+    h += '<div class="name"><span>الاسم:</span><span>التاريخ:</span><span>الدرجة:</span></div>';
+    h += '<div class="tip">' + TIP + '</div>';
+  }
+  for (const t of topics){
+    h += '<h2>' + esc(t.title) + '</h2>';
+    for (const q of t.qs){
+      n++;
+      h += '<div class="q"><div class="st"><span class="n">' + AR(n) + '.</span> ' +
+        rich(q.stem) + '</div><div class="opts">' +
+        q.opts.map((o, j) =>
+          '<div class="opt' + (solved && j === q.ans ? ' ok' : '') + '">' +
+          '<span class="l">' + LET[j] + '.</span> ' + rich(o) +
+          (solved && j === q.ans ? ' ✔' : '') + '</div>').join('') +
+        '</div>' + (solved ? '<div class="why">' + rich(q.why) + '</div>' : '') + '</div>';
+    }
+  }
+  h += '<div class="foot">الفصل الثاني — العلاقات والدوال الخطية — ' +
+    (solved ? 'نموذج الإجابة' : 'ورقة الطالب') +
+    ' — مولَّدة من مولّدات الصفحة (tools/gen-c2-paper-pdf.js)</div>';
+  return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">' +
+    '<title>الفصل الثاني — العلاقات والدوال الخطية</title><style>' + CSS + '</style></head><body>' +
+    h + '</body></html>';
+}
+
+(async () => {
+  if (!fs.existsSync(OUTDIR)) fs.mkdirSync(OUTDIR, { recursive: true });
+  const topics = balance(readPaper((Date.now() ^ 0x9e3779b9) >>> 0));
+
+  /* ولا تُطبَع ورقةٌ ناقصة */
+  topics.forEach(t => t.qs.forEach((q, j) => {
+    const at = '«' + t.title + '» #' + (j + 1);
+    if (typeof q.stem !== 'string' || !q.stem.trim()) throw new Error('بندٌ بلا متن: ' + at);
+    if (!Array.isArray(q.opts) || q.opts.length < 3) throw new Error('بندٌ خياراتُه ناقصة: ' + at);
+    if (!(q.ans >= 0 && q.ans < q.opts.length))      throw new Error('فهرسُ الصوابِ خارجَ المدى: ' + at);
+    if (new Set(q.opts).size !== q.opts.length)      throw new Error('خياراتٌ مكرَّرة: ' + at);
+    if (!q.why)                                      throw new Error('بندٌ بلا شرح: ' + at);
+  }));
+
+  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+  const pg = await (await browser.newContext()).newPage();
+  for (const solved of [false, true]){
+    const nm = 'math9-c2' + (solved ? '-answers' : '');
+    await pg.setContent(build(topics, solved), { waitUntil: 'load' });
+    await pg.pdf({ path: path.join(OUTDIR, nm + '.pdf'), format: 'A4', printBackground: true });
+    console.log('  • pdf/' + nm + '.pdf');
+  }
+  await browser.close();
+
+  const pos = [0, 0, 0, 0];
+  topics.forEach(t => t.qs.forEach(q => pos[q.ans]++));
+  const gens = new Set();
+  topics.forEach(t => t.qs.forEach(q => gens.add(q.g)));
+  console.log('✅ ' + AR(topics.reduce((a, t) => a + t.qs.length, 0)) + ' بندًا · ' +
+              AR(topics.length) + ' أبواب · مولّداتٌ مختلفة: ' + AR(gens.size) +
+              ' · مواضعُ الجواب أ/ب/ج/د: ' + pos.map(AR).join('/'));
+})();
