@@ -312,7 +312,12 @@ function balance(topics){
       prev = q.ans;
     }));
     const tot = pos.reduce((a, b) => a + b, 0);
-    const ok = mx <= 3 && pos.every(p => p >= tot * 0.12 && p <= tot * 0.42);
+    /* ═══ وضُيِّق الحدُّ الأعلى — ٢ يناير ٢٠٢٧ ════════════════════
+       كان المدى 12%–42%، فخرج نموذجٌ جوابُه «أ» في ثمانيةٍ من عشرين.
+       وحسنٌ في ورقةِ اليومِ اختار «أ» سبعَ مرّاتٍ من عشرين — فورقةٌ
+       «أ» فيها ثمانٍ تُجمِّل عادتَه ولا تقيس فهمَه. فصار 12%–35%:
+       ثلاثةٌ إلى سبعةٍ لكلِّ حرفٍ في ورقةِ العشرين. */
+    const ok = mx <= 3 && pos.every(p => p >= tot * 0.12 && p <= tot * 0.35);
     const score = mx * 100 + Math.max(...pos) - Math.min(...pos);
     if (ok) return out;
     if (!best || score < best.score) best = { out, score };
