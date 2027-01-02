@@ -80,6 +80,30 @@ const CSS = `
   .q{ margin:0 0 2.2mm; page-break-inside:avoid }
   .q .st{ font-weight:700 }
   .q .st .n{ color:#0d9488 }
+  /* ═══ والرسمُ سطرٌ وحدَه لا كلمةٌ في السطر — ٢ يناير ٢٠٢٧ ═════════
+     خرجت الفقرةُ ١٤ «المستقيمُ الآتي يمرّ بنقطةِ الأصل» ورسمُها فوق
+     نصِّها: الرسمُ عنصرٌ سطريٌّ طويلٌ فيرتفع فوق خطِّ الكتابة، فيقرأ
+     الطالبُ الشكلَ قبل أن يعرف ما المطلوبُ منه. فصار كتلةً تحتَ النصّ. */
+  .q svg{ display:block; margin:1.5mm auto }
+  /* ═══ وتنسيقُ الرسمِ يُنقَل من الصفحة — ٢ يناير ٢٠٢٧ ═══════════════
+     كان .fig غائبًا عن ورقِ الطباعة، فالمنحنى الذي يرسمه اختبارُ الخطِّ
+     الرأسيِّ خرج كتلةً سوداءَ صمّاء: لا fill:none يمنع ملءَ المسار.
+     فنُقِلت قواعدُ .fig من math9.html بألوانٍ صريحةٍ بدل متغيّراتِ
+     الصفحةِ التي لا وجودَ لها هنا. */
+  .fig{ display:block; margin:2mm auto; max-width:100%; height:auto; color:#15232e }
+  .fig .ln{ stroke:currentColor; stroke-width:1.6; fill:none; stroke-linecap:round }
+  .fig .gd{ stroke:currentColor; stroke-width:1; fill:none; opacity:.2 }
+  .fig .cv{ stroke:#0d9488; stroke-width:2.4; fill:none; stroke-linejoin:round; stroke-linecap:round }
+  .fig .ov{ stroke:currentColor; stroke-width:1.5; fill:none; opacity:.55 }
+  .fig .pt{ fill:#0d9488 }
+  .fig text{ fill:#5b6b78; font-size:9px; font-weight:600; font-family:inherit;
+             direction:ltr; unicode-bidi:isolate }
+  .fig .lbl{ fill:#15232e; font-size:11px }
+  .figrow{ text-align:center; font-weight:800; color:#0d9488; margin-top:2mm }
+  .tb{ border-collapse:collapse; margin:2mm auto; direction:rtl }
+  .tb th,.tb td{ border:1px solid #cfd8de; padding:1mm 3mm; text-align:center;
+                 font-variant-numeric:tabular-nums }
+  .tb th{ color:#5b6b78; font-weight:800; background:#f5f8f9 }
   .opts{ display:grid; grid-template-columns:1fr 1fr; gap:0.6mm 4mm; margin:0.8mm 0 0; padding-right:6mm }
   .opt{ padding:0.5mm 1.6mm; border-radius:1.5mm }
   .opt .l{ color:#5b6b78; font-weight:700 }
